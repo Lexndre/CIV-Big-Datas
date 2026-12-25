@@ -573,6 +573,37 @@ export interface Travail {
   creations: PreuvePrix & { liste: { annee: number; nombre: number }[]; /** Ce que d'autres journaux écrivent pour la dernière année. */ autres_bilans: number[] };
 }
 
+export type IdCulture = 'cacao' | 'cafe' | 'anacarde' | 'hevea' | 'coton';
+
+export interface PrixPlanteur {
+  /** « 2026-2027 », « 2026 » ou « Décembre 2026 ». */
+  nom: string;
+  date: string;
+  /** En francs, pour un kilo. */
+  prix: number;
+  /** Cacao seulement : le prix de la petite récolte, d'avril à septembre. */
+  suite?: number | null;
+}
+
+export interface Culture {
+  id: IdCulture;
+  nom: string;
+  /** Une valeur par an depuis `debut_serie`, en tonnes. */
+  production: PreuvePrix & { debut_serie: number; tonnes: number[] };
+  prix: PreuvePrix & { liste: PrixPlanteur[] };
+  /** La part de la récolte du monde, en %. */
+  monde: { annee: number; part: number; rang: number };
+  planteurs: { nombre: number; date: string; note: string | null };
+  /** Ce qui est transformé dans le pays, en %. */
+  transforme: { part: number; date: string } | null;
+}
+
+export interface Agriculture {
+  cultures: Culture[];
+  /** D'où viennent `monde`, `planteurs` et `transforme`. */
+  filieres: PreuvePrix;
+}
+
 export interface Transport {
   tickets: PreuvePrix & { lignes: { id: string; nom: string; detail: string | null; mots: string; montant: number }[] };
   /** Par mois. */
@@ -606,4 +637,5 @@ export interface Donnees {
   ecoles: Ecoles;
   economie: Economie;
   travail: Travail;
+  agriculture: Agriculture;
 }

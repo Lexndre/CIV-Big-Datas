@@ -104,6 +104,15 @@ export const PRATIQUES: readonly PagePratique[] = [
     charger: () => import('../pages/Travail/Travail'),
   },
   {
+    id: 'agriculture',
+    famille: 'travail-economie',
+    nom: 'Agriculture',
+    chemin: '/agriculture',
+    mots: 'champs champ planteur planteurs paysan producteur récolte cacao café anacarde cajou hévéa caoutchouc latex coton plantation bord champ prix kilo campagne',
+    detail: 'Cacao, café, anacarde, hévéa et coton',
+    charger: () => import('../pages/Agriculture/Agriculture'),
+  },
+  {
     id: 'economie',
     famille: 'travail-economie',
     nom: 'Économie',

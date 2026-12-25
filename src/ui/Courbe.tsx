@@ -1,4 +1,5 @@
 import type { PointerEvent } from 'react';
+import { nombre } from '../domaines/outils';
 import styles from './Courbe.module.css';
 
 interface CourbeProps {
@@ -11,10 +12,12 @@ interface CourbeProps {
   reperes: readonly number[];
   annees: readonly number[];
   choisir: (annee: number) => void;
+  /** Le nom écrit sous la courbe, quand ce ne sont pas des années. */
+  nommer?: (annee: number) => string;
 }
 
 /** Une courbe où l'on désigne une année. Le champ « année » de la caisse fait la même chose au clavier. */
-export function Courbe({ valeurs, debut, annee, min, max, reperes, annees, choisir }: CourbeProps) {
+export function Courbe({ valeurs, debut, annee, min, max, reperes, annees, choisir, nommer = String }: CourbeProps) {
   const dernier = valeurs.length - 1;
   const x = (i: number) => (i / dernier) * 100;
   const y = (v: number) => 100 - ((v - min) / (max - min)) * 100;
@@ -32,7 +35,7 @@ export function Courbe({ valeurs, debut, annee, min, max, reperes, annees, chois
       <div className={styles.zone} onPointerDown={viser} onPointerMove={viser}>
         {reperes.map((r) => (
           <span key={r} className={styles.repere} style={{ top: `${y(r)}%` }}>
-            {String(r).replace('.', ',')}
+            {nombre(r, 2)}
           </span>
         ))}
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -44,7 +47,7 @@ export function Courbe({ valeurs, debut, annee, min, max, reperes, annees, chois
       <div className={styles.axe}>
         {annees.map((a) => (
           <span key={a} style={{ left: `${x(a - debut)}%` }}>
-            {a}
+            {nommer(a)}
           </span>
         ))}
       </div>

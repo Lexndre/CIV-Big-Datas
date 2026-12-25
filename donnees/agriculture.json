@@ -1,0 +1,289 @@
+{
+  "cultures": [
+    {
+      "id": "cacao",
+      "nom": "Cacao",
+      "production": {
+        "debut": "2024",
+        "fin": null,
+        "sources": [
+          { "nom": "FAO, production de cacao (lu sur Our World in Data)", "adresse": "https://ourworldindata.org/grapher/cocoa-bean-production?country=~CIV", "date": "2024" },
+          { "nom": "Portail de l'économie ivoirienne, agriculture d'exportation", "adresse": "https://www.economie-ivoirienne.ci/activites-sectorielles/agriculture-industrielle-et-dexportation.html", "date": "2024" }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null,
+        "debut_serie": 1961,
+        "tonnes": [85000, 110000, 115000, 139069, 121772, 149662, 146640, 144476, 180706, 179156, 225814, 185445, 208522, 241511, 231136, 232330, 303621, 318381, 397759, 417222, 464751, 360445, 411081, 565042, 555115, 610680, 664031, 832177, 780521, 807501, 764708, 813009, 803799, 808662, 1120000, 1235300, 1119110, 1201119, 1163025, 1401101, 1212428, 1264708, 1351546, 1407213, 1286330, 1408854, 1229908, 1382441, 1223153, 1301347, 1511255, 1485882, 1448992, 1637778, 1796000, 1634000, 2034000, 2113189, 2235043, 2200000, 2228459, 2358991, 1822441, 1890442]
+      },
+      "prix": {
+        "debut": "2026-10",
+        "fin": null,
+        "sources": [
+          { "nom": "Portail du gouvernement, prix du cacao et du café 2026-2027", "adresse": "https://www.gouv.ci/actualite/campagne-principale-2026-2027-le-prix-bord-champ-du-cacao-est-fixe-a-1200-fcfa-le-kg-le-prix-du-cafe-setablit-a-1300-fcfa-le-kg-8771", "date": "2026-09-01" },
+          { "nom": "Portail du gouvernement, prix du cacao, mars 2026", "adresse": "https://www.gouv.ci/actualite/campagne-intermediaire-cacao-2025-2026-le-prix-garanti-bord-champ-fixe-a-1-200-fcfakg-1857", "date": "2026-03-04" },
+          { "nom": "Abidjan.net, prix du cacao et du café 2025-2026", "adresse": "https://news.abidjan.net/articles/744880/campagne-de-commercialisation-du-cafe-et-du-cacao-2025-2026-le-prix-bord-champ-du-cacao-fixe-a-2-800-fcfa-le-kg-et-celui-du-cafe-a-1-700-fcfa-le-kg", "date": "2025-10" },
+          { "nom": "allAfrica, prix du cacao et du café 2024-2025", "adresse": "https://fr.allafrica.com/stories/202409300838.html", "date": "2024-09-30" },
+          { "nom": "Portail du gouvernement, prix du cacao, avril 2024", "adresse": "https://www.gouv.ci/actualite/campagne-intermediaire-de-commercialisation-du-cacao-le-prix-bord-champ-garanti-fixe-a-1-500-fcfa-le-kilogramme-2403", "date": "2024-04-02" },
+          { "nom": "Abidjan.net, prix du cacao et du café 2023-2024", "adresse": "https://news.abidjan.net/articles/724399/cafe-cacao-anacarde-palmier-a-huile-hevea-la-cote-divoire-realise-des-avancees-dans-plusieurs-filieres-agricoles", "date": "2023-10" },
+          { "nom": "Abidjan.net, prix du cacao, avril 2023", "adresse": "https://news.abidjan.net/articles/719442/campagne-intermediaire-de-commercialisation-du-cacao-le-prix-bord-champ-minimum-garanti-maintenu-a-900-fcfa-kg", "date": "2023-03" },
+          { "nom": "allAfrica, prix du cacao et du café 2022-2023", "adresse": "https://fr.allafrica.com/stories/202209300512.html", "date": "2022-09-30" },
+          { "nom": "Biodiversité Côte d'Ivoire, prix du cacao, avril 2022", "adresse": "https://ci.chm-cbd.net/fr/news/campagne-intermediaire-2021-2022-de-cacao-le-prix-bord-champ-fixe-825-fcfa-le-kilogramme", "date": "2022-03-31" },
+          { "nom": "Journal de Bangui, prix du cacao, avril 2021", "adresse": "https://www.journaldebangui.com/cacao-ivoirien-le-prix-fixe-a-750-fcfa-kg-pour-la-campagne-intermediaire/", "date": "2021-04-01" },
+          { "nom": "Abidjan.net, prix du cacao, avril 2019", "adresse": "https://news.abidjan.net/articles/654933/cacao-ivoirien-le-prix-bord-champ-pour-la-campagne-intermediaire-2018-2019-maintenue-a-750-fcfa-kg", "date": "2019-03" },
+          { "nom": "France 24, prix du cacao, octobre 2017", "adresse": "https://www.france24.com/fr/20171001-cacao-cote-divoire-maintient-a-700-fcfa-kilo-le-prix-dachat-garanti-producteurs", "date": "2017-10-01" },
+          { "nom": "Abidjan.net, prix du cacao, avril 2016", "adresse": "https://news.abidjan.net/articles/588235/index", "date": "2016-03" },
+          { "nom": "Yeclo, prix du cacao de 2012 à 2020", "adresse": "https://www.yeclo.com/cacao-en-cote-divoire-le-prix-la-verite-et-les-manipulations/", "date": null }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null,
+        "liste": [
+          { "nom": "2012-2013", "date": "2012", "prix": 725, "suite": null },
+          { "nom": "2013-2014", "date": "2013", "prix": 750, "suite": null },
+          { "nom": "2014-2015", "date": "2014", "prix": 850, "suite": null },
+          { "nom": "2015-2016", "date": "2015", "prix": 1000, "suite": 1000 },
+          { "nom": "2016-2017", "date": "2016", "prix": 1100, "suite": 700 },
+          { "nom": "2017-2018", "date": "2017", "prix": 700, "suite": 700 },
+          { "nom": "2018-2019", "date": "2018", "prix": 750, "suite": 750 },
+          { "nom": "2019-2020", "date": "2019", "prix": 825, "suite": 825 },
+          { "nom": "2020-2021", "date": "2020", "prix": 1000, "suite": 750 },
+          { "nom": "2021-2022", "date": "2021", "prix": 825, "suite": 825 },
+          { "nom": "2022-2023", "date": "2022", "prix": 900, "suite": 900 },
+          { "nom": "2023-2024", "date": "2023", "prix": 1000, "suite": 1500 },
+          { "nom": "2024-2025", "date": "2024", "prix": 1800, "suite": 2200 },
+          { "nom": "2025-2026", "date": "2025", "prix": 2800, "suite": 1200 },
+          { "nom": "2026-2027", "date": "2026", "prix": 1200, "suite": null }
+        ]
+      },
+      "monde": { "annee": 2024, "part": 36.1, "rang": 1 },
+      "planteurs": { "nombre": 1000000, "date": "2024", "note": "café et cacao ensemble" },
+      "transforme": { "part": 43, "date": "2026-09" }
+    },
+    {
+      "id": "cafe",
+      "nom": "Café",
+      "production": {
+        "debut": "2024",
+        "fin": null,
+        "sources": [
+          { "nom": "FAO, production de café (lu sur Our World in Data)", "adresse": "https://ourworldindata.org/grapher/coffee-bean-production?country=~CIV", "date": "2024" },
+          { "nom": "Portail de l'économie ivoirienne, agriculture d'exportation", "adresse": "https://www.economie-ivoirienne.ci/activites-sectorielles/agriculture-industrielle-et-dexportation.html", "date": "2024" }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null,
+        "debut_serie": 1961,
+        "tonnes": [185500, 97071, 194639, 260698, 202105, 272566, 130759, 287760, 210124, 279610, 239706, 268836, 301804, 195935, 270400, 308400, 291339, 195565, 277048, 249608, 366839, 247708, 270581, 85203, 277082, 265199, 270130, 186705, 221350, 285164, 198909, 257000, 138937, 145576, 194968, 167786, 279219, 311000, 307331, 380000, 301127, 182001, 140027, 154081, 230000, 187000, 170849, 173118, 142945, 94372, 32291, 121426, 103743, 109913, 127000, 106000, 33600, 123900, 95204, 82366, 61312, 89878, 46975, 72133]
+      },
+      "prix": {
+        "debut": "2026-10",
+        "fin": null,
+        "sources": [
+          { "nom": "Portail du gouvernement, prix du cacao et du café 2026-2027", "adresse": "https://www.gouv.ci/actualite/campagne-principale-2026-2027-le-prix-bord-champ-du-cacao-est-fixe-a-1200-fcfa-le-kg-le-prix-du-cafe-setablit-a-1300-fcfa-le-kg-8771", "date": "2026-09-01" },
+          { "nom": "Abidjan.net, prix du cacao et du café 2025-2026", "adresse": "https://news.abidjan.net/articles/744880/campagne-de-commercialisation-du-cafe-et-du-cacao-2025-2026-le-prix-bord-champ-du-cacao-fixe-a-2-800-fcfa-le-kg-et-celui-du-cafe-a-1-700-fcfa-le-kg", "date": "2025-10" },
+          { "nom": "allAfrica, prix du cacao et du café 2024-2025", "adresse": "https://fr.allafrica.com/stories/202409300838.html", "date": "2024-09-30" },
+          { "nom": "Abidjan.net, prix du cacao et du café 2023-2024", "adresse": "https://news.abidjan.net/articles/724399/cafe-cacao-anacarde-palmier-a-huile-hevea-la-cote-divoire-realise-des-avancees-dans-plusieurs-filieres-agricoles", "date": "2023-10" },
+          { "nom": "allAfrica, prix du cacao et du café 2022-2023", "adresse": "https://fr.allafrica.com/stories/202209300512.html", "date": "2022-09-30" },
+          { "nom": "Koaci, prix du café 2020-2021", "adresse": "https://www.koaci.com/article/2020/12/23/cote-divoire/economie/cote-divoire-cafe-debut-de-la-campagne-commerciale-le-28-decembre-le-prix-bord-champ-du-kilo-fixe-a-550-fcfa-soit-une-baisse-de-155-fcfa_147642.html", "date": "2020-12-23" },
+          { "nom": "Koaci, prix du café 2019-2020", "adresse": "https://www.koaci.com/index.php/article/2019/12/23/cote-divoire/economie/cote-divoire-cafe-le-prix-du-kilo-fixe-a-700-fcfa-comme-la-precedente-campagne-avec-une-subvention-de-letat-de-32-milliards-de-fcfa_137903.html", "date": "2019-12-23" },
+          { "nom": "Le Magazine du Manager, prix du café 2016 à 2019", "adresse": "https://lemagazinedumanager.com/21864-le-prix-du-cafe-en-cote-divoire-fixe-a-700-fcfa-kg-pour-la-campagne-2018-2019.html", "date": "2018-12" },
+          { "nom": "Abidjan.net, prix du café 2012 à 2016", "adresse": "https://news.abidjan.net/articles/576531/campagne-de-commercialisation-du-cafe-le-prix-bord-champ-fixe-a-670-fcfa", "date": "2015-12" },
+          { "nom": "Le Magazine du Manager, prix du café 2014 à 2016", "adresse": "https://lemagazinedumanager.com/12519-la-cote-divoire-revoit-a-la-hausse-le-prix-garanti-pour-le-cafe.html", "date": "2015-12" }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null,
+        "liste": [
+          { "nom": "2012-2013", "date": "2012", "prix": 620 },
+          { "nom": "2013-2014", "date": "2013", "prix": 620 },
+          { "nom": "2014-2015", "date": "2014", "prix": 650 },
+          { "nom": "2015-2016", "date": "2015", "prix": 670 },
+          { "nom": "2016-2017", "date": "2016", "prix": 750 },
+          { "nom": "2017-2018", "date": "2017", "prix": 750 },
+          { "nom": "2018-2019", "date": "2018", "prix": 700 },
+          { "nom": "2019-2020", "date": "2019", "prix": 700 },
+          { "nom": "2020-2021", "date": "2020", "prix": 550 },
+          { "nom": "2021-2022", "date": "2021", "prix": 700 },
+          { "nom": "2022-2023", "date": "2022", "prix": 750 },
+          { "nom": "2023-2024", "date": "2023", "prix": 900 },
+          { "nom": "2024-2025", "date": "2024", "prix": 1500 },
+          { "nom": "2025-2026", "date": "2025", "prix": 1700 },
+          { "nom": "2026-2027", "date": "2026", "prix": 1300 }
+        ]
+      },
+      "monde": { "annee": 2024, "part": 0.6, "rang": 17 },
+      "planteurs": { "nombre": 1000000, "date": "2024", "note": "café et cacao ensemble" },
+      "transforme": null
+    },
+    {
+      "id": "anacarde",
+      "nom": "Anacarde",
+      "production": {
+        "debut": "2025",
+        "fin": null,
+        "sources": [
+          { "nom": "Infomédiaire, récolte d'anacarde 2025", "adresse": "https://www.infomediaire.net/cote-divoire-record-production-noix-de-cajou-2025/", "date": "2026-02" },
+          { "nom": "FAO, production d'anacarde (lu sur Our World in Data)", "adresse": "https://ourworldindata.org/grapher/cashew-nut-production?country=~CIV", "date": "2024" },
+          { "nom": "Portail de l'économie ivoirienne, agriculture d'exportation", "adresse": "https://www.economie-ivoirienne.ci/activites-sectorielles/agriculture-industrielle-et-dexportation.html", "date": "2024" }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null,
+        "debut_serie": 1961,
+        "tonnes": [400, 400, 400, 400, 400, 400, 400, 400, 400, 300, 400, 380, 224, 350, 450, 350, 500, 500, 550, 600, 1100, 1300, 2200, 2200, 3500, 6000, 5000, 3000, 9000, 6500, 7500, 7700, 16900, 16400, 39400, 31200, 36544, 39275, 74552, 63380, 87573, 104985, 84811, 140636, 185000, 235000, 280000, 330000, 350000, 380000, 393000, 450000, 513289, 550000, 703000, 650000, 711000, 761317, 634631, 848700, 968676, 1028372, 1225935, 944673, 1549221]
+      },
+      "prix": {
+        "debut": "2026-02",
+        "fin": "2026-12",
+        "sources": [
+          { "nom": "Abidjan.net, prix de l'anacarde 2026", "adresse": "https://news.abidjan.net/articles/747086/commercialisation-de-lanacarde-le-gouvernement-fixe-les-prix-planchers-pour-la-campagne-2026", "date": "2026-03-11" },
+          { "nom": "AIP, prix de l'anacarde 2025", "adresse": "https://www.aip.ci/144806/cote-divoire-aip-le-prix-bord-champ-du-kg-de-lanacarde-fixe-a-425-fcfa-pour-la-campagne-2024-2025-ministre/", "date": "2025-01-17" },
+          { "nom": "Koaci, prix de l'anacarde 2023 et 2024", "adresse": "https://www.koaci.com/article/2024/02/21/cote-divoire/societe/cote-divoire-le-prix-bord-champ-du-kilogramme-de-lanacarde-fixe-a-275-fcfa-soit-une-baisse-de-40-par-rapport-a-la-precedente-campagne_175944.html", "date": "2024-02-21" },
+          { "nom": "Koaci, prix de l'anacarde 2022", "adresse": "https://www.koaci.com/article/2022/01/26/cote-divoire/economie/cote-divoire-ouverture-de-la-campagne-anacarde-2022-le-4-fevrier-le-prix-planche-bord-champ-obligatoire-fixe-a-305-fcfa-comme-en-2021_157150.html", "date": "2022-01-26" },
+          { "nom": "Abidjan.net, prix de l'anacarde 2020 et 2021", "adresse": "https://news.abidjan.net/articles/687263/campagne-anacarde-2021-un-prix-plancher-en-deca-des-esperances-a-odienne", "date": "2021-02-04" },
+          { "nom": "Abidjan.net, prix de l'anacarde 2019", "adresse": "https://news.abidjan.net/articles/652303/cote-d8217ivoire-le-kilogramme-du-prix-bord-champ-de-la-noix-de-cajou-fixe-a-375-fcfa", "date": "2019-02" },
+          { "nom": "Abidjan.net, prix de l'anacarde 2018", "adresse": "https://news.abidjan.net/articles/630871/index", "date": "2018-02-15" },
+          { "nom": "Abidjan.net, prix de l'anacarde 2017", "adresse": "http://news.abidjan.net/h/609748.html", "date": "2017-02-15" },
+          { "nom": "VOA Afrique, prix de l'anacarde 2014 à 2016", "adresse": "https://www.voaafrique.com/a/cote-d-ivoire-baisse-de-la-production-de-noix-de-cajou-en-2016/3727140.html", "date": "2017" },
+          { "nom": "Abidjan.net, prix de l'anacarde 2016", "adresse": "https://news.abidjan.net/articles/581996/index", "date": "2016-02-10" }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null,
+        "liste": [
+          { "nom": "2014", "date": "2014", "prix": 225 },
+          { "nom": "2015", "date": "2015", "prix": 275 },
+          { "nom": "2016", "date": "2016", "prix": 350 },
+          { "nom": "2017", "date": "2017", "prix": 440 },
+          { "nom": "2018", "date": "2018", "prix": 500 },
+          { "nom": "2019", "date": "2019", "prix": 375 },
+          { "nom": "2020", "date": "2020", "prix": 400 },
+          { "nom": "2021", "date": "2021", "prix": 305 },
+          { "nom": "2022", "date": "2022", "prix": 305 },
+          { "nom": "2023", "date": "2023", "prix": 315 },
+          { "nom": "2024", "date": "2024", "prix": 275 },
+          { "nom": "2025", "date": "2025", "prix": 425 },
+          { "nom": "2026", "date": "2026", "prix": 400 }
+        ]
+      },
+      "monde": { "annee": 2024, "part": 22.3, "rang": 1 },
+      "planteurs": { "nombre": 445421, "date": "2023", "note": null },
+      "transforme": { "part": 43.2, "date": "2025" }
+    },
+    {
+      "id": "hevea",
+      "nom": "Hévéa",
+      "production": {
+        "debut": "2025",
+        "fin": null,
+        "sources": [
+          { "nom": "Portail de l'économie ivoirienne, agriculture d'exportation", "adresse": "https://www.economie-ivoirienne.ci/activites-sectorielles/agriculture-industrielle-et-dexportation.html", "date": "2024" },
+          { "nom": "News247, production de caoutchouc 2025, selon RFI", "adresse": "https://www.news247.fr/article/la-cote-divoire-affiche-un-record-de-production-dhevea", "date": "2026" }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null,
+        "debut_serie": 2015,
+        "tonnes": [350300, 453000, 606400, 624100, 780100, 949300, 1100400, 1320100, 1624800, 1686600, 1932106]
+      },
+      "prix": {
+        "debut": "2026-12",
+        "fin": null,
+        "sources": [
+          { "nom": "APROMAC, prix de décembre 2026", "adresse": "https://www.apromac.ci/", "date": "2026-12" },
+          { "nom": "EroambaHub, prix de novembre 2026", "adresse": "https://erooamba.com/posts/prix-hevea-caoutchouc-cote-ivoire-2026", "date": "2026-12-01" },
+          { "nom": "Akwabanews, prix de janvier à octobre 2026", "adresse": "https://www.akwabanews.ci/economie/hevea-le-prix-du-kilogramme-du-caoutchouc-grimpe-a-plus-de-500-f-cfa-en-octobre/", "date": "2026-10-02" },
+          { "nom": "7info, prix de janvier à octobre 2026", "adresse": "https://7info.ci/article/hevea-le-prix-du-kilogramme-du-caoutchouc-grimpe-a-plus-500-fcfa-en-octobre", "date": "2026-10" }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null,
+        "liste": [
+          { "nom": "Janvier 2026", "date": "2026-01", "prix": 352 },
+          { "nom": "Février 2026", "date": "2026-02", "prix": 368 },
+          { "nom": "Mars 2026", "date": "2026-03", "prix": 381 },
+          { "nom": "Avril 2026", "date": "2026-04", "prix": 401 },
+          { "nom": "Mai 2026", "date": "2026-05", "prix": 439 },
+          { "nom": "Juin 2026", "date": "2026-06", "prix": 474 },
+          { "nom": "Juillet 2026", "date": "2026-07", "prix": 493 },
+          { "nom": "Août 2026", "date": "2026-08", "prix": 474 },
+          { "nom": "Septembre 2026", "date": "2026-09", "prix": 484 },
+          { "nom": "Octobre 2026", "date": "2026-10", "prix": 526 },
+          { "nom": "Novembre 2026", "date": "2026-11", "prix": 578 },
+          { "nom": "Décembre 2026", "date": "2026-12", "prix": 555 }
+        ]
+      },
+      "monde": { "annee": 2025, "part": 12, "rang": 3 },
+      "planteurs": { "nombre": 180000, "date": "2026", "note": null },
+      "transforme": { "part": 80, "date": "2024" }
+    },
+    {
+      "id": "coton",
+      "nom": "Coton",
+      "production": {
+        "debut": "2026",
+        "fin": null,
+        "sources": [
+          { "nom": "Portail du coton, bilan 2025-2026 et prix 2026-2027", "adresse": "http://www.coton-afrique.com/Cote-d-Ivoire-le-prix-du-coton-graine-maintenu-a-310-FCFA-kg-pour-la-campagne-2026-2027.html", "date": "2026-11" },
+          { "nom": "Le Patriote, bilan du coton 2024-2025", "adresse": "https://lepatriote.ci/le-prix-du-coton-graine-fixe-a-310-fcfa-pour-le-1er-choix-et-a-285-f-cfa-pour-le-2e-choix-pour-la-campagne-2025-2026", "date": "2025-07-31" },
+          { "nom": "FAO, production de coton graine (lu sur Our World in Data)", "adresse": "https://ourworldindata.org/grapher/global-food?item=seed_cotton&metric=production&per_capita=false&unit=tonnes&country=~CIV", "date": "2024" },
+          { "nom": "Portail de l'économie ivoirienne, agriculture d'exportation", "adresse": "https://www.economie-ivoirienne.ci/activites-sectorielles/agriculture-industrielle-et-dexportation.html", "date": "2024" }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null,
+        "debut_serie": 1961,
+        "tonnes": [5569, 8236, 12065, 8972, 10433, 13825, 25036, 35284, 44237, 34320, 31316, 49528, 53798, 59465, 60939, 66038, 76413, 102929, 114886, 142975, 136613, 135370, 156983, 142347, 212070, 189314, 213582, 255784, 290593, 241682, 261139, 193768, 235120, 258343, 209584, 217261, 265145, 337097, 365003, 402367, 287000, 396239, 396417, 180144, 321286, 267844, 278000, 119716, 123856, 174689, 260306, 352134, 405223, 410000, 450000, 310000, 328000, 412646, 468983, 490442, 559483, 539623, 236183, 347922, 311147, 310307]
+      },
+      "prix": {
+        "debut": "2026-11",
+        "fin": null,
+        "sources": [
+          { "nom": "Portail du coton, bilan 2025-2026 et prix 2026-2027", "adresse": "http://www.coton-afrique.com/Cote-d-Ivoire-le-prix-du-coton-graine-maintenu-a-310-FCFA-kg-pour-la-campagne-2026-2027.html", "date": "2026-11" },
+          { "nom": "Le Patriote, bilan du coton 2024-2025", "adresse": "https://lepatriote.ci/le-prix-du-coton-graine-fixe-a-310-fcfa-pour-le-1er-choix-et-a-285-f-cfa-pour-le-2e-choix-pour-la-campagne-2025-2026", "date": "2025-07-31" },
+          { "nom": "Sika Finance, prix du coton depuis 2022", "adresse": "https://www.sikafinance.com/marches/cote-divoire-le-gouvernement-maintient-le-prix-du-coton-graine-a-310-fcfakg-pour-la-campagne-2026-2027_65484", "date": "2026-11" },
+          { "nom": "Abidjan.net, prix du coton 2020-2021", "adresse": "https://news.abidjan.net/h/678545.html", "date": "2020-08-19" },
+          { "nom": "Xinhua, prix du coton 2019-2020", "adresse": "http://french.xinhuanet.com/afrique/2019-05/23/c_138082188.htm", "date": "2019-05-23" },
+          { "nom": "Abidjan.net, prix du coton 2018-2019", "adresse": "https://news.abidjan.net/h/638493.html", "date": "2018-05" }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null,
+        "liste": [
+          { "nom": "2017-2018", "date": "2017", "prix": 265 },
+          { "nom": "2018-2019", "date": "2018", "prix": 265 },
+          { "nom": "2019-2020", "date": "2019", "prix": 300 },
+          { "nom": "2020-2021", "date": "2020", "prix": 300 },
+          { "nom": "2021-2022", "date": "2021", "prix": 300 },
+          { "nom": "2022-2023", "date": "2022", "prix": 310 },
+          { "nom": "2023-2024", "date": "2023", "prix": 310 },
+          { "nom": "2024-2025", "date": "2024", "prix": 310 },
+          { "nom": "2025-2026", "date": "2025", "prix": 310 },
+          { "nom": "2026-2027", "date": "2026", "prix": 310 }
+        ]
+      },
+      "monde": { "annee": 2024, "part": 0.5, "rang": 17 },
+      "planteurs": { "nombre": 79979, "date": "2026", "note": null },
+      "transforme": null
+    }
+  ],
+  "filieres": {
+    "debut": "2026",
+    "fin": null,
+    "sources": [
+      { "nom": "FAO, production mondiale de cacao, de café, de noix de cajou et de coton graine en 2024 (lu sur Our World in Data)", "adresse": "https://ourworldindata.org/grapher/cocoa-bean-production?country=~CIV", "date": "2024" },
+      { "nom": "News247, production de caoutchouc 2025, selon RFI", "adresse": "https://www.news247.fr/article/la-cote-divoire-affiche-un-record-de-production-dhevea", "date": "2026" },
+      { "nom": "Portail du gouvernement, prix du cacao et du café 2026-2027", "adresse": "https://www.gouv.ci/actualite/campagne-principale-2026-2027-le-prix-bord-champ-du-cacao-est-fixe-a-1200-fcfa-le-kg-le-prix-du-cafe-setablit-a-1300-fcfa-le-kg-8771", "date": "2026-09-01" },
+      { "nom": "allAfrica, prix du cacao et du café 2024-2025", "adresse": "https://fr.allafrica.com/stories/202409300838.html", "date": "2024-09-30" },
+      { "nom": "AIP, cinquante ans de l'APROMAC", "adresse": "https://www.aip.ci/cote-divoire-aip-la-production-de-caoutchouc-naturel-multipliee-par-12-en-20-ans-apromac/", "date": "2026-11-06" },
+      { "nom": "Portail du coton, bilan 2025-2026 et prix 2026-2027", "adresse": "http://www.coton-afrique.com/Cote-d-Ivoire-le-prix-du-coton-graine-maintenu-a-310-FCFA-kg-pour-la-campagne-2026-2027.html", "date": "2026-11" },
+      { "nom": "Portail de l'économie ivoirienne, agriculture d'exportation", "adresse": "https://www.economie-ivoirienne.ci/activites-sectorielles/agriculture-industrielle-et-dexportation.html", "date": "2024" },
+      { "nom": "Portail du gouvernement, part de l'anacarde transformée", "adresse": "https://www.gouv.ci/", "date": null },
+      { "nom": "Business & Actuality, planteurs d'anacarde", "adresse": "https://businessactuality.com/le-recensement-des-producteurs-et-des-vergers-danacarde-entre-dans-une-nouvelle-phase/", "date": "2026-08" }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  }
+}

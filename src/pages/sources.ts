@@ -1,4 +1,4 @@
-import type { Ecoles, Economie, Education, NumeroUtile, Population, PrixMarche, PrixOfficiels, Transport, Travail } from '../data/types';
+import type { Agriculture, Ecoles, Economie, Education, NumeroUtile, Population, PrixMarche, PrixOfficiels, Transport, Travail } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -65,6 +65,17 @@ export const sourcesDuTravail = ({ emploi, metiers, salaires, entreprises, creat
     { quoi: 'les métiers depuis 1991', sources: metiers.sources },
     { quoi: 'les entreprises', sources: entreprises.sources },
     { quoi: 'les entreprises créées', sources: creations.sources },
+  ]);
+
+const DE_LA_CULTURE = { cacao: 'du cacao', cafe: 'du café', anacarde: "de l'anacarde", hevea: "de l'hévéa", coton: 'du coton' } as const;
+
+export const sourcesDeLAgriculture = ({ cultures, filieres }: Agriculture) =>
+  regrouperSources([
+    ...cultures.flatMap(({ id, production, prix }) => [
+      { quoi: `la récolte ${DE_LA_CULTURE[id]}`, sources: production.sources },
+      { quoi: `le prix ${DE_LA_CULTURE[id]}`, sources: prix.sources },
+    ]),
+    { quoi: 'la place dans le monde, les planteurs et la part transformée', sources: filieres.sources },
   ]);
 
 export const sourcesDeLaPopulation = ({ pays, ages, regions, villes, croissance, reperes, annees, villes_seules, langues, prenoms, peuples, religions, nationalites }: Population) =>

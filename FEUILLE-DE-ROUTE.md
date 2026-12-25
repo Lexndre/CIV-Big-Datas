@@ -112,7 +112,7 @@ Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, m�
 | PIB, croissance, dette | Non | En ligne, depuis 1960 (dette depuis 2007) |
 | Budget de l'État, impôts | Non | En ligne, de 2007 à 2027 |
 | Importations et exportations | Non | À chercher (Douanes) |
-| Cacao, café, anacarde, hévéa, coton : production et prix au producteur | Non | À chercher (Conseil du Café-Cacao, FAO) |
+| Cacao, café, anacarde, hévéa, coton : production et prix au producteur | Non | En ligne, à mettre à jour à chaque annonce de prix ; récoltes par région à chercher |
 | Élevage, pêche, mines, pétrole | Non | À chercher (ministères) |
 
 ### Transport
@@ -245,7 +245,7 @@ Chaque étape suit le même chemin : chercher la donnée, vérifier la source, l
 
 1. Économie : PIB, croissance, inflation, dette, budget. **Fait le 25 décembre 2026** : page `/economie`, la richesse et les prix de 1960 à 2025, un calcul de ce que vaut l'argent d'avant, les secteurs, le budget, le déficit et la dette de 2007 à 2027, et douze mots expliqués. Restent à trouver : l'inflation mois par mois et les taux de crédit.
 2. Travail : emploi, salaires, entreprises. **Fait le 25 décembre 2026** : page `/travail`, qui travaille et dans quoi, le chômage par âge, sexe et lieu, les métiers de 1991 à 2025, le salaire des fonctionnaires comparé au SMIG, les entreprises par secteur et par région, et douze mots expliqués. Restent à trouver : les salaires du privé et le nombre d'entreprises créées en 2024.
-3. Agriculture : cacao, café, anacarde, hévéa, coton.
+3. Agriculture : cacao, café, anacarde, hévéa, coton. **Fait le 25 décembre 2026** : page `/agriculture`, le prix du kilo payé au planteur, un calcul de ce que vaut une récolte, les récoltes depuis 1961 (2015 pour l'hévéa), les prix campagne par campagne, la place dans le monde et douze mots expliqués. Restent à trouver : les récoltes par région, ce que le planteur garde après ses frais et le prix de l'hévéa avant 2026.
 4. Commerce extérieur : ce que le pays vend et achète.
 
 **Ton rôle** : relire les explications, qui doivent rester claires pour quelqu'un qui n'est pas économiste.

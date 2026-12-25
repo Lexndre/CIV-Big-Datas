@@ -1,6 +1,6 @@
 .cadre {
   margin-top: 10px;
-  padding-left: 26px;
+  padding-left: var(--marge, 26px);
   font-size: 15px;
 }
 
@@ -27,7 +27,7 @@
   height: 0;
   line-height: 0;
   border-top: 1px solid rgb(255 255 255 / 30%);
-  text-indent: -26px;
+  text-indent: calc(-1 * var(--marge, 26px));
 }
 
 .curseur {
