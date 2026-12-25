@@ -226,7 +226,8 @@ test('les cartes et la bande finale mènent quelque part', async ({ page }) => {
   await page.locator('[data-legendes] a', { hasText: 'Pharmacies' }).click();
   await expect(page).toHaveURL('/pharmacies');
   await page.goBack();
-  await page.getByRole('link', { name: 'Regarde le code source' }).click();
+  await expect(page.getByRole('link', { name: 'Regarde le code source' })).toHaveAttribute('href', /^https:\/\/github\.com\//);
+  await page.getByRole('link', { name: 'Ajoute ta donnée' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bientôt');
 });
 

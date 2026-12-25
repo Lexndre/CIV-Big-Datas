@@ -1,8 +1,8 @@
 /**
  * Adresses de contribution. Une adresse qui commence par « / » reste dans le site.
- * Remplace-les par les adresses publiques quand le dépôt sera publié.
+ * `/contribuer` affiche « Bientôt » tant que les contributions ne sont pas ouvertes.
  */
 export const LIENS = {
   ajouterDonnee: '/contribuer',
-  codeSource: '/code-source',
+  codeSource: 'https://github.com/Lexndre/CIV-Big-Datas',
 } as const;

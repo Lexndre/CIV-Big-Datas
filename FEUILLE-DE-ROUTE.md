@@ -277,11 +277,11 @@ Un sujet à la fois, dans l'ordre de ton choix :
 
 ### Chantier 8 : mise en ligne et contributions
 
-**Avant tout** : remplacer ou retirer les valeurs d'exemple des pages de communes (`donnees/stats-communes.json`).
+**Version de test** : le site sort d'abord en test, avec les valeurs d'exemple des pages de communes (`donnees/stats-communes.json`), marquées « Exemple », et avant l'accord des sources. Les deux restent à régler avant la version définitive.
 
 1. Choisir la licence du code et des données. **Fait le 25 décembre 2026** : GPL version 3 pour le code, ODbL pour les données.
 2. Demander l'accord des sources qui l'exigent.
-3. Choisir le nom de domaine et l'hébergement.
+3. Choisir le nom de domaine. L'hébergement de test est sur Vercel.
 4. Ouvrir les contributions : corriger, ajouter, envoyer un prix.
 5. Dernière vérification : téléphones, connexion lente, accessibilité.
 6. Mise en ligne.

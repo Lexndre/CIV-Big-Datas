@@ -2,7 +2,7 @@
 
 Une plateforme nationale et open source de données publiques sur la Côte d'Ivoire : santé, pharmacies, banques et supermarchés.
 
-L'accueil, les pages des quatre domaines, la page « À propos » (`/a-propos`), la carte d'Abidjan (`/abidjan`), une page par commune (`/abidjan/cocody`) et le catalogue de toutes les données (`/donnees`) sont en place. Les adresses de contribution affichent encore « Bientôt ».
+L'accueil, les pages des quatre domaines, la page « À propos » (`/a-propos`), la carte d'Abidjan (`/abidjan`), une page par commune (`/abidjan/cocody`) et le catalogue de toutes les données (`/donnees`) sont en place. L'adresse pour ajouter une donnée affiche encore « Bientôt ».
 
 La suite du travail est décrite dans [FEUILLE-DE-ROUTE.md](FEUILLE-DE-ROUTE.md).
 
@@ -67,7 +67,7 @@ npx playwright install chromium
 | `donnees/petites-donnees.json` | Données isolées, sans domaine à elles |
 | `reference/`, `generateur/` | Maquette d'origine et code Python qui l'a dessinée |
 
-L'hébergement doit renvoyer `index.html` pour toutes les adresses du site, car les routes sont gérées dans le navigateur.
+L'hébergement doit renvoyer `index.html` pour toutes les adresses du site, car les routes sont gérées dans le navigateur. `vercel.json` le fait pour Vercel : il suffit d'importer le dépôt, sans rien changer aux réglages proposés. Chaque envoi sur `main` met ensuite le site à jour.
 
 ## Ajouter une donnée, une statistique ou un domaine
 
