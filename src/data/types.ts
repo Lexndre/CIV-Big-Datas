@@ -365,6 +365,25 @@ export interface RegionPeuplee {
   moins_15: number;
   /** En km². */
   superficie: number;
+  /** Habitants aux recensements d'avant, dans les limites d'aujourd'hui. */
+  en_1998: number;
+  en_2014: number;
+}
+
+/** Une année d'estimations des Nations unies. */
+export interface AnneePopulation {
+  annee: number;
+  habitants: number;
+  /** Naissances pour 1 000 habitants. */
+  natalite: number;
+  /** Enfants par femme. */
+  enfants: number;
+  /** Décès pour 1 000 habitants. */
+  deces: number;
+  /** Espérance de vie, en années. */
+  vie: number;
+  /** Enfants morts avant 5 ans, pour 1 000 naissances. */
+  avant_5_ans: number;
 }
 
 /** Le recensement. `debut` est sa date. */
@@ -374,7 +393,14 @@ export interface Population {
   /** De la plus peuplée à la moins peuplée. */
   regions: PreuvePrix & { liste: RegionPeuplee[] };
   /** Par sous-préfecture : la ville et ses villages, de la plus peuplée à la moins peuplée. */
-  villes: PreuvePrix & { liste: { nom: string; region: string; habitants: number }[] };
+  villes: PreuvePrix & { liste: { nom: string; region: string; habitants: number; en_2014: number }[] };
+  croissance: PreuvePrix & { recensements: { annee: number; habitants: number }[]; /** Scénario moyen. */ projections: { annee: number; habitants: number }[] };
+  /** Mesurés aux recensements : une valeur par année de `annees`. */
+  reperes: PreuvePrix & { annees: number[]; indicateurs: { id: string; nom: string; unite: string; valeurs: number[] }[] };
+  /** Sans trou, de la plus ancienne à la plus récente. */
+  annees: PreuvePrix & { liste: AnneePopulation[] };
+  /** Les villes sans leurs villages. Le recensement de 2021 ne les donne pas encore. */
+  villes_seules: PreuvePrix & { liste: { nom: string; en_1975: number | null; en_1988: number | null; en_1998: number | null; en_2014: number }[] };
 }
 
 export interface Transport {

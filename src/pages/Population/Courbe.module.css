@@ -1,0 +1,60 @@
+.cadre {
+  margin-top: 10px;
+  padding-left: 26px;
+  font-size: 15px;
+}
+
+.zone {
+  position: relative;
+  height: 150px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.zone svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: #f5b32a;
+}
+
+.repere {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  line-height: 0;
+  border-top: 1px solid rgb(255 255 255 / 30%);
+  text-indent: -26px;
+}
+
+.curseur {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed rgb(255 255 255 / 70%);
+  translate: -1px 0;
+}
+
+.point {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  border: 3px solid #2b1a2e;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.axe {
+  position: relative;
+  height: 24px;
+  margin-top: 6px;
+}
+
+.axe span {
+  position: absolute;
+  translate: -50% 0;
+}

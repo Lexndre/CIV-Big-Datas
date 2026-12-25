@@ -111,9 +111,9 @@ export async function rassembler(): Promise<Donnee[]> {
     valeur: p.valeur,
     texte: `${p.nom}. ${p.detail.replace(/^\p{L}/u, (l) => l.toUpperCase())}`,
     domaine: POPULATION,
-    sorte: p.petit ? 'Petite donnée' : 'Chiffre clé',
+    sorte: p.sorte,
     source: p.preuve.sources.map((s) => s.nom).join(' ; '),
-    date: p.preuve.debut,
+    date: p.date ?? p.preuve.debut,
     lien: `/population${p.lien}`,
   }));
   const deLaCarte = abidjan.faits.map((f): Donnee => ({

@@ -10,9 +10,6 @@ const DOMAINES = [
 const etats = (page: Page, selecteur: string) =>
   page.locator(selecteur).evaluateAll((els) => els.flatMap((e) => e.getAnimations().map((a) => a.playState)));
 
-const temps = (page: Page, selecteur: string) =>
-  page.locator(selecteur).first().evaluate((e) => Number(e.getAnimations()[0]?.currentTime));
-
 test('Pause arrête tout, Reprendre relance', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Pause' }).click();
@@ -27,9 +24,14 @@ test('Rejouer repart du début, et Pause marche encore ensuite', async ({ page }
   await page.goto('/');
   await expect.poll(() => etats(page, '.arrivee')).toEqual(['finished']);
   await page.getByRole('button', { name: 'Pause' }).click();
-  await page.getByRole('button', { name: 'Rejouer' }).click();
-  expect(await etats(page, '.arrivee')).toEqual(['running']);
-  expect(await temps(page, '.arrivee')).toBeLessThan(800);
+  // Lu dans la page, juste après le clic : le délai du test ne compte pas.
+  const debut = await page.getByRole('button', { name: 'Rejouer' }).evaluate(async (bouton: HTMLElement) => {
+    bouton.click();
+    await new Promise((suite) => requestAnimationFrame(() => requestAnimationFrame(suite)));
+    return document.querySelector('.arrivee')!.getAnimations().map((a) => ({ etat: a.playState, temps: Number(a.currentTime) }));
+  });
+  expect(debut.map((a) => a.etat)).toEqual(['running']);
+  expect(debut[0]!.temps).toBeLessThan(800);
   await page.getByRole('button', { name: 'Pause' }).click();
   await expect.poll(async () => new Set(await etats(page, '.arrivee, .roue, .defile, .ja'))).toEqual(new Set(['paused']));
 });

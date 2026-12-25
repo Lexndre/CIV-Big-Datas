@@ -32,14 +32,34 @@ test('un lien ouvre directement une région ou une ville', async ({ page }) => {
   await expect(page.getByLabel('Ta région')).toHaveValue('abidjan');
 });
 
+test('je regarde l’année de ma naissance, au clavier ou sur la courbe', async ({ page }) => {
+  await page.goto('/population');
+  await page.getByRole('link', { name: 'Voir comment ça change' }).click();
+  const caisse = page.locator('#annee');
+  await expect(caisse).toBeInViewport();
+  await expect(caisse).toContainText(/En 1990, le pays comptait 12,2\smillions d'habitants/);
+  await page.getByLabel('Année').fill('1960');
+  await expect(caisse).toContainText(/37,2\sans/);
+  await page.getByLabel('Année').fill('19');
+  await expect(caisse).toContainText('Écris une année entre 1960 et 2024.');
+  // Tout à droite de la courbe : la dernière année.
+  const zone = (await caisse.locator('svg').first().boundingBox())!;
+  await page.mouse.click(zone.x + 2, zone.y + 40);
+  await expect(page.getByLabel('Année')).toHaveValue('1960');
+  await page.mouse.click(zone.x + zone.width - 2, zone.y + 40);
+  await expect(page.getByLabel('Année')).toHaveValue('2024');
+  await expect(caisse).toContainText(/62,1\sans/);
+});
+
 test('sur un petit téléphone, rien ne déborde des caisses', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/population?region=indenie-djuablin');
   await page.getByLabel('Ton âge').fill('100');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   const { vus, trop } = await page.locator('main article').evaluateAll((caisses) => {
     const cellules = caisses.flatMap((c) => {
       const face = c.lastElementChild!.getBoundingClientRect();
-      return [...c.lastElementChild!.querySelectorAll('h2, strong, td, th, li > *, input, select')].map((e) => ({ texte: e.textContent, droite: e.getBoundingClientRect().right - face.right + 20 }));
+      return [...c.lastElementChild!.querySelectorAll('h2, strong, td, th, h3 b, li > *, input, select')].map((e) => ({ texte: e.textContent, droite: e.getBoundingClientRect().right - face.right + 20 }));
     });
     return { vus: cellules.length, trop: cellules.filter((c) => c.droite > 0) };
   });

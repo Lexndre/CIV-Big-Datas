@@ -19,6 +19,7 @@ import { Quantite, lireNombre } from '../Quantite';
 import { Tableau } from '../Tableau';
 import communs from '../pratique.module.css';
 import { sourcesDeLaPopulation } from '../sources';
+import { Evolution } from './Evolution';
 import styles from './Population.module.css';
 
 let lecture: Promise<Donnees> | null = null;
@@ -145,6 +146,7 @@ function Regions({ pays, regions }: Donnees) {
           titre="Chef-lieu"
           colonne={region.chef_lieu}
           lignes={[
+            { nom: 'Habitants en 1998', montant: nombre(region.en_1998) },
             { nom: 'Part du pays', montant: partFine(region.habitants / pays.habitants) },
             { nom: 'Hommes', montant: nombre(region.hommes) },
             { nom: 'Femmes', montant: nombre(region.femmes) },
@@ -202,7 +204,10 @@ function Villes({ villes, regions, depart }: Donnees & { depart: string }) {
               {v.nom}
               <small>{noms.get(v.region)}</small>
             </span>
-            <b>{nombre(v.habitants)}</b>
+            <span>
+              <b>{nombre(v.habitants)}</b>
+              <small>{nombre(v.en_2014)} en 2014</small>
+            </span>
           </li>
         ))}
       </ul>
@@ -225,6 +230,9 @@ export default function Population() {
           <div className={communs.accroche}>
             <h1>Qui vit en Côte d'Ivoire{INSECABLE}?</h1>
             <p>Recensement du {jour(donnees.pays.debut)}, le dernier en date.</p>
+            <a href="#evolution" className={styles.saut}>
+              Voir comment ça change
+            </a>
           </div>
           <div className={`${prix.caisses} ${styles.remplies}`}>
             <Pays {...donnees} />
@@ -236,6 +244,7 @@ export default function Population() {
           <div className={prix.caisses}>
             <Villes key={ville} {...donnees} depart={ville} />
           </div>
+          <Evolution {...donnees} />
         </div>
 
         <div className={communs.fond}>
@@ -258,7 +267,19 @@ export default function Population() {
                 <b>Âges</b>{INSECABLE}: {nombre(donnees.ages.non_declare)} personnes n'ont pas donné le leur. Le portail du recensement affiche des âges un peu différents. Nous suivons le tableau officiel, dont le total tombe juste.
               </p>
               <p>
-                <b>Vivre en ville</b>{INSECABLE}: les résultats annoncés en 2022 donnent {nombre(donnees.pays.en_ville)} habitants en ville, soit {partFine(donnees.pays.en_ville / donnees.pays.habitants)}. Le portail affiche 53,5{INSECABLE}%, sans dire pourquoi. Projet indépendant, sans lien avec les services cités.
+                <b>Vivre en ville</b>{INSECABLE}: l'ANStat compte {nombre(donnees.pays.en_ville)} habitants en ville, soit {partFine(donnees.pays.en_ville / donnees.pays.habitants)}. En 2022, la presse avait annoncé 52,5{INSECABLE}%. Nous gardons le document officiel.
+              </p>
+              <p>
+                <b>Espérance de vie</b>{INSECABLE}: l'âge qu'atteindrait en moyenne un enfant né cette année-là, si les conditions de vie ne changeaient plus. Elle est basse quand beaucoup d'enfants meurent très jeunes.
+              </p>
+              <p>
+                <b>Année par année</b>{INSECABLE}: ce sont des estimations des Nations unies, reprises par la Banque mondiale. Elles diffèrent un peu des recensements{INSECABLE}: 60,3{INSECABLE}ans d'espérance de vie en 2021 au lieu de 61,2. Nous calculons le nombre de bébés avec le taux de natalité.
+              </p>
+              <p>
+                <b>Projections</b>{INSECABLE}: le scénario moyen de l'ANStat. Personne ne connaît l'avenir, prends-les comme un ordre de grandeur.
+              </p>
+              <p>
+                <b>Croissance des villes</b>{INSECABLE}: elle s'arrête à 2014, car nous n'avons pas encore le nombre de 2021 pour les villes sans leurs villages. Nous montrons celles qui dépassaient 100{INSECABLE}000 habitants en 2014. Projet indépendant, sans lien avec les services cités.
               </p>
             </div>
             <ListeSources sources={sourcesDeLaPopulation(donnees)} />

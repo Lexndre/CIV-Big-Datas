@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
-import { entre, groupeDe, listePopulation, nomAge, trouverVilles } from '../../src/domaines/population';
+import { bebes, entre, groupeDe, listePopulation, nomAge, trouverVilles } from '../../src/domaines/population';
 import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
 
 const somme = (nombres: number[]) => nombres.reduce((t, n) => t + n, 0);
@@ -51,5 +51,29 @@ it('chaque chiffre a une source et la recherche mène à sa place', async () => 
   expect(trouver('population')[0]!.nom).toMatch(/29\s389\s150/);
   expect(trouver('région poro')[0]!.lien).toBe('/population?region=poro#region');
   expect(trouver('habitants odienné').map((r) => r.lien)).toContain('/population?ville=Odienn%C3%A9#villes');
+  expect(trouver('espérance de vie')[0]!).toMatchObject({ nom: expect.stringContaining('en 2024') as string, lien: '/population#annee' });
+  expect(trouver('population').map((r) => r.nom).join()).not.toContain('1960');
   expect(trouver('20 à 24 ans')[0]!.lien).toBe('/population#ages');
+});
+
+it('l’évolution finit là où le recensement commence', async () => {
+  const { pays, regions, villes, croissance, reperes, annees, villes_seules } = await charger('population');
+  const de = (annee: number) => croissance.recensements.find((r) => r.annee === annee)!.habitants;
+  expect(de(2021)).toBe(pays.habitants);
+  presque(somme(regions.liste.map((r) => r.en_1998)), de(1998), 5, '1998');
+  presque(somme(regions.liste.map((r) => r.en_2014)), de(2014), 5, '2014');
+  presque(somme(villes.liste.map((v) => v.en_2014)), de(2014), 5, 'villes, 2014');
+  // Une année par ligne, sans trou : la page s'en sert pour retrouver une année.
+  annees.liste.forEach((a, i) => expect(a.annee).toBe(annees.liste[0]!.annee + i));
+  for (const r of reperes.indicateurs) expect(r.valeurs, r.nom).toHaveLength(reperes.annees.length);
+  // Deux sources, même ordre de grandeur.
+  for (const [id, champ, ecart] of [['natalite', 'natalite', 4], ['enfants', 'enfants', 0.5], ['deces', 'deces', 1.5], ['vie', 'vie', 2]] as const)
+    reperes.annees.forEach((annee, i) => presque(annees.liste.find((a) => a.annee === annee)![champ], reperes.indicateurs.find((r) => r.id === id)!.valeurs[i]!, ecart, `${id} en ${annee}`));
+  // La ville seule ne dépasse jamais sa sous-préfecture.
+  for (const v of villes_seules.liste.filter((x) => x.en_2014 >= 100_000)) expect(v.en_2014, v.nom).toBeLessThanOrEqual(villes.liste.find((x) => x.nom === v.nom)!.en_2014);
+});
+
+it('calcule les bébés de l’année', async () => {
+  const { annees } = await charger('population');
+  expect(bebes({ ...annees.liste[0]!, habitants: 1_000_000, natalite: 40.06 })).toBe(40_100);
 });

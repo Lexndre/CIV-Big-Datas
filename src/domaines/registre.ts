@@ -90,8 +90,8 @@ export const PRATIQUES: readonly PagePratique[] = [
     famille: 'habitants-etat',
     nom: 'Population',
     chemin: '/population',
-    mots: 'habitants recensement rgph démographie âge jeunes hommes femmes sexe ménages famille région ville densité',
-    detail: 'Habitants par région, par ville et par âge',
+    mots: 'habitants recensement rgph démographie âge jeunes hommes femmes sexe ménages famille région ville densité naissance natalité fécondité espérance vie mortalité décès évolution croissance',
+    detail: 'Habitants, âges, naissances et espérance de vie',
     charger: () => import('../pages/Population/Population'),
   },
   {

@@ -1,0 +1,50 @@
+import type { PointerEvent } from 'react';
+import styles from './Courbe.module.css';
+
+interface CourbeProps {
+  /** Une valeur par année, à la suite. */
+  valeurs: readonly number[];
+  debut: number;
+  annee: number;
+  min: number;
+  max: number;
+  reperes: readonly number[];
+  annees: readonly number[];
+  choisir: (annee: number) => void;
+}
+
+/** Une courbe où l'on désigne une année. Le champ « année » de la caisse fait la même chose au clavier. */
+export function Courbe({ valeurs, debut, annee, min, max, reperes, annees, choisir }: CourbeProps) {
+  const dernier = valeurs.length - 1;
+  const x = (i: number) => (i / dernier) * 100;
+  const y = (v: number) => 100 - ((v - min) / (max - min)) * 100;
+  const viser = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.type === 'pointermove' && !e.buttons) return;
+    const { left, width } = e.currentTarget.getBoundingClientRect();
+    choisir(debut + Math.round(Math.min(1, Math.max(0, (e.clientX - left) / width)) * dernier));
+  };
+  const i = annee - debut;
+  return (
+    <div className={styles.cadre} aria-hidden="true">
+      <div className={styles.zone} onPointerDown={viser} onPointerMove={viser}>
+        {reperes.map((r) => (
+          <span key={r} className={styles.repere} style={{ top: `${y(r)}%` }}>
+            {r}
+          </span>
+        ))}
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <polyline points={valeurs.map((v, n) => `${x(n).toFixed(2)},${y(v).toFixed(2)}`).join(' ')} fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <span className={styles.curseur} style={{ left: `${x(i)}%` }} />
+        <span className={styles.point} style={{ left: `${x(i)}%`, top: `${y(valeurs[i]!)}%` }} />
+      </div>
+      <div className={styles.axe}>
+        {annees.map((a) => (
+          <span key={a} style={{ left: `${x(a - debut)}%` }}>
+            {a}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
