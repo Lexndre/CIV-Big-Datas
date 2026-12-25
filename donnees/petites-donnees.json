@@ -1,0 +1,62 @@
+[
+ {
+  "id": "population-pays",
+  "theme": "Population",
+  "valeur": 29389150,
+  "unite": null,
+  "texte": "habitants en Côte d'Ivoire au recensement de 2021",
+  "source": "Recensement 2021 (RGPH), repris par City Population",
+  "date": "2021",
+  "fiabilite": "C"
+ },
+ {
+  "id": "population-yopougon",
+  "theme": "Population",
+  "valeur": 1571065,
+  "unite": null,
+  "texte": "habitants à Yopougon, la commune la plus peuplée d'Abidjan",
+  "source": "Recensement 2021 (RGPH), repris par City Population",
+  "date": "2021",
+  "fiabilite": "C"
+ },
+ {
+  "id": "population-plateau",
+  "theme": "Population",
+  "valeur": 7186,
+  "unite": null,
+  "texte": "habitants au Plateau : on y travaille, on y dort peu",
+  "source": "Recensement 2021 (RGPH), repris par City Population",
+  "date": "2021",
+  "fiabilite": "C"
+ },
+ {
+  "id": "registre-lignes",
+  "theme": "Pharmacies",
+  "valeur": 1218,
+  "unite": null,
+  "texte": "lignes au registre des pharmacies. Six répètent un nom dans la même ville : il en reste 1 212",
+  "source": "AIRP, registre des officines privées",
+  "date": "2026-12-23",
+  "fiabilite": "C"
+ },
+ {
+  "id": "officines-estimees",
+  "theme": "Pharmacies",
+  "valeur": 1400,
+  "unite": null,
+  "texte": "officines environ selon l'union des pharmaciens privés : le registre en ligne est peut-être incomplet",
+  "source": "Agence ivoirienne de presse",
+  "date": "2025-10",
+  "fiabilite": "C"
+ },
+ {
+  "id": "prosuma-points-de-vente",
+  "theme": "Supermarchés",
+  "valeur": 200,
+  "unite": null,
+  "texte": "points de vente annoncés par Prosuma, caves et boulangeries comprises",
+  "source": "Site du groupe Prosuma",
+  "date": null,
+  "fiabilite": "C"
+ }
+]
