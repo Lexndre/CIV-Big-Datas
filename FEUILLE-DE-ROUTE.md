@@ -1,0 +1,294 @@
+# Feuille de route du site
+
+Proposition du 24 décembre 2026, à corriger ensemble.
+
+## Le but
+
+Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, même les plus petites, avec leur source, et les rendre faciles à trouver, à comprendre et à réutiliser.
+
+## La règle
+
+**Un seul chantier à la fois.** On passe au suivant quand le précédent est fini : données sourcées, page testée, validée par toi. Une idée qui arrive en route s'ajoute ici, elle n'interrompt pas le travail en cours.
+
+## 1. Les parties du site
+
+| Partie | À quoi elle sert | État |
+|---|---|---|
+| Accueil | Présenter le site et mener aux sujets | En place, à revoir quand les sujets seront plus nombreux |
+| Pages par sujet | Graphiques, explications et liste complète | 4 en place : banques, pharmacies, supermarchés, santé |
+| Toutes les données | Chercher et filtrer dans tout le site | En place |
+| Carte | Situer les lieux et les quartiers | Abidjan en place |
+| Fiche d'un lieu | Tout savoir sur une commune ou une ville, tous sujets réunis | À faire |
+| Comparer | Mettre deux communes ou deux villes côte à côte | À faire |
+| Télécharger | Récupérer chaque liste dans un tableur | À compléter pour les nouveaux sujets |
+| Contribuer | Corriger ou ajouter une donnée | Boutons présents, adresses à choisir |
+| À propos | Méthode, sources, fiabilité, licence | À faire |
+
+### Ce que contient chaque partie
+
+- **Accueil** : la présentation, une entrée par grande famille de sujets, une recherche dans tout le site, une petite donnée mise en avant.
+- **Page d'un sujet** : les chiffres importants, les graphiques avec leur explication, la liste complète avec recherche et filtres, les sources, le téléchargement.
+- **Toutes les données** : une seule recherche pour tout le site, des filtres par sujet, par sorte et par lieu.
+- **Carte** : les communes et les quartiers, les dessins des grands repères, une famille de points au choix, les communes colorées selon un chiffre au choix.
+- **Fiche d'un lieu** : population et superficie, quartiers, santé, écoles, marchés, banques, transport, sécurité, prix relevés sur place.
+- **Comparer** : deux lieux côte à côte, avec les mêmes chiffres, ramenés au nombre d'habitants.
+- **Télécharger** : chaque liste en fichier pour tableur, avec source, date et fiabilité.
+- **Contribuer** : signaler une erreur, ajouter un lieu, envoyer un prix, proposer un sujet.
+- **À propos** : le but du site, la méthode, les niveaux de fiabilité, toutes les sources, la licence.
+
+## 2. Toutes les informations
+
+**État** : *en place* sur le site ; *en partie*, déjà dans nos fichiers mais incomplet ou à trier ; *à chercher*, la piste citée n'est pas encore vérifiée ; *terrain*, à relever sur place ou par les contributions.
+
+**Carte** : *oui* s'il s'agit de lieux ou d'un chiffre par commune ; *non* sinon.
+
+### Population et société
+
+| Information | Carte | État |
+|---|---|---|
+| Habitants par commune, superficie, densité | Oui | En place pour Abidjan |
+| Habitants par district, région, département, ville | Oui | À chercher (recensement 2021) |
+| Âge, sexe, taille des ménages | Non | À chercher (ANStat) |
+| Naissances, décès, espérance de vie | Non | À chercher (ANStat, Banque mondiale) |
+| Langues, peuples, religions | Non | À chercher (recensement) |
+| Prénoms et noms les plus donnés, en totaux seulement | Non | À chercher (état civil) |
+
+### Santé
+
+| Information | Carte | État |
+|---|---|---|
+| Pharmacies | Oui | En place |
+| Pharmacies de garde | Oui | À chercher (demande une mise à jour régulière) |
+| Établissements de santé privés, personnel | Non | En place |
+| Hôpitaux, cliniques, centres de santé, laboratoires | Oui | En partie (Abidjan placé, sans les laboratoires) |
+| Prix d'une consultation, d'un accouchement | Non | Terrain |
+| Paludisme, vaccination, mortalité, couverture maladie | Non | À chercher (ministère de la Santé, OMS) |
+
+### Éducation
+
+| Information | Carte | État |
+|---|---|---|
+| Universités et grandes écoles | Oui | En partie (Abidjan placé) |
+| Écoles, collèges, lycées | Oui | À chercher (ministère, OpenStreetMap) |
+| Résultats au CEPE, au BEPC et au bac | Non | À chercher (ministère) |
+| Élèves, enseignants, alphabétisation | Non | À chercher (ministère, UNESCO) |
+| Frais de scolarité, bourses | Non | Terrain |
+
+### Argent et prix
+
+| Information | Carte | État |
+|---|---|---|
+| Banques et agences | Oui | En place |
+| Distributeurs, microfinance | Oui | En partie |
+| Points et tarifs de mobile money | Non | Terrain |
+| Prix du riz, de l'huile, du pain et d'autres vivres | Non | En place, à relever chaque semaine |
+| Prix de l'attiéké | Non | Terrain |
+| Prix du carburant et du gaz | Non | En place, à relever chaque mois |
+| Inflation, taux de change, taux de crédit | Non | À chercher (ANStat, BCEAO) |
+
+### Commerce et sorties
+
+| Information | Carte | État |
+|---|---|---|
+| Supermarchés | Oui | En place |
+| Marchés et jours de marché | Oui | En partie (Abidjan placé, sans les jours) |
+| Restaurants, maquis, hôtels | Oui | À chercher (OpenStreetMap) |
+| Stations-service | Oui | À chercher (OpenStreetMap) |
+
+### Travail et entreprises
+
+| Information | Carte | État |
+|---|---|---|
+| SMIG | Non | En place |
+| Salaires par métier | Non | À chercher (textes officiels), terrain |
+| Emploi, chômage, secteur informel | Non | À chercher (ANStat) |
+| Entreprises créées, secteurs, plus grandes entreprises | Non | À chercher (CEPICI) |
+
+### Économie du pays
+
+| Information | Carte | État |
+|---|---|---|
+| PIB, croissance, dette | Non | À chercher (Banque mondiale, BCEAO) |
+| Budget de l'État, impôts | Non | À chercher (ministère du Budget) |
+| Importations et exportations | Non | À chercher (Douanes) |
+| Cacao, café, anacarde, hévéa, coton : production et prix au producteur | Non | À chercher (Conseil du Café-Cacao, FAO) |
+| Élevage, pêche, mines, pétrole | Non | À chercher (ministères) |
+
+### Transport
+
+| Information | Carte | État |
+|---|---|---|
+| Gares, arrêts, gares lagunaires | Oui | En partie (Abidjan placé) |
+| Lignes de bus, de gbaka, de wôrô-wôrô, métro | Oui | À chercher (SOTRA), terrain |
+| Tarifs des trajets, des cars, des péages | Non | En partie (bus, gbakas de Bingerville, cars estimés, péages) ; wôrô-wôrô et taxis : terrain |
+| Trafic du port, des aéroports, du train | Non | À chercher (exploitants) |
+| Accidents de la route, véhicules, permis | Non | À chercher (ministère des Transports) |
+
+### Logement, eau et énergie
+
+| Information | Carte | État |
+|---|---|---|
+| Loyers et prix du terrain | Oui | Terrain |
+| Tarifs de l'eau et de l'électricité | Non | En place, sauf compteurs prépayés |
+| Accès à l'eau et à l'électricité | Oui | À chercher (recensement) |
+| Tarifs, production, coupures | Non | À chercher (CIE, SODECI, ANARE-CI) |
+
+### Téléphone et internet
+
+| Information | Carte | État |
+|---|---|---|
+| Abonnés par opérateur, accès à internet | Non | À chercher (ARTCI) |
+| Prix des forfaits | Non | À chercher (opérateurs) |
+
+### Sécurité et secours
+
+| Information | Carte | État |
+|---|---|---|
+| Commissariats, gendarmeries, pompiers | Oui | En partie (Abidjan) |
+| Numéros utiles | Non | En ligne, `donnees/numeros-utiles.json` |
+| Zones inondables | Oui | À chercher (services de l'État) |
+
+### Administration et vie publique
+
+| Information | Carte | État |
+|---|---|---|
+| Districts, régions, départements, communes | Oui | En partie (Abidjan) |
+| Mairies, préfectures, tribunaux, ministères | Oui | En partie (mairies d'Abidjan placées) |
+| Démarches : pièces, coût, délai | Non | En place (cinq papiers) |
+| Élections : inscrits, participation, résultats | Non | À chercher (Commission électorale) |
+| Lois et décrets utiles, jours fériés | Non | À chercher (Journal officiel) |
+
+### Nature et climat
+
+| Information | Carte | État |
+|---|---|---|
+| Pluie, chaleur, saisons, qualité de l'air | Non | À chercher (SODEXAM) |
+| Parcs, forêts, lacs, fleuves, plages | Oui | En partie (Abidjan) |
+| Recul de la forêt, animaux protégés | Non | À chercher (ministère, FAO) |
+
+### Culture, sport et histoire
+
+| Information | Carte | État |
+|---|---|---|
+| Stades, monuments, musées, lieux de culte | Oui | En partie |
+| Clubs, championnats, palmarès des Éléphants | Non | À chercher (fédérations) |
+| Musique, cinéma, livres, plats, fêtes, masques et tissus | Non | À chercher, contributions |
+| Dates importantes, origine des noms de quartiers | Non | À chercher, contributions |
+
+### Les petites données
+
+Tout ce qui paraît insignifiant mais intéresse quelqu'un : le plus long pont, la rue au nom le plus drôle, le prix d'un garba. Hors carte, en partie en place, ouvert aux contributions.
+
+## 3. Ce qu'on ne publie pas
+
+- Aucun nom, téléphone ou adresse de particulier.
+- Aucun chiffre sans source. S'il manque, le site écrit « n.d. ».
+- Aucun détail sensible sur les lieux de sécurité.
+
+## 4. L'ordre des chantiers
+
+Chaque étape suit le même chemin : chercher la donnée, vérifier la source, la ranger, l'afficher, la tester, te la montrer.
+
+### Chantier 1 : finir Abidjan
+
+**Pourquoi d'abord** : c'est déjà bien avancé, et la fiche d'une commune servira de modèle pour tout le pays.
+
+1. **Fait le 24 décembre 2026.** Santé : 172 lieux triés, dont 4 CHU et 17 hôpitaux dessinés, 33 centres de santé, 118 cliniques en points.
+2. **Fait le 24 décembre 2026.** Marchés et gares : 22 grands marchés, 19 grandes gares et 17 gares lagunaires dessinés, 109 marchés et 79 petites gares en points. À reprendre plus tard : les marchés sans nom, et la vérification sur place.
+3. **Fait le 24 décembre 2026.** Universités et mairies : 13 mairies, 3 annexes et l'Hôtel du District, 9 établissements publics dessinés, 38 autres écoles en points. À reprendre plus tard : la place exacte de la mairie d'Anyama.
+4. **Fait le 24 décembre 2026.** Points au choix, une seule famille affichée à la fois : 515 pharmacies, 410 banques et microfinances, 246 supermarchés et centres commerciaux, et aussi les cliniques, les écoles supérieures, les petits marchés et les petites gares. À reprendre plus tard : comparer ces listes avec celles des pages Pharmacies, Banques et Supermarchés.
+5. **Fait le 24 décembre 2026.** Couleurs au choix : population et densité des communes, en cinq tranches, avec le chiffre de chaque commune.
+6. **Fait le 24 décembre 2026.** Fiche de commune : une page pour chacune des 13 communes, avec sa carte, ses chiffres, sa comparaison avec les autres, ses quartiers et ses lieux. La place de 21 futures statistiques est prête, avec des valeurs d'exemple marquées comme telles.
+
+**Ton rôle** : dire quels marchés et quelles gares sont les plus importants, signaler les lieux mal placés.
+**Fini quand** : les 13 communes ont leur fiche complète, et tu as relu celles que tu connais.
+
+### Chantier 2 : réorganiser l'accueil et le menu
+
+**Pourquoi ici** : le menu a six liens et ne tiendra pas avec quinze sujets. Mieux vaut le faire avant de les ajouter.
+
+1. Regrouper les sujets en quelques familles. **Fait le 24 décembre 2026** : six familles.
+2. Refaire le menu, sur ordinateur et sur téléphone. **Fait le 24 décembre 2026** : une ligne de gbaka, un arrêt par famille.
+3. Adapter les caisses de l'accueil, en gardant le dessin et le gbaka. **Fait le 24 décembre 2026** : une caisse par famille, deux grandes côte à côte et les autres dessus.
+4. Ajouter une recherche pour tout le site. **Fait le 24 décembre 2026** : le bouton « Cherche » du menu.
+5. Écrire la page « À propos » : méthode, sources, fiabilité. **Fait le 24 décembre 2026** : les fiches se comptent et les sources s'ajoutent toutes seules. La licence et l'adresse de contact restent à choisir.
+
+**Ton rôle** : choisir les familles et valider le nouvel accueil avant son installation.
+**Fini quand** : on atteint n'importe quel sujet en deux clics, y compris sur téléphone.
+
+### Chantier 3 : la vie quotidienne
+
+**Pourquoi ici** : c'est ce qui donne une raison de revenir sur le site.
+
+1. Numéros utiles. **Fait le 25 décembre 2026** : douze services, chacun avec au moins deux sources. Restent à appeler pour les vérifier, surtout la police (110, 111 ou 170).
+2. Démarches : carte d'identité, passeport, acte de naissance, permis de conduire. **Fait le 25 décembre 2026** : seize cas, avec les pièces, le prix, le délai et le lieu. Le certificat de nationalité est ajouté, car la carte d'identité le demande. Restent à confirmer au guichet : le prix du simple extrait de naissance (500 F en 2013), celui du permis international (15 000 ou 18 500 F) et les tarifs du permis, qui datent de 2021.
+3. Prix officiels : carburant, gaz, SMIG, électricité, eau. **Fait le 25 décembre 2026** : une page avec les prix et un calcul de facture. Le carburant et le gaz sont à relever chaque mois (la méthode est dans le README). Restent à trouver : le SMAG, la grille des compteurs prépayés, et une facture d'eau récente pour confirmer les prix avec assainissement.
+4. Prix du marché : riz, huile, attiéké, pain, avec le lieu et la date du relevé. **Fait le 25 décembre 2026** : huit produits au kilo dans vingt-quatre villes, d'après le bulletin de l'OCPV du 14 au 20 décembre, plus le pain et l'huile (la mise à jour est expliquée dans le README). Restent à relever : l'attiéké, qu'aucune source officielle ne suit, et l'huile raffinée en rayon, car sa grille de prix date de 2022.
+5. Transport : tarifs des gbakas, wôrô-wôrô, bus et cars. **Fait le 25 décembre 2026** : tickets et abonnements de la SOTRA avec un calcul du mois, gbakas de Bingerville, cars au départ d'Abidjan et péages (la mise à jour est expliquée dans le README). Restent à relever : les wôrô-wôrô, le taxi compteur, les gbakas des autres communes, et les vrais prix des cars à la gare, car ceux du site sont des estimations. Le ticket de bus est à confirmer : la dernière liste de la SOTRA date de juillet 2024.
+
+**Ton rôle** : relever ou faire relever les prix et les tarifs introuvables en ligne. On fixe d'abord une petite liste de produits et de marchés.
+**Fini quand** : chaque prix a une source, un lieu et une date, et on sait comment les mettre à jour.
+
+### Chantier 4 : population et éducation
+
+1. Population : habitants par région et par ville, âge, sexe, ménages.
+2. Évolution : naissances, espérance de vie, croissance des villes.
+3. Langues et prénoms, si une source fiable existe.
+4. Éducation : résultats au CEPE, au BEPC et au bac, année par année.
+5. Écoles, élèves et enseignants.
+
+**Ton rôle** : aider à obtenir les documents du recensement ou du ministère s'ils ne sont pas en ligne.
+**Fini quand** : deux nouvelles pages ont leurs graphiques, leurs explications et leurs listes.
+
+### Chantier 5 : économie, travail et agriculture
+
+1. Économie : PIB, croissance, inflation, dette, budget.
+2. Travail : emploi, salaires, entreprises.
+3. Agriculture : cacao, café, anacarde, hévéa, coton.
+4. Commerce extérieur : ce que le pays vend et achète.
+
+**Ton rôle** : relire les explications, qui doivent rester claires pour quelqu'un qui n'est pas économiste.
+**Fini quand** : trois nouvelles pages sont en place, et chaque terme compliqué est expliqué.
+
+### Chantier 6 : tout le pays
+
+**Pourquoi ici** : la population et l'éducation par région sont alors prêtes à remplir les fiches.
+
+1. Carte nationale : districts, régions, départements.
+2. Fiches des régions.
+3. Grandes villes, une par une : Bouaké, Yamoussoukro, San-Pédro, Korhogo, Daloa, Man.
+4. Comparer deux lieux côte à côte.
+
+**Ton rôle** : autoriser le téléchargement des limites du pays, choisir l'ordre des villes, vérifier celles que tu connais.
+**Fini quand** : chaque région a sa fiche, et au moins deux grandes villes ont leurs quartiers.
+
+### Chantier 7 : les autres sujets
+
+Un sujet à la fois, dans l'ordre de ton choix :
+
+1. Culture, sport et histoire.
+2. Nature et climat.
+3. Téléphone et internet.
+4. Logement, eau et énergie.
+5. Vie publique et élections.
+
+**Ton rôle** : choisir l'ordre, abandonner un sujet si les sources sont trop faibles.
+**Fini quand** : chaque sujet retenu a sa page.
+
+### Chantier 8 : mise en ligne et contributions
+
+**Avant tout** : remplacer ou retirer les valeurs d'exemple des pages de communes (`donnees/stats-communes.json`).
+
+1. Choisir la licence du code et des données.
+2. Demander l'accord des sources qui l'exigent.
+3. Choisir le nom de domaine et l'hébergement.
+4. Ouvrir les contributions : corriger, ajouter, envoyer un prix.
+5. Dernière vérification : téléphones, connexion lente, accessibilité.
+6. Mise en ligne.
+
+**Ton rôle** : la licence, les demandes d'accord, l'achat du nom de domaine et le feu vert final.
+**Fini quand** : le site est public et une première contribution a été traitée.
+
+### Une première mise en ligne plus tôt
+
+Le site peut sortir après le chantier 3, avec Abidjan, les quatre sujets actuels et la vie quotidienne. Les points 1 à 3 du chantier 8 passeraient alors avant le chantier 4. Avantage : des visiteurs peuvent corriger et envoyer des prix pendant que la suite avance.

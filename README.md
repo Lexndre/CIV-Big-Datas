@@ -1,0 +1,114 @@
+# Ivory Coast Big Data
+
+Une plateforme nationale et open source de données publiques sur la Côte d'Ivoire : santé, pharmacies, banques et supermarchés.
+
+L'accueil, les pages des quatre domaines, la page « À propos » (`/a-propos`), la carte d'Abidjan (`/abidjan`), une page par commune (`/abidjan/cocody`) et le catalogue de toutes les données (`/donnees`) sont en place. Les adresses de contribution affichent encore « Bientôt ».
+
+La suite du travail est décrite dans [FEUILLE-DE-ROUTE.md](FEUILLE-DE-ROUTE.md).
+
+## Avant de réutiliser ce dépôt
+
+- **Aucune licence n'est encore choisie.** Tant qu'il n'y en a pas, le code et les données ne sont pas librement réutilisables.
+- **Certaines sources de données demandent une autorisation de réutilisation.** Vérifie les conditions de chaque source avant de publier ou de reprendre ses données.
+
+- **Les données de la carte d'Abidjan viennent d'OpenStreetMap, sous licence ODbL.** Elle impose de citer « © les contributeurs d'OpenStreetMap » et de garder la même licence pour toute base qui en est tirée. C'est pourquoi `donnees/abidjan.json`, `donnees/abidjan-lieux.json`, `donnees/abidjan-points.json` et `donnees/abidjan-rues/` restent des fichiers séparés, à ne pas mélanger aux autres.
+
+## Installation
+
+Il faut Node.js 22 ou plus récent.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | Site en développement |
+| `npm run build` | Vérification des types, puis site final dans `dist/` |
+| `npm run types` | Vérification des types seule |
+| `npm test` | Tests de la géométrie, des chiffres et de la fidélité des dessins |
+| `npm run test:visuel` | Comparaison avec les captures et tests des interactions |
+
+Avant le premier `npm run test:visuel`, installe le navigateur de test :
+
+```bash
+npx playwright install chromium
+```
+
+## Structure
+
+| Chemin | Contenu |
+|---|---|
+| `src/app/` | Routes et cadre commun |
+| `src/pages/` | Accueil, page d'un domaine, catalogue et page « Bientôt » |
+| `src/domaines/` | Un fichier par domaine : statistiques, petites données, listes, méthode et sources |
+| `src/domaines/registre.ts` | La liste des domaines du site |
+| `src/domaines/dessins.tsx` | Petits dessins des graphiques |
+| `src/carte/` | Carte des quartiers d'Abidjan : projection, gestes, couleurs, dessins, noms et recherche |
+| `src/scene/` | Dessins de la rue : géométrie, gbaka, caisses, bâtiments, habitants, véhicules |
+| `src/scene/composition.ts` | Position et variante de tout ce qui apparaît dans la rue |
+| `src/ui/` | Bloc en relief, graphiques, liste avec recherche, bouton, légende, lien |
+| `src/contenu/apropos.ts` | Textes de la page « À propos » : règles, méthode, limites, réutilisation |
+| `src/contenu/accueil.ts` | Tous les textes et chiffres de l'accueil, avec leur source et leur date |
+| `src/data/` | Types, chargement et sélecteurs des données |
+| `src/config.ts` | Adresses de contribution et du code source |
+| `donnees/` | Les données, un fichier par domaine |
+| `donnees/abidjan.json` | Limites, quartiers, routes et eau d'Abidjan, écrits par `outils/abidjan.py` |
+| `donnees/abidjan-rues/` | Petites rues, un fichier par commune, chargées quand on s'approche |
+| `donnees/decret-1980.json` | Quartiers que le décret de 1980 donne à chaque commune |
+| `donnees/reperes.json` | Population et santé privée : nombres partagés par plusieurs pages |
+| `donnees/petites-donnees.json` | Données isolées, sans domaine à elles |
+| `reference/`, `generateur/` | Maquette d'origine et code Python qui l'a dessinée |
+
+L'hébergement doit renvoyer `index.html` pour toutes les adresses du site, car les routes sont gérées dans le navigateur.
+
+## Ajouter une donnée, une statistique ou un domaine
+
+Aucune donnée n'est trop petite. Tout ce qui suit apparaît aussi dans le catalogue, avec recherche et téléchargement.
+
+- **Une donnée isolée :** ajoute une ligne à `donnees/petites-donnees.json` avec sa valeur, son texte, sa source, sa date et sa fiabilité. Un thème nouveau crée son propre filtre dans le catalogue.
+- **Une petite donnée tirée des listes :** ajoute une entrée à `petites` dans le fichier du domaine. Calcule-la depuis `donnees/` au lieu de l'écrire à la main.
+- **Une statistique :** ajoute une entrée à `statistiques`, avec sa forme (`barres`, `camembert`, `histogramme` ou `colonnes`), son interprétation et sa source. Le graphique, son tableau et ses points dans le catalogue suivent.
+- **Une page pratique**, sans lieux à compter (numéros utiles, démarches) : écris sa page dans `src/pages/`, puis ajoute une entrée à `PRATIQUES` dans `src/domaines/registre.ts`. Le menu, l'accueil et la recherche suivent.
+- **Un numéro utile :** ajoute-le à `donnees/numeros-utiles.json`, avec au moins deux sources, dont une officielle si elle existe. Aucun numéro n'a encore été vérifié par un appel.
+- **Une démarche :** ajoute-la à `donnees/demarches.json`. Chaque cas a ses pièces, son prix en francs (`0` : gratuit, `null` : inconnu), son délai, son lieu et ses sources. `vers` relie une pièce au cas qui explique comment l'obtenir. Un nouveau papier demande aussi une couleur dans `src/pages/Demarches/Demarches.tsx`. Aucun prix n'a encore été vérifié au guichet.
+- **Un prix officiel :** tout est dans `donnees/prix-officiels.json`. Le carburant et le gaz changent chaque mois : vers le 1er, cherche le nouveau barème de la Direction générale des hydrocarbures, puis change `debut`, `fin`, les montants, les sources et `collecte_le`. Si le prix d'un carburant bouge, ajoute aussi une ligne à l'`historique` des trois carburants (le tableau en montre trois : retire la plus ancienne). Passé la date de `fin`, la page prévient toute seule que les prix ne sont plus à jour. Le SMIG, l'électricité et l'eau ne changent qu'avec un nouveau texte.
+- **Les prix du marché :** tout est dans `donnees/prix-marche.json`. Chaque semaine, l'OCPV publie un nouveau bulletin sur <https://www.ocpv-ci.com/> (« Prix à la consommation »). Change `debut`, `fin`, la source, `collecte_le`, puis les prix de chaque ville, écrits `[mini, maxi, moyen]` en francs le kilo. Une case grise du bulletin s'écrit `null`. Écarte de même une faute de frappe évidente, et dis-le dans la méthode de la page. Au-delà de 31 jours, la page prévient que les prix ont pu changer.
+- **Les prix des transports :** tout est dans `donnees/transport.json`. Quand un tarif change, remplace le montant, `debut` (date du tarif), la source et `collecte_le`. Un prix vérifié sur place ou au guichet reçoit sa date dans `verifie_le` et passe en fiabilité A. Les prix des cars sont des estimations `mini` et `maxi`, à remplacer par ceux relevés à la gare. Le wôrô-wôrô vaut `null` : pour l'ajouter, recopie la forme de `gbaka` (`depart`, `trajets`, date, sources). La page, la recherche et « Toutes les données » suivent.
+- **Un prix relevé sur place** (attiéké, huile rouge) : `attieke` vaut `null` tant qu'aucun prix n'est relevé. Remplace-le par un bloc de la même forme que `huile_rouge` : dans `releves`, un lieu, une unité, un montant et une date par prix, puis la source et la fiabilité (`A` si tu l'as vu toi-même). N'écris jamais le nom d'un vendeur.
+- **Un domaine :** dépose ses données dans `donnees/`, déclare-les dans `src/data/types.ts` et `src/data/chargement.ts`, écris `src/domaines/<nom>.tsx` sur le modèle des autres, puis ajoute une entrée à `src/domaines/registre.ts`, avec sa famille, et retire-le de la liste `aVenir`. Le menu, la page et le catalogue suivent. Son `nombre` de lieux s'ajoute à la caisse de sa famille sur le gbaka. Les six caisses sont dessinées dans `src/scene/Caisse.tsx` et placées dans `src/scene/Pile.tsx`.
+
+## Mettre à jour la carte d'Abidjan
+
+Il faut Python 3 et une connexion. La commande télécharge un nouvel extrait d'OpenStreetMap (environ 33 Mo), le nettoie et réécrit `donnees/abidjan.json` :
+
+```bash
+python3 outils/abidjan.py --telecharger
+```
+
+Relance ensuite `npm test` : il vérifie que les communes ne se chevauchent pas et que chaque quartier est dans la bonne commune.
+
+- **Un quartier a une seule commune.** Elle se déduit de sa position, puis `donnees/decret-1980.json` la recoupe avec le décret n° 80-1184. La page affiche les désaccords au lieu de trancher.
+- **Trois précisions.** Un contour relevé sur OpenStreetMap, une zone approximative faite des pâtés de maisons proches d'un point (800 m au plus, `outils/ilots.py`), ou un simple point.
+- **Un quartier manquant, mal placé ou sans contour** se corrige directement sur [OpenStreetMap](https://www.openstreetmap.org/), puis arrive avec la mise à jour suivante.
+- **Police et secours.** Les commissariats, gendarmeries et casernes sont dans `services`, avec des noms remis en forme (`NOMS_SERVICES`). Un commissariat saisi deux fois à plus de 150 m est marqué `doute`.
+- **Santé.** Les grands hôpitaux sont choisis à la main (`HOPITAUX`), le reste est trié d'après son nom. Les notes sur leur état (`NOTES_SANTE`) ont chacune leur source.
+- **Marchés et gares.** Les plus grands (`GRANDS_MARCHES`, `GRANDES_GARES`) sont choisis à la main et ont un dessin, les autres sont des points. Les noms remis en forme sont dans `NOMS_LIEUX`.
+- **Mairies et universités.** Les mairies (`MAIRIES`) et les établissements publics (`UNIVERSITES`) sont choisis à la main. Le script s'arrête si une mairie disparaît de l'extrait.
+- **Points au choix.** `donnees/abidjan-points.json` contient les pharmacies, banques et supermarchés, chargés seulement à la demande. `outils/abidjan.py` uniformise les noms d'enseignes et écarte les noms vagues, les assureurs et les transferts d'argent. Le classement repose sur les noms : rien n'est vérifié sur place.
+- **Valeurs d'exemple.** `donnees/stats-communes.json` réserve la place des futures statistiques par commune. À la demande du porteur du projet, ses valeurs sont **inventées** en attendant les vraies : c'est la seule exception à la règle « aucun chiffre inventé ». Tant que `fictif` vaut `true`, le site écrit « Exemple » à côté, et le chiffre n'entre ni dans le catalogue ni dans les téléchargements. Pour mettre une vraie statistique : remplace `valeurs`, remplis `source` et `date`, passe `fictif` à `false`. La mention disparaît seule. **À remplacer ou à retirer avant la mise en ligne.**
+- **Recherche.** `src/recherche/moteur.ts` fouille les sujets, les communes, les quartiers, les lieux, le catalogue et les listes. Un nouveau sujet y entre tout seul ; ses synonymes sont dans `mots`, à `src/domaines/registre.ts`. Les données se chargent à l'ouverture de la recherche (environ 320 Ko compressés, dont 264 pour la carte d'Abidjan).
+- **Pages des communes.** `src/carte/commune.ts` rassemble les chiffres, les comparaisons et les listes d'une commune ; `src/pages/Abidjan/Commune.tsx` les affiche. Les 13 pages viennent du même modèle. Le panneau à côté de la carte (`Panneau.tsx`) ouvre une famille de lieux et montre ses points. Les chiffres de pharmacies y viennent du registre officiel, et les listes de lieux d'OpenStreetMap : les deux peuvent différer.
+- **Teintes au choix.** `src/carte/teintes.ts` décrit la population et la densité : cinq tranches, une seule teinte. Pour colorier selon une nouvelle mesure, ajoute une ligne à `MESURES`. La densité divise les habitants (recensement 2021) par la surface de terre mesurée sur OpenStreetMap, sans la lagune.
+- **Lieux mis de côté.** `donnees/abidjan-lieux.json` garde la liste brute, avant ce tri. Le site ne s'en sert pas.
+
+## Contribuer
+
+- **Un chiffre :** modifie `donnees/`, puis `src/contenu/accueil.ts` avec la source et la date. `npm test` vérifie que les deux concordent. Une donnée absente s'écrit « n.d. » : on n'invente aucun chiffre.
+- **Un dessin :** pars des composants de `src/scene/`. Les tests comparent la page à `reference/` : ne remplace pas la référence sans accord.
+- **Une fiche :** indique toujours la source, la date de collecte, la date de vérification et le niveau de fiabilité (A terrain, B deux sources, C une source, D ancien ou douteux).
+- **Vie privée :** aucun nom de personne, aucune donnée personnelle, aucun traceur, aucun outil de mesure d'audience.
