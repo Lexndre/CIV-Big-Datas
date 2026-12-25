@@ -87,7 +87,10 @@ test('sur téléphone : tout tient, et chaque cible fait 44 px', async ({ page }
 test('la recherche se prépare seule : les premières lettres tapées ne se perdent pas', async ({ page }) => {
   const prete = page.waitForResponse((r) => /\/assets\/Dialogue-.*\.js$/.test(r.url()), { timeout: 8000 });
   await page.goto('/');
-  await prete;
+  // Prête : le fichier, les morceaux dont il dépend et ses styles.
+  const adresse = (await prete).url();
+  await page.evaluate((url) => import(url), adresse);
+  await page.waitForFunction(() => [...document.querySelectorAll('link[rel=stylesheet]')].every((l) => (l as HTMLLinkElement).sheet));
   // Un clic sans survol, comme au doigt.
   await page.getByRole('button', { name: 'Cherche', exact: true }).dispatchEvent('click');
   await page.keyboard.type('prix du riz');

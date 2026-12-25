@@ -47,8 +47,8 @@ Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, m�
 | Information | Carte | État |
 |---|---|---|
 | Habitants par commune, superficie, densité | Oui | En place pour Abidjan |
-| Habitants par district, région, département, ville | Oui | À chercher (recensement 2021) |
-| Âge, sexe, taille des ménages | Non | À chercher (ANStat) |
+| Habitants par région et par ville | Oui | En place dans la page Population, pas encore sur la carte |
+| Âge, sexe, taille des ménages | Non | En place |
 | Naissances, décès, espérance de vie | Non | À chercher (ANStat, Banque mondiale) |
 | Langues, peuples, religions | Non | À chercher (recensement) |
 | Prénoms et noms les plus donnés, en totaux seulement | Non | À chercher (état civil) |
@@ -231,7 +231,7 @@ Chaque étape suit le même chemin : chercher la donnée, vérifier la source, l
 
 ### Chantier 4 : population et éducation
 
-1. Population : habitants par région et par ville, âge, sexe, ménages.
+1. Population : habitants par région et par ville, âge, sexe, ménages. **Fait le 25 décembre 2026** : une page avec le pays, la pyramide des âges, les 31 régions et 2 districts, et 510 sous-préfectures. Restent à trouver : les habitants des villes seules, sans leurs villages (rapport « Urbanisation » de l'ANStat), et les chiffres par département.
 2. Évolution : naissances, espérance de vie, croissance des villes.
 3. Langues et prénoms, si une source fiable existe.
 4. Éducation : résultats au CEPE, au BEPC et au bac, année par année.

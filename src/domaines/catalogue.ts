@@ -6,6 +6,7 @@ import { ouvrirDomaine } from './contenus';
 import { francs, jour, texteOu } from './outils';
 import { listeMarche } from './marche';
 import { listePrix } from './prix';
+import { listePopulation } from './population';
 import { listeTransport } from './transport';
 import { CHEMIN_ABIDJAN, REGISTRE } from './registre';
 import { tableau } from './tableau';
@@ -16,6 +17,7 @@ export const DEMARCHES = 'Démarches';
 export const PRIX = 'Prix officiels';
 export const MARCHE = 'Prix du marché';
 export const TRANSPORT = 'Transport';
+export const POPULATION = 'Population';
 
 /** Une donnée du catalogue, avec tout ce qu'il faut pour la citer seule. */
 export interface Donnee extends Origine {
@@ -30,13 +32,14 @@ export interface Donnee extends Origine {
 
 /** Réunit toutes les données du site, de la plus grande à la plus insignifiante. */
 export async function rassembler(): Promise<Donnee[]> {
-  const [isolees, numeros, demarches, prix, marche, transport, abidjan, communes, ...domaines] = await Promise.all([
+  const [isolees, numeros, demarches, prix, marche, transport, population, abidjan, communes, ...domaines] = await Promise.all([
     charger('petites-donnees'),
     charger('numeros-utiles'),
     charger('demarches'),
     charger('prix-officiels'),
     charger('prix-marche'),
     charger('transport'),
+    charger('population'),
     ouvrirAbidjan(),
     chiffresDesCommunes(),
     ...REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })),
@@ -103,6 +106,16 @@ export async function rassembler(): Promise<Donnee[]> {
     date: p.preuve.debut,
     lien: `/transport#${p.ancre}`,
   }));
+  const recensement = listePopulation(population).map((p): Donnee => ({
+    id: `recensement-${p.id}`,
+    valeur: p.valeur,
+    texte: `${p.nom}. ${p.detail.replace(/^\p{L}/u, (l) => l.toUpperCase())}`,
+    domaine: POPULATION,
+    sorte: p.petit ? 'Petite donnée' : 'Chiffre clé',
+    source: p.preuve.sources.map((s) => s.nom).join(' ; '),
+    date: p.preuve.debut,
+    lien: `/population${p.lien}`,
+  }));
   const deLaCarte = abidjan.faits.map((f): Donnee => ({
     id: `abidjan-${f.id}`,
     valeur: f.valeur,
@@ -154,7 +167,7 @@ export async function rassembler(): Promise<Donnee[]> {
     );
     return { petites: contenu.petites.map(fait('Petite donnée')), chiffres: contenu.chiffres.map(fait('Chiffre clé')), points };
   });
-  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...rangees.flatMap((r) => r.points)];
+  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...recensement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...rangees.flatMap((r) => r.points)];
 }
 
 export const listeCatalogue = (donnees: readonly Donnee[]): Liste => ({

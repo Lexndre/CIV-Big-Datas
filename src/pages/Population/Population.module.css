@@ -1,0 +1,225 @@
+.age {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.age label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.age input,
+.recherche input {
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 12px;
+  color: var(--encre);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 400;
+  background: var(--blanc);
+  border: 0;
+  border-radius: var(--rayon);
+}
+
+.age input {
+  width: 90px;
+}
+
+.recherche input {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 420px;
+}
+
+.age input:focus-visible,
+.recherche input:focus-visible {
+  outline: 3px solid #f5b32a;
+  outline-offset: 3px;
+}
+
+.pyramide {
+  table-layout: fixed;
+}
+
+.pyramide tbody tr {
+  border: 0;
+}
+
+.pyramide tr > :is(td, th) {
+  height: 26px;
+  padding: 0;
+  text-align: left;
+}
+
+.pyramide thead tr > :first-child {
+  text-align: right;
+}
+
+.pyramide tr > :nth-child(2) {
+  width: 5em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.barre {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.barre > b {
+  order: 2;
+  font-size: 15px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* La plus longue barre laisse la place d'écrire son nombre. */
+.barre > i {
+  display: block;
+  flex: 0 0 calc(100% - 80px);
+  height: 18px;
+}
+
+.barre i i {
+  display: block;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 0 4px 4px 0;
+}
+
+.pyramide td:first-child .barre {
+  flex-direction: row-reverse;
+}
+
+.pyramide td:first-child i i {
+  margin-left: auto;
+  background: #f5b32a;
+  border-radius: 4px 0 0 4px;
+}
+
+.pyramide .mien {
+  color: #2b1a2e;
+  background: #ffd98a;
+}
+
+.pyramide .mien td i i {
+  background: #2b1a2e;
+}
+
+.total {
+  margin-top: 14px;
+}
+
+.total > p:last-child {
+  margin-top: 4px;
+  padding-top: 0;
+}
+
+/* Les lignes se partagent la hauteur de la caisse d'à côté, sans laisser de creux. */
+.remplies article:first-child table {
+  flex: 1;
+}
+
+.rang {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  columns: 2 220px;
+  column-gap: 36px;
+}
+
+.rang li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 12px;
+  height: 34px;
+  break-inside: avoid;
+  line-height: 24px;
+}
+
+.rang b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.rang li > i {
+  grid-column: 1 / -1;
+  height: 6px;
+  background: rgb(43 26 46 / 12%);
+  border-radius: 0 3px 3px 0;
+}
+
+.rang i i {
+  display: block;
+  height: 100%;
+  background: #8a4f00;
+  border-radius: 0 3px 3px 0;
+}
+
+.rang .ici,
+.rang .ici b {
+  font-weight: 700;
+}
+
+.rang .ici i i {
+  background: #2b1a2e;
+}
+
+.villes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 0 32px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.villes li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  border-top: 1px solid rgb(255 255 255 / 35%);
+}
+
+.villes span {
+  min-width: 0;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.villes small {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.villes b {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  /* Le nombre reste lu à voix haute, et « Ton âge » l'écrit au-dessus. */
+  .barre > b {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .barre > i {
+    flex-basis: 100%;
+  }
+}

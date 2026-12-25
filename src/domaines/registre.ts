@@ -14,7 +14,7 @@ export const FAMILLES = [
   { id: 'argent-courses', nom: 'Argent et courses', aVenir: ['Marchés et sorties'] },
   { id: 'maison-trajets', nom: 'Maison et trajets', aVenir: ['Logement, eau et énergie', 'Téléphone et internet'] },
   { id: 'travail-economie', nom: 'Travail et économie', aVenir: ['Travail et entreprises', 'Économie du pays'] },
-  { id: 'habitants-etat', nom: 'Habitants et État', aVenir: ['Population', 'Administration', 'Sécurité et secours'] },
+  { id: 'habitants-etat', nom: 'Habitants et État', aVenir: ['Administration', 'Sécurité et secours'] },
   { id: 'nature-culture', nom: 'Nature et culture', aVenir: ['Nature et climat', 'Culture, sport et histoire', 'Petites données'] },
 ] as const satisfies readonly { id: string; nom: string; aVenir: readonly string[] }[];
 
@@ -84,6 +84,15 @@ export const PRATIQUES: readonly PagePratique[] = [
     mots: 'bus sotra ticket abonnement monpass gbaka wôrô woro taxi car voyage péage autoroute pont bateau trajet tarif',
     detail: 'Bus, gbakas, cars et péages',
     charger: () => import('../pages/Transport/Transport'),
+  },
+  {
+    id: 'population',
+    famille: 'habitants-etat',
+    nom: 'Population',
+    chemin: '/population',
+    mots: 'habitants recensement rgph démographie âge jeunes hommes femmes sexe ménages famille région ville densité',
+    detail: 'Habitants par région, par ville et par âge',
+    charger: () => import('../pages/Population/Population'),
   },
   {
     id: 'numeros-utiles',

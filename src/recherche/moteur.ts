@@ -2,11 +2,12 @@
 import { SERVICES, cheminCommune, chercherQuartier, ouvrirAbidjan, ouvrirPoints, type Abidjan, type Reponse, type Service } from '../carte/abidjan';
 import { INSECABLE } from '../contenu/format';
 import { charger } from '../data/chargement';
-import type { Demarche, NumeroUtile, PrixMarche, PrixOfficiels, Transport } from '../data/types';
-import { DEMARCHES, MARCHE, NUMEROS, PRIX, TRANSPORT, listeCatalogue, rassembler, type Donnee } from '../domaines/catalogue';
+import type { Demarche, NumeroUtile, PrixMarche, PrixOfficiels, Population, Transport } from '../data/types';
+import { DEMARCHES, MARCHE, NUMEROS, POPULATION, PRIX, TRANSPORT, listeCatalogue, rassembler, type Donnee } from '../domaines/catalogue';
 import { ouvrirDomaine } from '../domaines/contenus';
 import { listeMarche } from '../domaines/marche';
 import { francs, nombre } from '../domaines/outils';
+import { listePopulation } from '../domaines/population';
 import { listePrix } from '../domaines/prix';
 import { listeTransport } from '../domaines/transport';
 import { chercher, indexer, normaliser } from '../domaines/recherche';
@@ -42,6 +43,7 @@ export interface Matiere {
   prix?: PrixOfficiels;
   marche?: PrixMarche;
   transport?: Transport;
+  population?: Population;
   carte?: Abidjan;
   points?: Service[];
   catalogue?: Fouillable;
@@ -52,7 +54,7 @@ const fouillable = (liste: Liste): Fouillable => ({ liste, index: indexer(liste)
 
 /** Les chargements, du plus léger au plus lourd. Chacun complète la matière. */
 export const CHARGEMENTS: readonly (() => Promise<Matiere>)[] = [
-  async () => ({ numeros: await charger('numeros-utiles'), demarches: await charger('demarches'), prix: await charger('prix-officiels'), marche: await charger('prix-marche'), transport: await charger('transport') }),
+  async () => ({ numeros: await charger('numeros-utiles'), demarches: await charger('demarches'), prix: await charger('prix-officiels'), marche: await charger('prix-marche'), transport: await charger('transport'), population: await charger('population') }),
   async () => {
     const domaines = await Promise.all(REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })));
     return { listes: domaines.flatMap(({ entree, contenu }) => contenu.listes.map((l) => ({ ...fouillable(l), sujet: entree.nom, chemin: entree.chemin }))) };
@@ -111,7 +113,7 @@ const versResultat = (r: Reponse): Resultat => {
   return { cle: r.cle, nom: r.nom, detail: r.detail ?? 'Quartier', commune: r.commune, lien: `${cheminCommune(r.commune)}${id ? `#${id}` : ''}` };
 };
 
-export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, carte, points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
+export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, carte, points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
   const mots = motsDe(demande);
   if (!mots.length) return [];
   const texte = mots.join(' ');
@@ -121,7 +123,7 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
     return mots.every((m) => ` ${t}`.includes(` ${m}`));
   });
   const reponses = carte ? surLaCarte({ ...carte, services: [...carte.services, ...points] }, demande, mots) : [];
-  const donnees = catalogue ? (chercher(catalogue.liste, catalogue.index, texte, {}) as Donnee[]).filter((d) => ![NUMEROS, DEMARCHES, PRIX, MARCHE, TRANSPORT].includes(d.domaine)) : [];
+  const donnees = catalogue ? (chercher(catalogue.liste, catalogue.index, texte, {}) as Donnee[]).filter((d) => ![NUMEROS, DEMARCHES, PRIX, MARCHE, TRANSPORT].includes(d.domaine) && !(d.domaine === POPULATION && d.lien)) : [];
   const aAppeler = numeros.filter((n) => {
     const t = ` ${normaliser([n.nom, n.numero, n.numero.replaceAll(' ', ''), ...n.autres, n.quand].join(' '))}`;
     return mots.every((m) => t.includes(` ${m}`));
@@ -152,6 +154,12 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
         return mots.every((m) => t.includes(` ${m}`));
       })
     : [];
+  const recensement = population
+    ? listePopulation(population).filter((p) => {
+        const t = ` ${normaliser(`population habitants recensement ${p.nom} ${p.mots}`)}`;
+        return mots.every((m) => t.includes(` ${m}`));
+      })
+    : [];
   return [
     // En premier : on le cherche souvent dans l'urgence.
     grouper('Numéros à appeler', aAppeler.map((n) => ({ cle: n.id, nom: `${n.numero}, ${n.nom}`, detail: n.quand, lien: `/numeros-utiles#${n.id}` }))),
@@ -162,6 +170,7 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
     grouper('Sujets', pages),
     grouper('Communes et quartiers', reponses.filter((r) => !r.service).map(versResultat)),
     grouper("Lieux d'Abidjan", reponses.filter((r) => r.service).map(versResultat)),
+    grouper('Population', recensement.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${p.valeur}`, detail: p.detail, lien: `/population${p.lien}` })), '/population'),
     grouper(
       'Chiffres',
       donnees.map((d) => ({ cle: d.id, nom: d.valeur, detail: `${d.domaine}${INSECABLE}: ${d.texte}`, lien: d.lien ?? `${CHEMIN_DONNEES}?cherche=${encodeURIComponent(`${d.valeur} ${d.texte}`)}#catalogue` })),

@@ -341,6 +341,42 @@ export interface TrajetsFixes {
 }
 
 /** Tous les montants sont en francs CFA. */
+export interface GroupeAge {
+  de: number;
+  /** null : et plus. */
+  a: number | null;
+  hommes: number;
+  femmes: number;
+  total: number;
+}
+
+export interface RegionPeuplee {
+  id: string;
+  nom: string;
+  chef_lieu: string;
+  /** Abidjan et Yamoussoukro : des districts, sans région. */
+  autonome: boolean;
+  hommes: number;
+  femmes: number;
+  habitants: number;
+  menages: number;
+  /** Personnes par ménage. */
+  taille: number;
+  moins_15: number;
+  /** En km². */
+  superficie: number;
+}
+
+/** Le recensement. `debut` est sa date. */
+export interface Population {
+  pays: PreuvePrix & { hommes: number; femmes: number; habitants: number; menages: number; taille: number; en_ville: number; densite: number };
+  ages: PreuvePrix & { groupes: GroupeAge[]; non_declare: number };
+  /** De la plus peuplée à la moins peuplée. */
+  regions: PreuvePrix & { liste: RegionPeuplee[] };
+  /** Par sous-préfecture : la ville et ses villages, de la plus peuplée à la moins peuplée. */
+  villes: PreuvePrix & { liste: { nom: string; region: string; habitants: number }[] };
+}
+
 export interface Transport {
   tickets: PreuvePrix & { lignes: { id: string; nom: string; detail: string | null; mots: string; montant: number }[] };
   /** Par mois. */
@@ -369,4 +405,5 @@ export interface Donnees {
   'prix-officiels': PrixOfficiels;
   'prix-marche': PrixMarche;
   transport: Transport;
+  population: Population;
 }

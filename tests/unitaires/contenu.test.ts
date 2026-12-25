@@ -58,6 +58,6 @@ it('chaque caisse additionne les lieux de ses sujets, et une famille vide n’a 
   expect(nombre('sante-ecole')).toBe(CHIFFRES.centresSante.valeur + CHIFFRES.pharmacies.valeur);
   expect(nombre('argent-courses')).toBe(CHIFFRES.guichets.valeur + CHIFFRES.magasins.valeur);
   for (const f of CHARGEMENT) expect(etiquette(f) === 'bientôt', f.nom).toBe(f.sujets.length === 0);
-  expect(etiquette(CHARGEMENT.find((f) => f.id === 'habitants-etat')!)).toBe('2 sujets');
+  expect(etiquette(CHARGEMENT.find((f) => f.id === 'habitants-etat')!)).toBe('3 sujets');
   for (const f of CHARGEMENT) expect(DESCRIPTION_GBAKA.toLowerCase()).toContain(f.nom.toLowerCase());
 });

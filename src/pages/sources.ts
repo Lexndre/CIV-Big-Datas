@@ -1,4 +1,4 @@
-import type { NumeroUtile, PrixMarche, PrixOfficiels, Transport } from '../data/types';
+import type { NumeroUtile, Population, PrixMarche, PrixOfficiels, Transport } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -40,3 +40,11 @@ const NOMS_TRANSPORT: Record<keyof Transport, string> = { tickets: 'tickets de b
 
 export const sourcesDuTransport = (t: Transport) =>
   regrouperSources((Object.keys(NOMS_TRANSPORT) as (keyof Transport)[]).map((k) => ({ quoi: NOMS_TRANSPORT[k], sources: t[k]?.sources ?? [] })));
+
+export const sourcesDeLaPopulation = ({ pays, ages, regions, villes }: Population) =>
+  regrouperSources([
+    { quoi: 'le pays', sources: pays.sources },
+    { quoi: 'les âges', sources: ages.sources },
+    { quoi: 'les régions', sources: regions.sources },
+    { quoi: 'les villes', sources: villes.sources },
+  ]);
