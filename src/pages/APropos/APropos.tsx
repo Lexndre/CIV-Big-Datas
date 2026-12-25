@@ -148,7 +148,7 @@ export default function APropos() {
           </section>
 
           <section id="reutiliser" className={styles.section}>
-            <h2>Avant de réutiliser ces données</h2>
+            <h2>Réutiliser ces données</h2>
             <ul className={styles.reutiliser}>
               {REUTILISER.map((t) => (
                 <li key={t}>{t}</li>

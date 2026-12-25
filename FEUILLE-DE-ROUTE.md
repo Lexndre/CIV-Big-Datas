@@ -211,7 +211,7 @@ Chaque étape suit le même chemin : chercher la donnée, vérifier la source, l
 2. Refaire le menu, sur ordinateur et sur téléphone. **Fait le 24 décembre 2026** : une ligne de gbaka, un arrêt par famille.
 3. Adapter les caisses de l'accueil, en gardant le dessin et le gbaka. **Fait le 24 décembre 2026** : une caisse par famille, deux grandes côte à côte et les autres dessus.
 4. Ajouter une recherche pour tout le site. **Fait le 24 décembre 2026** : le bouton « Cherche » du menu.
-5. Écrire la page « À propos » : méthode, sources, fiabilité. **Fait le 24 décembre 2026** : les fiches se comptent et les sources s'ajoutent toutes seules. La licence et l'adresse de contact restent à choisir.
+5. Écrire la page « À propos » : méthode, sources, fiabilité. **Fait le 24 décembre 2026** : les fiches se comptent et les sources s'ajoutent toutes seules. L'adresse de contact reste à choisir.
 
 **Ton rôle** : choisir les familles et valider le nouvel accueil avant son installation.
 **Fini quand** : on atteint n'importe quel sujet en deux clics, y compris sur téléphone.
@@ -279,14 +279,14 @@ Un sujet à la fois, dans l'ordre de ton choix :
 
 **Avant tout** : remplacer ou retirer les valeurs d'exemple des pages de communes (`donnees/stats-communes.json`).
 
-1. Choisir la licence du code et des données.
+1. Choisir la licence du code et des données. **Fait le 25 décembre 2026** : GPL version 3 pour le code, ODbL pour les données.
 2. Demander l'accord des sources qui l'exigent.
 3. Choisir le nom de domaine et l'hébergement.
 4. Ouvrir les contributions : corriger, ajouter, envoyer un prix.
 5. Dernière vérification : téléphones, connexion lente, accessibilité.
 6. Mise en ligne.
 
-**Ton rôle** : la licence, les demandes d'accord, l'achat du nom de domaine et le feu vert final.
+**Ton rôle** : les demandes d'accord, l'achat du nom de domaine et le feu vert final.
 **Fini quand** : le site est public et une première contribution a été traitée.
 
 ### Une première mise en ligne plus tôt

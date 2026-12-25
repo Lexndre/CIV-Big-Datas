@@ -1,6 +1,7 @@
 {
   "name": "ivory-coast-big-data",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "version": "0.1.0",
   "type": "module",
   "description": "Données publiques sur la Côte d'Ivoire",

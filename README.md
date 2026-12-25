@@ -6,12 +6,15 @@ L'accueil, les pages des quatre domaines, la page « À propos » (`/a-propos`),
 
 La suite du travail est décrite dans [FEUILLE-DE-ROUTE.md](FEUILLE-DE-ROUTE.md).
 
-## Avant de réutiliser ce dépôt
+## Licences
 
-- **Aucune licence n'est encore choisie.** Tant qu'il n'y en a pas, le code et les données ne sont pas librement réutilisables.
+Copyright © 2026 Ivory Coast Big Data. Le site est gratuit et le restera.
+
+- **Le code, les textes et les dessins sont sous licence GPL, version 3 ou suivante** ([LICENSE](LICENSE)). On peut les copier, les modifier et les vendre. Qui diffuse une version modifiée doit en partager le code sous la même licence. Ils sont fournis sans garantie.
+- **Les données rassemblées dans `donnees/` sont sous licence ODbL 1.0** ([donnees/LICENSE](donnees/LICENSE)). On cite « Ivory Coast Big Data », et une base qui en est tirée garde la même licence quand elle est diffusée.
+- **Ces licences couvrent notre travail, pas les droits des sources.** Chaque source garde ses propres conditions.
 - **Certaines sources de données demandent une autorisation de réutilisation.** Vérifie les conditions de chaque source avant de publier ou de reprendre ses données.
-
-- **Les données de la carte d'Abidjan viennent d'OpenStreetMap, sous licence ODbL.** Elle impose de citer « © les contributeurs d'OpenStreetMap » et de garder la même licence pour toute base qui en est tirée. C'est pourquoi `donnees/abidjan.json`, `donnees/abidjan-lieux.json`, `donnees/abidjan-points.json` et `donnees/abidjan-rues/` restent des fichiers séparés, à ne pas mélanger aux autres.
+- **Les données de la carte d'Abidjan viennent d'OpenStreetMap, sous licence ODbL.** Elle impose de citer « © les contributeurs d'OpenStreetMap » et de garder la même licence pour toute base qui en est tirée. Pour bien les distinguer, `donnees/abidjan.json`, `donnees/abidjan-lieux.json`, `donnees/abidjan-points.json` et `donnees/abidjan-rues/` restent des fichiers séparés.
 
 ## Installation
 

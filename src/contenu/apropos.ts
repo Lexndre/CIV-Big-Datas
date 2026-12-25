@@ -43,7 +43,9 @@ export const LIMITES = [
 ] as const;
 
 export const REUTILISER = [
-  "La licence du site n'est pas encore choisie. En attendant, le code et les données ne sont pas librement réutilisables.",
-  'Certaines sources demandent une autorisation. Vérifie leurs conditions avant de reprendre leurs données.',
-  `Les données de la carte sont sous licence ODbL${INSECABLE}: cite «${INSECABLE}© les contributeurs d'OpenStreetMap${INSECABLE}» et garde la même licence.`,
+  'Le site est gratuit et le restera. Sers-toi de ces informations pour tes études, ton travail, ton projet ou ton entreprise.',
+  `Les données que nous avons rassemblées sont sous licence ODbL${INSECABLE}: cite «${INSECABLE}Ivory Coast Big Data${INSECABLE}» et partage ta base sous la même licence si tu la diffuses.`,
+  `Pour la carte, cite aussi «${INSECABLE}© les contributeurs d'OpenStreetMap${INSECABLE}».`,
+  'Chaque source garde ses propres règles, et certaines demandent une autorisation. Vérifie leurs conditions avant de reprendre toute leur liste.',
+  "Le code, les textes et les dessins du site sont sous licence GPL, version 3. Tu peux les copier, les modifier et même les vendre, si tu partages ta version sous la même licence.",
 ] as const;
