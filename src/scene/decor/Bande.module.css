@@ -1,0 +1,22 @@
+.bande {
+  position: absolute;
+  display: block;
+  max-width: none;
+  left: calc(50% - 50vw - 170px);
+}
+
+/* Troisième motif, hors du cadre : sans lui, le décor s'arrête avant le bord d'une fenêtre large et basse. */
+.suite {
+  display: none;
+}
+
+@media (min-width: 1300px) {
+  .bande {
+    overflow: visible;
+    clip-path: inset(0 -50% 0 0);
+  }
+
+  .suite {
+    display: inline;
+  }
+}

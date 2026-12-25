@@ -1,0 +1,28 @@
+import type { Donnees, RuesCommune } from './types';
+
+/** Un fichier par domaine, chargé à la demande. À remplacer par des appels à l'API le jour venu. */
+const FICHIERS: { [D in keyof Donnees]: () => Promise<{ default: unknown }> } = {
+  banques: () => import('../../donnees/banques.json'),
+  pharmacies: () => import('../../donnees/pharmacies.json'),
+  supermarches: () => import('../../donnees/supermarches.json'),
+  sante: () => import('../../donnees/sante.json'),
+  abidjan: () => import('../../donnees/abidjan.json'),
+  'abidjan-points': () => import('../../donnees/abidjan-points.json'),
+  'stats-communes': () => import('../../donnees/stats-communes.json'),
+  'decret-1980': () => import('../../donnees/decret-1980.json'),
+  reperes: () => import('../../donnees/reperes.json'),
+  'prix-officiels': () => import('../../donnees/prix-officiels.json'),
+  'prix-marche': () => import('../../donnees/prix-marche.json'),
+  transport: () => import('../../donnees/transport.json'),
+  demarches: () => import('../../donnees/demarches.json'),
+  'numeros-utiles': () => import('../../donnees/numeros-utiles.json'),
+  'petites-donnees': () => import('../../donnees/petites-donnees.json'),
+};
+
+export async function charger<D extends keyof Donnees>(domaine: D): Promise<Donnees[D]> {
+  return (await FICHIERS[domaine]()).default as Donnees[D];
+}
+
+const RUES = import.meta.glob<RuesCommune>('../../donnees/abidjan-rues/*.json', { import: 'default' });
+/** Les petites rues d'une commune. `nom` est celui du fichier : « port-bouet ». */
+export const chargerRues = (nom: string): Promise<RuesCommune> => RUES[`../../donnees/abidjan-rues/${nom}.json`]!();

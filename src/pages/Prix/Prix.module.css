@@ -1,0 +1,274 @@
+.caisses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.caisses article,
+.facture {
+  scroll-margin: 40px;
+}
+
+.caisses h2 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.caisses p {
+  margin: 14px 0 0;
+  line-height: 1.35;
+}
+
+.caisses .periode {
+  margin-top: 2px;
+}
+
+.caisses p:last-child {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.perime {
+  padding: 6px 12px;
+  color: var(--encre);
+  font-weight: 600;
+  background: #ffd98a;
+  border-radius: 6px;
+}
+
+.caisses table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+}
+
+.caisses th,
+.caisses td {
+  padding: 7px 0 7px 10px;
+  line-height: 1.2;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.caisses tr > :first-child {
+  padding-left: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+.caisses thead th {
+  padding-top: 0;
+  padding-bottom: 4px;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.caisses thead th::first-letter {
+  text-transform: uppercase;
+}
+
+.caisses tbody th {
+  font-weight: 500;
+}
+
+.caisses tbody tr {
+  border-top: 1px solid rgb(255 255 255 / 35%);
+}
+
+.carburant tbody th,
+.carburant tbody td {
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.carburant td:last-child {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.gaz td:nth-child(2) {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.salaire strong {
+  display: block;
+  font-size: clamp(46px, 5vw, 60px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.caisses .simple td {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.factures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.facture {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 26px;
+  background: var(--blanc);
+  border-radius: var(--rayon);
+}
+
+.facture h3 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.facture p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.saisie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: flex-end;
+  margin-top: 12px;
+}
+
+.saisie label {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.saisie p {
+  flex: 1.4 1 220px;
+}
+
+.saisie select,
+.saisie input[type='number'] {
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+  background: var(--blanc);
+  border: 2px solid var(--encre);
+  border-radius: var(--rayon);
+}
+
+.saisie .case {
+  flex: 1 1 100%;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.case input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--encre);
+}
+
+.resultat {
+  margin-top: 14px;
+  padding: 14px 18px;
+  background: var(--ciel);
+  border-radius: var(--rayon);
+}
+
+.resultat strong {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.facture table {
+  width: 100%;
+  margin: 14px 0;
+  border-collapse: collapse;
+}
+
+.facture caption {
+  padding-bottom: 6px;
+  color: var(--discret);
+  font-size: 16px;
+  text-align: left;
+}
+
+.facture th,
+.facture td {
+  padding: 8px 0 8px 12px;
+  text-align: right;
+  border-top: 1px solid var(--trait);
+}
+
+.facture tr > :first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.facture th {
+  font-weight: 400;
+}
+
+.facture thead th {
+  color: var(--discret);
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.facture td {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.facture .periode {
+  margin-top: auto;
+}
+
+.facture > p {
+  color: var(--discret);
+  font-size: 15px;
+}
+
+@media (max-width: 480px) {
+  .caisses .etendue :is(th, td) {
+    padding-left: 6px;
+    font-size: 16px;
+  }
+
+  .caisses .etendue th:first-child {
+    padding-left: 0;
+  }
+
+  .carburant thead th {
+    white-space: normal;
+    vertical-align: bottom;
+  }
+
+  .carburant tbody th,
+  .carburant tbody td {
+    padding: 10px 0 10px 5px;
+    font-size: 16px;
+  }
+
+  .carburant tbody td:last-child {
+    font-size: 25px;
+  }
+}

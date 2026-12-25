@@ -1,0 +1,41 @@
+/* Repris à la lettre de reference/gbaka.html. Classes globales : la scène, les blocs et les légendes les partagent. */
+@keyframes arrivee{0%{transform:translateX(-1100px)}78%{transform:translateX(18px)}100%{transform:none}}
+@keyframes chute{0%{transform:translateY(-460px) rotate(-9deg);opacity:0}12%{opacity:1}58%{transform:none;animation-timing-function:ease-out}66%{transform:scale(1.06,.9)}80%{transform:translateY(-14px) rotate(2deg)}92%{transform:scale(1.02,.97)}100%{transform:none;opacity:1}}
+@keyframes ombre{0%,45%{opacity:0}60%,100%{opacity:1}}
+@keyframes tasse{0%,100%{transform:none}8%{transform:translateY(9px)}15%{transform:translateY(-2px)}22%{transform:none}33%{transform:translateY(7px)}40%{transform:translateY(-2px)}47%{transform:none}58%{transform:translateY(5px)}65%{transform:none}83%{transform:translateY(4px)}90%{transform:none}}
+@keyframes moteur{0%,100%{transform:none}30%{transform:translateY(-1.6px)}62%{transform:translateY(1.2px)}}
+@keyframes balance{0%,100%{transform:rotate(-.55deg)}50%{transform:rotate(.55deg)}}
+@keyframes roue{to{transform:rotate(360deg)}}
+@keyframes fruit{0%{transform:none}40%{transform:translateY(-34px)}80%{transform:translateY(2px)}100%{transform:none}}
+@keyframes legende{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes defile{to{transform:translateX(-50%)}}
+@keyframes caisse{0%{transform:translateY(-240px);opacity:0}25%{opacity:1}70%{transform:none}84%{transform:translateY(-7px)}100%{transform:none;opacity:1}}
+.arrivee{animation:arrivee 1.5s cubic-bezier(.2,.7,.3,1) both}
+.chute{animation:chute .85s cubic-bezier(.5,0,.9,.6) both}
+.ombre{animation:ombre .85s linear both}
+.tasse{animation:tasse 2s ease-out 2.05s both}
+.moteur{animation:moteur .42s ease-in-out infinite}
+.balance{animation:balance 2.6s ease-in-out infinite}
+.roue{animation:roue 1.1s linear infinite}
+.fruit{animation:fruit .55s ease-out both}
+.legende{animation:legende .5s ease-out both}
+.defile{animation:defile 48s linear infinite}
+.caisse{animation:caisse .6s ease-in both}
+@keyframes ja{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+@keyframes jb{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+@keyframes vg{0%{transform:none}30%,100%{transform:translateX(calc(-100vw - 100% - 400px))}}
+@keyframes vd{0%{transform:none}36%,100%{transform:translateX(calc(100vw + 100% + 400px))}}
+@keyframes saute{0%,100%{transform:translate(-22px,0)}25%{transform:translate(0,-20px)}50%{transform:translate(22px,0)}75%{transform:translate(0,-12px)}}
+@keyframes clig{0%,60%,100%{opacity:1}75%{opacity:.35}}
+.ja{animation:ja .9s ease-in-out infinite}
+.jb{animation:jb .9s ease-in-out infinite}
+.vg{animation:vg 14s linear infinite both}
+.vd{animation:vd 18s linear infinite both}
+.za{transform:rotate(8deg)}.zb{transform:rotate(-8deg)}.br.za{transform:rotate(-26deg)}.br.zb{transform:rotate(26deg)}
+.saute{animation:saute 1.5s ease-in-out infinite}
+.clig{animation:clig 1.8s linear infinite}
+
+/* enpause : bouton Pause. attente : blocs pas encore vus. enveille : scène hors de l'écran ou onglet caché. */
+.enpause *,.attente *,.enveille *{animation-play-state:paused!important}
+
+@media (prefers-reduced-motion:reduce){.arrivee,.chute,.ombre,.tasse,.moteur,.balance,.roue,.fruit,.legende,.defile,.caisse,.ja,.jb,.passe,.saute,.clig{animation:none!important}}

@@ -1,0 +1,13 @@
+.passage {
+  position: absolute;
+  display: block;
+  overflow: visible;
+}
+
+.depuisLaDroite {
+  left: calc(50% + 50vw + 190px);
+}
+
+.depuisLaGauche {
+  right: calc(50% + 50vw + 190px);
+}

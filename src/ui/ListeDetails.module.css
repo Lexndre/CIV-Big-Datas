@@ -1,0 +1,221 @@
+.commandes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+}
+
+.commandes label {
+  flex: 1 1 170px;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.commandes .recherche {
+  flex: 3 1 280px;
+}
+
+.commandes input,
+.commandes select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  margin-top: 4px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--encre);
+  background: var(--blanc);
+  border: 2px solid var(--encre);
+  border-radius: var(--rayon);
+}
+
+.commandes input::placeholder {
+  color: var(--discret);
+  opacity: 1;
+}
+
+.commandes input:focus-visible,
+.commandes select:focus-visible {
+  outline: 3px solid var(--serie-1);
+  outline-offset: 2px;
+}
+
+.resultat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 6px;
+}
+
+.resultat p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.resultat button {
+  font: inherit;
+  color: var(--encre);
+  background: none;
+  border: 0;
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: 16px;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.resultat button:first-child {
+  margin-left: 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--blanc);
+  border-radius: var(--rayon);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 11px 12px;
+  overflow-wrap: break-word;
+}
+
+.table th {
+  font-weight: 600;
+  border-bottom: 2px solid var(--encre);
+  overflow-wrap: normal;
+}
+
+.table td {
+  border-bottom: 1px solid var(--trait);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table td:first-child {
+  font-weight: 600;
+}
+
+.table small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--discret);
+}
+
+.nombre {
+  font-variant-numeric: tabular-nums;
+}
+
+.lien {
+  display: inline-block;
+  min-width: 44px;
+  padding: 12px 0;
+  margin: -12px 0;
+}
+
+.tel {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 12px 0;
+  margin: -12px 0;
+}
+
+.niveau {
+  display: inline-block;
+  min-width: 26px;
+  box-sizing: border-box;
+  text-align: center;
+  font-weight: 600;
+  border: 2px solid var(--encre);
+  border-radius: 6px;
+}
+
+.plus {
+  font: inherit;
+  font-weight: 600;
+  margin-top: 16px;
+  padding: 12px 22px;
+  color: var(--blanc);
+  background: var(--encre);
+  border: 0;
+  border-radius: var(--rayon);
+  cursor: pointer;
+}
+
+.vide {
+  padding: 24px;
+  margin: 0;
+  background: var(--blanc);
+  border-radius: var(--rayon);
+}
+
+.niveaux {
+  margin: 14px 0 0;
+  font-size: 16px;
+  color: var(--discret);
+}
+
+/* Petit écran : chaque ligne devient une fiche. */
+@media (max-width: 860px) {
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--trait);
+  }
+
+  .table td {
+    display: grid;
+    grid-template-columns: 8em minmax(0, 1fr);
+    gap: 10px;
+    padding: 4px 0;
+    border: 0;
+  }
+
+  .table td::before {
+    content: attr(data-nom);
+    color: var(--discret);
+    font-weight: 400;
+  }
+
+  .table td:first-child {
+    display: block;
+    font-size: 19px;
+  }
+
+  .table td:first-child::before {
+    content: none;
+  }
+}

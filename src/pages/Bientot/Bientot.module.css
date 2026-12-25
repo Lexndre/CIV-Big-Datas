@@ -1,0 +1,19 @@
+.contenu {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 40px var(--marge) 64px;
+}
+
+.titre {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(44px, 5vw, 66px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.phrase {
+  margin: 18px 0 24px;
+  font-size: 20px;
+  max-width: 28ch;
+}

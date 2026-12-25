@@ -1,0 +1,113 @@
+/**
+ * La liste des domaines du site. Pour en ajouter un :
+ * 1. dépose ses données dans donnees/ ;
+ * 2. écris src/domaines/<nom>.tsx, sur le modèle des autres ;
+ * 3. ajoute une entrée ici, avec sa famille. Menu, page, listes et catalogue suivent tout seuls.
+ */
+import type { ComponentType } from 'react';
+import { DOMAINES, type Chiffre } from '../contenu/accueil';
+import type { Definition } from './types';
+
+/** Les arrêts de la ligne de gbaka, dans l'ordre du menu. Un sujet mis en ligne sort de `aVenir`. */
+export const FAMILLES = [
+  { id: 'sante-ecole', nom: 'Santé et école', aVenir: ['Éducation'] },
+  { id: 'argent-courses', nom: 'Argent et courses', aVenir: ['Marchés et sorties'] },
+  { id: 'maison-trajets', nom: 'Maison et trajets', aVenir: ['Logement, eau et énergie', 'Téléphone et internet'] },
+  { id: 'travail-economie', nom: 'Travail et économie', aVenir: ['Travail et entreprises', 'Économie du pays'] },
+  { id: 'habitants-etat', nom: 'Habitants et État', aVenir: ['Population', 'Administration', 'Sécurité et secours'] },
+  { id: 'nature-culture', nom: 'Nature et culture', aVenir: ['Nature et climat', 'Culture, sport et histoire', 'Petites données'] },
+] as const satisfies readonly { id: string; nom: string; aVenir: readonly string[] }[];
+
+export type IdFamille = (typeof FAMILLES)[number]['id'];
+
+export interface EntreeDomaine {
+  id: string;
+  /** L'arrêt du menu où se trouve ce sujet. */
+  famille: IdFamille;
+  nom: string;
+  chemin: string;
+  /** Autres mots qui mènent à ce sujet dans la recherche. */
+  mots: string;
+  /** Nombre de lieux : il fait grossir la caisse de la famille. null si le sujet ne compte pas de lieux. */
+  nombre: Chiffre | null;
+  /** Fond et encre des blocs. Contraste d'au moins 4,5:1. */
+  fond: string;
+  encre: string;
+  charger: () => Promise<{ default: Definition }>;
+}
+
+const { banques, pharmacies, supermarches, sante } = DOMAINES;
+
+export const REGISTRE: readonly EntreeDomaine[] = [
+  { id: 'banques', famille: 'argent-courses', nom: banques.nom, chemin: banques.chemin, mots: 'argent guichet agence distributeur compte', nombre: banques.nombre, fond: '#f5b32a', encre: '#2b1a2e', charger: () => import('./banques') },
+  { id: 'sante', famille: 'sante-ecole', nom: sante.nom, chemin: sante.chemin, mots: 'hôpital clinique médecin docteur dentiste laboratoire', nombre: sante.nombre, fond: '#1f57a4', encre: '#ffffff', charger: () => import('./sante') },
+  { id: 'pharmacies', famille: 'sante-ecole', nom: pharmacies.nom, chemin: pharmacies.chemin, mots: 'médicament officine garde', nombre: pharmacies.nombre, fond: '#0f7a4c', encre: '#ffffff', charger: () => import('./pharmacies') },
+  { id: 'supermarches', famille: 'argent-courses', nom: supermarches.nom, chemin: supermarches.chemin, mots: 'courses magasin', nombre: supermarches.nombre, fond: '#c43f18', encre: '#ffffff', charger: () => import('./supermarches') },
+];
+
+/** Un sujet qui rend service au lieu de compter des lieux : il a sa propre page. */
+export interface PagePratique {
+  id: string;
+  famille: IdFamille;
+  nom: string;
+  chemin: string;
+  mots: string;
+  /** Ce qu'on y trouve, pour la recherche. */
+  detail: string;
+  charger: () => Promise<{ default: ComponentType }>;
+}
+
+export const PRATIQUES: readonly PagePratique[] = [
+  {
+    id: 'prix-officiels',
+    famille: 'argent-courses',
+    nom: 'Prix officiels',
+    chemin: '/prix-officiels',
+    mots: 'tarif coût carburant essence super gasoil gaz butane bouteille smig smic salaire minimum électricité courant cie facture eau sodeci',
+    detail: 'Carburant, gaz, SMIG, électricité et eau',
+    charger: () => import('../pages/Prix/Prix'),
+  },
+  {
+    id: 'prix-du-marche',
+    famille: 'argent-courses',
+    nom: 'Prix du marché',
+    chemin: '/prix-du-marche',
+    mots: 'courses nourriture manger vivrier riz huile attiéké pain baguette banane plantain manioc oignon tomate viande bœuf poisson kilo',
+    detail: 'Riz, huile, pain, manioc, viande, dans 24 villes',
+    charger: () => import('../pages/Marche/Marche'),
+  },
+  {
+    id: 'transport',
+    famille: 'maison-trajets',
+    nom: 'Transport',
+    chemin: '/transport',
+    mots: 'bus sotra ticket abonnement monpass gbaka wôrô woro taxi car voyage péage autoroute pont bateau trajet tarif',
+    detail: 'Bus, gbakas, cars et péages',
+    charger: () => import('../pages/Transport/Transport'),
+  },
+  {
+    id: 'numeros-utiles',
+    famille: 'habitants-etat',
+    nom: 'Numéros utiles',
+    chemin: '/numeros-utiles',
+    mots: 'urgence secours téléphone appeler police pompiers samu ambulance gendarmerie sécurité numéro vert',
+    detail: 'Urgences, eau, électricité, droits',
+    charger: () => import('../pages/NumerosUtiles/NumerosUtiles'),
+  },
+  {
+    id: 'demarches',
+    famille: 'habitants-etat',
+    nom: 'Démarches',
+    chemin: '/demarches',
+    mots: 'papiers pièces administration mairie carte identité cni passeport acte naissance extrait nationalité permis conduire',
+    detail: 'Papiers à fournir, prix et délai',
+    charger: () => import('../pages/Demarches/Demarches'),
+  },
+];
+
+/** Tout ce que montre le menu. */
+export const SUJETS: readonly (EntreeDomaine | PagePratique)[] = [...REGISTRE, ...PRATIQUES];
+
+export const CHEMIN_ABIDJAN = '/abidjan';
+export const CHEMIN_DONNEES = '/donnees';
+export const CHEMIN_A_PROPOS = '/a-propos';

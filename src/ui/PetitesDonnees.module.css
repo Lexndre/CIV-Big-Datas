@@ -1,0 +1,29 @@
+.petites {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 28px 32px;
+}
+
+.petites strong {
+  display: block;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.petites span {
+  display: block;
+  margin: 8px 0 6px;
+  line-height: 1.35;
+}
+
+.source {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--discret);
+}

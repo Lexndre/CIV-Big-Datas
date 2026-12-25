@@ -1,0 +1,202 @@
+.ouverture {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 24px var(--marge) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  align-items: flex-end;
+}
+
+.accroche {
+  flex: 1 1 340px;
+  min-width: 0;
+  padding-bottom: 32px;
+}
+
+.accroche h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(42px, 5vw, 66px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.accroche p {
+  margin: 18px 0 16px;
+  font-size: 20px;
+  max-width: 34ch;
+}
+
+.accroche nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.accroche nav a {
+  padding: 10px 0;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.rue {
+  display: block;
+  flex: 1 1 480px;
+  max-width: 620px;
+  min-width: 0;
+  width: 100%;
+}
+
+.fond {
+  background: var(--fond-blocs);
+  padding-bottom: 64px;
+}
+
+.section {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 48px var(--marge) 0;
+}
+
+.section h2 {
+  margin: 0;
+  font-size: clamp(32px, 3.8vw, 48px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.blocs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 14px;
+  margin: 18px 0 56px;
+}
+
+.texteBloc {
+  margin: 10px 0 16px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.sourceBloc {
+  margin: auto 0 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.source {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--discret);
+}
+
+/* Deux colonnes qui se remplissent sans trou. */
+.figures {
+  columns: 2 460px;
+  column-gap: 24px;
+  margin-top: 24px;
+}
+
+.figure {
+  break-inside: avoid;
+  box-sizing: border-box;
+  margin-bottom: 24px;
+  padding: 24px 26px;
+  background: var(--blanc);
+  border-radius: var(--rayon);
+}
+
+.figure header {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.figure header svg {
+  flex: 0 0 60px;
+  width: 60px;
+}
+
+.figure h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.figure header p {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--discret);
+}
+
+.lecture {
+  margin-top: 20px;
+}
+
+.lecture p {
+  margin: 0 0 10px;
+}
+
+.tableau summary {
+  width: fit-content;
+  padding: 9px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tableau summary:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 3px;
+}
+
+.tableau table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.tableau th,
+.tableau td {
+  text-align: left;
+  padding: 5px 8px 5px 0;
+  border-bottom: 1px solid var(--trait);
+  font-variant-numeric: tabular-nums;
+}
+
+.tableau th {
+  font-weight: 600;
+}
+
+.intro {
+  margin: 10px 0 0;
+}
+
+.intro a {
+  display: inline-block;
+  padding: 9px 0;
+}
+
+.methode p,
+.methode ul {
+  max-width: 68ch;
+  margin: 14px 0 0;
+}
+
+.methode ul {
+  padding-left: 20px;
+}
+
+.methode li a {
+  display: inline-block;
+  min-width: 44px;
+  padding: 9px 0;
+}

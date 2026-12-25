@@ -1,0 +1,174 @@
+import { cheminCommune, ouvrirAbidjan } from '../carte/abidjan';
+import { chiffresDesCommunes } from '../carte/commune';
+import { charger } from '../data/chargement';
+import { INSECABLE, formater } from '../contenu/format';
+import { ouvrirDomaine } from './contenus';
+import { francs, jour, texteOu } from './outils';
+import { listeMarche } from './marche';
+import { listePrix } from './prix';
+import { listeTransport } from './transport';
+import { CHEMIN_ABIDJAN, REGISTRE } from './registre';
+import { tableau } from './tableau';
+import type { Fait, Liste, Origine } from './types';
+
+export const NUMEROS = 'Numéros utiles';
+export const DEMARCHES = 'Démarches';
+export const PRIX = 'Prix officiels';
+export const MARCHE = 'Prix du marché';
+export const TRANSPORT = 'Transport';
+
+/** Une donnée du catalogue, avec tout ce qu'il faut pour la citer seule. */
+export interface Donnee extends Origine {
+  [champ: string]: unknown;
+  id: string;
+  valeur: string;
+  texte: string;
+  domaine: string;
+  sorte: 'Chiffre clé' | 'Petite donnée' | 'Numéro de téléphone' | 'Tarif officiel' | 'Prix relevé' | 'Estimation' | 'Point de graphique';
+  lien: string | null;
+}
+
+/** Réunit toutes les données du site, de la plus grande à la plus insignifiante. */
+export async function rassembler(): Promise<Donnee[]> {
+  const [isolees, numeros, demarches, prix, marche, transport, abidjan, communes, ...domaines] = await Promise.all([
+    charger('petites-donnees'),
+    charger('numeros-utiles'),
+    charger('demarches'),
+    charger('prix-officiels'),
+    charger('prix-marche'),
+    charger('transport'),
+    ouvrirAbidjan(),
+    chiffresDesCommunes(),
+    ...REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })),
+  ]);
+  const seules: Donnee[] = isolees.map((d) => ({
+    id: d.id,
+    valeur: d.unite ? `${formater(d.valeur)} ${d.unite}` : formater(d.valeur),
+    texte: d.texte,
+    domaine: d.theme,
+    sorte: 'Petite donnée',
+    source: d.source,
+    date: d.date,
+    lien: null,
+  }));
+  const aAppeler = numeros.map((n): Donnee => ({
+    id: `numero-${n.id}`,
+    valeur: n.numero,
+    texte: `${n.nom}. ${n.quand}`,
+    domaine: NUMEROS,
+    sorte: 'Numéro de téléphone',
+    source: n.sources.map((s) => s.nom).join(' ; '),
+    date: n.collecte_le,
+    lien: `/numeros-utiles#${n.id}`,
+  }));
+  const tarifs = demarches.flatMap((d) =>
+    d.cas.map((c): Donnee => ({
+      id: `demarche-${c.id}`,
+      valeur: francs(c.montant),
+      texte: [`${d.nom}, ${c.nom.toLowerCase()}.`, c.detail_montant, c.delai && `Délai${INSECABLE}: ${c.delai}.`].filter(Boolean).join(' '),
+      domaine: DEMARCHES,
+      sorte: 'Tarif officiel',
+      source: c.sources.map((s) => s.nom).join(' ; '),
+      date: c.collecte_le,
+      lien: `/demarches#${c.id}`,
+    })),
+  );
+  const fixes = listePrix(prix).map((p): Donnee => ({
+    id: `prix-${p.id}`,
+    valeur: francs(p.montant),
+    texte: `${p.nom}, ${p.unite}.`,
+    domaine: PRIX,
+    sorte: 'Tarif officiel',
+    source: p.preuve.sources.map((s) => s.nom).join(' ; '),
+    date: p.preuve.debut,
+    lien: `/prix-officiels#${p.groupe}`,
+  }));
+  const auMarche = listeMarche(marche).map((p): Donnee => ({
+    id: `marche-${p.id}`,
+    valeur: francs(p.montant),
+    texte: `${p.nom}, ${p.unite}.`,
+    domaine: MARCHE,
+    sorte: p.fixe ? 'Tarif officiel' : 'Prix relevé',
+    source: p.preuve.sources.map((s) => s.nom).join(' ; '),
+    date: p.date,
+    lien: `/prix-du-marche#${p.ancre}`,
+  }));
+  const trajets = listeTransport(transport).map((p): Donnee => ({
+    id: `transport-${p.id}`,
+    valeur: p.valeur,
+    texte: `${p.nom}, ${p.unite}.`,
+    domaine: TRANSPORT,
+    sorte: p.estime ? 'Estimation' : 'Tarif officiel',
+    source: p.preuve.sources.map((s) => s.nom).join(' ; '),
+    date: p.preuve.debut,
+    lien: `/transport#${p.ancre}`,
+  }));
+  const deLaCarte = abidjan.faits.map((f): Donnee => ({
+    id: `abidjan-${f.id}`,
+    valeur: f.valeur,
+    texte: f.texte,
+    domaine: 'Abidjan',
+    sorte: 'Petite donnée',
+    source: f.source,
+    date: f.date,
+    lien: `${CHEMIN_ABIDJAN}#${f.id}`,
+  }));
+  const parCommune = communes.flatMap(({ commune, faits }) =>
+    faits.map((f): Donnee => ({
+      id: `${commune.id}-${f.id}`,
+      valeur: f.valeur,
+      texte: f.texte,
+      domaine: 'Abidjan',
+      sorte: 'Chiffre clé',
+      source: f.source,
+      date: f.date,
+      lien: `${cheminCommune(commune.nom)}#${f.id}`,
+    })),
+  );
+  const rangees = domaines.map(({ entree, contenu }) => {
+    const fait = (sorte: Donnee['sorte']) => (f: Fait): Donnee => ({
+      id: `${entree.id}-${f.id}`,
+      valeur: f.valeur,
+      texte: f.texte,
+      domaine: entree.nom,
+      sorte,
+      source: f.source,
+      date: f.date,
+      lien: `${entree.chemin}#${f.id}`,
+    });
+    const points = contenu.statistiques.flatMap((s) =>
+      tableau(s.forme).lignes.map((ligne, i): Donnee => {
+        // Dernière colonne : la valeur. Les autres disent de quoi il s'agit.
+        const noms = s.forme.type === 'camembert' ? ligne.slice(0, 2) : ligne.slice(0, 1);
+        return {
+          id: `${entree.id}-${s.id}-${i}`,
+          valeur: s.forme.type === 'histogramme' ? `${ligne.at(-1)} ${s.forme.quoi}` : (ligne.at(-1) ?? 'n.d.'),
+          texte: `${noms.join(', ')}. ${s.unite}`,
+          domaine: entree.nom,
+          sorte: 'Point de graphique',
+          source: s.source,
+          date: s.date,
+          lien: `${entree.chemin}#${s.id}`,
+        };
+      }),
+    );
+    return { petites: contenu.petites.map(fait('Petite donnée')), chiffres: contenu.chiffres.map(fait('Chiffre clé')), points };
+  });
+  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...rangees.flatMap((r) => r.points)];
+}
+
+export const listeCatalogue = (donnees: readonly Donnee[]): Liste => ({
+  id: 'catalogue',
+  nom: 'Toutes les données',
+  exemple: 'Folon, saint, dentiste, Cocody…',
+  fichier: 'toutes-les-donnees',
+  lignes: donnees,
+  recherche: ['valeur', 'texte', 'domaine', 'source'],
+  filtres: [{ nom: 'Domaine', champ: 'domaine' }, { nom: 'Sorte', champ: 'sorte' }],
+  colonnes: [
+    { nom: 'Valeur', cellule: (o) => ({ texte: texteOu(o.valeur) }) },
+    { nom: 'Ce que ça dit', cellule: (o) => ({ texte: texteOu(o.texte) }) },
+    { nom: 'Domaine', cellule: (o) => ({ texte: texteOu(o.domaine), lien: (o.lien as string | null) ?? undefined }) },
+    { nom: 'Source', cellule: (o) => ({ texte: texteOu(o.source), sous: `Date\u00a0: ${jour(o.date as string | null)}` }) },
+  ],
+});

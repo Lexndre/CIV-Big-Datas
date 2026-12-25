@@ -1,0 +1,155 @@
+.boite {
+  box-sizing: border-box;
+  width: min(680px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  margin: 24px auto auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--encre);
+  background: var(--blanc);
+  border: 0;
+  border-radius: var(--rayon);
+}
+
+.boite::backdrop {
+  background: rgb(43 26 46 / 0.6);
+}
+
+.dedans {
+  padding: 0 20px 20px;
+}
+
+/* Le champ reste visible quand on descend dans les résultats. */
+.tete {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  padding: 16px 0 10px;
+  background: var(--blanc);
+}
+
+.tete label {
+  grid-column: 1 / -1;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.tete input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  font: inherit;
+  color: var(--encre);
+  background: var(--blanc);
+  border: 2px solid var(--encre);
+  border-radius: var(--rayon);
+}
+
+.tete button {
+  min-height: 48px;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 500;
+  color: var(--blanc);
+  background: var(--encre);
+  border: 0;
+  border-radius: var(--rayon);
+  cursor: pointer;
+}
+
+.etat,
+.reste {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--discret);
+}
+
+.groupe {
+  margin-top: 18px;
+}
+
+.groupe h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.groupe ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.groupe li {
+  border-top: 1px solid var(--trait);
+}
+
+.groupe li a,
+.annonce {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 4px 8px;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.groupe li a:hover,
+.groupe li a:focus-visible {
+  background: var(--fond-blocs);
+}
+
+.boite a:focus-visible,
+.boite input:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: -3px;
+}
+
+.groupe b {
+  font-weight: 600;
+}
+
+.groupe li a b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.groupe small {
+  display: block;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--discret);
+}
+
+.groupe em {
+  flex: none;
+  font-size: 16px;
+  font-style: normal;
+}
+
+.groupe i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 3px;
+}
+
+.suite {
+  display: inline-block;
+  padding: 10px 8px;
+  font-weight: 500;
+}
+
+.reste {
+  padding: 8px;
+}

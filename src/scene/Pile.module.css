@@ -1,0 +1,65 @@
+/* Survol : la caisse visée et celles du dessus se soulèvent. `translate` s'ajoute aux animations de la pile. */
+.etage {
+  transition: translate 0.2s;
+}
+
+.etage:has(> :global(.chute) > .lien:hover) {
+  translate: 0 -7px;
+}
+
+.lien {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Le liseré ci-dessous remplace le rectangle du navigateur, qui déborderait sur les voisines. */
+.lien:focus-visible {
+  outline: none;
+}
+
+.lisere {
+  opacity: 0;
+}
+
+.lien:focus-visible .lisere {
+  opacity: 1;
+}
+
+.dessus,
+.couvercle {
+  transition: translate 0.42s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+
+.ouverte > .dessus {
+  translate: 0 -74px;
+}
+
+/* La caisse posée sur deux autres monte quand l'une d'elles s'ouvre. */
+.surPaire {
+  transition: translate 0.42s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+
+.ouverte ~ .surPaire {
+  translate: 0 -62px;
+}
+
+.ouverte > :global(.chute) .couvercle {
+  translate: 0 -46px;
+}
+
+.dedans {
+  opacity: 0;
+}
+
+.ouverte > :global(.chute) .dedans {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etage,
+  .surPaire,
+  .dessus,
+  .couvercle {
+    transition: none;
+  }
+}

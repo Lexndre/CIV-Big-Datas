@@ -1,0 +1,153 @@
+.section {
+  background: var(--fond-blocs);
+}
+
+.contenu {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 56px var(--marge) 64px;
+}
+
+.titre {
+  margin: 0;
+  font-size: clamp(34px, 4.4vw, 56px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.blocs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 14px;
+  margin-top: 22px;
+}
+
+/* Choix de la ville */
+
+.resultat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: flex-end;
+}
+
+.unite {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.devanture {
+  display: block;
+  flex: 1 1 260px;
+  max-width: 400px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.villes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.ville {
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 15px;
+  cursor: pointer;
+  background: var(--vert-bouton);
+  color: var(--blanc);
+}
+
+.ville[aria-pressed='true'] {
+  background: var(--blanc);
+  color: var(--vert-bouton);
+}
+
+.carte,
+.carte:hover {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 10px 0;
+  color: var(--blanc);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.carte:focus-visible {
+  outline-color: var(--blanc);
+}
+
+/* Textes des blocs */
+
+.avant {
+  margin: 0;
+  font-size: 19px;
+}
+
+.ailleurs {
+  margin-top: 12px;
+}
+
+.suite {
+  margin: 10px 0 0;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.note {
+  margin: 10px 0 0;
+  font-size: 16px;
+}
+
+/* Illustrations */
+
+.file {
+  display: block;
+  max-width: 100%;
+}
+
+.enBas {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.banque {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+}
+
+.pictos {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.pictos svg {
+  display: block;
+}
+
+.coeurs {
+  gap: 6px 8px;
+}
+
+.coeurs svg {
+  width: 34px;
+}
+
+.magasins {
+  gap: 8px;
+}
+
+.magasins svg {
+  width: 38px;
+}

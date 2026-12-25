@@ -1,0 +1,95 @@
+.choix {
+  margin-top: 14px;
+}
+
+.choix h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.boutons button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px 0 9px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--encre);
+  background: var(--blanc);
+  border: 2px solid var(--encre);
+  border-radius: var(--rayon);
+  cursor: pointer;
+}
+
+.boutons button[aria-pressed='true'] {
+  color: var(--blanc);
+  background: var(--encre);
+}
+
+.boutons button:focus-visible {
+  outline: 3px solid var(--serie-1);
+  outline-offset: 2px;
+}
+
+.boutons svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.choix p {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.boutons .simple {
+  padding: 0 14px;
+}
+
+.tranches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px 16px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.tranches i {
+  display: block;
+  height: 14px;
+  margin-bottom: 5px;
+  border-radius: 4px;
+}
+
+.tranches strong {
+  display: block;
+  font-weight: 600;
+}
+
+.tranches div > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tranches span span {
+  font-variant-numeric: tabular-nums;
+}
+
+.choix .source {
+  font-size: 15px;
+}

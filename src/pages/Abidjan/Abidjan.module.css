@@ -1,0 +1,311 @@
+.ouverture {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 14px var(--marge) 28px;
+}
+
+.ouverture h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(38px, 4.6vw, 60px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.ouverture p {
+  margin: 12px 0 0;
+  font-size: 20px;
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+
+.fond {
+  background: var(--fond-blocs);
+  padding-bottom: 64px;
+}
+
+.section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 24px var(--marge) 0;
+}
+
+.section + .section {
+  max-width: var(--largeur);
+  padding-top: 48px;
+}
+
+.section > h2 {
+  margin: 0;
+  font-size: clamp(32px, 3.8vw, 48px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.plan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.gauche {
+  flex: 999 1 560px;
+  min-width: 0;
+}
+
+.droite {
+  flex: 1 1 330px;
+  min-width: 0;
+}
+
+.choix {
+  display: block;
+  margin-top: 18px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.choix select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  margin-top: 4px;
+  padding: 0 10px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--encre);
+  background: var(--blanc);
+  border: 2px solid var(--encre);
+  border-radius: var(--rayon);
+}
+
+.choix select:focus-visible {
+  outline: 3px solid var(--serie-1);
+  outline-offset: 2px;
+}
+
+.fiche {
+  margin-top: 22px;
+}
+
+.fiche h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.fiche h3 {
+  margin: 18px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pastille {
+  flex: none;
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 4px;
+}
+
+/* Quand les teintes disent un chiffre, la couleur propre à la commune n'est plus sur la carte. */
+.teintee .pastille {
+  display: none;
+}
+
+.page {
+  display: inline-block;
+  padding: 11px 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.note,
+.appartient,
+.attention {
+  margin: 8px 0 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.appartient {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.appartient a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+}
+
+.attention {
+  padding: 10px 14px;
+  background: #fbe3b4;
+  border-radius: var(--rayon);
+}
+
+.note a,
+.attention a,
+.pieges a {
+  display: inline-block;
+  min-width: 44px;
+  padding: 11px 0;
+  margin: -11px 0;
+}
+
+.noms {
+  max-height: 420px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 17px;
+}
+
+.noms a {
+  display: block;
+  padding: 10px 0;
+  line-height: 1.4;
+  text-underline-offset: 3px;
+}
+
+.noms ul {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0 0 0 16px;
+  border-left: 2px solid var(--trait);
+  font-size: 16px;
+}
+
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.legende li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legende svg {
+  flex: 0 0 34px;
+  width: 34px;
+  background: #dcd6c9;
+}
+
+.noms small {
+  font-size: 15px;
+}
+
+.dessins {
+  margin-top: 6px;
+}
+
+.dessins summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.dessins .legende {
+  margin-top: 4px;
+}
+
+.bandeau {
+  padding: 26px var(--marge);
+  text-align: center;
+  color: var(--blanc);
+  background: var(--encre);
+}
+
+.bandeau h2 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 26px 32px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.cartes h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 24px;
+}
+
+.cartes h3 a {
+  padding: 8px 0;
+}
+
+.cartes p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.pieges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 24px 40px;
+  margin-top: 18px;
+}
+
+.pieges h3 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.pieges ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.pieges li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.methode p {
+  max-width: 68ch;
+  margin: 14px 0 0;
+}
+
+.methode p a {
+  display: inline-block;
+  padding: 9px 0;
+  margin: -9px 0;
+}

@@ -1,0 +1,181 @@
+/** La recherche dans tout le site : sujets, communes, quartiers, lieux, chiffres et listes. */
+import { SERVICES, cheminCommune, chercherQuartier, ouvrirAbidjan, ouvrirPoints, type Abidjan, type Reponse, type Service } from '../carte/abidjan';
+import { INSECABLE } from '../contenu/format';
+import { charger } from '../data/chargement';
+import type { Demarche, NumeroUtile, PrixMarche, PrixOfficiels, Transport } from '../data/types';
+import { DEMARCHES, MARCHE, NUMEROS, PRIX, TRANSPORT, listeCatalogue, rassembler, type Donnee } from '../domaines/catalogue';
+import { ouvrirDomaine } from '../domaines/contenus';
+import { listeMarche } from '../domaines/marche';
+import { francs, nombre } from '../domaines/outils';
+import { listePrix } from '../domaines/prix';
+import { listeTransport } from '../domaines/transport';
+import { chercher, indexer, normaliser } from '../domaines/recherche';
+import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_DONNEES, FAMILLES, PRATIQUES, REGISTRE } from '../domaines/registre';
+import type { Liste } from '../domaines/types';
+
+export interface Resultat {
+  cle: string;
+  nom: string;
+  detail: string | null;
+  /** null : annoncé, mais pas encore en ligne. */
+  lien: string | null;
+  commune?: string;
+}
+
+export interface Groupe {
+  nom: string;
+  resultats: Resultat[];
+  total: number;
+  /** Où voir tous les résultats. */
+  suite?: string;
+}
+
+interface Fouillable {
+  liste: Liste;
+  index: string[];
+}
+
+/** Ce qui est déjà chargé. La recherche marche avec ce qu'elle a. */
+export interface Matiere {
+  numeros?: readonly NumeroUtile[];
+  demarches?: readonly Demarche[];
+  prix?: PrixOfficiels;
+  marche?: PrixMarche;
+  transport?: Transport;
+  carte?: Abidjan;
+  points?: Service[];
+  catalogue?: Fouillable;
+  listes?: (Fouillable & { sujet: string; chemin: string })[];
+}
+
+const fouillable = (liste: Liste): Fouillable => ({ liste, index: indexer(liste) });
+
+/** Les chargements, du plus léger au plus lourd. Chacun complète la matière. */
+export const CHARGEMENTS: readonly (() => Promise<Matiere>)[] = [
+  async () => ({ numeros: await charger('numeros-utiles'), demarches: await charger('demarches'), prix: await charger('prix-officiels'), marche: await charger('prix-marche'), transport: await charger('transport') }),
+  async () => {
+    const domaines = await Promise.all(REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })));
+    return { listes: domaines.flatMap(({ entree, contenu }) => contenu.listes.map((l) => ({ ...fouillable(l), sujet: entree.nom, chemin: entree.chemin }))) };
+  },
+  async () => ({ carte: await ouvrirAbidjan() }),
+  async () => ({ points: await ouvrirPoints() }),
+  async () => ({ catalogue: fouillable(listeCatalogue(await rassembler())) }),
+];
+
+const PAGES: readonly (Resultat & { mots: string })[] = [
+  ...REGISTRE.map((d) => ({ cle: d.id, nom: d.nom, detail: 'Statistiques et listes', lien: d.chemin, mots: d.mots })),
+  ...PRATIQUES.map((p) => ({ cle: p.id, nom: p.nom, detail: p.detail, lien: p.chemin, mots: p.mots })),
+  { cle: 'carte', nom: 'Carte', detail: "Les communes et les quartiers d'Abidjan", lien: CHEMIN_ABIDJAN, mots: 'abidjan plan commune quartier' },
+  { cle: 'donnees', nom: 'Toutes les données', detail: 'Le catalogue complet', lien: CHEMIN_DONNEES, mots: 'catalogue chiffre statistique' },
+  { cle: 'a-propos', nom: 'À propos', detail: 'Méthode, sources et fiabilité', lien: CHEMIN_A_PROPOS, mots: 'fiabilité méthode source licence limite vie privée projet contact' },
+  ...FAMILLES.flatMap((f) => f.aVenir.map((nom) => ({ cle: nom, nom, detail: 'À venir', lien: null, mots: f.nom }))),
+];
+
+const VIDES = new Set('a au aux avec combien d dans de des du en est et il l la le les ou par pour quel quelle quels quelles sont sur un une y'.split(' '));
+
+/** Les mots qui comptent, au singulier : « Combien de pharmacies à Bouaké ? » devient « pharmacie bouake ». */
+export function motsDe(demande: string): string[] {
+  const tous = normaliser(demande).split(' ').filter(Boolean);
+  const utiles = tous.filter((m) => !VIDES.has(m));
+  return (utiles.length ? utiles : tous).map((m) => (m.length > 3 ? m.replace(/s$/, '') : m));
+}
+
+/** Assez pour montrer chaque famille de résultats sans noyer les autres. */
+const MAX = 5;
+const grouper = (nom: string, resultats: Resultat[], suite?: string): Groupe => ({ nom, resultats: resultats.slice(0, MAX), total: resultats.length, suite });
+
+/** Les réponses de la carte, puis les lieux dont le nom, la sorte et la commune réunissent tous les mots. */
+function surLaCarte(carte: Abidjan, demande: string, mots: readonly string[]): Reponse[] {
+  const directes = chercherQuartier(carte, demande);
+  const deja = new Set(directes.map((r) => r.cle));
+  const contient = (...textes: (string | undefined)[]) => {
+    const t = normaliser(textes.join(' '));
+    return mots.every((m) => t.includes(m));
+  };
+  const autres: Reponse[] = [
+    ...carte.quartiers
+      .filter((q) => !deja.has(q.id) && contient(q.nom, q.autres?.join(' '), q.commune))
+      // La commune seule ne suffit pas : « Cocody » ne doit pas donner ses 135 quartiers.
+      .filter((q) => !mots.every((m) => normaliser(q.commune).includes(m)))
+      .map((q) => ({ cle: q.id, nom: q.nom, commune: q.commune, detail: q.parent ? `Dans ${q.parent.nom}` : null, quartier: q })),
+    ...carte.services
+      .filter((s) => !deja.has(s.id) && contient(s.nom, SERVICES[s.type], s.commune, s.quartier?.nom))
+      .filter((s) => !mots.every((m) => normaliser(s.commune).includes(m)))
+      .map((s) => ({ cle: s.id, nom: s.nom, commune: s.commune, detail: s.quartier ? `${SERVICES[s.type]}, vers ${s.quartier.nom}` : SERVICES[s.type], quartier: null, service: s })),
+  ];
+  return [...directes, ...autres];
+}
+
+const versResultat = (r: Reponse): Resultat => {
+  const id = r.service?.id ?? r.quartier?.id;
+  return { cle: r.cle, nom: r.nom, detail: r.detail ?? 'Quartier', commune: r.commune, lien: `${cheminCommune(r.commune)}${id ? `#${id}` : ''}` };
+};
+
+export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, carte, points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
+  const mots = motsDe(demande);
+  if (!mots.length) return [];
+  const texte = mots.join(' ');
+  const q = encodeURIComponent(texte);
+  const pages = PAGES.filter((p) => {
+    const t = normaliser(`${p.nom} ${p.mots}`);
+    return mots.every((m) => ` ${t}`.includes(` ${m}`));
+  });
+  const reponses = carte ? surLaCarte({ ...carte, services: [...carte.services, ...points] }, demande, mots) : [];
+  const donnees = catalogue ? (chercher(catalogue.liste, catalogue.index, texte, {}) as Donnee[]).filter((d) => ![NUMEROS, DEMARCHES, PRIX, MARCHE, TRANSPORT].includes(d.domaine)) : [];
+  const aAppeler = numeros.filter((n) => {
+    const t = ` ${normaliser([n.nom, n.numero, n.numero.replaceAll(' ', ''), ...n.autres, n.quand].join(' '))}`;
+    return mots.every((m) => t.includes(` ${m}`));
+  });
+  const papiers = demarches.flatMap((d) =>
+    d.cas
+      .filter((c) => {
+        const t = ` ${normaliser(`${d.nom} ${d.mots} ${c.nom}`)}`;
+        return mots.every((m) => t.includes(` ${m}`));
+      })
+      .map((c) => ({ cle: c.id, nom: `${d.nom}, ${c.nom.toLowerCase()}`, detail: `${francs(c.montant)}${c.delai ? `, ${c.delai}` : ''}`, lien: `/demarches#${c.id}` })),
+  );
+  const fixes = prix
+    ? listePrix(prix).filter((p) => {
+        const t = ` ${normaliser(`prix tarif ${p.nom} ${p.mots}`)}`;
+        return mots.every((m) => t.includes(` ${m}`));
+      })
+    : [];
+  const releves = marche
+    ? listeMarche(marche).filter((p) => {
+        const t = ` ${normaliser(`prix ${p.nom} ${p.mots}`)}`;
+        return mots.every((m) => t.includes(` ${m}`));
+      })
+    : [];
+  const trajets = transport
+    ? listeTransport(transport).filter((p) => {
+        const t = ` ${normaliser(`prix tarif transport ${p.nom} ${p.mots}`)}`;
+        return mots.every((m) => t.includes(` ${m}`));
+      })
+    : [];
+  return [
+    // En premier : on le cherche souvent dans l'urgence.
+    grouper('Numéros à appeler', aAppeler.map((n) => ({ cle: n.id, nom: `${n.numero}, ${n.nom}`, detail: n.quand, lien: `/numeros-utiles#${n.id}` }))),
+    grouper('Papiers et démarches', papiers, '/demarches'),
+    grouper('Prix officiels', fixes.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${francs(p.montant)}`, detail: p.unite, lien: `/prix-officiels#${p.groupe}` })), '/prix-officiels'),
+    grouper('Prix du marché', releves.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${francs(p.montant)}`, detail: p.unite, lien: `/prix-du-marche#${p.ancre}` })), '/prix-du-marche'),
+    grouper('Prix des trajets', trajets.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${p.valeur}`, detail: p.unite, lien: `/transport#${p.ancre}` })), '/transport'),
+    grouper('Sujets', pages),
+    grouper('Communes et quartiers', reponses.filter((r) => !r.service).map(versResultat)),
+    grouper("Lieux d'Abidjan", reponses.filter((r) => r.service).map(versResultat)),
+    grouper(
+      'Chiffres',
+      donnees.map((d) => ({ cle: d.id, nom: d.valeur, detail: `${d.domaine}${INSECABLE}: ${d.texte}`, lien: d.lien ?? `${CHEMIN_DONNEES}?cherche=${encodeURIComponent(`${d.valeur} ${d.texte}`)}#catalogue` })),
+      `${CHEMIN_DONNEES}?cherche=${q}#catalogue`,
+    ),
+    grouper(
+      'Dans les listes',
+      listes.flatMap(({ liste, index, sujet, chemin }) => {
+        // « pharmacie cocody » : le premier mot désigne la liste, le second se cherche dedans.
+        const titre = normaliser(`${sujet} ${liste.nom}`);
+        const dedans = mots.filter((m) => !titre.includes(m)).join(' ');
+        const n = dedans ? chercher(liste, index, dedans, {}).length : 0;
+        return n ? [{ cle: `${sujet}-${liste.id}`, nom: `${sujet}, ${liste.nom.toLowerCase()}`, detail: `${nombre(n)} ligne${n > 1 ? 's' : ''}`, lien: `${chemin}?liste=${liste.id}&cherche=${encodeURIComponent(dedans)}#details` }] : [];
+      }),
+    ),
+  ].filter((g) => g.total > 0);
+}

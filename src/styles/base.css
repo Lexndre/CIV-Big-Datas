@@ -1,0 +1,17 @@
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--encre);
+}
+
+a:hover {
+  color: var(--survol);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 3px;
+}

@@ -1,0 +1,56 @@
+import { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
+import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_DONNEES, PRATIQUES, REGISTRE } from '../domaines/registre';
+import { pageDomaine } from './prechargement';
+import { Accueil } from '../pages/Accueil/Accueil';
+import { Cadre } from './Cadre';
+import { Secours } from './Secours';
+
+const Domaine = lazy(pageDomaine);
+const Abidjan = lazy(() => import('../pages/Abidjan/Abidjan'));
+const Commune = lazy(() => import('../pages/Abidjan/Commune'));
+const Donnees = lazy(() => import('../pages/Donnees/Donnees'));
+const APropos = lazy(() => import('../pages/APropos/APropos'));
+const Pratiques = PRATIQUES.map((p) => ({ ...p, Page: lazy(p.charger) }));
+const Bientot = lazy(() => import('../pages/Bientot/Bientot'));
+
+/** Une nouvelle page commence en haut. */
+function RetourEnHaut() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    // Accolades nécessaires : scrollTo renvoie une promesse dans les navigateurs récents.
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+function Pages() {
+  const { pathname } = useLocation();
+  return (
+    <Secours chemin={pathname}>
+      <Suspense fallback={<Cadre pleinEcran />}>
+        <Routes>
+          <Route path="/" element={<Accueil />} />
+          {REGISTRE.map((d) => (
+            <Route key={d.id} path={d.chemin} element={<Domaine key={d.id} entree={d} />} />
+          ))}
+          {Pratiques.map(({ id, chemin, Page }) => (
+            <Route key={id} path={chemin} element={<Page />} />
+          ))}
+          <Route path={CHEMIN_ABIDJAN} element={<Abidjan />} />
+          <Route path={`${CHEMIN_ABIDJAN}/:adresse`} element={<Commune />} />
+          <Route path={CHEMIN_DONNEES} element={<Donnees />} />
+          <Route path={CHEMIN_A_PROPOS} element={<APropos />} />
+          <Route path="*" element={<Bientot />} />
+        </Routes>
+      </Suspense>
+    </Secours>
+  );
+}
+
+export const App = () => (
+  <BrowserRouter>
+    <RetourEnHaut />
+    <Pages />
+  </BrowserRouter>
+);

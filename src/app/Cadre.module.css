@@ -1,0 +1,35 @@
+.cadre {
+  background: var(--ciel);
+  color: var(--encre);
+  font-family: 'Jost', sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.pleinEcran {
+  min-height: 100vh;
+}
+
+.secours {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 40px var(--marge);
+}
+
+.secours h1 {
+  margin: 0;
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.secours button {
+  font: inherit;
+  font-weight: 600;
+  padding: 14px 24px;
+  color: var(--blanc);
+  background: var(--encre);
+  border: 0;
+  border-radius: var(--rayon);
+  cursor: pointer;
+}

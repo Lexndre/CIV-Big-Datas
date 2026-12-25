@@ -1,0 +1,372 @@
+/** A terrain, B deux sources, C une source, D ancien ou douteux. */
+export type Fiabilite = 'A' | 'B' | 'C' | 'D';
+
+/** Ce que porte toute fiche, quel que soit le domaine. */
+export interface Fiche {
+  id: string;
+  statut: string;
+  fiabilite: Fiabilite;
+  source: string;
+  collecte_le: string;
+  verifie_le: string | null;
+  telephone: string | null;
+}
+
+export interface Agence extends Fiche {
+  banque: string;
+  agence: string;
+  quartier: string;
+  adresse: string | null;
+}
+
+export interface Banque {
+  sigle: string;
+  nom: string;
+  guichets_abidjan: number | null;
+  guichets_interieur: number | null;
+  commune_siege: string | null;
+  adresse_siege: string | null;
+}
+
+export interface Pharmacie extends Fiche {
+  nom: string;
+  commune: string;
+  quartier: string | null;
+  adresse: string | null;
+}
+
+export interface TerritoirePharmacies {
+  nom: string;
+  type: 'Commune' | 'Région';
+  pharmacies: number | null;
+  population: number | null;
+}
+
+export interface Magasin extends Fiche {
+  enseigne: string;
+  magasin: string;
+  groupe: string;
+  ville: string | null;
+  zone: 'Abidjan' | 'Intérieur' | null;
+}
+
+export interface Enseigne {
+  groupe: string;
+  enseigne: string;
+  magasins: number;
+  date: string;
+}
+
+export interface Etablissement extends Fiche {
+  nom: string;
+  type: string;
+  ville: string;
+  zone: 'Abidjan' | 'Intérieur';
+}
+
+export interface AnneeSante {
+  annee: string;
+  centres: number | null;
+  hopitaux_generaux: number;
+  chr: number;
+  chu: number;
+  /** Part de la population à moins de 5 km d'un centre, en %. */
+  proximite: number;
+}
+
+export interface TerritoireSante {
+  nom: string;
+  type: 'District sanitaire' | 'Région sanitaire';
+  etablissements_prives: number;
+  population: number | null;
+}
+
+/** Nombres partagés par plusieurs domaines, ou qui ne viennent pas d'une liste. */
+export interface Reperes {
+  population: { source: string; date: string; pays: number; abidjan: number; communes: Record<string, number> };
+  sante_privee: {
+    source: string;
+    date: string;
+    nature: { nom: string; nombre: number }[];
+    enregistrement: Record<'tous' | 'medicaux', { oui: number; non: number }>;
+    personnel: { nom: string; temps_plein: number; temps_partiel: number }[];
+  };
+}
+
+/** Une statistique donnée pour chaque commune. */
+export interface IndicateurCommune {
+  id: string;
+  nom: string;
+  unite: string;
+  /** Écrit après le nombre : « % », « F ». */
+  suffixe: string;
+  decimales: number;
+  /** Vrai : valeurs inventées, en attendant les vraies. Le site écrit « Exemple » à côté. */
+  fictif: boolean;
+  /** Obligatoires dès que `fictif` est faux. */
+  source: string | null;
+  date: string | null;
+  /** null ou absente : « n.d. ». */
+  valeurs: Record<string, number | null>;
+}
+
+export interface ThemeCommune {
+  id: string;
+  nom: string;
+  dessin: string;
+  indicateurs: IndicateurCommune[];
+}
+
+export type Point = [lon: number, lat: number];
+/** Premier point puis écarts (est, nord, est, nord…), en cent-millièmes de degré. */
+export type Rue = number[];
+
+/** Les petites rues d'une commune, chargées seulement quand on s'en approche. */
+export interface RuesCommune {
+  source: string;
+  licence: string;
+  date: string;
+  rues: Rue[];
+}
+
+/** Un quartier appartient à une seule commune. */
+export interface QuartierCarte {
+  /** n, w ou r, suivi du numéro OpenStreetMap. */
+  id: string;
+  nom: string;
+  commune: string;
+  genre: 'quartier' | 'village' | 'cite' | 'hameau';
+  /** Où poser le nom. */
+  lon: number;
+  lat: number;
+  /** Autres orthographes du même nom. */
+  autres?: string[];
+  /** Le grand quartier qui le contient. */
+  dans?: string;
+  /** Contour relevé sur OpenStreetMap. */
+  trace?: Point[][];
+  /** Sans contour : les pâtés de maisons proches de son point, à 800 m au plus. */
+  zone?: Point[][];
+}
+
+/** Écrit par outils/abidjan.py. */
+/** Lieu public : police, secours, santé, marché, gare, école, mairie. */
+export interface ServiceCarte {
+  id: string;
+  type: 'commissariat' | 'gendarmerie' | 'pompiers' | 'chu' | 'hopital' | 'centre' | 'clinique' | 'grandmarche' | 'marche' | 'gare' | 'lagunaire' | 'arret' | 'mairie' | 'universite' | 'ecole' | 'pharmacie' | 'banque' | 'magasin';
+  nom: string;
+  /** Numéro d'arrondissement de police. */
+  numero?: number;
+  commune: string;
+  lon: number;
+  lat: number;
+  /** Mètres entre deux positions données par la même source : la place est à vérifier. */
+  doute?: number;
+  /** Une deuxième source confirme que ce lieu existe. */
+  deux?: boolean;
+  /** Ce que la presse dit de son état. */
+  note?: { texte: string; source: string; lien: string };
+}
+
+export interface CarteAbidjan {
+  source: string;
+  licence: string;
+  date: string;
+  /** Surfaces en km², calculées sur le tracé. `terre` exclut la lagune et la mer. */
+  communes: { nom: string; superficie: number; terre: number; trace: Point[] }[];
+  eau: Point[][][];
+  parc: Point[][];
+  aeroport: Point[];
+  routes: Record<'rapide' | 'principale' | 'rue' | 'rail', Rue[]>;
+  ponts: { nom: string; lon: number; lat: number }[];
+  quartiers: QuartierCarte[];
+  /** Bâtiments connus, dessinés à leur place. */
+  reperes: { dessin: string; nom: string; lon: number; lat: number }[];
+  services: ServiceCarte[];
+}
+
+/** Lieux nombreux, chargés seulement quand on les demande. */
+export interface PointsAbidjan {
+  source: string;
+  licence: string;
+  date: string;
+  points: ServiceCarte[];
+}
+
+/** Les quartiers que le décret de 1980 donne à chaque commune. */
+export interface Decret {
+  source: string;
+  lien: string;
+  note: string;
+  /** `carte` : nom sur la carte, « commune » ou « parc ». null : pas placé. */
+  communes: Record<string, { nom: string; carte: string | null }[]>;
+}
+
+/** Une donnée isolée, qui n'a pas encore de domaine à elle. */
+export interface PetiteDonnee {
+  id: string;
+  theme: string;
+  valeur: number;
+  unite: string | null;
+  texte: string;
+  source: string | null;
+  date: string | null;
+  fiabilite: Fiabilite;
+}
+
+/** Un numéro de téléphone que tout le monde peut appeler. */
+export interface NumeroUtile {
+  id: string;
+  groupe: string;
+  nom: string;
+  numero: string;
+  /** Autres numéros du même service. */
+  autres: string[];
+  quand: string;
+  /** null : aucune source ne le dit. */
+  cout: string | null;
+  horaires: string | null;
+  remarque: string | null;
+  sources: { nom: string; adresse: string; date: string | null }[];
+  fiabilite: Fiabilite;
+  collecte_le: string;
+  verifie_le: string | null;
+}
+
+/** Une situation précise : première demande, renouvellement, perte… */
+export interface CasDemarche {
+  id: string;
+  nom: string;
+  /** `si` : seulement dans ce cas. `vers` : le cas qui explique comment obtenir cette pièce. */
+  pieces: { texte: string; si: string | null; vers: string | null }[];
+  /** En francs CFA. 0 : gratuit. null : aucune source ne le dit. */
+  montant: number | null;
+  detail_montant: string | null;
+  delai: string | null;
+  lieu: string;
+  etapes: string[];
+  /** Le site où commencer, s'il existe. */
+  service: { nom: string; adresse: string } | null;
+  remarque: string | null;
+  sources: { nom: string; adresse: string; date: string | null }[];
+  fiabilite: Fiabilite;
+  collecte_le: string;
+  verifie_le: string | null;
+}
+
+export interface Demarche {
+  id: string;
+  nom: string;
+  /** Autres mots pour la recherche. */
+  mots: string;
+  cas: CasDemarche[];
+}
+
+/** D'où vient un prix, et pour quand il vaut. */
+export interface PreuvePrix {
+  debut: string;
+  /** null : jusqu'au prochain texte. */
+  fin: string | null;
+  sources: { nom: string; adresse: string; date: string | null }[];
+  fiabilite: Fiabilite;
+  collecte_le: string;
+  verifie_le: string | null;
+}
+
+export interface CompteurElectrique {
+  id: string;
+  nom: string;
+  kva: number;
+  /** Par période de 2 mois, taxes comprises. */
+  prime: number;
+  prime_par_kva: boolean;
+  /** Kilowattheures au premier prix, par période de 2 mois. */
+  seuil: number;
+  seuil_par_kva: boolean;
+  premiere: number;
+  ensuite: number;
+  /** Au-delà, l'abonné change de tarif. */
+  plafond: number | null;
+  /** Électrification rurale et redevance RTI. */
+  taxes: { fixe: number; par_kwh: number };
+}
+
+/** En mètres cubes par trimestre. `jusqua` null : sans limite. */
+export interface TrancheEau {
+  id: string;
+  jusqua: number | null;
+  montant: number;
+  avec_assainissement: number | null;
+}
+
+/** Tous les montants sont en francs CFA. */
+export interface PrixOfficiels {
+  carburant: PreuvePrix & { produits: { id: string; nom: string; mots: string; montant: number; historique: { depuis: string; montant: number }[] }[] };
+  gaz: PreuvePrix & { bouteilles: { id: string; kilos: number; montant: number }[] };
+  smig: PreuvePrix & { montant: number; avant: number; texte: string };
+  electricite: PreuvePrix & { compteurs: CompteurElectrique[]; ordures: { abidjan: number; ailleurs: number } };
+  eau: PreuvePrix & { /** Facturés même si on consomme moins. */ minimum: number; tranches: TrancheEau[] };
+}
+
+/** Un prix relevé dans une ville ou un marché. */
+export interface ReleveMarche {
+  lieu: string;
+  unite: string;
+  montant: number;
+  date: string;
+}
+
+export interface ProduitMarche {
+  id: string;
+  nom: string;
+  precision: string | null;
+  mots: string;
+  /** Par ville, en francs le kilo : le plus bas, le plus haut, le moyen. null : pas relevé. */
+  prix: Record<string, [mini: number, maxi: number, moyen: number] | null>;
+}
+
+export interface PrixMarche {
+  bulletin: PreuvePrix & { fin: string; villes: { id: string; nom: string; region: string }[]; produits: ProduitMarche[] };
+  pain: PreuvePrix & { baguettes: { grammes: number; montant: number }[] };
+  huile_raffinee: PreuvePrix & { bouteilles: { litres: number; montant: number }[] };
+  huile_rouge: PreuvePrix & { releves: ReleveMarche[] };
+  /** null : pas encore relevé. Même forme que l'huile rouge ensuite. */
+  attieke: (PreuvePrix & { releves: ReleveMarche[] }) | null;
+}
+
+/** Des trajets au départ d'un même lieu. */
+export interface TrajetsFixes {
+  depart: string;
+  trajets: { arrivee: string; montant: number }[];
+}
+
+/** Tous les montants sont en francs CFA. */
+export interface Transport {
+  tickets: PreuvePrix & { lignes: { id: string; nom: string; detail: string | null; mots: string; montant: number }[] };
+  /** Par mois. */
+  abonnements: PreuvePrix & { formules: { id: string; nom: string; montant: number }[] };
+  gbaka: PreuvePrix & TrajetsFixes;
+  /** null : pas encore relevé. Même forme que le gbaka ensuite. */
+  woro_woro: (PreuvePrix & TrajetsFixes) | null;
+  cars: PreuvePrix & { depart: string; trajets: { arrivee: string; mini: number; maxi: number }[] };
+  /** Pour une voiture, à chaque poste. */
+  peages: PreuvePrix & { routes: { id: string; nom: string; postes: string[]; montant: number }[] };
+}
+
+export interface Donnees {
+  banques: { agences: Agence[]; banques: Banque[] };
+  pharmacies: { pharmacies: Pharmacie[]; territoires: TerritoirePharmacies[]; villes: { nom: string; pharmacies: number }[] };
+  supermarches: { magasins: Magasin[]; enseignes: Enseigne[] };
+  sante: { etablissements: Etablissement[]; annees: AnneeSante[]; territoires: TerritoireSante[] };
+  reperes: Reperes;
+  abidjan: CarteAbidjan;
+  'abidjan-points': PointsAbidjan;
+  'stats-communes': ThemeCommune[];
+  'decret-1980': Decret;
+  'petites-donnees': PetiteDonnee[];
+  'numeros-utiles': NumeroUtile[];
+  demarches: Demarche[];
+  'prix-officiels': PrixOfficiels;
+  'prix-marche': PrixMarche;
+  transport: Transport;
+}

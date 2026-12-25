@@ -1,0 +1,159 @@
+.caisses + .caisses {
+  margin-top: 10px;
+}
+
+.ville {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.ville select {
+  flex: 1 1 170px;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  color: var(--encre);
+  font: inherit;
+  font-size: 20px;
+  background: var(--blanc);
+  border: 0;
+  border-radius: var(--rayon);
+}
+
+.caisses .produits caption {
+  padding-bottom: 8px;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.caisses .produits th,
+.caisses .produits td {
+  height: 46px;
+  padding: 0;
+}
+
+.produits button {
+  width: 100%;
+  min-height: 44px;
+  margin-left: -10px;
+  padding: 0 10px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.produits button:hover {
+  background: rgb(255 255 255 / 14%);
+}
+
+.produits button[aria-pressed='true'] {
+  color: #2b1a2e;
+  background: #f5b32a;
+}
+
+.produits small {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.caisses .produits td {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.produits td small {
+  display: block;
+}
+
+.caisses .resume {
+  margin-top: 4px;
+}
+
+.rang {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  columns: 2 260px;
+  column-gap: 36px;
+}
+
+.rang li {
+  display: grid;
+  grid-template-columns: 8.6em minmax(0, 1fr) 3.5em;
+  gap: 10px;
+  align-items: center;
+  height: 36px;
+  break-inside: avoid;
+  font-size: 17px;
+}
+
+.rang li > i {
+  display: block;
+  height: 14px;
+}
+
+.rang i i {
+  display: block;
+  height: 100%;
+  background: #8a4f00;
+  border-radius: 0 4px 4px 0;
+}
+
+.rang b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.rang .ici,
+.rang .ici b {
+  font-weight: 700;
+}
+
+.rang .ici i i {
+  background: #2b1a2e;
+}
+
+.caisses .absentes {
+  font-size: 16px;
+}
+
+.caisses .inconnu {
+  margin-top: 4px;
+}
+
+.inconnu strong {
+  font-size: 46px;
+  line-height: 1;
+}
+
+.envoyer {
+  display: inline-block;
+  padding: 10px 0;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .rang li {
+    grid-template-columns: 8.4em minmax(0, 1fr) 3.8em;
+    gap: 6px;
+    height: 32px;
+    font-size: 15px;
+  }
+}

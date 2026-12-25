@@ -1,0 +1,42 @@
+import type { NumeroUtile, PrixMarche, PrixOfficiels, Transport } from '../data/types';
+
+interface Appui {
+  quoi: string;
+  sources: readonly { nom: string; adresse: string }[];
+}
+
+/** Chaque source une seule fois, avec tout ce qu'elle appuie. */
+function parAdresse(appuis: readonly Appui[]) {
+  const sources = new Map<string, { nom: string; adresse: string; quoi: Set<string> }>();
+  for (const { quoi, sources: siennes } of appuis)
+    for (const { nom, adresse } of siennes) {
+      const s = sources.get(adresse) ?? { nom, adresse, quoi: new Set<string>() };
+      s.quoi.add(quoi);
+      sources.set(adresse, s);
+    }
+  return [...sources.values()];
+}
+
+export const regrouperSources = (appuis: readonly Appui[]) => parAdresse(appuis).map((s) => ({ ...s, quoi: [...s.quoi].join(', ') }));
+
+export const sourcesDesNumeros = (numeros: readonly NumeroUtile[]) =>
+  parAdresse(numeros.map((n) => ({ quoi: n.numero, sources: n.sources }))).map((s) => ({ ...s, quoi: `numéro${s.quoi.size > 1 ? 's' : ''} ${[...s.quoi].join(', ')}` }));
+
+const NOMS_PRIX: Record<keyof PrixOfficiels, string> = { carburant: 'carburant', gaz: 'gaz', smig: 'SMIG', electricite: 'électricité', eau: 'eau' };
+
+export const sourcesDesPrix = (prix: PrixOfficiels) =>
+  regrouperSources((Object.keys(NOMS_PRIX) as (keyof PrixOfficiels)[]).map((k) => ({ quoi: NOMS_PRIX[k], sources: prix[k].sources })));
+
+export const sourcesDuMarche = (m: PrixMarche) =>
+  regrouperSources([
+    { quoi: 'huit produits au kilo', sources: m.bulletin.sources },
+    { quoi: 'pain', sources: m.pain.sources },
+    { quoi: 'huile raffinée', sources: m.huile_raffinee.sources },
+    { quoi: 'huile rouge', sources: m.huile_rouge.sources },
+    { quoi: 'attiéké', sources: m.attieke?.sources ?? [] },
+  ]);
+
+const NOMS_TRANSPORT: Record<keyof Transport, string> = { tickets: 'tickets de bus', abonnements: 'abonnements', gbaka: 'gbaka', woro_woro: 'wôrô-wôrô', cars: 'cars', peages: 'péages' };
+
+export const sourcesDuTransport = (t: Transport) =>
+  regrouperSources((Object.keys(NOMS_TRANSPORT) as (keyof Transport)[]).map((k) => ({ quoi: NOMS_TRANSPORT[k], sources: t[k]?.sources ?? [] })));

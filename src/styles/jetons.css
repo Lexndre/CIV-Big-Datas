@@ -1,0 +1,23 @@
+:root {
+  --encre: #2b1a2e;
+  --encre-orange: #2a1200;
+  --ciel: #d9ebee;
+  --fond-blocs: #fffaf0;
+  --blanc: #ffffff;
+  --orange: #ef7d1a;
+  --survol: #b8350f;
+  --vert-bouton: #0b5a38;
+
+  /* Graphiques : palette vérifiée pour les daltoniens, à garder dans cet ordre. */
+  --serie-1: #2563b8;
+  --serie-2: #e07212;
+  --serie-3: #8e4fa8;
+  --serie-4: #0f8a58;
+  --serie-5: #c98a12;
+  --discret: #5f4f62;
+  --trait: #e6dccb;
+
+  --largeur: 1200px;
+  --marge: 24px;
+  --rayon: 10px;
+}

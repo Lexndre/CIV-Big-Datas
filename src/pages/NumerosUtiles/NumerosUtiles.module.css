@@ -1,0 +1,135 @@
+.urgences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 14px;
+  margin-top: 14px;
+}
+
+.appel {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.appel span {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.appel strong {
+  display: inline-block;
+  margin-top: 4px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  white-space: nowrap;
+}
+
+/* Toute la face de la caisse appelle. Les autres numéros restent au-dessus. */
+.urgences .appel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.urgences .autres a {
+  position: relative;
+}
+
+.urgences .appel:focus-visible {
+  outline-color: #ffffff;
+}
+
+.urgences .appel strong {
+  font-size: clamp(64px, 8vw, 96px);
+}
+
+.urgences p,
+.cartes p {
+  margin: 14px 0 0;
+  line-height: 1.35;
+}
+
+.urgences .preuve {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.autres a {
+  display: inline-block;
+  min-width: 44px;
+  padding: 10px 0;
+  margin-right: 8px;
+  color: inherit;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.urgences .autres {
+  margin-top: 4px;
+}
+
+.urgences .autres a:focus-visible {
+  outline-color: #ffffff;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cartes li {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px;
+  background: var(--blanc);
+  border-radius: var(--rayon);
+  scroll-margin: 16px;
+}
+
+/* Le numéro demandé par la recherche. */
+.cartes li:target {
+  outline: 3px solid var(--encre);
+}
+
+.cartes .appel strong {
+  font-size: 42px;
+}
+
+.cartes dl {
+  margin: 12px 0 0;
+}
+
+.cartes dl div {
+  display: flex;
+  gap: 6px;
+  line-height: 1.4;
+}
+
+.cartes dt {
+  color: var(--discret);
+}
+
+.cartes dd {
+  margin: 0;
+}
+
+.cartes .remarque {
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.cartes .preuve {
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--discret);
+}

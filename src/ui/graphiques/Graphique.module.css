@@ -1,0 +1,212 @@
+.cadre {
+  position: relative;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.cadre i {
+  display: block;
+}
+
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-bottom: 12px;
+}
+
+.legende span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legende i,
+.parts i {
+  flex: 0 0 13px;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+}
+
+/* Barres */
+
+.ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 9.2em) minmax(0, 1fr) 3.9em;
+  gap: 10px;
+  align-items: center;
+  padding: 5px 0;
+  border-radius: 6px;
+}
+
+.ligne:hover {
+  background: var(--fond-blocs);
+}
+
+.nom {
+  overflow-wrap: anywhere;
+}
+
+.barre {
+  display: flex;
+  gap: 2px;
+  height: 17px;
+}
+
+.barre i {
+  min-width: 2px;
+}
+
+.barre i:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.valeur {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Camemberts */
+
+.cercles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 32px;
+}
+
+.cercle {
+  flex: 1 1 200px;
+  max-width: 300px;
+  min-width: 0;
+}
+
+.cercle strong {
+  display: block;
+  text-align: center;
+  font-weight: 600;
+}
+
+.cercle svg {
+  display: block;
+  width: 100%;
+  max-width: 210px;
+  margin: 8px auto 12px;
+}
+
+.cercle path:hover {
+  opacity: 0.86;
+}
+
+.parts > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.parts b {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* Colonnes et histogrammes */
+
+.colonnes {
+  display: flex;
+  gap: 8px;
+  height: 230px;
+}
+
+.serrees {
+  gap: 2px;
+}
+
+.colonne {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.colonne:hover i {
+  opacity: 0.82;
+}
+
+.fut {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  border-bottom: 1.5px solid var(--encre);
+}
+
+.fut b {
+  font-weight: 600;
+  white-space: nowrap;
+  margin-bottom: 3px;
+}
+
+.fut i {
+  width: 100%;
+  max-width: 44px;
+  background: var(--serie-1);
+  border-radius: 4px 4px 0 0;
+}
+
+.serrees .fut i {
+  max-width: none;
+}
+
+.pied {
+  padding-top: 6px;
+  font-size: 14px;
+}
+
+.axe {
+  text-align: center;
+  margin-top: 8px;
+  color: var(--discret);
+}
+
+/* Infobulle */
+
+.bulle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  pointer-events: none;
+  width: max-content;
+  max-width: min(240px, 60%);
+  background: var(--encre);
+  color: var(--blanc);
+  border-radius: 8px;
+  padding: 7px 11px;
+}
+
+@media (max-width: 460px) {
+  .cadre {
+    font-size: 15px;
+  }
+
+  .ligne {
+    grid-template-columns: minmax(0, 6.8em) minmax(0, 1fr) 3.7em;
+    gap: 8px;
+  }
+
+  .colonnes {
+    gap: 4px;
+  }
+
+  .serrees {
+    gap: 2px;
+  }
+
+  .pied {
+    font-size: 12px;
+    letter-spacing: -0.03em;
+  }
+}
