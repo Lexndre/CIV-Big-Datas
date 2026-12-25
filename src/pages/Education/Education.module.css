@@ -1,3 +1,11 @@
+/* Trois niveaux, trois colonnes, ou une seule : jamais deux et un trou. */
+.trois {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 36px;
+  margin-top: 18px;
+}
+
 .examen > p {
   margin: 2px 0 0;
 }
@@ -17,6 +25,10 @@
   justify-content: space-between;
   padding: 6px 0;
   border-top: 1px solid rgb(255 255 255 / 35%);
+}
+
+.rentree dl {
+  grid-template-columns: 1fr;
 }
 
 .examen dd {
@@ -66,6 +78,105 @@
 .rang {
   columns: 3 180px;
   column-gap: 28px;
+}
+
+.ecoles h2 + p {
+  margin-top: 10px;
+}
+
+.classes {
+  flex: 1;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  columns: 2 220px;
+  column-gap: 36px;
+}
+
+.classes li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1px 12px;
+  align-content: start;
+  height: 46px;
+  break-inside: avoid;
+  line-height: 24px;
+}
+
+.classes b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.classes i {
+  grid-column: 1 / -1;
+  height: 10px;
+  background: #ffffff;
+  border-radius: 0 4px 4px 0;
+}
+
+.batiments {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 18px 36px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.batiments h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.batiments p {
+  display: grid;
+  grid-template-columns: 60px 1fr 28px;
+  gap: 10px;
+  align-items: center;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.batiments i {
+  display: block;
+  height: 14px;
+  background: rgb(255 255 255 / 20%);
+  border-radius: 0 4px 4px 0;
+}
+
+.batiments .village {
+  background: #f5b32a;
+}
+
+.batiments .ville {
+  background: #ffffff;
+}
+
+.batiments b {
+  font-weight: 600;
+  text-align: right;
+}
+
+@media (max-width: 1000px) {
+  .trois {
+    gap: 18px 24px;
+  }
+
+  .trois h3 b {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 719px) {
+  .trois {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trois h3 b {
+    font-size: 30px;
+  }
 }
 
 @media (max-width: 380px) {

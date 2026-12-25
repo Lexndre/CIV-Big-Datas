@@ -40,18 +40,49 @@ test('un lien ouvre directement une année ou une direction', async ({ page }) =
   await expect(page.getByLabel('Ta direction régionale')).toHaveValue('abidjan-1');
 });
 
+test('je regarde une rentrée et ma région', async ({ page }) => {
+  await page.goto('/education');
+  await page.getByRole('link', { name: 'Écoles, élèves et enseignants' }).click();
+  const caisse = page.locator('#rentree');
+  await expect(caisse).toBeInViewport();
+  await expect(caisse).toContainText(/Primaire 5\s056\s647/);
+  await page.getByLabel('Rentrée').fill('2019');
+  await expect(caisse).toContainText('Année scolaire 2019-2020');
+  await expect(caisse).toContainText('n.d.');
+  await page.getByLabel('Rentrée').fill('1990');
+  await expect(caisse).toContainText('Écris une année entre 2010 et 2024.');
+
+  await page.getByLabel('Ta région').selectOption('Poro');
+  await expect(page).toHaveURL('/education?region=poro');
+  await expect(page.locator('#region')).toContainText(/193\s490/);
+  await expect(page.locator('#remplies li')).toHaveCount(33);
+  await expect(page.locator('#remplies li').first()).toContainText('Bounkani');
+  await page.getByRole('button', { name: 'Collège et lycée' }).click();
+  await expect(page.locator('#remplies')).toContainText('56 élèves en moyenne');
+});
+
+test('un lien garde la rentrée, la région et la direction ensemble', async ({ page }) => {
+  await page.goto('/education?rentree=2015&direction=man&region=tonkpi#region');
+  await expect(page.locator('#region')).toBeInViewport();
+  await expect(page.getByLabel('Rentrée')).toHaveValue('2015');
+  await expect(page.getByLabel('Ta région')).toHaveValue('tonkpi');
+  await page.getByLabel('Ta région').selectOption('Bafing');
+  await expect(page).toHaveURL(/direction=man&region=bafing/);
+  await expect(page.getByLabel('Ta direction régionale')).toHaveValue('man');
+});
+
 test('sur un petit téléphone, rien ne déborde des caisses', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto('/education?direction=ferkessedougou');
+  await page.goto('/education?direction=ferkessedougou&region=indenie-djuablin');
   await expect(page.getByLabel('Ta direction régionale')).toHaveValue('ferkessedougou');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   const { vus, trop } = await page.locator('main article').evaluateAll((caisses) => {
     const cellules = caisses.flatMap((c) => {
       const face = c.lastElementChild!.getBoundingClientRect();
-      return [...c.lastElementChild!.querySelectorAll('h2, h3 b, td, th, dd, li > *, input, select, button')].map((e) => ({ texte: e.textContent, droite: e.getBoundingClientRect().right - face.right + 20 }));
+      return [...c.lastElementChild!.querySelectorAll('h2, h3 b, td, th, dd, li > *, li b, input, select, button')].map((e) => ({ texte: e.textContent, droite: e.getBoundingClientRect().right - face.right + 20 }));
     });
     return { vus: cellules.length, trop: cellules.filter((c) => c.droite > 0) };
   });
-  expect(vus).toBeGreaterThan(130);
+  expect(vus).toBeGreaterThan(300);
   expect(trop).toEqual([]);
 });

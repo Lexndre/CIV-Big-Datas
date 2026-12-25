@@ -7,6 +7,7 @@ import { A_PROPOS, ETAPES, LIMITES, NIVEAUX, REGLES, REUTILISER, SOURCES_CARTE }
 import { charger } from '../../data/chargement';
 import { ouvrirDomaine } from '../../domaines/contenus';
 import { FIABILITES, nombre, pourcent } from '../../domaines/outils';
+import { listeEcoles } from '../../domaines/ecoles';
 import { listeEducation } from '../../domaines/education';
 import { listeMarche } from '../../domaines/marche';
 import { listePopulation } from '../../domaines/population';
@@ -29,7 +30,8 @@ const preparer = async () => {
   const transport = await charger('transport');
   const population = await charger('population');
   const education = await charger('education');
-  const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listePopulation(population), ...listeEducation(education)].map((p) => p.preuve.fiabilite)].filter(Boolean);
+  const ecoles = await charger('ecoles');
+  const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles)].map((p) => p.preuve.fiabilite)].filter(Boolean);
   return {
     total: notes.length,
     niveaux: NIVEAUX.map((n) => ({ ...n, fiches: notes.filter((x) => x === n.lettre).length })),
@@ -39,7 +41,7 @@ const preparer = async () => {
       { nom: 'Prix officiels', methode: '/prix-officiels#methode', sources: sourcesDesPrix(prix) },
       { nom: 'Prix du marché', methode: '/prix-du-marche#methode', sources: sourcesDuMarche(marche) },
       { nom: 'Transport', methode: '/transport#methode', sources: sourcesDuTransport(transport) },
-      { nom: 'Éducation', methode: '/education#methode', sources: sourcesDeLEducation(education) },
+      { nom: 'Éducation', methode: '/education#methode', sources: sourcesDeLEducation(education, ecoles) },
       { nom: 'Population', methode: '/population#methode', sources: sourcesDeLaPopulation(population) },
       { nom: 'Démarches', methode: '/demarches#methode', sources: regrouperSources(demarches.flatMap((d) => d.cas.map((c) => ({ quoi: d.nom.toLowerCase(), sources: c.sources })))) },
       { nom: "Carte d'Abidjan", methode: `${CHEMIN_ABIDJAN}#methode`, sources: SOURCES_CARTE },

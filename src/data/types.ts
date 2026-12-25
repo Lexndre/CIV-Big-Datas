@@ -437,6 +437,49 @@ export interface Education {
   directions: PreuvePrix & { annee: number; liste: { id: string; nom: string; cepe: Resultat; bepc: Resultat; bac: Resultat }[] };
 }
 
+export interface EcolesNiveau {
+  ecoles: number | null;
+  eleves: number;
+  filles: number | null;
+  enseignants: number;
+}
+
+/** `annee` est celle de la rentrée : 2024 pour 2024-2025. */
+export interface EcolesAnnee {
+  annee: number;
+  maternelle: EcolesNiveau;
+  primaire: EcolesNiveau;
+  secondaire: EcolesNiveau;
+}
+
+interface EcolesLieu {
+  ecoles: number;
+  eleves: number;
+  filles: number;
+}
+
+export interface EcolesRegion {
+  id: string;
+  nom: string;
+  maternelle: EcolesLieu & { enseignants: number };
+  /** `par_classe` : élèves par classe, arrondi par le ministère. */
+  primaire: EcolesLieu & { enseignants: number; par_classe: number };
+  secondaire: EcolesLieu & { classes: number };
+  /** Nouveaux élèves de CM2 pour 100 enfants de 11 ans. */
+  fin_primaire: number;
+}
+
+export interface Ecoles {
+  /** Une ligne par rentrée, sans trou. */
+  annees: PreuvePrix & { liste: EcolesAnnee[] };
+  classes: PreuvePrix & { liste: { nom: string; niveau: 'maternelle' | 'primaire' | 'secondaire'; eleves: number }[] };
+  /** `groupes` : les mêmes mesures pour tout le pays. */
+  regions: PreuvePrix & { groupes: { primaire: number; secondaire: number; fin_primaire: number }; liste: EcolesRegion[] };
+  /** En % des écoles primaires. */
+  batiments: PreuvePrix & { liste: { nom: string; village: number; ville: number; ensemble: number }[] };
+  lire: PreuvePrix & { liste: { annee: number; ensemble: number; hommes: number; femmes: number; jeunes: number }[]; centres: number; apprenants: number; femmes: number };
+}
+
 export interface Transport {
   tickets: PreuvePrix & { lignes: { id: string; nom: string; detail: string | null; mots: string; montant: number }[] };
   /** Par mois. */
@@ -467,4 +510,5 @@ export interface Donnees {
   transport: Transport;
   population: Population;
   education: Education;
+  ecoles: Ecoles;
 }

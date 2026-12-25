@@ -2,6 +2,7 @@ import { use, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Cadre } from '../../app/Cadre';
 import { useAncre } from '../../app/useAncre';
+import { useParametre } from '../../app/useParametre';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
@@ -20,10 +21,12 @@ import prix from '../Prix/Prix.module.css';
 import { Quantite, lireNombre } from '../Quantite';
 import communs from '../pratique.module.css';
 import { sourcesDeLEducation } from '../sources';
+import { Ecoles } from './Ecoles';
 import styles from './Education.module.css';
 
-let lecture: Promise<Donnees> | null = null;
-const lire = () => (lecture ??= charger('education'));
+const preparer = async () => ({ education: await charger('education'), ecoles: await charger('ecoles') });
+let lecture: ReturnType<typeof preparer> | null = null;
+const lire = () => (lecture ??= preparer());
 
 const DIRECTION_PAR_DEFAUT = 'abidjan-1';
 
@@ -48,7 +51,7 @@ function Annee({ depart, ...education }: Donnees & { depart: string | null }) {
             ? `Écris une année entre ${debut} et ${fin}. En attendant, voici ${fin}.`
             : (session.note ?? `Sur 100 élèves présents en ${annee}, combien ont réussi${INSECABLE}? Touche une courbe pour changer d'année.`)}
         </p>
-        <div className={population.courbes}>
+        <div className={`${population.courbes} ${styles.trois}`}>
           {EXAMENS.map(({ id, nom, fin: moment }) => {
             const r = session[id];
             return (
@@ -88,19 +91,11 @@ function Annee({ depart, ...education }: Donnees & { depart: string | null }) {
 
 function Directions(education: Donnees) {
   const { directions } = education;
-  const [params, setParams] = useSearchParams();
+  const [choix, choisir] = useParametre('direction');
   const [examen, setExamen] = useState<IdExamen>('bac');
   const { liste } = directions;
-  const direction = liste.find((d) => d.id === params.get('direction')) ?? liste.find((d) => d.id === DIRECTION_PAR_DEFAUT)!;
+  const direction = liste.find((d) => d.id === choix) ?? liste.find((d) => d.id === DIRECTION_PAR_DEFAUT)!;
   const rangees = classer(education, examen);
-  const choisir = (choix: string) =>
-    setParams(
-      (avant) => {
-        avant.set('direction', choix);
-        return avant;
-      },
-      { replace: true, preventScrollReset: true },
-    );
   return (
     <>
       <Bloc3D id="direction" fond="#0f7a4c" encre="#ffffff" flex="1 1 340px" rang={1}>
@@ -175,7 +170,7 @@ function Directions(education: Donnees) {
 }
 
 export default function Education() {
-  const donnees = use(lire());
+  const { education: donnees, ecoles } = use(lire());
   const [params] = useSearchParams();
   const annee = params.get('annee');
   useAncre();
@@ -186,8 +181,12 @@ export default function Education() {
       <main>
         <div className={communs.ouverture}>
           <div className={communs.accroche}>
-            <h1>Qui réussit ses examens{INSECABLE}?</h1>
-            <p>CEPE, BEPC et bac, de 1960 à aujourd'hui.</p>
+            <h1>L'école, du CP1 au bac</h1>
+            <p>Les résultats aux examens depuis 1960.</p>
+            <p className={population.sauts}>
+              <a href="#ecoles">Écoles, élèves et enseignants</a>
+              <a href="#region">Ta région</a>
+            </p>
           </div>
           <div className={prix.caisses}>
             <Annee key={annee} {...donnees} depart={annee} />
@@ -195,6 +194,7 @@ export default function Education() {
           <div className={`${prix.caisses} ${population.remplies}`}>
             <Directions {...donnees} />
           </div>
+          <Ecoles {...ecoles} depart={params.get('rentree')} />
         </div>
 
         <div className={communs.fond}>
@@ -220,10 +220,25 @@ export default function Education() {
                 <b>Comparer les années</b>{INSECABLE}: les épreuves et les règles changent. Un taux qui monte ne dit pas à lui seul que le niveau monte.
               </p>
               <p>
-                <b>Directions régionales</b>{INSECABLE}: le ministère partage le pays en {donnees.directions.liste.length} directions, qui ne suivent pas toujours les régions. Abidjan en compte quatre et Bouaké deux. Projet indépendant, sans lien avec les services cités.
+                <b>Directions régionales</b>{INSECABLE}: le ministère partage le pays en {donnees.directions.liste.length} directions, qui ne suivent pas toujours les régions. Abidjan en compte quatre et Bouaké deux.
+              </p>
+              <p>
+                <b>Écoles, élèves, enseignants</b>{INSECABLE}: le comptage du ministère, chaque année, dans les écoles publiques, privées et communautaires. L'enseignement technique, les écoles islamiques et l'université n'y sont pas. Quand une brochure corrige la précédente, nous gardons la correction. Le nombre d'écoles de 2019 nous manque.
+              </p>
+              <p>
+                <b>Comparer les rentrées</b>{INSECABLE}: certains bonds viennent du comptage. Les enseignants du collège et du lycée passent de 31{INSECABLE}109 à 57{INSECABLE}065 en un an, en 2012, puis redescendent. La maternelle compte bien plus d'écoles communautaires à partir de 2019.
+              </p>
+              <p>
+                <b>Élèves par classe</b>{INSECABLE}: une classe est un groupe d'élèves qui suit les mêmes cours. Deux classes peuvent se partager une salle. Nous calculons ce nombre pour le collège et le lycée{INSECABLE}; pour le primaire, il vient du ministère.
+              </p>
+              <p>
+                <b>Aller jusqu'au CM2</b>{INSECABLE}: les nouveaux élèves de CM2 pour 100 enfants de 11{INSECABLE}ans. Le nombre d'enfants est estimé à partir du recensement de 2021{INSECABLE}: prends ce taux comme un ordre de grandeur, surtout dans une petite région.
+              </p>
+              <p>
+                <b>Savoir lire et écrire</b>{INSECABLE}: d'après les recensements de 1988, 1998 et 2021. Projet indépendant, sans lien avec les services cités.
               </p>
             </div>
-            <ListeSources sources={sourcesDeLEducation(donnees)} />
+            <ListeSources sources={sourcesDeLEducation(donnees, ecoles)} />
           </section>
         </div>
         <Contribuer />

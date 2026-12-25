@@ -70,9 +70,9 @@ Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, m�
 | Information | Carte | État |
 |---|---|---|
 | Universités et grandes écoles | Oui | En partie (Abidjan placé) |
-| Écoles, collèges, lycées | Oui | À chercher (ministère, OpenStreetMap) |
+| Écoles, collèges, lycées | Oui | Nombre par région en ligne ; adresses à chercher (ministère, OpenStreetMap) |
 | Résultats au CEPE, au BEPC et au bac | Non | En ligne, de 1960 à 2026 |
-| Élèves, enseignants, alphabétisation | Non | À chercher (ministère, UNESCO) |
+| Élèves, enseignants, alphabétisation | Non | En ligne, de 2010 à 2025, par région |
 | Frais de scolarité, bourses | Non | Terrain |
 
 ### Argent et prix
@@ -236,7 +236,7 @@ Chaque étape suit le même chemin : chercher la donnée, vérifier la source, l
 2. Évolution : naissances, espérance de vie, croissance des villes. **Fait le 25 décembre 2026** : dans la page Population, la croissance du pays depuis 1975 et ses projections, l'année de naissance avec deux courbes (1960 à 2024), les repères des recensements et douze grandes villes. Reste à trouver : la population de 2021 des villes seules.
 3. Langues et prénoms, si une source fiable existe. **Fait le 25 décembre 2026** : dans la page Population, la langue parlée à la maison (enquête Afrobaromètre de 2024), les peuples, les religions et les nationalités (recensement), et les prénoms baoulé du jour de naissance. Reste à trouver : un classement officiel des prénoms, absent de l'annuaire d'état civil 2024.
 4. Éducation : résultats au CEPE, au BEPC et au bac, année par année. **Fait le 25 décembre 2026** : page `/education`, l'année de ton examen depuis 1960, filles et garçons, 41 directions régionales en 2025. Avant 2013, les chiffres viennent de la presse : à confirmer avec le ministère.
-5. Écoles, élèves et enseignants.
+5. Écoles, élèves et enseignants. **Fait le 25 décembre 2026** : dans la page Éducation, les élèves, les écoles et les enseignants de 2010 à 2025, les 33 régions, les élèves classe par classe, l'équipement des écoles primaires et la part de ceux qui savent lire. Restent à trouver : le nombre d'écoles de 2019-2020, l'enseignement technique et l'université.
 
 **Ton rôle** : aider à obtenir les documents du recensement ou du ministère s'ils ne sont pas en ligne.
 **Fini quand** : deux nouvelles pages ont leurs graphiques, leurs explications et leurs listes.

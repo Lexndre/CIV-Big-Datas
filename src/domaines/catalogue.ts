@@ -6,6 +6,7 @@ import { ouvrirDomaine } from './contenus';
 import { francs, jour, texteOu } from './outils';
 import { listeMarche } from './marche';
 import { listePrix } from './prix';
+import { listeEcoles } from './ecoles';
 import { listeEducation } from './education';
 import { listePopulation } from './population';
 import { listeTransport } from './transport';
@@ -34,7 +35,7 @@ export interface Donnee extends Origine {
 
 /** Réunit toutes les données du site, de la plus grande à la plus insignifiante. */
 export async function rassembler(): Promise<Donnee[]> {
-  const [isolees, numeros, demarches, prix, marche, transport, population, education, abidjan, communes, ...domaines] = await Promise.all([
+  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, abidjan, communes, ...domaines] = await Promise.all([
     charger('petites-donnees'),
     charger('numeros-utiles'),
     charger('demarches'),
@@ -43,6 +44,7 @@ export async function rassembler(): Promise<Donnee[]> {
     charger('transport'),
     charger('population'),
     charger('education'),
+    charger('ecoles'),
     ouvrirAbidjan(),
     chiffresDesCommunes(),
     ...REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })),
@@ -119,10 +121,10 @@ export async function rassembler(): Promise<Donnee[]> {
     date: p.date ?? p.preuve.debut,
     lien: `/population${p.lien}`,
   }));
-  const examens = listeEducation(education).map((e): Donnee => ({
+  const examens = [...listeEducation(education), ...listeEcoles(ecoles)].map((e): Donnee => ({
     id: `education-${e.id}`,
     valeur: e.valeur,
-    texte: `${e.nom}. ${e.detail.replace('de', 'De')}.`,
+    texte: `${e.nom}. ${e.detail[0]!.toUpperCase()}${e.detail.slice(1)}.`,
     domaine: EDUCATION,
     sorte: e.sorte,
     source: e.preuve.sources.map((s) => s.nom).join(' ; '),

@@ -1,4 +1,4 @@
-import type { Education, NumeroUtile, Population, PrixMarche, PrixOfficiels, Transport } from '../data/types';
+import type { Ecoles, Education, NumeroUtile, Population, PrixMarche, PrixOfficiels, Transport } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -41,11 +41,13 @@ const NOMS_TRANSPORT: Record<keyof Transport, string> = { tickets: 'tickets de b
 export const sourcesDuTransport = (t: Transport) =>
   regrouperSources((Object.keys(NOMS_TRANSPORT) as (keyof Transport)[]).map((k) => ({ quoi: NOMS_TRANSPORT[k], sources: t[k]?.sources ?? [] })));
 
-export const sourcesDeLEducation = ({ anciennes, sessions, directions }: Education) =>
+export const sourcesDeLEducation = ({ anciennes, sessions, directions }: Education, { annees, lire }: Ecoles) =>
   regrouperSources([
-    { quoi: 'depuis 2013', sources: sessions.sources },
+    { quoi: 'les examens depuis 2013', sources: sessions.sources },
     { quoi: 'les directions régionales', sources: directions.sources },
-    { quoi: 'de 1960 à 2012', sources: anciennes.sources },
+    { quoi: 'les écoles et les élèves', sources: annees.sources },
+    { quoi: 'lire et écrire', sources: lire.sources },
+    { quoi: 'les examens de 1960 à 2012', sources: anciennes.sources },
   ]);
 
 export const sourcesDeLaPopulation = ({ pays, ages, regions, villes, croissance, reperes, annees, villes_seules, langues, prenoms, peuples, religions, nationalites }: Population) =>

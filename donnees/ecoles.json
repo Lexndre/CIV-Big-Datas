@@ -1,0 +1,463 @@
+{
+  "annees": {
+    "liste": [
+      {
+        "annee": 2010,
+        "maternelle": { "ecoles": 1181, "eleves": 74709, "filles": 37149, "enseignants": 4294 },
+        "primaire": { "ecoles": 11638, "eleves": 2704458, "filles": 1226284, "enseignants": 65228 },
+        "secondaire": { "ecoles": 1206, "eleves": 1126835, "filles": null, "enseignants": 30801 }
+      },
+      {
+        "annee": 2011,
+        "maternelle": { "ecoles": 1358, "eleves": 91393, "filles": 45495, "enseignants": 4941 },
+        "primaire": { "ecoles": 12482, "eleves": 2920791, "filles": 1334435, "enseignants": 70016 },
+        "secondaire": { "ecoles": 1215, "eleves": 1132464, "filles": 447455, "enseignants": 31109 }
+      },
+      {
+        "annee": 2012,
+        "maternelle": { "ecoles": 1595, "eleves": 111384, "filles": null, "enseignants": 5378 },
+        "primaire": { "ecoles": 12916, "eleves": 3021417, "filles": null, "enseignants": 73691 },
+        "secondaire": { "ecoles": 1238, "eleves": 1215672, "filles": null, "enseignants": 57065 }
+      },
+      {
+        "annee": 2013,
+        "maternelle": { "ecoles": 1750, "eleves": 129371, "filles": 64373, "enseignants": 5921 },
+        "primaire": { "ecoles": 13785, "eleves": 3176874, "filles": 1473000, "enseignants": 74703 },
+        "secondaire": { "ecoles": 1296, "eleves": 1321556, "filles": 535010, "enseignants": 49550 }
+      },
+      {
+        "annee": 2014,
+        "maternelle": { "ecoles": 1991, "eleves": 144128, "filles": 72007, "enseignants": 6524 },
+        "primaire": { "ecoles": 14857, "eleves": 3370558, "filles": 1574451, "enseignants": 80155 },
+        "secondaire": { "ecoles": 1373, "eleves": 1479005, "filles": 603244, "enseignants": 51192 }
+      },
+      {
+        "annee": 2015,
+        "maternelle": { "ecoles": 2223, "eleves": 161696, "filles": 80885, "enseignants": 7045 },
+        "primaire": { "ecoles": 15547, "eleves": 3617219, "filles": 1705016, "enseignants": 85109 },
+        "secondaire": { "ecoles": 1479, "eleves": 1621874, "filles": 672145, "enseignants": 53537 }
+      },
+      {
+        "annee": 2016,
+        "maternelle": { "ecoles": 2502, "eleves": 174264, "filles": 87371, "enseignants": 7604 },
+        "primaire": { "ecoles": 16324, "eleves": 3772136, "filles": 1793086, "enseignants": 88900 },
+        "secondaire": { "ecoles": 1641, "eleves": 1791183, "filles": 757660, "enseignants": 58866 }
+      },
+      {
+        "annee": 2017,
+        "maternelle": { "ecoles": 2834, "eleves": 180176, "filles": 90409, "enseignants": 8515 },
+        "primaire": { "ecoles": 16957, "eleves": 3900222, "filles": 1868388, "enseignants": 93257 },
+        "secondaire": { "ecoles": 1778, "eleves": 1923763, "filles": 830853, "enseignants": 59356 }
+      },
+      {
+        "annee": 2018,
+        "maternelle": { "ecoles": 3151, "eleves": 188147, "filles": 94906, "enseignants": 9533 },
+        "primaire": { "ecoles": 17615, "eleves": 4003884, "filles": 1932299, "enseignants": 96255 },
+        "secondaire": { "ecoles": 2019, "eleves": 2110499, "filles": 928485, "enseignants": 61338 }
+      },
+      {
+        "annee": 2019,
+        "maternelle": { "ecoles": null, "eleves": 244357, "filles": null, "enseignants": 10236 },
+        "primaire": { "ecoles": null, "eleves": 4101430, "filles": null, "enseignants": 101085 },
+        "secondaire": { "ecoles": null, "eleves": 2264969, "filles": 1020515, "enseignants": 71246 }
+      },
+      {
+        "annee": 2020,
+        "maternelle": { "ecoles": 3586, "eleves": 245223, "filles": 127004, "enseignants": 9855 },
+        "primaire": { "ecoles": 18757, "eleves": 4102825, "filles": 1992558, "enseignants": 100263 },
+        "secondaire": { "ecoles": 2737, "eleves": 2436014, "filles": 1122118, "enseignants": 71227 }
+      },
+      {
+        "annee": 2021,
+        "maternelle": { "ecoles": 3647, "eleves": 257633, "filles": 134742, "enseignants": 10716 },
+        "primaire": { "ecoles": 19132, "eleves": 4252503, "filles": 2068807, "enseignants": 101670 },
+        "secondaire": { "ecoles": 3026, "eleves": 2391410, "filles": 1120363, "enseignants": 79387 }
+      },
+      {
+        "annee": 2022,
+        "maternelle": { "ecoles": 4071, "eleves": 263451, "filles": 133170, "enseignants": 11280 },
+        "primaire": { "ecoles": 19470, "eleves": 4632737, "filles": 2254174, "enseignants": 105502 },
+        "secondaire": { "ecoles": 3430, "eleves": 2951370, "filles": 1419897, "enseignants": 79785 }
+      },
+      {
+        "annee": 2023,
+        "maternelle": { "ecoles": 4477, "eleves": 288004, "filles": 149137, "enseignants": 12276 },
+        "primaire": { "ecoles": 19898, "eleves": 4817661, "filles": 2413010, "enseignants": 104418 },
+        "secondaire": { "ecoles": 3590, "eleves": 3117781, "filles": 1505190, "enseignants": 85423 }
+      },
+      {
+        "annee": 2024,
+        "maternelle": { "ecoles": 4727, "eleves": 302232, "filles": 153457, "enseignants": 12816 },
+        "primaire": { "ecoles": 20475, "eleves": 5056647, "filles": 2517647, "enseignants": 107333 },
+        "secondaire": { "ecoles": 3901, "eleves": 3214615, "filles": 1570149, "enseignants": 98186 }
+      }
+    ],
+    "debut": "2025",
+    "fin": null,
+    "sources": [
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2010-2011", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20102011.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2012-2013", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20122013.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2013-2014", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20132014.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2014-2015", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20142015.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2015-2016", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20152016.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2016-2017", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20162017.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2017-2018", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20172018.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2018-2019", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20182019_fr.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2020-2021", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20202021fr.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2021-2022", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20212022fr.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2022-2023", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20222023.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2023-2024", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20232024.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2024-2025", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20242025.pdf", "date": null }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "classes": {
+    "liste": [
+      { "nom": "Petite section", "niveau": "maternelle", "eleves": 63976 },
+      { "nom": "Moyenne section", "niveau": "maternelle", "eleves": 104111 },
+      { "nom": "Grande section", "niveau": "maternelle", "eleves": 134145 },
+      { "nom": "CP1", "niveau": "primaire", "eleves": 1015581 },
+      { "nom": "CP2", "niveau": "primaire", "eleves": 915178 },
+      { "nom": "CE1", "niveau": "primaire", "eleves": 875189 },
+      { "nom": "CE2", "niveau": "primaire", "eleves": 794366 },
+      { "nom": "CM1", "niveau": "primaire", "eleves": 736549 },
+      { "nom": "CM2", "niveau": "primaire", "eleves": 719784 },
+      { "nom": "6e", "niveau": "secondaire", "eleves": 590470 },
+      { "nom": "5e", "niveau": "secondaire", "eleves": 495797 },
+      { "nom": "4e", "niveau": "secondaire", "eleves": 532583 },
+      { "nom": "3e", "niveau": "secondaire", "eleves": 762033 },
+      { "nom": "Seconde", "niveau": "secondaire", "eleves": 230868 },
+      { "nom": "Première", "niveau": "secondaire", "eleves": 216706 },
+      { "nom": "Terminale", "niveau": "secondaire", "eleves": 386158 }
+    ],
+    "debut": "2025",
+    "fin": null,
+    "sources": [
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2024-2025", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20242025.pdf", "date": null }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "regions": {
+    "groupes": {
+      "primaire": 41,
+      "secondaire": 57619,
+      "fin_primaire": 85.67
+    },
+    "liste": [
+      {
+        "id": "abidjan",
+        "nom": "Abidjan",
+        "maternelle": { "ecoles": 1142, "eleves": 85676, "filles": 43410, "enseignants": 3485 },
+        "primaire": { "ecoles": 2740, "eleves": 865666, "filles": 444303, "enseignants": 16950, "par_classe": 47 },
+        "secondaire": { "ecoles": 727, "eleves": 886764, "filles": 460905, "classes": 15733 },
+        "fin_primaire": 88.07
+      },
+      {
+        "id": "agneby-tiassa",
+        "nom": "Agnéby-Tiassa",
+        "maternelle": { "ecoles": 153, "eleves": 9634, "filles": 4942, "enseignants": 419 },
+        "primaire": { "ecoles": 651, "eleves": 155859, "filles": 76611, "enseignants": 3011, "par_classe": 41 },
+        "secondaire": { "ecoles": 153, "eleves": 106553, "filles": 50991, "classes": 2012 },
+        "fin_primaire": 92.76
+      },
+      {
+        "id": "bafing",
+        "nom": "Bafing",
+        "maternelle": { "ecoles": 27, "eleves": 1682, "filles": 873, "enseignants": 75 },
+        "primaire": { "ecoles": 323, "eleves": 50766, "filles": 24428, "enseignants": 1585, "par_classe": 29 },
+        "secondaire": { "ecoles": 22, "eleves": 13560, "filles": 5931, "classes": 239 },
+        "fin_primaire": 94.51
+      },
+      {
+        "id": "bagoue",
+        "nom": "Bagoué",
+        "maternelle": { "ecoles": 130, "eleves": 6196, "filles": 3061, "enseignants": 263 },
+        "primaire": { "ecoles": 294, "eleves": 89723, "filles": 47095, "enseignants": 1536, "par_classe": 52 },
+        "secondaire": { "ecoles": 69, "eleves": 39694, "filles": 19869, "classes": 790 },
+        "fin_primaire": 78.56
+      },
+      {
+        "id": "belier",
+        "nom": "Bélier",
+        "maternelle": { "ecoles": 79, "eleves": 3953, "filles": 2030, "enseignants": 172 },
+        "primaire": { "ecoles": 415, "eleves": 79274, "filles": 38477, "enseignants": 2140, "par_classe": 32 },
+        "secondaire": { "ecoles": 60, "eleves": 42817, "filles": 19562, "classes": 777 },
+        "fin_primaire": 97.05
+      },
+      {
+        "id": "bere",
+        "nom": "Béré",
+        "maternelle": { "ecoles": 93, "eleves": 3771, "filles": 1967, "enseignants": 181 },
+        "primaire": { "ecoles": 388, "eleves": 91749, "filles": 46513, "enseignants": 2043, "par_classe": 41 },
+        "secondaire": { "ecoles": 59, "eleves": 39882, "filles": 17849, "classes": 681 },
+        "fin_primaire": 73.75
+      },
+      {
+        "id": "bounkani",
+        "nom": "Bounkani",
+        "maternelle": { "ecoles": 74, "eleves": 3873, "filles": 1974, "enseignants": 158 },
+        "primaire": { "ecoles": 301, "eleves": 77516, "filles": 40212, "enseignants": 1654, "par_classe": 54 },
+        "secondaire": { "ecoles": 21, "eleves": 15215, "filles": 7096, "classes": 264 },
+        "fin_primaire": 70.49
+      },
+      {
+        "id": "cavally",
+        "nom": "Cavally",
+        "maternelle": { "ecoles": 57, "eleves": 3705, "filles": 1869, "enseignants": 120 },
+        "primaire": { "ecoles": 385, "eleves": 117439, "filles": 57595, "enseignants": 2118, "par_classe": 50 },
+        "secondaire": { "ecoles": 64, "eleves": 48669, "filles": 22091, "classes": 821 },
+        "fin_primaire": 73.87
+      },
+      {
+        "id": "folon",
+        "nom": "Folon",
+        "maternelle": { "ecoles": 21, "eleves": 1211, "filles": 573, "enseignants": 35 },
+        "primaire": { "ecoles": 114, "eleves": 24992, "filles": 13883, "enseignants": 579, "par_classe": 46 },
+        "secondaire": { "ecoles": 13, "eleves": 5386, "filles": 2331, "classes": 100 },
+        "fin_primaire": 54.22
+      },
+      {
+        "id": "gbeke",
+        "nom": "Gbêkê",
+        "maternelle": { "ecoles": 252, "eleves": 16519, "filles": 8333, "enseignants": 724 },
+        "primaire": { "ecoles": 999, "eleves": 239109, "filles": 117185, "enseignants": 5210, "par_classe": 38 },
+        "secondaire": { "ecoles": 177, "eleves": 153859, "filles": 75907, "classes": 2752 },
+        "fin_primaire": 88.09
+      },
+      {
+        "id": "gbokle",
+        "nom": "Gbôklé",
+        "maternelle": { "ecoles": 57, "eleves": 2512, "filles": 1296, "enseignants": 114 },
+        "primaire": { "ecoles": 442, "eleves": 85917, "filles": 42413, "enseignants": 2246, "par_classe": 35 },
+        "secondaire": { "ecoles": 53, "eleves": 32669, "filles": 15273, "classes": 597 },
+        "fin_primaire": 84.04
+      },
+      {
+        "id": "goh",
+        "nom": "Gôh",
+        "maternelle": { "ecoles": 148, "eleves": 8385, "filles": 4319, "enseignants": 372 },
+        "primaire": { "ecoles": 758, "eleves": 190576, "filles": 93019, "enseignants": 4158, "par_classe": 41 },
+        "secondaire": { "ecoles": 179, "eleves": 125217, "filles": 58857, "classes": 2269 },
+        "fin_primaire": 91.81
+      },
+      {
+        "id": "gontougo",
+        "nom": "Gontougo",
+        "maternelle": { "ecoles": 126, "eleves": 8180, "filles": 4281, "enseignants": 292 },
+        "primaire": { "ecoles": 760, "eleves": 163998, "filles": 80813, "enseignants": 3755, "par_classe": 38 },
+        "secondaire": { "ecoles": 95, "eleves": 73845, "filles": 34220, "classes": 1333 },
+        "fin_primaire": 80.56
+      },
+      {
+        "id": "grands-ponts",
+        "nom": "Grands-Ponts",
+        "maternelle": { "ecoles": 121, "eleves": 7663, "filles": 3931, "enseignants": 317 },
+        "primaire": { "ecoles": 391, "eleves": 79046, "filles": 39252, "enseignants": 1886, "par_classe": 34 },
+        "secondaire": { "ecoles": 76, "eleves": 55460, "filles": 27813, "classes": 1161 },
+        "fin_primaire": 85.55
+      },
+      {
+        "id": "guemon",
+        "nom": "Guémon",
+        "maternelle": { "ecoles": 91, "eleves": 4643, "filles": 2431, "enseignants": 195 },
+        "primaire": { "ecoles": 667, "eleves": 170431, "filles": 82816, "enseignants": 3297, "par_classe": 43 },
+        "secondaire": { "ecoles": 133, "eleves": 89475, "filles": 40173, "classes": 1605 },
+        "fin_primaire": 77.39
+      },
+      {
+        "id": "hambol",
+        "nom": "Hambol",
+        "maternelle": { "ecoles": 71, "eleves": 5358, "filles": 2671, "enseignants": 203 },
+        "primaire": { "ecoles": 425, "eleves": 109514, "filles": 56432, "enseignants": 2295, "par_classe": 48 },
+        "secondaire": { "ecoles": 61, "eleves": 47247, "filles": 22706, "classes": 823 },
+        "fin_primaire": 76.21
+      },
+      {
+        "id": "haut-sassandra",
+        "nom": "Haut-Sassandra",
+        "maternelle": { "ecoles": 155, "eleves": 11795, "filles": 5965, "enseignants": 605 },
+        "primaire": { "ecoles": 1322, "eleves": 329501, "filles": 159011, "enseignants": 6532, "par_classe": 40 },
+        "secondaire": { "ecoles": 342, "eleves": 215280, "filles": 100500, "classes": 4039 },
+        "fin_primaire": 91.31
+      },
+      {
+        "id": "iffou",
+        "nom": "Iffou",
+        "maternelle": { "ecoles": 69, "eleves": 3946, "filles": 2029, "enseignants": 190 },
+        "primaire": { "ecoles": 365, "eleves": 72198, "filles": 34623, "enseignants": 1639, "par_classe": 34 },
+        "secondaire": { "ecoles": 59, "eleves": 39530, "filles": 18293, "classes": 815 },
+        "fin_primaire": 93.96
+      },
+      {
+        "id": "indenie-djuablin",
+        "nom": "Indénié-Djuablin",
+        "maternelle": { "ecoles": 131, "eleves": 8614, "filles": 4429, "enseignants": 408 },
+        "primaire": { "ecoles": 444, "eleves": 121046, "filles": 60719, "enseignants": 2903, "par_classe": 46 },
+        "secondaire": { "ecoles": 66, "eleves": 66952, "filles": 32715, "classes": 1185 },
+        "fin_primaire": 81.03
+      },
+      {
+        "id": "kabadougou",
+        "nom": "Kabadougou",
+        "maternelle": { "ecoles": 85, "eleves": 5003, "filles": 2559, "enseignants": 194 },
+        "primaire": { "ecoles": 256, "eleves": 52975, "filles": 26333, "enseignants": 1293, "par_classe": 38 },
+        "secondaire": { "ecoles": 33, "eleves": 21954, "filles": 10470, "classes": 376 },
+        "fin_primaire": 72.58
+      },
+      {
+        "id": "la-me",
+        "nom": "La Mé",
+        "maternelle": { "ecoles": 102, "eleves": 7064, "filles": 3605, "enseignants": 287 },
+        "primaire": { "ecoles": 413, "eleves": 117067, "filles": 57997, "enseignants": 2185, "par_classe": 48 },
+        "secondaire": { "ecoles": 101, "eleves": 67951, "filles": 32861, "classes": 1251 },
+        "fin_primaire": 81.56
+      },
+      {
+        "id": "loh-djiboua",
+        "nom": "Lôh-Djiboua",
+        "maternelle": { "ecoles": 137, "eleves": 7715, "filles": 3827, "enseignants": 395 },
+        "primaire": { "ecoles": 842, "eleves": 211053, "filles": 103818, "enseignants": 4403, "par_classe": 43 },
+        "secondaire": { "ecoles": 171, "eleves": 132053, "filles": 62942, "classes": 2263 },
+        "fin_primaire": 95.98
+      },
+      {
+        "id": "marahoue",
+        "nom": "Marahoué",
+        "maternelle": { "ecoles": 115, "eleves": 6346, "filles": 3151, "enseignants": 325 },
+        "primaire": { "ecoles": 802, "eleves": 187753, "filles": 90075, "enseignants": 3720, "par_classe": 39 },
+        "secondaire": { "ecoles": 163, "eleves": 107864, "filles": 47744, "classes": 1969 },
+        "fin_primaire": 95.22
+      },
+      {
+        "id": "moronou",
+        "nom": "Moronou",
+        "maternelle": { "ecoles": 48, "eleves": 3145, "filles": 1627, "enseignants": 109 },
+        "primaire": { "ecoles": 279, "eleves": 73397, "filles": 35029, "enseignants": 1421, "par_classe": 45 },
+        "secondaire": { "ecoles": 63, "eleves": 45486, "filles": 21410, "classes": 928 },
+        "fin_primaire": 92.29
+      },
+      {
+        "id": "n-zi",
+        "nom": "N'Zi",
+        "maternelle": { "ecoles": 56, "eleves": 2770, "filles": 1461, "enseignants": 133 },
+        "primaire": { "ecoles": 277, "eleves": 46376, "filles": 22336, "enseignants": 1350, "par_classe": 29 },
+        "secondaire": { "ecoles": 33, "eleves": 30903, "filles": 14235, "classes": 525 },
+        "fin_primaire": 73.71
+      },
+      {
+        "id": "nawa",
+        "nom": "Nawa",
+        "maternelle": { "ecoles": 143, "eleves": 7777, "filles": 3923, "enseignants": 378 },
+        "primaire": { "ecoles": 1093, "eleves": 218653, "filles": 107617, "enseignants": 5387, "par_classe": 35 },
+        "secondaire": { "ecoles": 177, "eleves": 119914, "filles": 56108, "classes": 2260 },
+        "fin_primaire": 90.43
+      },
+      {
+        "id": "poro",
+        "nom": "Poro",
+        "maternelle": { "ecoles": 268, "eleves": 17186, "filles": 8629, "enseignants": 667 },
+        "primaire": { "ecoles": 767, "eleves": 193490, "filles": 100377, "enseignants": 3805, "par_classe": 44 },
+        "secondaire": { "ecoles": 152, "eleves": 123109, "filles": 64278, "classes": 2080 },
+        "fin_primaire": 79.0
+      },
+      {
+        "id": "san-pedro",
+        "nom": "San-Pédro",
+        "maternelle": { "ecoles": 125, "eleves": 7794, "filles": 3954, "enseignants": 312 },
+        "primaire": { "ecoles": 763, "eleves": 184238, "filles": 93127, "enseignants": 4121, "par_classe": 41 },
+        "secondaire": { "ecoles": 132, "eleves": 109778, "filles": 52969, "classes": 1811 },
+        "fin_primaire": 83.27
+      },
+      {
+        "id": "sud-comoe",
+        "nom": "Sud-Comoé",
+        "maternelle": { "ecoles": 231, "eleves": 16631, "filles": 8433, "enseignants": 663 },
+        "primaire": { "ecoles": 723, "eleves": 139038, "filles": 68606, "enseignants": 4076, "par_classe": 33 },
+        "secondaire": { "ecoles": 121, "eleves": 101237, "filles": 51194, "classes": 1886 },
+        "fin_primaire": 94.55
+      },
+      {
+        "id": "tchologo",
+        "nom": "Tchologo",
+        "maternelle": { "ecoles": 112, "eleves": 4984, "filles": 2573, "enseignants": 251 },
+        "primaire": { "ecoles": 440, "eleves": 113311, "filles": 59264, "enseignants": 2100, "par_classe": 49 },
+        "secondaire": { "ecoles": 56, "eleves": 47930, "filles": 24638, "classes": 722 },
+        "fin_primaire": 72.59
+      },
+      {
+        "id": "tonkpi",
+        "nom": "Tonkpi",
+        "maternelle": { "ecoles": 191, "eleves": 9399, "filles": 4788, "enseignants": 404 },
+        "primaire": { "ecoles": 1058, "eleves": 259539, "filles": 124127, "enseignants": 5466, "par_classe": 41 },
+        "secondaire": { "ecoles": 154, "eleves": 120596, "filles": 55258, "classes": 1928 },
+        "fin_primaire": 81.16
+      },
+      {
+        "id": "worodougou",
+        "nom": "Worodougou",
+        "maternelle": { "ecoles": 30, "eleves": 2337, "filles": 1168, "enseignants": 73 },
+        "primaire": { "ecoles": 311, "eleves": 78460, "filles": 39632, "enseignants": 1273, "par_classe": 45 },
+        "secondaire": { "ecoles": 43, "eleves": 28160, "filles": 12802, "classes": 495 },
+        "fin_primaire": 70.19
+      },
+      {
+        "id": "yamoussoukro",
+        "nom": "Yamoussoukro",
+        "maternelle": { "ecoles": 87, "eleves": 6765, "filles": 3375, "enseignants": 297 },
+        "primaire": { "ecoles": 267, "eleves": 66977, "filles": 33909, "enseignants": 1196, "par_classe": 42 },
+        "secondaire": { "ecoles": 73, "eleves": 59606, "filles": 30158, "classes": 1129 },
+        "fin_primaire": 94.44
+      }
+    ],
+    "debut": "2025",
+    "fin": null,
+    "sources": [
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2024-2025", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20242025.pdf", "date": null }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "batiments": {
+    "liste": [
+      { "nom": "Des toilettes pour les élèves", "village": 50.93, "ville": 76.25, "ensemble": 61.88 },
+      { "nom": "Un point d'eau", "village": 33.96, "ville": 69.35, "ensemble": 49.27 },
+      { "nom": "De quoi se laver les mains", "village": 39.49, "ville": 53.96, "ensemble": 45.75 },
+      { "nom": "L'électricité", "village": 18.75, "ville": 68.55, "ensemble": 40.29 },
+      { "nom": "Une clôture", "village": 4.49, "ville": 55.09, "ensemble": 26.38 },
+      { "nom": "Une bibliothèque", "village": 7.24, "ville": 16.19, "ensemble": 11.11 },
+      { "nom": "Une salle multimédia", "village": 0.52, "ville": 3.47, "ensemble": 1.79 }
+    ],
+    "debut": "2025",
+    "fin": null,
+    "sources": [
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2024-2025", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20242025.pdf", "date": null }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "lire": {
+    "liste": [
+      { "annee": 1988, "ensemble": 35.2, "hommes": 44.4, "femmes": 25.9, "jeunes": 48.5 },
+      { "annee": 1998, "ensemble": 36.4, "hommes": 43.9, "femmes": 28.5, "jeunes": 47.1 },
+      { "annee": 2021, "ensemble": 48.9, "hommes": 54.3, "femmes": 43.0, "jeunes": 62.7 }
+    ],
+    "centres": 2707,
+    "apprenants": 53311,
+    "femmes": 35452,
+    "debut": "2023",
+    "fin": null,
+    "sources": [
+      { "nom": "ANStat, synoptique des recensements de 1975 à 2021", "adresse": "https://api-rp2021.anstat.ci/documents/rapports/7487a23d-c634-4c34-aeb6-b5e7a0a1a21e.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2024-2025", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20242025.pdf", "date": null }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  }
+}

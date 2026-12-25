@@ -32,7 +32,7 @@ export function Courbe({ valeurs, debut, annee, min, max, reperes, annees, chois
       <div className={styles.zone} onPointerDown={viser} onPointerMove={viser}>
         {reperes.map((r) => (
           <span key={r} className={styles.repere} style={{ top: `${y(r)}%` }}>
-            {r}
+            {String(r).replace('.', ',')}
           </span>
         ))}
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">

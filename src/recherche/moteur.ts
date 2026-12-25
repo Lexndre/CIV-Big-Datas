@@ -2,9 +2,10 @@
 import { SERVICES, cheminCommune, chercherQuartier, ouvrirAbidjan, ouvrirPoints, type Abidjan, type Reponse, type Service } from '../carte/abidjan';
 import { INSECABLE } from '../contenu/format';
 import { charger } from '../data/chargement';
-import type { Demarche, NumeroUtile, PrixMarche, PrixOfficiels, Education, Population, Transport } from '../data/types';
+import type { Demarche, NumeroUtile, PrixMarche, PrixOfficiels, Ecoles, Education, Population, Transport } from '../data/types';
 import { DEMARCHES, EDUCATION, MARCHE, NUMEROS, POPULATION, PRIX, TRANSPORT, listeCatalogue, rassembler, type Donnee } from '../domaines/catalogue';
 import { ouvrirDomaine } from '../domaines/contenus';
+import { listeEcoles } from '../domaines/ecoles';
 import { listeEducation } from '../domaines/education';
 import { listeMarche } from '../domaines/marche';
 import { francs, nombre } from '../domaines/outils';
@@ -46,6 +47,7 @@ export interface Matiere {
   transport?: Transport;
   population?: Population;
   education?: Education;
+  ecoles?: Ecoles;
   carte?: Abidjan;
   points?: Service[];
   catalogue?: Fouillable;
@@ -56,7 +58,7 @@ const fouillable = (liste: Liste): Fouillable => ({ liste, index: indexer(liste)
 
 /** Les chargements, du plus léger au plus lourd. Chacun complète la matière. */
 export const CHARGEMENTS: readonly (() => Promise<Matiere>)[] = [
-  async () => ({ numeros: await charger('numeros-utiles'), demarches: await charger('demarches'), prix: await charger('prix-officiels'), marche: await charger('prix-marche'), transport: await charger('transport'), population: await charger('population'), education: await charger('education') }),
+  async () => ({ numeros: await charger('numeros-utiles'), demarches: await charger('demarches'), prix: await charger('prix-officiels'), marche: await charger('prix-marche'), transport: await charger('transport'), population: await charger('population'), education: await charger('education'), ecoles: await charger('ecoles') }),
   async () => {
     const domaines = await Promise.all(REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })));
     return { listes: domaines.flatMap(({ entree, contenu }) => contenu.listes.map((l) => ({ ...fouillable(l), sujet: entree.nom, chemin: entree.chemin }))) };
@@ -115,7 +117,7 @@ const versResultat = (r: Reponse): Resultat => {
   return { cle: r.cle, nom: r.nom, detail: r.detail ?? 'Quartier', commune: r.commune, lien: `${cheminCommune(r.commune)}${id ? `#${id}` : ''}` };
 };
 
-export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, carte, points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
+export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, carte, points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
   const mots = motsDe(demande);
   if (!mots.length) return [];
   const texte = mots.join(' ');
@@ -168,6 +170,12 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
         return mots.every((m) => t.includes(` ${m}`));
       })
     : [];
+  const eleves = ecoles
+    ? listeEcoles(ecoles).filter((e) => {
+        const t = ` ${normaliser(`école ${e.nom} ${e.mots}`)}`;
+        return mots.every((m) => t.includes(` ${m}`));
+      })
+    : [];
   return [
     // En premier : on le cherche souvent dans l'urgence.
     grouper('Numéros à appeler', aAppeler.map((n) => ({ cle: n.id, nom: `${n.numero}, ${n.nom}`, detail: n.quand, lien: `/numeros-utiles#${n.id}` }))),
@@ -179,6 +187,7 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
     grouper('Communes et quartiers', reponses.filter((r) => !r.service).map(versResultat)),
     grouper("Lieux d'Abidjan", reponses.filter((r) => r.service).map(versResultat)),
     grouper('Examens', examens.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/education${e.lien}` })), '/education'),
+    grouper('Écoles et élèves', eleves.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/education${e.lien}` })), '/education#ecoles'),
     grouper('Population', recensement.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${p.valeur}`, detail: p.detail, lien: `/population${p.lien}` })), '/population'),
     grouper(
       'Chiffres',

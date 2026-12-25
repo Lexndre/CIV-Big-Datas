@@ -90,8 +90,8 @@ export const PRATIQUES: readonly PagePratique[] = [
     famille: 'sante-ecole',
     nom: 'Éducation',
     chemin: '/education',
-    mots: 'école examens résultats réussite cepe bepc bac baccalauréat brevet certificat élèves admis drena collège lycée primaire',
-    detail: 'CEPE, BEPC et bac depuis 1960',
+    mots: 'école examens résultats réussite cepe bepc bac baccalauréat brevet certificat élèves admis drena collège lycée primaire maternelle enseignants alphabétisation',
+    detail: 'Examens, écoles, élèves et enseignants',
     charger: () => import('../pages/Education/Education'),
   },
   {
