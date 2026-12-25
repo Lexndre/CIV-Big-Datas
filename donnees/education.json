@@ -1,0 +1,751 @@
+{
+  "anciennes": {
+    "liste": [
+      {
+        "annee": 1960,
+        "cepe": { "taux": 46.6, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 51.28, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 69.84, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1961,
+        "cepe": { "taux": 41.93, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 45.74, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 54.63, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1962,
+        "cepe": { "taux": 33.77, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 58.06, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 54.62, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1963,
+        "cepe": { "taux": 31.34, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 45.08, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 63.98, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1964,
+        "cepe": { "taux": 33.79, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 39.79, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 65.13, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1965,
+        "cepe": { "taux": 30.52, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 45.93, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 53.47, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1966,
+        "cepe": { "taux": 31.44, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 42.08, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 31.86, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1967,
+        "cepe": { "taux": 29.29, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 37.07, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 35.7, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1968,
+        "cepe": { "taux": 28.21, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 46.02, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 45.78, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1969,
+        "cepe": { "taux": 26.59, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 46.99, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 72.53, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1970,
+        "cepe": { "taux": 26.56, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 55.11, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 70.41, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1971,
+        "cepe": { "taux": 24.22, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 50.07, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 62.09, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1972,
+        "cepe": { "taux": 20.59, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 47.24, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 56.03, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1973,
+        "cepe": { "taux": 18.05, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 45.24, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 56.73, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1974,
+        "cepe": { "taux": 16.05, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 39.92, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 47.88, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1975,
+        "cepe": { "taux": 16.6, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 47.34, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 45.93, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1976,
+        "cepe": { "taux": 14.27, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 50.84, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 47.19, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1977,
+        "cepe": { "taux": 15.58, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 54.16, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 49.89, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1978,
+        "cepe": { "taux": 15.12, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 56.87, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 47.09, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1979,
+        "cepe": { "taux": 15.96, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 49.09, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 49.02, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1980,
+        "cepe": { "taux": 15.35, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 53.58, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 38.32, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1981,
+        "cepe": { "taux": 16.3, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 52.78, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 47.12, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1982,
+        "cepe": { "taux": 15.48, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 41.0, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 44.56, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1983,
+        "cepe": { "taux": 15.13, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 31.04, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 68.31, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1984,
+        "cepe": { "taux": 15.87, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 43.55, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 58.63, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1985,
+        "cepe": { "taux": 14.75, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 16.12, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 55.77, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1986,
+        "cepe": { "taux": 15.74, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 25.63, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 51.43, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1987,
+        "cepe": { "taux": 16.35, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 13.08, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 66.9, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1988,
+        "cepe": { "taux": 17.53, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 28.88, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 36.12, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1989,
+        "cepe": { "taux": 20.42, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 29.65, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 38.2, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1990,
+        "cepe": { "taux": 20.15, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 42.48, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 52.14, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1991,
+        "cepe": null,
+        "bepc": null,
+        "bac": null,
+        "note": "Les chiffres publiés pour 1991 répètent ceux de 1990 aux trois examens. Nous ne les reprenons pas."
+      },
+      {
+        "annee": 1992,
+        "cepe": { "taux": 21.15, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 25.63, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 24.25, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1993,
+        "cepe": { "taux": 25.7, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 26.64, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 30.24, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1994,
+        "cepe": { "taux": 37.34, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 7.85, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 13.39, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1995,
+        "cepe": { "taux": 40.27, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 22.61, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 24.68, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1996,
+        "cepe": null,
+        "bepc": { "taux": 29.05, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 25.0, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1997,
+        "cepe": { "taux": 33.74, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 24.77, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 29.34, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1998,
+        "cepe": { "taux": 50.37, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 35.61, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 35.96, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 1999,
+        "cepe": { "taux": 35.02, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 24.49, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 30.09, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2000,
+        "cepe": { "taux": 54.4, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 26.28, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 36.61, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2001,
+        "cepe": { "taux": 53.34, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 28.6, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 38.16, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2002,
+        "cepe": { "taux": 30.22, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": null,
+        "bac": { "taux": 21.73, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2003,
+        "cepe": { "taux": 60.58, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 32.92, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 32.52, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2004,
+        "cepe": { "taux": 80.43, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 39.16, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 43.86, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2005,
+        "cepe": { "taux": 70.44, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 23.31, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 27.92, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2006,
+        "cepe": { "taux": 76.36, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 34.98, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 40.09, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2007,
+        "cepe": null,
+        "bepc": { "taux": 45.34, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 25.56, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "note": "Le chiffre publié pour le CEPE de 2007 répète celui de 2006. Nous ne le reprenons pas."
+      },
+      {
+        "annee": 2008,
+        "cepe": { "taux": 72.09, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 34.58, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 26.87, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2009,
+        "cepe": { "taux": 74.51, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 23.4, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 20.12, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2010,
+        "cepe": { "taux": 68.9, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 31.4, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 23.71, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2011,
+        "cepe": { "taux": 58.22, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 16.88, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 20.59, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2012,
+        "cepe": { "taux": 55.07, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 17.03, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 25.22, "filles": null, "garcons": null, "presents": null, "admis": null }
+      }
+    ],
+    "debut": "2012-12-17",
+    "fin": null,
+    "sources": [
+      { "nom": "Abidjan.net, les examens de 1960 à 2012", "adresse": "https://news.abidjan.net/articles/447050/education-nationale-cepe-bepc-bac-de-1960-a-2012-pourquoi-les-parents-deleves-depensent-pour-rien", "date": null },
+      { "nom": "Fraternité Matin, le bac de 1960 à 2021", "adresse": "https://www.fratmat.info/article/222574/societe/cote-divoire-tous-les-resultats-du-bac-de-1960-a-2021", "date": null },
+      { "nom": "Abidjan.net, taux de 2010 à 2012", "adresse": "https://news.abidjan.net/articles/439465/index", "date": null },
+      { "nom": "Abidjan.net, BEPC 2012", "adresse": "https://news.abidjan.net/articles/439294/bepc-2012-les-resultats-sont-tombes-1703-contre-1688-en-2011", "date": "2012" }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "sessions": {
+    "liste": [
+      {
+        "annee": 2013,
+        "cepe": { "taux": 67.03, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 40.22, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 33.62, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2014,
+        "cepe": { "taux": 79.13, "filles": 78.09, "garcons": 79.94, "presents": 397891, "admis": 314862 },
+        "bepc": { "taux": 57.43, "filles": 54.32, "garcons": 59.58, "presents": 280255, "admis": 160957 },
+        "bac": { "taux": 36.23, "filles": null, "garcons": null, "presents": 192897, "admis": 69896 }
+      },
+      {
+        "annee": 2015,
+        "cepe": { "taux": 82.12, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 58.62, "filles": 56.5, "garcons": 60.14, "presents": 280289, "admis": 164320 },
+        "bac": { "taux": 39.66, "filles": 39.9, "garcons": 39.46, "presents": 205132, "admis": 81358 }
+      },
+      {
+        "annee": 2016,
+        "cepe": { "taux": 83.33, "filles": 82.92, "garcons": 83.67, "presents": 432691, "admis": 360549 },
+        "bepc": { "taux": 59.11, "filles": 58.5, "garcons": 59.57, "presents": null, "admis": null },
+        "bac": { "taux": 42.38, "filles": 41.78, "garcons": 42.87, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2017,
+        "cepe": { "taux": 80.98, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bepc": { "taux": 60.08, "filles": null, "garcons": null, "presents": null, "admis": null },
+        "bac": { "taux": 44.98, "filles": null, "garcons": null, "presents": null, "admis": null }
+      },
+      {
+        "annee": 2018,
+        "cepe": { "taux": 83.57, "filles": 83.74, "garcons": 83.42, "presents": 512016, "admis": 427877 },
+        "bepc": { "taux": 60.14, "filles": 60.87, "garcons": 59.54, "presents": 376819, "admis": 226619 },
+        "bac": { "taux": 46.09, "filles": 48.75, "garcons": 43.94, "presents": 243633, "admis": 112297 }
+      },
+      {
+        "annee": 2019,
+        "cepe": { "taux": 84.48, "filles": 85.11, "garcons": 83.88, "presents": 529595, "admis": 447399 },
+        "bepc": { "taux": 57.31, "filles": 58.66, "garcons": 56.18, "presents": 420674, "admis": 241103 },
+        "bac": { "taux": 41.23, "filles": 42.63, "garcons": 40.12, "presents": 261707, "admis": 107897 }
+      },
+      {
+        "annee": 2020,
+        "cepe": null,
+        "bepc": { "taux": 53.17, "filles": 53.44, "garcons": 52.94, "presents": 457797, "admis": 243416 },
+        "bac": { "taux": 40.08, "filles": 40.94, "garcons": 39.39, "presents": 311224, "admis": 124728 },
+        "note": "Pas de CEPE en 2020, l'année du Covid-19."
+      },
+      {
+        "annee": 2021,
+        "cepe": { "taux": 52.44, "filles": 53.06, "garcons": 51.85, "presents": 543100, "admis": 284783 },
+        "bepc": { "taux": 41.27, "filles": 41.25, "garcons": 41.28, "presents": 468668, "admis": 193398 },
+        "bac": { "taux": 29.24, "filles": 28.79, "garcons": 29.61, "presents": 297840, "admis": 87097 }
+      },
+      {
+        "annee": 2022,
+        "cepe": { "taux": 64.76, "filles": 65.49, "garcons": 64.05, "presents": 683386, "admis": 442558 },
+        "bepc": { "taux": 28.89, "filles": 27.92, "garcons": 29.8, "presents": 519499, "admis": 150081 },
+        "bac": { "taux": 30.78, "filles": 31.03, "garcons": 30.56, "presents": 319847, "admis": 98445 }
+      },
+      {
+        "annee": 2023,
+        "cepe": { "taux": 71.28, "filles": 71.57, "garcons": 71.0, "presents": 638171, "admis": 454886 },
+        "bepc": { "taux": 31.45, "filles": 29.93, "garcons": 32.96, "presents": 561190, "admis": 176476 },
+        "bac": { "taux": 32.09, "filles": 30.94, "garcons": 33.13, "presents": 340213, "admis": 109168 }
+      },
+      {
+        "annee": 2024,
+        "cepe": { "taux": 83.46, "filles": 84.1, "garcons": 82.84, "presents": 614121, "admis": 512562 },
+        "bepc": { "taux": 40.18, "filles": 38.9, "garcons": 41.52, "presents": 610896, "admis": 245459 },
+        "bac": { "taux": 34.17, "filles": 34.71, "garcons": 33.64, "presents": 343162, "admis": 117266 }
+      },
+      {
+        "annee": 2025,
+        "cepe": { "taux": 86.58, "filles": 87.32, "garcons": 85.86, "presents": 576285, "admis": 498963 },
+        "bepc": { "taux": 51.41, "filles": 51.0, "garcons": 51.86, "presents": 606922, "admis": 312041 },
+        "bac": { "taux": 40.15, "filles": 41.24, "garcons": 39.06, "presents": 332515, "admis": 133518 }
+      },
+      {
+        "annee": 2026,
+        "cepe": { "taux": 85.76, "filles": 86.53, "garcons": 84.98, "presents": 597171, "admis": 512106 },
+        "bepc": { "taux": 52.17, "filles": 51.96, "garcons": 52.39, "presents": 586587, "admis": 306001 },
+        "bac": { "taux": 40.6, "filles": 42.24, "garcons": 38.9, "presents": 301364, "admis": 122360 }
+      }
+    ],
+    "debut": "2026-07-06",
+    "fin": null,
+    "sources": [
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2013-2014", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20132014.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2015-2016", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20152016.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2016-2017", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20162017.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2017-2018", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20172018.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2018-2019", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20182019_fr.pdf", "date": null },
+      { "nom": "KOACI, CEPE 2019", "adresse": "https://www.koaci.com/article/2019/07/15/cote-divoire/societe/cote-divoire-8448-contre-8357-en-2018-dadmis-aux-resultats-du-cepe-session-2019_132947.html", "date": "2019-07-15" },
+      { "nom": "KOACI, BEPC 2019", "adresse": "https://www.koaci.com/article/2019/07/09/cote-divoire/societe/cote-divoire-5731-dadmis-a-la-session-2019-du-bepc-contre-6014-en-2018_132754.html", "date": "2019-07-09" },
+      { "nom": "Abidjan.net, bac 2019", "adresse": "https://news.abidjan.net/articles/660970/cote-d8217ivoire-4123-dadmis-au-baccalaureat-2019", "date": "2019-07" },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2020-2021", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20202021fr.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2021-2022", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20212022fr.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2022-2023", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20222023.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2023-2024", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20232024.pdf", "date": null },
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2024-2025", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20242025.pdf", "date": null },
+      { "nom": "Fraternité Matin, les trois examens de 2024", "adresse": "https://www.fratmat.info/article/240962/societe/bac-bepc-et-cepe-2024-5581-de-taux-global-de-reussite", "date": "2024-07-08" },
+      { "nom": "KOACI, les trois examens de 2026", "adresse": "https://www.koaci.com/article/2026/07/06/cote-divoire/societe/cote-divoire-proclamation-des-resultats-du-bac-2026-40-60-declares-admis-contre-4015-en-2025_198304.html", "date": "2026-07-06" },
+      { "nom": "Agence ivoirienne de presse, BEPC 2026", "adresse": "https://www.aip.ci/cote-divoire-aip-bepc-2026-un-taux-national-de-reussite-de-5217-plus-de-306-000-admis/", "date": "2026-06-16" },
+      { "nom": "Afrique sur 7, bac 2026", "adresse": "https://www.afrique-sur7.fr/cote-divoire-4060-de-reussite-au-bac-2026", "date": "2026-07" },
+      { "nom": "Alwihda Info, CEPE 2026", "adresse": "https://www.alwihdainfo.com/cote-divoire-legere-baisse-du-taux-dadmission-au-cepe-2026/", "date": "2026-06" }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "directions": {
+    "annee": 2025,
+    "liste": [
+      {
+        "id": "abengourou",
+        "nom": "Abengourou",
+        "cepe": { "taux": 84.22, "filles": 84.83, "garcons": 83.63, "presents": 12896, "admis": 10861 },
+        "bepc": { "taux": 40.38, "filles": 39.07, "garcons": 41.85, "presents": 12193, "admis": 4924 },
+        "bac": { "taux": 38.62, "filles": 38.21, "garcons": 39.01, "presents": 6543, "admis": 2527 }
+      },
+      {
+        "id": "abidjan-1",
+        "nom": "Abidjan 1",
+        "cepe": { "taux": 96.04, "filles": 95.95, "garcons": 96.14, "presents": 22808, "admis": 21905 },
+        "bepc": { "taux": 64.37, "filles": 64.48, "garcons": 64.22, "presents": 24314, "admis": 15650 },
+        "bac": { "taux": 58.27, "filles": 59.19, "garcons": 57.12, "presents": 20205, "admis": 11774 }
+      },
+      {
+        "id": "abidjan-2",
+        "nom": "Abidjan 2",
+        "cepe": { "taux": 95.15, "filles": 95.5, "garcons": 94.76, "presents": 27748, "admis": 26402 },
+        "bepc": { "taux": 68.44, "filles": 69.94, "garcons": 66.5, "presents": 30637, "admis": 20967 },
+        "bac": { "taux": 55.84, "filles": 57.13, "garcons": 54.08, "presents": 21286, "admis": 11886 }
+      },
+      {
+        "id": "abidjan-3",
+        "nom": "Abidjan 3",
+        "cepe": { "taux": 93.87, "filles": 94.11, "garcons": 93.61, "presents": 39853, "admis": 37412 },
+        "bepc": { "taux": 63.76, "filles": 63.58, "garcons": 63.99, "presents": 53980, "admis": 34418 },
+        "bac": { "taux": 47.46, "filles": 48.3, "garcons": 46.32, "presents": 41196, "admis": 19550 }
+      },
+      {
+        "id": "abidjan-4",
+        "nom": "Abidjan 4",
+        "cepe": { "taux": 95.19, "filles": 95.71, "garcons": 94.62, "presents": 40515, "admis": 38567 },
+        "bepc": { "taux": 58.97, "filles": 60.05, "garcons": 57.61, "presents": 63208, "admis": 37271 },
+        "bac": { "taux": 42.29, "filles": 42.55, "garcons": 41.94, "presents": 41303, "admis": 17469 }
+      },
+      {
+        "id": "aboisso",
+        "nom": "Aboisso",
+        "cepe": { "taux": 80.29, "filles": 81.56, "garcons": 79.04, "presents": 10750, "admis": 8631 },
+        "bepc": { "taux": 49.29, "filles": 47.75, "garcons": 51.09, "presents": 9947, "admis": 4903 },
+        "bac": { "taux": 35.07, "filles": 33.81, "garcons": 36.23, "presents": 4673, "admis": 1639 }
+      },
+      {
+        "id": "adzope",
+        "nom": "Adzopé",
+        "cepe": { "taux": 83.25, "filles": 84.36, "garcons": 82.15, "presents": 13018, "admis": 10837 },
+        "bepc": { "taux": 41.82, "filles": 40.95, "garcons": 42.73, "presents": 12661, "admis": 5295 },
+        "bac": { "taux": 26.62, "filles": 25.23, "garcons": 27.9, "presents": 5187, "admis": 1381 }
+      },
+      {
+        "id": "agboville",
+        "nom": "Agboville",
+        "cepe": { "taux": 70.13, "filles": 71.12, "garcons": 69.17, "presents": 9297, "admis": 6520 },
+        "bepc": { "taux": 39.73, "filles": 39.44, "garcons": 40.02, "presents": 9915, "admis": 3939 },
+        "bac": { "taux": 24.21, "filles": 23.86, "garcons": 24.55, "presents": 4676, "admis": 1132 }
+      },
+      {
+        "id": "bondoukou",
+        "nom": "Bondoukou",
+        "cepe": { "taux": 82.51, "filles": 82.3, "garcons": 82.71, "presents": 15910, "admis": 13127 },
+        "bepc": { "taux": 47.03, "filles": 44.4, "garcons": 49.66, "presents": 13439, "admis": 6321 },
+        "bac": { "taux": 36.17, "filles": 35.14, "garcons": 36.98, "presents": 6278, "admis": 2271 }
+      },
+      {
+        "id": "bongouanou",
+        "nom": "Bongouanou",
+        "cepe": { "taux": 82.91, "filles": 84.07, "garcons": 81.78, "presents": 9550, "admis": 7918 },
+        "bepc": { "taux": 32.68, "filles": 30.55, "garcons": 34.76, "presents": 8780, "admis": 2869 },
+        "bac": { "taux": 30.99, "filles": 31.02, "garcons": 30.97, "presents": 3730, "admis": 1156 }
+      },
+      {
+        "id": "bouafle",
+        "nom": "Bouaflé",
+        "cepe": { "taux": 87.88, "filles": 87.78, "garcons": 87.96, "presents": 15466, "admis": 13591 },
+        "bepc": { "taux": 50.31, "filles": 50.77, "garcons": 49.93, "presents": 13762, "admis": 6923 },
+        "bac": { "taux": 34.11, "filles": 36.19, "garcons": 32.67, "presents": 5335, "admis": 1820 }
+      },
+      {
+        "id": "bouake-1",
+        "nom": "Bouaké 1",
+        "cepe": { "taux": 83.77, "filles": 84.28, "garcons": 83.25, "presents": 16314, "admis": 13666 },
+        "bepc": { "taux": 54.41, "filles": 52.71, "garcons": 56.43, "presents": 15748, "admis": 8568 },
+        "bac": { "taux": 45.3, "filles": 46.96, "garcons": 43.39, "presents": 5049, "admis": 2287 }
+      },
+      {
+        "id": "bouake-2",
+        "nom": "Bouaké 2",
+        "cepe": { "taux": 82.87, "filles": 83.41, "garcons": 82.36, "presents": 11829, "admis": 9803 },
+        "bepc": { "taux": 47.22, "filles": 45.65, "garcons": 48.87, "presents": 12920, "admis": 6101 },
+        "bac": { "taux": 40.58, "filles": 40.81, "garcons": 40.37, "presents": 13027, "admis": 5286 }
+      },
+      {
+        "id": "bouna",
+        "nom": "Bouna",
+        "cepe": { "taux": 88.29, "filles": 88.65, "garcons": 87.97, "presents": 3902, "admis": 3445 },
+        "bepc": { "taux": 49.3, "filles": 45.26, "garcons": 53.28, "presents": 2513, "admis": 1239 },
+        "bac": { "taux": 42.12, "filles": 39.71, "garcons": 44.44, "presents": 990, "admis": 417 }
+      },
+      {
+        "id": "boundiali",
+        "nom": "Boundiali",
+        "cepe": { "taux": 87.09, "filles": 88.55, "garcons": 85.55, "presents": 7151, "admis": 6228 },
+        "bepc": { "taux": 35.75, "filles": 33.28, "garcons": 38.7, "presents": 7706, "admis": 2755 },
+        "bac": { "taux": 30.47, "filles": 30.01, "garcons": 30.88, "presents": 3095, "admis": 943 }
+      },
+      {
+        "id": "dabou",
+        "nom": "Dabou",
+        "cepe": { "taux": 87.15, "filles": 89.07, "garcons": 85.23, "presents": 10324, "admis": 8997 },
+        "bepc": { "taux": 52.93, "filles": 52.59, "garcons": 53.31, "presents": 9912, "admis": 5246 },
+        "bac": { "taux": 42.29, "filles": 42.21, "garcons": 42.37, "presents": 5678, "admis": 2401 }
+      },
+      {
+        "id": "daloa",
+        "nom": "Daloa",
+        "cepe": { "taux": 86.99, "filles": 87.49, "garcons": 86.53, "presents": 28788, "admis": 25042 },
+        "bepc": { "taux": 46.67, "filles": 44.65, "garcons": 48.67, "presents": 29938, "admis": 13973 },
+        "bac": { "taux": 32.14, "filles": 31.54, "garcons": 32.61, "presents": 15660, "admis": 5033 }
+      },
+      {
+        "id": "danane",
+        "nom": "Danané",
+        "cepe": { "taux": 78.87, "filles": 79.88, "garcons": 77.99, "presents": 10334, "admis": 8150 },
+        "bepc": { "taux": 48.74, "filles": 46.97, "garcons": 50.26, "presents": 8560, "admis": 4172 },
+        "bac": { "taux": 26.17, "filles": 25.64, "garcons": 26.54, "presents": 2935, "admis": 768 }
+      },
+      {
+        "id": "daoukro",
+        "nom": "Daoukro",
+        "cepe": { "taux": 87.5, "filles": 87.42, "garcons": 87.57, "presents": 8094, "admis": 7082 },
+        "bepc": { "taux": 45.2, "filles": 44.36, "garcons": 45.99, "presents": 6986, "admis": 3158 },
+        "bac": { "taux": 31.76, "filles": 32.16, "garcons": 31.45, "presents": 3930, "admis": 1248 }
+      },
+      {
+        "id": "dimbokro",
+        "nom": "Dimbokro",
+        "cepe": { "taux": 84.23, "filles": 84.67, "garcons": 83.84, "presents": 5573, "admis": 4694 },
+        "bepc": { "taux": 40.64, "filles": 37.98, "garcons": 43.14, "presents": 5984, "admis": 2432 },
+        "bac": { "taux": 26.61, "filles": 26.72, "garcons": 26.52, "presents": 3018, "admis": 803 }
+      },
+      {
+        "id": "divo",
+        "nom": "Divo",
+        "cepe": { "taux": 83.65, "filles": 84.55, "garcons": 82.81, "presents": 25158, "admis": 21045 },
+        "bepc": { "taux": 38.25, "filles": 36.81, "garcons": 39.68, "presents": 25433, "admis": 9728 },
+        "bac": { "taux": 28.63, "filles": 27.8, "garcons": 29.32, "presents": 12077, "admis": 3458 }
+      },
+      {
+        "id": "duekoue",
+        "nom": "Duékoué",
+        "cepe": { "taux": 86.88, "filles": 87.72, "garcons": 86.19, "presents": 17041, "admis": 14805 },
+        "bepc": { "taux": 57.84, "filles": 58.64, "garcons": 57.2, "presents": 15336, "admis": 8871 },
+        "bac": { "taux": 26.78, "filles": 25.26, "garcons": 27.89, "presents": 6105, "admis": 1635 }
+      },
+      {
+        "id": "ferkessedougou",
+        "nom": "Ferkessédougou",
+        "cepe": { "taux": 87.62, "filles": 89.2, "garcons": 85.9, "presents": 8612, "admis": 7546 },
+        "bepc": { "taux": 51.01, "filles": 50.2, "garcons": 52.02, "presents": 9854, "admis": 5027 },
+        "bac": { "taux": 41.47, "filles": 44.1, "garcons": 38.74, "presents": 3957, "admis": 1641 }
+      },
+      {
+        "id": "gagnoa",
+        "nom": "Gagnoa",
+        "cepe": { "taux": 82.37, "filles": 83.07, "garcons": 81.69, "presents": 23352, "admis": 19235 },
+        "bepc": { "taux": 47.49, "filles": 46.71, "garcons": 48.28, "presents": 24119, "admis": 11455 },
+        "bac": { "taux": 32.16, "filles": 32.29, "garcons": 32.05, "presents": 11689, "admis": 3759 }
+      },
+      {
+        "id": "grand-bassam",
+        "nom": "Grand-Bassam",
+        "cepe": { "taux": 89.47, "filles": 90.45, "garcons": 88.43, "presents": 7113, "admis": 6364 },
+        "bepc": { "taux": 68.66, "filles": 68.94, "garcons": 68.29, "presents": 7683, "admis": 5275 },
+        "bac": { "taux": 54.09, "filles": 52.66, "garcons": 55.81, "presents": 4576, "admis": 2475 }
+      },
+      {
+        "id": "guiglo",
+        "nom": "Guiglo",
+        "cepe": { "taux": 83.42, "filles": 82.73, "garcons": 84.06, "presents": 11718, "admis": 9775 },
+        "bepc": { "taux": 39.58, "filles": 38.03, "garcons": 41.05, "presents": 8785, "admis": 3477 },
+        "bac": { "taux": 28.89, "filles": 28.06, "garcons": 29.46, "presents": 3455, "admis": 998 }
+      },
+      {
+        "id": "issia",
+        "nom": "Issia",
+        "cepe": { "taux": 87.59, "filles": 88.92, "garcons": 86.39, "presents": 9608, "admis": 8416 },
+        "bepc": { "taux": 38.6, "filles": 37.52, "garcons": 39.54, "presents": 8749, "admis": 3377 },
+        "bac": { "taux": 35.28, "filles": 36.45, "garcons": 34.48, "presents": 3671, "admis": 1295 }
+      },
+      {
+        "id": "katiola",
+        "nom": "Katiola",
+        "cepe": { "taux": 77.56, "filles": 77.98, "garcons": 77.14, "presents": 8887, "admis": 6893 },
+        "bepc": { "taux": 45.57, "filles": 43.93, "garcons": 47.29, "presents": 9358, "admis": 4264 },
+        "bac": { "taux": 34.78, "filles": 34.01, "garcons": 35.43, "presents": 4135, "admis": 1438 }
+      },
+      {
+        "id": "korhogo",
+        "nom": "Korhogo",
+        "cepe": { "taux": 89.55, "filles": 89.91, "garcons": 89.11, "presents": 20012, "admis": 17920 },
+        "bepc": { "taux": 49.94, "filles": 46.87, "garcons": 53.92, "presents": 23979, "admis": 11974 },
+        "bac": { "taux": 36.21, "filles": 36.28, "garcons": 36.13, "presents": 12635, "admis": 4575 }
+      },
+      {
+        "id": "man",
+        "nom": "Man",
+        "cepe": { "taux": 90.71, "filles": 91.15, "garcons": 90.31, "presents": 13767, "admis": 12488 },
+        "bepc": { "taux": 68.62, "filles": 70.34, "garcons": 67.04, "presents": 13862, "admis": 9512 },
+        "bac": { "taux": 45.01, "filles": 45.99, "garcons": 44.19, "presents": 7989, "admis": 3596 }
+      },
+      {
+        "id": "mankono",
+        "nom": "Mankono",
+        "cepe": { "taux": 77.22, "filles": 78.44, "garcons": 76.02, "presents": 7857, "admis": 6067 },
+        "bepc": { "taux": 32.69, "filles": 31.11, "garcons": 34.12, "presents": 7320, "admis": 2393 },
+        "bac": { "taux": 28.39, "filles": 27.62, "garcons": 28.87, "presents": 2173, "admis": 617 }
+      },
+      {
+        "id": "minignan",
+        "nom": "Minignan",
+        "cepe": { "taux": 89.97, "filles": 88.91, "garcons": 90.73, "presents": 1625, "admis": 1462 },
+        "bepc": { "taux": 40.65, "filles": 39.8, "garcons": 41.26, "presents": 930, "admis": 378 },
+        "bac": { "taux": 31.21, "filles": 37.29, "garcons": 28.07, "presents": 173, "admis": 54 }
+      },
+      {
+        "id": "odienne",
+        "nom": "Odienné",
+        "cepe": { "taux": 77.21, "filles": 77.77, "garcons": 76.67, "presents": 4326, "admis": 3340 },
+        "bepc": { "taux": 44.57, "filles": 41.81, "garcons": 47.33, "presents": 4220, "admis": 1881 },
+        "bac": { "taux": 38.99, "filles": 38.78, "garcons": 39.13, "presents": 1521, "admis": 593 }
+      },
+      {
+        "id": "san-pedro",
+        "nom": "San-Pédro",
+        "cepe": { "taux": 79.01, "filles": 79.88, "garcons": 78.18, "presents": 20540, "admis": 16229 },
+        "bepc": { "taux": 50.83, "filles": 49.46, "garcons": 52.31, "presents": 21344, "admis": 10849 },
+        "bac": { "taux": 38.0, "filles": 38.19, "garcons": 37.83, "presents": 9699, "admis": 3686 }
+      },
+      {
+        "id": "sassandra",
+        "nom": "Sassandra",
+        "cepe": { "taux": 89.55, "filles": 90.15, "garcons": 88.98, "presents": 8304, "admis": 7436 },
+        "bepc": { "taux": 47.62, "filles": 45.62, "garcons": 49.49, "presents": 6690, "admis": 3186 },
+        "bac": { "taux": 37.13, "filles": 36.11, "garcons": 37.94, "presents": 2214, "admis": 822 }
+      },
+      {
+        "id": "seguela",
+        "nom": "Séguéla",
+        "cepe": { "taux": 80.0, "filles": 81.37, "garcons": 78.72, "presents": 6436, "admis": 5149 },
+        "bepc": { "taux": 46.18, "filles": 44.05, "garcons": 48.22, "presents": 5030, "admis": 2323 },
+        "bac": { "taux": 31.43, "filles": 30.39, "garcons": 32.11, "presents": 1791, "admis": 563 }
+      },
+      {
+        "id": "sinfra",
+        "nom": "Sinfra",
+        "cepe": { "taux": 78.92, "filles": 79.29, "garcons": 78.58, "presents": 6386, "admis": 5040 },
+        "bepc": { "taux": 39.51, "filles": 37.32, "garcons": 41.52, "presents": 7286, "admis": 2879 },
+        "bac": { "taux": 33.43, "filles": 32.53, "garcons": 34.07, "presents": 3177, "admis": 1062 }
+      },
+      {
+        "id": "soubre",
+        "nom": "Soubré",
+        "cepe": { "taux": 83.01, "filles": 83.8, "garcons": 82.28, "presents": 22666, "admis": 18814 },
+        "bepc": { "taux": 44.54, "filles": 41.55, "garcons": 47.48, "presents": 21386, "admis": 9526 },
+        "bac": { "taux": 30.51, "filles": 29.84, "garcons": 31.01, "presents": 10731, "admis": 3274 }
+      },
+      {
+        "id": "tiassale",
+        "nom": "Tiassalé",
+        "cepe": { "taux": 90.28, "filles": 90.74, "garcons": 89.82, "presents": 9991, "admis": 9020 },
+        "bepc": { "taux": 42.24, "filles": 42.1, "garcons": 42.36, "presents": 10953, "admis": 4626 },
+        "bac": { "taux": 33.5, "filles": 32.5, "garcons": 34.34, "presents": 5084, "admis": 1703 }
+      },
+      {
+        "id": "touba",
+        "nom": "Touba",
+        "cepe": { "taux": 77.21, "filles": 80.47, "garcons": 74.24, "presents": 4098, "admis": 3164 },
+        "bepc": { "taux": 46.47, "filles": 43.57, "garcons": 48.91, "presents": 2535, "admis": 1178 },
+        "bac": { "taux": 23.85, "filles": 27.12, "garcons": 21.77, "presents": 608, "admis": 145 }
+      },
+      {
+        "id": "yamoussoukro",
+        "nom": "Yamoussoukro",
+        "cepe": { "taux": 85.05, "filles": 85.2, "garcons": 84.9, "presents": 18668, "admis": 15877 },
+        "bepc": { "taux": 46.07, "filles": 44.37, "garcons": 47.91, "presents": 18967, "admis": 8738 },
+        "bac": { "taux": 38.52, "filles": 38.83, "garcons": 38.25, "presents": 11261, "admis": 4338 }
+      }
+    ],
+    "debut": "2025",
+    "fin": null,
+    "sources": [
+      { "nom": "Ministère de l'Éducation nationale, statistiques de poche 2024-2025", "adresse": "https://www.mena-desps.org/static/docs/statistics/poche/poche_20242025.pdf", "date": null }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  }
+}

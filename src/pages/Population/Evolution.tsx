@@ -4,11 +4,11 @@ import type { Population } from '../../data/types';
 import { nombre } from '../../domaines/outils';
 import { bebes, dixieme, fois } from '../../domaines/population';
 import { Bloc3D } from '../../ui/Bloc3D';
+import { Courbe } from '../../ui/Courbe';
 import marche from '../Marche/Marche.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { Quantite, lireNombre } from '../Quantite';
-import { Courbe } from './Courbe';
 import styles from './Population.module.css';
 
 const ANNEE_PAR_DEFAUT = 1990;

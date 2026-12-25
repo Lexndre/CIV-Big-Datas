@@ -10,7 +10,7 @@ import type { Definition } from './types';
 
 /** Les arrêts de la ligne de gbaka, dans l'ordre du menu. Un sujet mis en ligne sort de `aVenir`. */
 export const FAMILLES = [
-  { id: 'sante-ecole', nom: 'Santé et école', aVenir: ['Éducation'] },
+  { id: 'sante-ecole', nom: 'Santé et école', aVenir: [] },
   { id: 'argent-courses', nom: 'Argent et courses', aVenir: ['Marchés et sorties'] },
   { id: 'maison-trajets', nom: 'Maison et trajets', aVenir: ['Logement, eau et énergie', 'Téléphone et internet'] },
   { id: 'travail-economie', nom: 'Travail et économie', aVenir: ['Travail et entreprises', 'Économie du pays'] },
@@ -84,6 +84,15 @@ export const PRATIQUES: readonly PagePratique[] = [
     mots: 'bus sotra ticket abonnement monpass gbaka wôrô woro taxi car voyage péage autoroute pont bateau trajet tarif',
     detail: 'Bus, gbakas, cars et péages',
     charger: () => import('../pages/Transport/Transport'),
+  },
+  {
+    id: 'education',
+    famille: 'sante-ecole',
+    nom: 'Éducation',
+    chemin: '/education',
+    mots: 'école examens résultats réussite cepe bepc bac baccalauréat brevet certificat élèves admis drena collège lycée primaire',
+    detail: 'CEPE, BEPC et bac depuis 1960',
+    charger: () => import('../pages/Education/Education'),
   },
   {
     id: 'population',

@@ -2,8 +2,8 @@ import type { PointerEvent } from 'react';
 import styles from './Courbe.module.css';
 
 interface CourbeProps {
-  /** Une valeur par année, à la suite. */
-  valeurs: readonly number[];
+  /** Une valeur par année, à la suite. null coupe la courbe. */
+  valeurs: readonly (number | null)[];
   debut: number;
   annee: number;
   min: number;
@@ -24,6 +24,9 @@ export function Courbe({ valeurs, debut, annee, min, max, reperes, annees, chois
     choisir(debut + Math.round(Math.min(1, Math.max(0, (e.clientX - left) / width)) * dernier));
   };
   const i = annee - debut;
+  const valeur = valeurs[i] ?? null;
+  // Un « M » à chaque reprise : une année sans chiffre laisse un vide.
+  const trace = valeurs.map((v, n) => (v === null ? '' : `${(valeurs[n - 1] ?? null) === null ? 'M' : 'L'}${x(n).toFixed(2)},${y(v).toFixed(2)}`)).join('');
   return (
     <div className={styles.cadre} aria-hidden="true">
       <div className={styles.zone} onPointerDown={viser} onPointerMove={viser}>
@@ -33,10 +36,10 @@ export function Courbe({ valeurs, debut, annee, min, max, reperes, annees, chois
           </span>
         ))}
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-          <polyline points={valeurs.map((v, n) => `${x(n).toFixed(2)},${y(v).toFixed(2)}`).join(' ')} fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          <path d={trace} fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
         </svg>
         <span className={styles.curseur} style={{ left: `${x(i)}%` }} />
-        <span className={styles.point} style={{ left: `${x(i)}%`, top: `${y(valeurs[i]!)}%` }} />
+        {valeur !== null && <span className={styles.point} style={{ left: `${x(i)}%`, top: `${y(valeur)}%` }} />}
       </div>
       <div className={styles.axe}>
         {annees.map((a) => (

@@ -411,6 +411,32 @@ export interface Population {
   nationalites: PreuvePrix & { total: number; total_1998: number; liste: { nom: string; en_1998: number; en_2021: number }[] };
 }
 
+/** Les résultats d'un examen, en % des présents. null : pas publié. */
+export interface Resultat {
+  taux: number;
+  filles: number | null;
+  garcons: number | null;
+  presents: number | null;
+  admis: number | null;
+}
+
+export interface SessionExamens {
+  annee: number;
+  cepe: Resultat | null;
+  bepc: Resultat | null;
+  bac: Resultat | null;
+  /** Ce qu'il faut savoir de cette année-là. */
+  note?: string;
+}
+
+export interface Education {
+  /** Une liste de presse : avant les brochures du ministère. */
+  anciennes: PreuvePrix & { liste: SessionExamens[] };
+  /** Reprend l'année qui suit `anciennes`, sans trou. */
+  sessions: PreuvePrix & { liste: SessionExamens[] };
+  directions: PreuvePrix & { annee: number; liste: { id: string; nom: string; cepe: Resultat; bepc: Resultat; bac: Resultat }[] };
+}
+
 export interface Transport {
   tickets: PreuvePrix & { lignes: { id: string; nom: string; detail: string | null; mots: string; montant: number }[] };
   /** Par mois. */
@@ -440,4 +466,5 @@ export interface Donnees {
   'prix-marche': PrixMarche;
   transport: Transport;
   population: Population;
+  education: Education;
 }
