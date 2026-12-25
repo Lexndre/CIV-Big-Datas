@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useId, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useId, useRef, useState, type ComponentType } from 'react';
 import { NavLink, useLocation } from 'react-router';
 import { NOM_SITE } from '../../contenu/accueil';
 import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_DONNEES, FAMILLES, SUJETS } from '../../domaines/registre';
@@ -6,7 +6,15 @@ import { INSECABLE } from '../../contenu/format';
 import styles from './Entete.module.css';
 
 const chargerRecherche = () => import('../../recherche/Dialogue');
-const Recherche = lazy(chargerRecherche);
+type FenetreRecherche = ComponentType<{ onFermer: () => void; onChoisir: () => void }>;
+/** Tant qu'elle n'est pas arrivée, React l'attend. Ensuite elle s'affiche tout de suite, sans les 300 ms d'un composant différé. */
+let fenetre: FenetreRecherche = lazy(chargerRecherche);
+/** Sans effet si elle est déjà là. Un échec se verra à l'ouverture. */
+const preparerRecherche = () =>
+  void chargerRecherche().then(
+    (m) => (fenetre = m.default),
+    () => undefined,
+  );
 
 /** Le petit gbaka de la ligne. */
 const PetitGbaka = ({ className }: { className?: string }) => (
@@ -76,7 +84,7 @@ export function Entete() {
   /** L'arrêt du sujet qu'on vient de choisir, le temps que sa page arrive. */
   const [choisi, setChoisi] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
-  const [recherche, setRecherche] = useState(false);
+  const [Recherche, setRecherche] = useState<FenetreRecherche | null>(null);
   const ici = SUJETS.find((d) => d.chemin === pathname)?.famille;
 
   const fermer = () => {
@@ -87,6 +95,12 @@ export function Entete() {
     setChoisi(vers);
     fermer();
   };
+
+  // Au doigt, rien n'annonce le clic : la fenêtre se prépare une fois la page affichée, pour ne perdre aucune lettre tapée.
+  useEffect(() => {
+    const attente = setTimeout(preparerRecherche, 1000);
+    return () => clearTimeout(attente);
+  }, []);
 
   const ouvert = arret !== null || menu;
   useEffect(() => {
@@ -119,7 +133,7 @@ export function Entete() {
       </button>
       <nav id={`${id}-menu`} className={`${styles.menu} ${menu ? styles.deplie : ''}`} aria-label="Menu">
         <div className={styles.directs}>
-          <button ref={cherche} type="button" className={styles.cherche} aria-haspopup="dialog" onPointerEnter={() => void chargerRecherche().catch(() => undefined)} onClick={() => setRecherche(true)}>
+          <button ref={cherche} type="button" className={styles.cherche} aria-haspopup="dialog" onPointerEnter={preparerRecherche} onFocus={preparerRecherche} onClick={() => setRecherche(() => fenetre)}>
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" strokeWidth="2.4" />
               <path d="M13 13l5 5" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
@@ -180,11 +194,11 @@ export function Entete() {
           </ol>
         </div>
       </nav>
-      {recherche && (
+      {Recherche && (
         <Suspense fallback={null}>
           <Recherche
             onFermer={() => {
-              setRecherche(false);
+              setRecherche(null);
               // Safari ne rend pas le clavier au bouton tout seul.
               cherche.current?.focus({ preventScroll: true });
             }}

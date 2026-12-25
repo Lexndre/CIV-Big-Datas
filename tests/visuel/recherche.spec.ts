@@ -83,3 +83,13 @@ test('sur téléphone : tout tient, et chaque cible fait 44 px', async ({ page }
   await champ(page).fill('zzzzz');
   await expect(page.getByText(/^Rien trouvé/)).toBeVisible();
 });
+
+test('la recherche se prépare seule : les premières lettres tapées ne se perdent pas', async ({ page }) => {
+  const prete = page.waitForResponse((r) => /\/assets\/Dialogue-.*\.js$/.test(r.url()), { timeout: 8000 });
+  await page.goto('/');
+  await prete;
+  // Un clic sans survol, comme au doigt.
+  await page.getByRole('button', { name: 'Cherche', exact: true }).dispatchEvent('click');
+  await page.keyboard.type('prix du riz');
+  await expect(champ(page)).toHaveValue('prix du riz');
+});
