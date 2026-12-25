@@ -4,6 +4,8 @@ Une plateforme nationale et open source de données publiques sur la Côte d'Ivo
 
 L'accueil, les pages des quatre domaines, la page « À propos » (`/a-propos`), la carte d'Abidjan (`/abidjan`), une page par commune (`/abidjan/cocody`) et le catalogue de toutes les données (`/donnees`) sont en place. L'adresse pour ajouter une donnée affiche encore « Bientôt ».
 
+Version de test en ligne : <https://statsci.vercel.app>
+
 La suite du travail est décrite dans [FEUILLE-DE-ROUTE.md](FEUILLE-DE-ROUTE.md).
 
 ## Licences

@@ -281,7 +281,7 @@ Un sujet à la fois, dans l'ordre de ton choix :
 
 1. Choisir la licence du code et des données. **Fait le 25 décembre 2026** : GPL version 3 pour le code, ODbL pour les données.
 2. Demander l'accord des sources qui l'exigent.
-3. Choisir le nom de domaine. L'hébergement de test est sur Vercel.
+3. Choisir le nom de domaine. La version de test est en ligne depuis le 25 décembre 2026 : <https://statsci.vercel.app>.
 4. Ouvrir les contributions : corriger, ajouter, envoyer un prix.
 5. Dernière vérification : téléphones, connexion lente, accessibilité.
 6. Mise en ligne.
