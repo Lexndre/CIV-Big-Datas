@@ -1,0 +1,139 @@
+/* De la place pour écrire « 20 000 » et « 6 000 » à gauche des courbes. */
+.balance {
+  --marge: 54px;
+}
+
+.histoire {
+  --marge: 46px;
+}
+
+/* Les lignes se partagent la hauteur de la caisse d'à côté. */
+.lignes.lignes {
+  display: flex;
+  flex: 1;
+  margin-top: 4px;
+}
+
+.lignes.lignes dl {
+  flex: 1;
+  align-content: space-between;
+}
+
+.lignes.lignes dl > div {
+  align-items: center;
+}
+
+.aide.aide {
+  margin: 12px 0 0;
+}
+
+.produits {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  columns: 3 260px;
+  column-gap: 36px;
+}
+
+.produits li {
+  break-inside: avoid;
+}
+
+.produits button,
+.produits li:last-child {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-content: center;
+  align-items: end;
+  width: calc(100% + 20px);
+  min-height: 56px;
+  margin: 0 -10px;
+  padding: 6px 10px;
+  color: inherit;
+  font: inherit;
+  line-height: 1.25;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+}
+
+.produits button {
+  cursor: pointer;
+}
+
+.produits button span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.produits button[aria-pressed='true'] {
+  color: #2b1a2e;
+  background: #f5b32a;
+}
+
+.produits button:focus-visible {
+  outline: 3px solid #f5b32a;
+  outline-offset: 3px;
+}
+
+.produits b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.produits i {
+  display: block;
+  height: 10px;
+  border-radius: 0 4px 4px 0;
+}
+
+.produits button > i,
+.produits li > i {
+  grid-column: 1 / -1;
+  background: rgb(255 255 255 / 20%);
+}
+
+.produits i i {
+  background: #f5b32a;
+}
+
+.produits button[aria-pressed='true'] > i {
+  background: rgb(43 26 46 / 20%);
+}
+
+.produits button[aria-pressed='true'] i i {
+  background: #2b1a2e;
+}
+
+.quatre {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 30px;
+  margin-top: 18px;
+}
+
+.faits.faits {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 960px) {
+  .faits.faits b {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .quatre {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 719px) {
+  .quatre,
+  .faits.faits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

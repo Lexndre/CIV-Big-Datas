@@ -604,6 +604,38 @@ export interface Agriculture {
   filieres: PreuvePrix;
 }
 
+export type Sens = 'ventes' | 'achats';
+
+export interface ProduitEchange {
+  id: string;
+  nom: string;
+  /** En milliards de francs, une valeur par an depuis `debut_serie`. */
+  montants: number[];
+  /** Les premiers clients ou fournisseurs de la dernière année, en %. */
+  pays: { nom: string; part: number }[];
+}
+
+export interface PaysEchange {
+  id: string;
+  nom: string;
+  /** En milliards de francs. */
+  ventes: number;
+  achats: number;
+  rang_client: number;
+  rang_fournisseur: number;
+  /** Ce qu'on lui vend, puis ce qu'on lui achète. `id` est celui du produit. */
+  vendus: { id: string; montant: number }[];
+  achetes: { id: string; montant: number }[];
+}
+
+export interface CommerceExterieur {
+  /** En milliards de francs, une valeur par an depuis `debut_serie`. */
+  annees: PreuvePrix & { debut_serie: number } & Record<Sens, number[]>;
+  produits: PreuvePrix & { debut_serie: number } & Record<Sens, ProduitEchange[]>;
+  /** `zones` et `voisins` : des parts, en %. */
+  pays: PreuvePrix & { annee: number; liste: PaysEchange[]; zones: ({ nom: string } & Record<Sens, number>)[]; voisins: Record<Sens, number> };
+}
+
 export interface Transport {
   tickets: PreuvePrix & { lignes: { id: string; nom: string; detail: string | null; mots: string; montant: number }[] };
   /** Par mois. */
@@ -638,4 +670,5 @@ export interface Donnees {
   economie: Economie;
   travail: Travail;
   agriculture: Agriculture;
+  'commerce-exterieur': CommerceExterieur;
 }

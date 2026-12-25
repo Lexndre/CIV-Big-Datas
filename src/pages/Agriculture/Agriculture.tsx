@@ -7,8 +7,8 @@ import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { Agriculture as Donnees, Culture, IdCulture } from '../../data/types';
-import { MOTS, PORTRAITS, anneeDe, echelle, enPart, parMois, prixDuKilo, rang, record } from '../../domaines/agriculture';
-import { francs, nombre } from '../../domaines/outils';
+import { MOTS, PORTRAITS, anneeDe, parMois, prixDuKilo, record } from '../../domaines/agriculture';
+import { echelle, enPart, francs, nombre, rang } from '../../domaines/outils';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
 import { Courbe } from '../../ui/Courbe';
 import { Contribuer } from '../Accueil/Contribuer';
@@ -22,7 +22,7 @@ import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { Quantite, lireNombre } from '../Quantite';
-import { Lignes, useAnnee } from '../annees';
+import { Lignes, anneesRondes, useAnnee } from '../annees';
 import communs from '../pratique.module.css';
 import { sourcesDeLAgriculture } from '../sources';
 import travail from '../Travail/Travail.module.css';
@@ -168,12 +168,6 @@ function Fiche({ cultures, culture, choisir, filieres }: Donnees & Choix) {
       <Preuve p={filieres} />
     </Bloc3D>
   );
-}
-
-/** Des années rondes sous la courbe : tous les vingt ans si elle est longue, tous les cinq ans sinon. */
-function anneesRondes(debut: number, fin: number): number[] {
-  const [premiere, pas] = fin - debut > 30 ? [Math.ceil(debut / 10) * 10, 20] : [Math.ceil(debut / 5) * 5, 5];
-  return Array.from({ length: Math.floor((fin - premiere) / pas) + 1 }, (_, n) => premiere + n * pas);
 }
 
 function Recoltes({ culture, depart }: { culture: Culture; depart: string | null }) {

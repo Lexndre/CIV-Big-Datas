@@ -19,3 +19,9 @@ export const Lignes = ({ lignes }: { lignes: readonly (readonly [nom: string, va
     ))}
   </dl>
 );
+
+/** Des années rondes sous la courbe : tous les vingt ans si elle est longue, tous les cinq ans sinon. */
+export function anneesRondes(debut: number, fin: number): number[] {
+  const [premiere, pas] = fin - debut > 30 ? [Math.ceil(debut / 10) * 10, 20] : [Math.ceil(debut / 5) * 5, 5];
+  return Array.from({ length: Math.floor((fin - premiere) / pas) + 1 }, (_, n) => premiere + n * pas);
+}

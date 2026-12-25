@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
-import { MOTS, PORTRAITS, anneeDe, echelle, listeAgriculture, parMois, prixDuKilo, record } from '../../src/domaines/agriculture';
+import { MOTS, PORTRAITS, anneeDe, listeAgriculture, parMois, prixDuKilo, record } from '../../src/domaines/agriculture';
 import { MOTS as MOTS_ECONOMIE } from '../../src/domaines/economie';
+import { echelle } from '../../src/domaines/outils';
 import { MOTS as MOTS_TRAVAIL } from '../../src/domaines/travail';
 import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
 

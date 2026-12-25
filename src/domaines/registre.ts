@@ -113,6 +113,15 @@ export const PRATIQUES: readonly PagePratique[] = [
     charger: () => import('../pages/Agriculture/Agriculture'),
   },
   {
+    id: 'commerce-exterieur',
+    famille: 'travail-economie',
+    nom: 'Commerce',
+    chemin: '/commerce-exterieur',
+    mots: 'commerce extérieur import export importations exportations importer exporter vendre acheter ventes achats douane port client fournisseur pays étranger chine france suisse balance commerciale excédent or pétrole riz',
+    detail: 'Ce que le pays vend et achète au monde',
+    charger: () => import('../pages/Commerce/Commerce'),
+  },
+  {
     id: 'economie',
     famille: 'travail-economie',
     nom: 'Économie',

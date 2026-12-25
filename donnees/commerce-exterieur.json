@@ -1,0 +1,3592 @@
+{
+ "annees": {
+  "debut": "2025",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Nations unies, Comtrade, déclarations de la douane ivoirienne",
+    "adresse": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=0&Reporters=384&period=2025&AggregateBy=none&BreakdownMode=plus",
+    "date": "2025"
+   },
+   {
+    "nom": "Organisation mondiale du commerce, ventes (lu à la Banque mondiale)",
+    "adresse": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=CI",
+    "date": "2026-12-16"
+   },
+   {
+    "nom": "Organisation mondiale du commerce, achats (lu à la Banque mondiale)",
+    "adresse": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=CI",
+    "date": "2026-12-16"
+   },
+   {
+    "nom": "Banque mondiale, prix du dollar",
+    "adresse": "https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=CI",
+    "date": "2026-12-16"
+   },
+   {
+    "nom": "Portail de l'économie ivoirienne, commerce extérieur",
+    "adresse": "https://www.economie-ivoirienne.ci/activites-sectorielles/commerce-exterieur.html",
+    "date": "2024"
+   },
+   {
+    "nom": "Afriveille, bilan 2025",
+    "adresse": "https://afriveille.com/commerce-exterieur-cote-ivoire-excedent-record-2025/",
+    "date": null
+   },
+   {
+    "nom": "AllAfrica, note des Douanes 2021-2025",
+    "adresse": "https://fr.allafrica.com/stories/202611270161.html",
+    "date": "2026-11-26"
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null,
+  "debut_serie": 1960,
+  "ventes": [
+   38.5,
+   47.3,
+   47.3,
+   56.4,
+   72.5,
+   67.9,
+   76.4,
+   80.0,
+   105.2,
+   117.5,
+   129.6,
+   125.9,
+   139.4,
+   191.0,
+   292.0,
+   253.1,
+   390.0,
+   530.0,
+   524.1,
+   534.7,
+   662.2,
+   688.2,
+   772.2,
+   796.5,
+   1182.5,
+   1436.4,
+   1161.5,
+   934.3,
+   824.6,
+   895.4,
+   836.5,
+   757.7,
+   761.0,
+   713.4,
+   1522.4,
+   1899.6,
+   2274.6,
+   2598.0,
+   2717.5,
+   2868.8,
+   2761.3,
+   2890.1,
+   3659.3,
+   3356.5,
+   3648.4,
+   4058.6,
+   4428.4,
+   4149.0,
+   4633.9,
+   5327.1,
+   5645.7,
+   5953.6,
+   6190.5,
+   5951.0,
+   6395.2,
+   7425.3,
+   6386.4,
+   7227.1,
+   6565.3,
+   7451.4,
+   7168.5,
+   8515.3,
+   10248.2,
+   11134.9,
+   12429.6,
+   17126.9
+  ],
+  "achats": [
+   32.1,
+   41.5,
+   38.2,
+   41.6,
+   57.6,
+   57.8,
+   62.4,
+   64.9,
+   76.0,
+   86.6,
+   107.2,
+   110.2,
+   114.4,
+   158.3,
+   233.2,
+   241.5,
+   309.7,
+   431.4,
+   525.0,
+   529.8,
+   626.9,
+   647.2,
+   716.3,
+   700.8,
+   653.8,
+   785.8,
+   711.6,
+   712.2,
+   619.1,
+   673.4,
+   571.0,
+   593.3,
+   622.6,
+   599.0,
+   1064.3,
+   1462.9,
+   1484.7,
+   1623.3,
+   1764.7,
+   1783.7,
+   1762.7,
+   1866.2,
+   1802.9,
+   1901.5,
+   2486.2,
+   3092.6,
+   3040.4,
+   3198.5,
+   3516.3,
+   3273.3,
+   3883.7,
+   3166.5,
+   4988.1,
+   6282.9,
+   5490.1,
+   6151.9,
+   5085.3,
+   5582.7,
+   6092.5,
+   6141.7,
+   6059.3,
+   7760.9,
+   11158.9,
+   11425.2,
+   10440.1,
+   11395.6
+  ]
+ },
+ "produits": {
+  "debut": "2025",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Nations unies, Comtrade, déclarations de la douane ivoirienne",
+    "adresse": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=0&Reporters=384&period=2025&AggregateBy=none&BreakdownMode=plus",
+    "date": "2025"
+   },
+   {
+    "nom": "Banque mondiale, prix du dollar",
+    "adresse": "https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=CI",
+    "date": "2026-12-16"
+   },
+   {
+    "nom": "Portail de l'économie ivoirienne, commerce extérieur",
+    "adresse": "https://www.economie-ivoirienne.ci/activites-sectorielles/commerce-exterieur.html",
+    "date": "2024"
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null,
+  "debut_serie": 2015,
+  "ventes": [
+   {
+    "id": "cacao",
+    "nom": "Cacao en fèves",
+    "montants": [
+     2100.2,
+     1813.4,
+     2035.8,
+     1806.8,
+     2095.0,
+     2088.6,
+     2380.6,
+     2003.4,
+     2019.4,
+     2421.3,
+     4100.8
+    ],
+    "pays": [
+     {
+      "nom": "Pays-Bas",
+      "part": 25.6
+     },
+     {
+      "nom": "Belgique",
+      "part": 15.3
+     },
+     {
+      "nom": "États-Unis",
+      "part": 8.3
+     },
+     {
+      "nom": "Allemagne",
+      "part": 7.8
+     },
+     {
+      "nom": "Canada",
+      "part": 6.7
+     }
+    ]
+   },
+   {
+    "id": "or",
+    "nom": "Or",
+    "montants": [
+     448.4,
+     486.5,
+     486.1,
+     446.2,
+     631.9,
+     843.6,
+     950.8,
+     1196.4,
+     1427.9,
+     1906.3,
+     2733.3
+    ],
+    "pays": [
+     {
+      "nom": "Suisse",
+      "part": 90.7
+     },
+     {
+      "nom": "Afrique du Sud",
+      "part": 9.2
+     }
+    ]
+   },
+   {
+    "id": "chocolat",
+    "nom": "Cacao transformé",
+    "montants": [
+     785.7,
+     778.6,
+     725.0,
+     646.0,
+     704.4,
+     775.7,
+     796.0,
+     886.6,
+     1113.7,
+     1503.1,
+     2171.5
+    ],
+    "pays": [
+     {
+      "nom": "Pays-Bas",
+      "part": 30.1
+     },
+     {
+      "nom": "France",
+      "part": 23.6
+     },
+     {
+      "nom": "États-Unis",
+      "part": 11.2
+     },
+     {
+      "nom": "Allemagne",
+      "part": 10.7
+     },
+     {
+      "nom": "Royaume-Uni",
+      "part": 5.6
+     }
+    ]
+   },
+   {
+    "id": "caoutchouc",
+    "nom": "Caoutchouc",
+    "montants": [
+     299.8,
+     328.4,
+     485.2,
+     421.0,
+     532.1,
+     599.0,
+     854.2,
+     1164.8,
+     1246.7,
+     1494.1,
+     2029.3
+    ],
+    "pays": [
+     {
+      "nom": "Chine",
+      "part": 26.9
+     },
+     {
+      "nom": "Malaisie",
+      "part": 8.7
+     },
+     {
+      "nom": "Inde",
+      "part": 8.7
+     },
+     {
+      "nom": "États-Unis",
+      "part": 7.1
+     },
+     {
+      "nom": "Turquie",
+      "part": 6.0
+     }
+    ]
+   },
+   {
+    "id": "cajou",
+    "nom": "Noix de cajou",
+    "montants": [
+     458.6,
+     510.0,
+     647.5,
+     648.4,
+     473.4,
+     532.1,
+     605.9,
+     624.3,
+     762.7,
+     735.6,
+     1264.4
+    ],
+    "pays": [
+     {
+      "nom": "Vietnam",
+      "part": 63.6
+     },
+     {
+      "nom": "Inde",
+      "part": 13.4
+     },
+     {
+      "nom": "Pays-Bas",
+      "part": 3.6
+     },
+     {
+      "nom": "Allemagne",
+      "part": 3.2
+     },
+     {
+      "nom": "États-Unis",
+      "part": 2.4
+     }
+    ]
+   },
+   {
+    "id": "petrole",
+    "nom": "Pétrole brut",
+    "montants": [
+     322.2,
+     344.6,
+     359.5,
+     393.4,
+     528.4,
+     256.8,
+     316.6,
+     519.2,
+     392.7,
+     484.9,
+     1049.3
+    ],
+    "pays": [
+     {
+      "nom": "Italie",
+      "part": 22.9
+     },
+     {
+      "nom": "Pays-Bas",
+      "part": 20.0
+     },
+     {
+      "nom": "Brésil",
+      "part": 13.6
+     },
+     {
+      "nom": "Royaume-Uni",
+      "part": 10.4
+     },
+     {
+      "nom": "Gibraltar",
+      "part": 9.5
+     }
+    ]
+   },
+   {
+    "id": "carburant",
+    "nom": "Carburant et gaz",
+    "montants": [
+     544.7,
+     347.2,
+     412.7,
+     524.7,
+     631.2,
+     378.5,
+     519.9,
+     1266.3,
+     1228.9,
+     1246.3,
+     1002.7
+    ],
+    "pays": [
+     {
+      "nom": "Mali",
+      "part": 56.4
+     },
+     {
+      "nom": "Burkina Faso",
+      "part": 8.9
+     },
+     {
+      "nom": "Ghana",
+      "part": 5.8
+     },
+     {
+      "nom": "Pays-Bas",
+      "part": 4.1
+     },
+     {
+      "nom": "Togo",
+      "part": 3.3
+     }
+    ]
+   },
+   {
+    "id": "beaute",
+    "nom": "Savons et produits de beauté",
+    "montants": [
+     162.9,
+     178.7,
+     192.1,
+     198.0,
+     180.7,
+     196.8,
+     212.7,
+     239.4,
+     251.7,
+     246.5,
+     291.6
+    ],
+    "pays": [
+     {
+      "nom": "Ghana",
+      "part": 25.3
+     },
+     {
+      "nom": "Mali",
+      "part": 12.9
+     },
+     {
+      "nom": "Burkina Faso",
+      "part": 11.6
+     },
+     {
+      "nom": "Nigeria",
+      "part": 9.3
+     },
+     {
+      "nom": "Togo",
+      "part": 8.3
+     }
+    ]
+   },
+   {
+    "id": "fruits",
+    "nom": "Bananes, mangues et ananas",
+    "montants": [
+     84.9,
+     100.9,
+     107.9,
+     118.6,
+     119.8,
+     111.2,
+     136.9,
+     135.1,
+     147.1,
+     172.8,
+     177.2
+    ],
+    "pays": [
+     {
+      "nom": "France",
+      "part": 53.1
+     },
+     {
+      "nom": "Belgique",
+      "part": 15.4
+     },
+     {
+      "nom": "Royaume-Uni",
+      "part": 10.5
+     },
+     {
+      "nom": "Sénégal",
+      "part": 5.1
+     },
+     {
+      "nom": "Mali",
+      "part": 4.7
+     }
+    ]
+   },
+   {
+    "id": "huile",
+    "nom": "Huile de palme et autres huiles",
+    "montants": [
+     105.7,
+     124.5,
+     111.9,
+     122.2,
+     133.2,
+     138.1,
+     218.8,
+     348.2,
+     198.8,
+     216.4,
+     174.1
+    ],
+    "pays": [
+     {
+      "nom": "Burkina Faso",
+      "part": 23.4
+     },
+     {
+      "nom": "Mali",
+      "part": 22.1
+     },
+     {
+      "nom": "Pays-Bas",
+      "part": 7.7
+     },
+     {
+      "nom": "Espagne",
+      "part": 6.2
+     },
+     {
+      "nom": "Nigeria",
+      "part": 4.9
+     }
+    ]
+   },
+   {
+    "id": "coton",
+    "nom": "Coton et tissus",
+    "montants": [
+     157.4,
+     130.1,
+     131.8,
+     173.1,
+     227.1,
+     179.3,
+     251.8,
+     249.0,
+     136.0,
+     178.5,
+     133.8
+    ],
+    "pays": [
+     {
+      "nom": "Bangladesh",
+      "part": 53.0
+     },
+     {
+      "nom": "Inde",
+      "part": 13.4
+     },
+     {
+      "nom": "Pakistan",
+      "part": 12.4
+     },
+     {
+      "nom": "Vietnam",
+      "part": 8.3
+     },
+     {
+      "nom": "Nigeria",
+      "part": 2.4
+     }
+    ]
+   },
+   {
+    "id": "cafe",
+    "nom": "Café",
+    "montants": [
+     110.2,
+     100.8,
+     75.6,
+     115.3,
+     133.2,
+     90.6,
+     64.9,
+     108.8,
+     81.3,
+     134.4,
+     98.9
+    ],
+    "pays": [
+     {
+      "nom": "Sénégal",
+      "part": 18.4
+     },
+     {
+      "nom": "Burkina Faso",
+      "part": 18.1
+     },
+     {
+      "nom": "Belgique",
+      "part": 12.9
+     },
+     {
+      "nom": "Algérie",
+      "part": 11.7
+     },
+     {
+      "nom": "Mali",
+      "part": 5.2
+     }
+    ]
+   },
+   {
+    "id": "bois",
+    "nom": "Bois",
+    "montants": [
+     104.3,
+     83.9,
+     83.8,
+     72.8,
+     69.0,
+     60.7,
+     98.0,
+     82.6,
+     64.9,
+     70.1,
+     75.5
+    ],
+    "pays": [
+     {
+      "nom": "Inde",
+      "part": 17.1
+     },
+     {
+      "nom": "Mali",
+      "part": 11.7
+     },
+     {
+      "nom": "Italie",
+      "part": 10.3
+     },
+     {
+      "nom": "Burkina Faso",
+      "part": 8.5
+     },
+     {
+      "nom": "Espagne",
+      "part": 6.7
+     }
+    ]
+   },
+   {
+    "id": "electricite",
+    "nom": "Électricité",
+    "montants": [
+     55.7,
+     64.9,
+     111.1,
+     92.8,
+     67.1,
+     77.6,
+     83.3,
+     55.7,
+     104.3,
+     65.9,
+     65.3
+    ],
+    "pays": [
+     {
+      "nom": "Burkina Faso",
+      "part": 43.1
+     },
+     {
+      "nom": "Liberia",
+      "part": 31.2
+     },
+     {
+      "nom": "Mali",
+      "part": 14.5
+     },
+     {
+      "nom": "Sierra Leone",
+      "part": 10.0
+     },
+     {
+      "nom": "Guinée",
+      "part": 1.2
+     }
+    ]
+   },
+   {
+    "id": "thon",
+    "nom": "Thon et poisson en boîte",
+    "montants": [
+     0.1,
+     0.0,
+     0.1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     42.1,
+     37.6
+    ],
+    "pays": [
+     {
+      "nom": "France",
+      "part": 84.7
+     },
+     {
+      "nom": "Belgique",
+      "part": 8.9
+     },
+     {
+      "nom": "Italie",
+      "part": 4.1
+     },
+     {
+      "nom": "Allemagne",
+      "part": 2.3
+     }
+    ]
+   }
+  ],
+  "achats": [
+   {
+    "id": "carburant",
+    "nom": "Carburant et gaz",
+    "montants": [
+     121.5,
+     129.2,
+     447.0,
+     455.6,
+     413.8,
+     333.8,
+     558.8,
+     1492.9,
+     1147.5,
+     1316.2,
+     1507.0
+    ],
+    "pays": [
+     {
+      "nom": "États-Unis",
+      "part": 19.4
+     },
+     {
+      "nom": "Nigeria",
+      "part": 15.8
+     },
+     {
+      "nom": "Russie",
+      "part": 12.0
+     },
+     {
+      "nom": "Égypte",
+      "part": 10.5
+     },
+     {
+      "nom": "Turquie",
+      "part": 7.7
+     }
+    ]
+   },
+   {
+    "id": "machines",
+    "nom": "Machines",
+    "montants": [
+     596.2,
+     519.3,
+     502.0,
+     570.0,
+     591.8,
+     592.0,
+     704.0,
+     915.2,
+     955.5,
+     970.7,
+     1151.5
+    ],
+    "pays": [
+     {
+      "nom": "Chine",
+      "part": 32.4
+     },
+     {
+      "nom": "Allemagne",
+      "part": 7.6
+     },
+     {
+      "nom": "États-Unis",
+      "part": 6.7
+     },
+     {
+      "nom": "France",
+      "part": 5.1
+     },
+     {
+      "nom": "Italie",
+      "part": 4.8
+     }
+    ]
+   },
+   {
+    "id": "petrole",
+    "nom": "Pétrole brut",
+    "montants": [
+     895.3,
+     606.9,
+     471.0,
+     858.0,
+     870.4,
+     827.0,
+     767.2,
+     1497.4,
+     1750.4,
+     1472.0,
+     995.7
+    ],
+    "pays": [
+     {
+      "nom": "Nigeria",
+      "part": 87.0
+     },
+     {
+      "nom": "Colombie",
+      "part": 13.0
+     }
+    ]
+   },
+   {
+    "id": "vehicules",
+    "nom": "Voitures, camions et motos",
+    "montants": [
+     405.0,
+     349.8,
+     368.8,
+     398.9,
+     366.2,
+     403.0,
+     626.0,
+     672.2,
+     735.6,
+     673.2,
+     854.1
+    ],
+    "pays": [
+     {
+      "nom": "Chine",
+      "part": 35.4
+     },
+     {
+      "nom": "Japon",
+      "part": 12.1
+     },
+     {
+      "nom": "Inde",
+      "part": 9.7
+     },
+     {
+      "nom": "Tchéquie",
+      "part": 5.1
+     },
+     {
+      "nom": "Corée du Sud",
+      "part": 4.4
+     }
+    ]
+   },
+   {
+    "id": "riz",
+    "nom": "Riz",
+    "montants": [
+     290.1,
+     309.2,
+     328.3,
+     384.2,
+     354.1,
+     316.8,
+     405.3,
+     503.1,
+     438.1,
+     609.7,
+     641.0
+    ],
+    "pays": [
+     {
+      "nom": "Vietnam",
+      "part": 49.2
+     },
+     {
+      "nom": "Inde",
+      "part": 30.3
+     },
+     {
+      "nom": "Pakistan",
+      "part": 8.6
+     },
+     {
+      "nom": "Thaïlande",
+      "part": 6.6
+     },
+     {
+      "nom": "Chine",
+      "part": 2.4
+     }
+    ]
+   },
+   {
+    "id": "poisson",
+    "nom": "Poisson",
+    "montants": [
+     229.8,
+     228.7,
+     266.0,
+     294.4,
+     307.9,
+     332.5,
+     415.9,
+     460.9,
+     510.0,
+     540.9,
+     618.2
+    ],
+    "pays": [
+     {
+      "nom": "Chili",
+      "part": 17.8
+     },
+     {
+      "nom": "Chine",
+      "part": 14.6
+     },
+     {
+      "nom": "Mauritanie",
+      "part": 11.2
+     },
+     {
+      "nom": "Sénégal",
+      "part": 10.2
+     },
+     {
+      "nom": "Maroc",
+      "part": 6.9
+     }
+    ]
+   },
+   {
+    "id": "fer",
+    "nom": "Fer et acier",
+    "montants": [
+     388.5,
+     248.7,
+     249.6,
+     324.7,
+     334.1,
+     316.6,
+     445.2,
+     622.6,
+     575.1,
+     518.5,
+     603.9
+    ],
+    "pays": [
+     {
+      "nom": "Chine",
+      "part": 65.6
+     },
+     {
+      "nom": "France",
+      "part": 6.8
+     },
+     {
+      "nom": "Royaume-Uni",
+      "part": 2.4
+     },
+     {
+      "nom": "Inde",
+      "part": 2.1
+     },
+     {
+      "nom": "Espagne",
+      "part": 1.9
+     }
+    ]
+   },
+   {
+    "id": "electrique",
+    "nom": "Téléphones et appareils électriques",
+    "montants": [
+     278.4,
+     355.4,
+     293.4,
+     356.1,
+     387.0,
+     380.4,
+     388.0,
+     509.9,
+     518.0,
+     441.1,
+     557.9
+    ],
+    "pays": [
+     {
+      "nom": "Chine",
+      "part": 57.8
+     },
+     {
+      "nom": "France",
+      "part": 6.3
+     },
+     {
+      "nom": "États-Unis",
+      "part": 3.4
+     },
+     {
+      "nom": "Inde",
+      "part": 2.5
+     },
+     {
+      "nom": "Allemagne",
+      "part": 2.3
+     }
+    ]
+   },
+   {
+    "id": "chimie",
+    "nom": "Produits chimiques",
+    "montants": [
+     216.2,
+     220.2,
+     238.1,
+     265.9,
+     290.6,
+     287.7,
+     336.2,
+     440.8,
+     446.8,
+     411.6,
+     444.8
+    ],
+    "pays": [
+     {
+      "nom": "Chine",
+      "part": 50.7
+     },
+     {
+      "nom": "Inde",
+      "part": 8.0
+     },
+     {
+      "nom": "Corée du Sud",
+      "part": 4.7
+     },
+     {
+      "nom": "France",
+      "part": 3.6
+     },
+     {
+      "nom": "Allemagne",
+      "part": 3.3
+     }
+    ]
+   },
+   {
+    "id": "plastique",
+    "nom": "Plastique",
+    "montants": [
+     266.0,
+     237.1,
+     275.1,
+     255.8,
+     275.2,
+     295.8,
+     366.9,
+     483.0,
+     426.1,
+     395.7,
+     444.5
+    ],
+    "pays": [
+     {
+      "nom": "Chine",
+      "part": 23.4
+     },
+     {
+      "nom": "Arabie saoudite",
+      "part": 21.4
+     },
+     {
+      "nom": "États-Unis",
+      "part": 12.7
+     },
+     {
+      "nom": "Émirats arabes unis",
+      "part": 4.2
+     },
+     {
+      "nom": "France",
+      "part": 3.8
+     }
+    ]
+   },
+   {
+    "id": "medicaments",
+    "nom": "Médicaments",
+    "montants": [
+     175.5,
+     246.8,
+     200.5,
+     213.7,
+     217.0,
+     230.0,
+     274.8,
+     300.5,
+     289.9,
+     322.0,
+     348.5
+    ],
+    "pays": [
+     {
+      "nom": "Inde",
+      "part": 29.7
+     },
+     {
+      "nom": "France",
+      "part": 25.9
+     },
+     {
+      "nom": "Chine",
+      "part": 4.5
+     },
+     {
+      "nom": "Italie",
+      "part": 3.7
+     },
+     {
+      "nom": "Maroc",
+      "part": 3.7
+     }
+    ]
+   },
+   {
+    "id": "ciment",
+    "nom": "Ciment, sel et carrelage",
+    "montants": [
+     154.5,
+     149.2,
+     162.2,
+     163.5,
+     185.8,
+     203.2,
+     273.2,
+     313.5,
+     307.3,
+     281.0,
+     343.4
+    ],
+    "pays": [
+     {
+      "nom": "Égypte",
+      "part": 17.1
+     },
+     {
+      "nom": "Vietnam",
+      "part": 17.1
+     },
+     {
+      "nom": "Ghana",
+      "part": 17.1
+     },
+     {
+      "nom": "Émirats arabes unis",
+      "part": 7.8
+     },
+     {
+      "nom": "Chine",
+      "part": 6.7
+     }
+    ]
+   },
+   {
+    "id": "engrais",
+    "nom": "Engrais",
+    "montants": [
+     78.0,
+     65.0,
+     56.1,
+     44.0,
+     86.0,
+     71.0,
+     133.1,
+     158.2,
+     219.1,
+     147.2,
+     202.4
+    ],
+    "pays": [
+     {
+      "nom": "Maroc",
+      "part": 43.6
+     },
+     {
+      "nom": "Russie",
+      "part": 28.6
+     },
+     {
+      "nom": "Canada",
+      "part": 10.0
+     },
+     {
+      "nom": "Chine",
+      "part": 5.0
+     },
+     {
+      "nom": "Suède",
+      "part": 2.8
+     }
+    ]
+   },
+   {
+    "id": "animaux",
+    "nom": "Animaux vivants",
+    "montants": [
+     1.5,
+     2.4,
+     2.4,
+     2.3,
+     2.8,
+     2.5,
+     3.8,
+     4.9,
+     11.5,
+     24.5,
+     182.2
+    ],
+    "pays": [
+     {
+      "nom": "Mali",
+      "part": 51.5
+     },
+     {
+      "nom": "Togo",
+      "part": 24.2
+     },
+     {
+      "nom": "Burkina Faso",
+      "part": 20.0
+     },
+     {
+      "nom": "Belgique",
+      "part": 1.4
+     },
+     {
+      "nom": "France",
+      "part": 1.0
+     }
+    ]
+   },
+   {
+    "id": "ble",
+    "nom": "Blé",
+    "montants": [
+     93.9,
+     86.3,
+     96.0,
+     98.5,
+     107.4,
+     115.6,
+     138.2,
+     208.9,
+     162.1,
+     134.9,
+     163.5
+    ],
+    "pays": [
+     {
+      "nom": "France",
+      "part": 54.4
+     },
+     {
+      "nom": "Lituanie",
+      "part": 24.5
+     },
+     {
+      "nom": "Allemagne",
+      "part": 14.6
+     },
+     {
+      "nom": "Pologne",
+      "part": 3.3
+     },
+     {
+      "nom": "États-Unis",
+      "part": 1.5
+     }
+    ]
+   },
+   {
+    "id": "papier",
+    "nom": "Papier et carton",
+    "montants": [
+     80.0,
+     79.0,
+     95.0,
+     102.4,
+     107.5,
+     103.1,
+     129.4,
+     169.7,
+     141.7,
+     130.8,
+     139.3
+    ],
+    "pays": [
+     {
+      "nom": "Suède",
+      "part": 11.5
+     },
+     {
+      "nom": "Indonésie",
+      "part": 10.3
+     },
+     {
+      "nom": "Chine",
+      "part": 8.6
+     },
+     {
+      "nom": "Maroc",
+      "part": 8.5
+     },
+     {
+      "nom": "Italie",
+      "part": 8.2
+     }
+    ]
+   },
+   {
+    "id": "viande",
+    "nom": "Viande",
+    "montants": [
+     51.5,
+     43.4,
+     46.3,
+     49.1,
+     49.8,
+     61.0,
+     75.7,
+     87.2,
+     99.0,
+     99.8,
+     118.3
+    ],
+    "pays": [
+     {
+      "nom": "Brésil",
+      "part": 25.5
+     },
+     {
+      "nom": "Pologne",
+      "part": 12.2
+     },
+     {
+      "nom": "Allemagne",
+      "part": 11.3
+     },
+     {
+      "nom": "France",
+      "part": 9.2
+     },
+     {
+      "nom": "Pays-Bas",
+      "part": 6.4
+     }
+    ]
+   },
+   {
+    "id": "boissons",
+    "nom": "Boissons",
+    "montants": [
+     44.2,
+     51.1,
+     52.7,
+     54.3,
+     58.7,
+     63.5,
+     83.2,
+     95.4,
+     104.0,
+     93.4,
+     107.9
+    ],
+    "pays": [
+     {
+      "nom": "Espagne",
+      "part": 32.9
+     },
+     {
+      "nom": "Allemagne",
+      "part": 9.8
+     },
+     {
+      "nom": "France",
+      "part": 7.8
+     },
+     {
+      "nom": "Brésil",
+      "part": 7.2
+     },
+     {
+      "nom": "Pakistan",
+      "part": 6.9
+     }
+    ]
+   },
+   {
+    "id": "lait",
+    "nom": "Lait et fromage",
+    "montants": [
+     50.3,
+     42.6,
+     47.6,
+     44.2,
+     49.7,
+     57.0,
+     74.4,
+     87.5,
+     80.4,
+     78.1,
+     107.8
+    ],
+    "pays": [
+     {
+      "nom": "Nouvelle-Zélande",
+      "part": 24.6
+     },
+     {
+      "nom": "France",
+      "part": 15.3
+     },
+     {
+      "nom": "Belgique",
+      "part": 12.9
+     },
+     {
+      "nom": "Maroc",
+      "part": 9.5
+     },
+     {
+      "nom": "Pays-Bas",
+      "part": 8.5
+     }
+    ]
+   },
+   {
+    "id": "vetements",
+    "nom": "Vêtements, friperie et chaussures",
+    "montants": [
+     76.0,
+     70.7,
+     92.6,
+     68.3,
+     73.3,
+     86.1,
+     141.6,
+     96.9,
+     93.9,
+     90.7,
+     99.3
+    ],
+    "pays": [
+     {
+      "nom": "Chine",
+      "part": 29.3
+     },
+     {
+      "nom": "Inde",
+      "part": 15.7
+     },
+     {
+      "nom": "Émirats arabes unis",
+      "part": 11.4
+     },
+     {
+      "nom": "Royaume-Uni",
+      "part": 5.8
+     },
+     {
+      "nom": "Vietnam",
+      "part": 3.3
+     }
+    ]
+   },
+   {
+    "id": "sucre",
+    "nom": "Sucre",
+    "montants": [
+     4.8,
+     16.8,
+     25.3,
+     13.5,
+     15.8,
+     17.9,
+     30.6,
+     50.9,
+     54.0,
+     63.9,
+     69.1
+    ],
+    "pays": [
+     {
+      "nom": "Brésil",
+      "part": 49.6
+     },
+     {
+      "nom": "Guatemala",
+      "part": 26.0
+     },
+     {
+      "nom": "Égypte",
+      "part": 7.1
+     },
+     {
+      "nom": "France",
+      "part": 4.9
+     },
+     {
+      "nom": "Chine",
+      "part": 2.4
+     }
+    ]
+   },
+   {
+    "id": "legumes",
+    "nom": "Oignons et autres légumes",
+    "montants": [
+     32.8,
+     31.5,
+     33.3,
+     34.2,
+     33.7,
+     38.6,
+     43.1,
+     47.4,
+     48.9,
+     53.6,
+     64.5
+    ],
+    "pays": [
+     {
+      "nom": "Pays-Bas",
+      "part": 44.7
+     },
+     {
+      "nom": "Niger",
+      "part": 13.8
+     },
+     {
+      "nom": "Égypte",
+      "part": 7.1
+     },
+     {
+      "nom": "Burkina Faso",
+      "part": 5.9
+     },
+     {
+      "nom": "Mali",
+      "part": 5.2
+     }
+    ]
+   }
+  ]
+ },
+ "pays": {
+  "debut": "2025",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Nations unies, Comtrade, déclarations de la douane ivoirienne",
+    "adresse": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=0&Reporters=384&period=2025&AggregateBy=none&BreakdownMode=plus",
+    "date": "2025"
+   },
+   {
+    "nom": "Banque mondiale, prix du dollar",
+    "adresse": "https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=CI",
+    "date": "2026-12-16"
+   },
+   {
+    "nom": "Portail de l'économie ivoirienne, commerce extérieur",
+    "adresse": "https://www.economie-ivoirienne.ci/activites-sectorielles/commerce-exterieur.html",
+    "date": "2024"
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null,
+  "annee": 2025,
+  "liste": [
+   {
+    "id": "chine",
+    "nom": "Chine",
+    "ventes": 661.1,
+    "vendus": [
+     {
+      "id": "caoutchouc",
+      "montant": 546.6
+     },
+     {
+      "id": "cajou",
+      "montant": 21.1
+     },
+     {
+      "id": "chocolat",
+      "montant": 2.0
+     },
+     {
+      "id": "coton",
+      "montant": 1.0
+     },
+     {
+      "id": "bois",
+      "montant": 0.2
+     }
+    ],
+    "achats": 2185.3,
+    "achetes": [
+     {
+      "id": "fer",
+      "montant": 396.3
+     },
+     {
+      "id": "machines",
+      "montant": 373.1
+     },
+     {
+      "id": "electrique",
+      "montant": 322.3
+     },
+     {
+      "id": "vehicules",
+      "montant": 302.2
+     },
+     {
+      "id": "chimie",
+      "montant": 225.6
+     }
+    ],
+    "rang_client": 9,
+    "rang_fournisseur": 1
+   },
+   {
+    "id": "suisse",
+    "nom": "Suisse",
+    "ventes": 2483.1,
+    "vendus": [
+     {
+      "id": "or",
+      "montant": 2478.9
+     },
+     {
+      "id": "huile",
+      "montant": 2.9
+     },
+     {
+      "id": "fruits",
+      "montant": 1.1
+     },
+     {
+      "id": "cajou",
+      "montant": 0.1
+     }
+    ],
+    "achats": 34.4,
+    "achetes": [
+     {
+      "id": "machines",
+      "montant": 4.5
+     },
+     {
+      "id": "medicaments",
+      "montant": 4.4
+     },
+     {
+      "id": "electrique",
+      "montant": 2.0
+     },
+     {
+      "id": "chimie",
+      "montant": 0.6
+     },
+     {
+      "id": "plastique",
+      "montant": 0.4
+     }
+    ],
+    "rang_client": 1,
+    "rang_fournisseur": 45
+   },
+   {
+    "id": "pays-bas",
+    "nom": "Pays-Bas",
+    "ventes": 2161.7,
+    "vendus": [
+     {
+      "id": "cacao",
+      "montant": 1050.7
+     },
+     {
+      "id": "chocolat",
+      "montant": 653.5
+     },
+     {
+      "id": "petrole",
+      "montant": 209.9
+     },
+     {
+      "id": "cajou",
+      "montant": 45.7
+     },
+     {
+      "id": "carburant",
+      "montant": 41.2
+     }
+    ],
+    "achats": 238.1,
+    "achetes": [
+     {
+      "id": "carburant",
+      "montant": 65.0
+     },
+     {
+      "id": "machines",
+      "montant": 31.0
+     },
+     {
+      "id": "legumes",
+      "montant": 28.8
+     },
+     {
+      "id": "vehicules",
+      "montant": 15.8
+     },
+     {
+      "id": "lait",
+      "montant": 9.2
+     }
+    ],
+    "rang_client": 2,
+    "rang_fournisseur": 11
+   },
+   {
+    "id": "france",
+    "nom": "France",
+    "ventes": 874.6,
+    "vendus": [
+     {
+      "id": "chocolat",
+      "montant": 512.5
+     },
+     {
+      "id": "cacao",
+      "montant": 123.2
+     },
+     {
+      "id": "fruits",
+      "montant": 94.1
+     },
+     {
+      "id": "petrole",
+      "montant": 47.1
+     },
+     {
+      "id": "thon",
+      "montant": 31.8
+     }
+    ],
+    "achats": 727.2,
+    "achetes": [
+     {
+      "id": "medicaments",
+      "montant": 90.2
+     },
+     {
+      "id": "ble",
+      "montant": 89.0
+     },
+     {
+      "id": "machines",
+      "montant": 58.4
+     },
+     {
+      "id": "carburant",
+      "montant": 52.3
+     },
+     {
+      "id": "fer",
+      "montant": 40.9
+     }
+    ],
+    "rang_client": 6,
+    "rang_fournisseur": 3
+   },
+   {
+    "id": "etats-unis",
+    "nom": "États-Unis",
+    "ventes": 915.3,
+    "vendus": [
+     {
+      "id": "cacao",
+      "montant": 340.5
+     },
+     {
+      "id": "chocolat",
+      "montant": 243.6
+     },
+     {
+      "id": "caoutchouc",
+      "montant": 145.0
+     },
+     {
+      "id": "cajou",
+      "montant": 30.9
+     },
+     {
+      "id": "petrole",
+      "montant": 2.0
+     }
+    ],
+    "achats": 555.3,
+    "achetes": [
+     {
+      "id": "carburant",
+      "montant": 292.6
+     },
+     {
+      "id": "machines",
+      "montant": 76.8
+     },
+     {
+      "id": "plastique",
+      "montant": 56.6
+     },
+     {
+      "id": "vehicules",
+      "montant": 31.1
+     },
+     {
+      "id": "electrique",
+      "montant": 19.2
+     }
+    ],
+    "rang_client": 5,
+    "rang_fournisseur": 5
+   },
+   {
+    "id": "vietnam",
+    "nom": "Vietnam",
+    "ventes": 919.3,
+    "vendus": [
+     {
+      "id": "cajou",
+      "montant": 803.9
+     },
+     {
+      "id": "caoutchouc",
+      "montant": 101.9
+     },
+     {
+      "id": "coton",
+      "montant": 11.1
+     },
+     {
+      "id": "cafe",
+      "montant": 0.2
+     },
+     {
+      "id": "chocolat",
+      "montant": 0.1
+     }
+    ],
+    "achats": 431.9,
+    "achetes": [
+     {
+      "id": "riz",
+      "montant": 315.6
+     },
+     {
+      "id": "ciment",
+      "montant": 58.7
+     },
+     {
+      "id": "machines",
+      "montant": 13.6
+     },
+     {
+      "id": "fer",
+      "montant": 8.4
+     },
+     {
+      "id": "electrique",
+      "montant": 5.2
+     }
+    ],
+    "rang_client": 4,
+    "rang_fournisseur": 6
+   },
+   {
+    "id": "nigeria",
+    "nom": "Nigeria",
+    "ventes": 77.4,
+    "vendus": [
+     {
+      "id": "beaute",
+      "montant": 27.0
+     },
+     {
+      "id": "huile",
+      "montant": 8.5
+     },
+     {
+      "id": "cafe",
+      "montant": 4.9
+     },
+     {
+      "id": "coton",
+      "montant": 3.3
+     },
+     {
+      "id": "cajou",
+      "montant": 1.2
+     }
+    ],
+    "achats": 1134.2,
+    "achetes": [
+     {
+      "id": "petrole",
+      "montant": 866.4
+     },
+     {
+      "id": "carburant",
+      "montant": 238.0
+     },
+     {
+      "id": "chimie",
+      "montant": 6.5
+     },
+     {
+      "id": "engrais",
+      "montant": 4.5
+     },
+     {
+      "id": "ciment",
+      "montant": 3.5
+     }
+    ],
+    "rang_client": 30,
+    "rang_fournisseur": 2
+   },
+   {
+    "id": "mali",
+    "nom": "Mali",
+    "ventes": 974.6,
+    "vendus": [
+     {
+      "id": "carburant",
+      "montant": 565.4
+     },
+     {
+      "id": "huile",
+      "montant": 38.5
+     },
+     {
+      "id": "beaute",
+      "montant": 37.7
+     },
+     {
+      "id": "electricite",
+      "montant": 9.4
+     },
+     {
+      "id": "bois",
+      "montant": 8.8
+     }
+    ],
+    "achats": 104.3,
+    "achetes": [
+     {
+      "id": "animaux",
+      "montant": 93.9
+     },
+     {
+      "id": "legumes",
+      "montant": 3.4
+     },
+     {
+      "id": "chimie",
+      "montant": 0.7
+     },
+     {
+      "id": "poisson",
+      "montant": 0.5
+     },
+     {
+      "id": "machines",
+      "montant": 0.4
+     }
+    ],
+    "rang_client": 3,
+    "rang_fournisseur": 25
+   },
+   {
+    "id": "inde",
+    "nom": "Inde",
+    "ventes": 389.1,
+    "vendus": [
+     {
+      "id": "caoutchouc",
+      "montant": 175.8
+     },
+     {
+      "id": "cajou",
+      "montant": 170.1
+     },
+     {
+      "id": "coton",
+      "montant": 17.9
+     },
+     {
+      "id": "bois",
+      "montant": 12.9
+     },
+     {
+      "id": "cacao",
+      "montant": 1.8
+     }
+    ],
+    "achats": 624.7,
+    "achetes": [
+     {
+      "id": "riz",
+      "montant": 194.1
+     },
+     {
+      "id": "medicaments",
+      "montant": 103.5
+     },
+     {
+      "id": "vehicules",
+      "montant": 83.1
+     },
+     {
+      "id": "machines",
+      "montant": 50.0
+     },
+     {
+      "id": "chimie",
+      "montant": 35.6
+     }
+    ],
+    "rang_client": 15,
+    "rang_fournisseur": 4
+   },
+   {
+    "id": "belgique",
+    "nom": "Belgique",
+    "ventes": 788.3,
+    "vendus": [
+     {
+      "id": "cacao",
+      "montant": 627.7
+     },
+     {
+      "id": "caoutchouc",
+      "montant": 80.5
+     },
+     {
+      "id": "fruits",
+      "montant": 27.2
+     },
+     {
+      "id": "cajou",
+      "montant": 17.1
+     },
+     {
+      "id": "cafe",
+      "montant": 12.8
+     }
+    ],
+    "achats": 198.1,
+    "achetes": [
+     {
+      "id": "carburant",
+      "montant": 83.7
+     },
+     {
+      "id": "machines",
+      "montant": 15.7
+     },
+     {
+      "id": "lait",
+      "montant": 13.9
+     },
+     {
+      "id": "chimie",
+      "montant": 12.7
+     },
+     {
+      "id": "medicaments",
+      "montant": 8.2
+     }
+    ],
+    "rang_client": 7,
+    "rang_fournisseur": 14
+   },
+   {
+    "id": "allemagne",
+    "nom": "Allemagne",
+    "ventes": 695.4,
+    "vendus": [
+     {
+      "id": "cacao",
+      "montant": 318.2
+     },
+     {
+      "id": "chocolat",
+      "montant": 232.4
+     },
+     {
+      "id": "caoutchouc",
+      "montant": 88.8
+     },
+     {
+      "id": "cajou",
+      "montant": 40.8
+     },
+     {
+      "id": "thon",
+      "montant": 0.9
+     }
+    ],
+    "achats": 280.7,
+    "achetes": [
+     {
+      "id": "machines",
+      "montant": 88.1
+     },
+     {
+      "id": "vehicules",
+      "montant": 28.1
+     },
+     {
+      "id": "ble",
+      "montant": 23.8
+     },
+     {
+      "id": "chimie",
+      "montant": 14.5
+     },
+     {
+      "id": "viande",
+      "montant": 13.4
+     }
+    ],
+    "rang_client": 8,
+    "rang_fournisseur": 7
+   },
+   {
+    "id": "espagne",
+    "nom": "Espagne",
+    "ventes": 542.0,
+    "vendus": [
+     {
+      "id": "cacao",
+      "montant": 169.6
+     },
+     {
+      "id": "chocolat",
+      "montant": 84.0
+     },
+     {
+      "id": "caoutchouc",
+      "montant": 59.1
+     },
+     {
+      "id": "petrole",
+      "montant": 22.9
+     },
+     {
+      "id": "carburant",
+      "montant": 21.1
+     }
+    ],
+    "achats": 223.8,
+    "achetes": [
+     {
+      "id": "boissons",
+      "montant": 35.5
+     },
+     {
+      "id": "carburant",
+      "montant": 33.6
+     },
+     {
+      "id": "ciment",
+      "montant": 20.2
+     },
+     {
+      "id": "machines",
+      "montant": 15.9
+     },
+     {
+      "id": "fer",
+      "montant": 11.8
+     }
+    ],
+    "rang_client": 10,
+    "rang_fournisseur": 12
+   },
+   {
+    "id": "italie",
+    "nom": "Italie",
+    "ventes": 498.6,
+    "vendus": [
+     {
+      "id": "petrole",
+      "montant": 240.5
+     },
+     {
+      "id": "cacao",
+      "montant": 157.0
+     },
+     {
+      "id": "caoutchouc",
+      "montant": 32.5
+     },
+     {
+      "id": "chocolat",
+      "montant": 25.8
+     },
+     {
+      "id": "cajou",
+      "montant": 18.8
+     }
+    ],
+    "achats": 192.1,
+    "achetes": [
+     {
+      "id": "machines",
+      "montant": 55.3
+     },
+     {
+      "id": "carburant",
+      "montant": 18.5
+     },
+     {
+      "id": "medicaments",
+      "montant": 12.8
+     },
+     {
+      "id": "papier",
+      "montant": 11.4
+     },
+     {
+      "id": "plastique",
+      "montant": 10.9
+     }
+    ],
+    "rang_client": 11,
+    "rang_fournisseur": 15
+   },
+   {
+    "id": "royaume-uni",
+    "nom": "Royaume-Uni",
+    "ventes": 498.3,
+    "vendus": [
+     {
+      "id": "cacao",
+      "montant": 226.8
+     },
+     {
+      "id": "chocolat",
+      "montant": 121.7
+     },
+     {
+      "id": "petrole",
+      "montant": 108.8
+     },
+     {
+      "id": "fruits",
+      "montant": 18.6
+     },
+     {
+      "id": "cajou",
+      "montant": 7.4
+     }
+    ],
+    "achats": 137.2,
+    "achetes": [
+     {
+      "id": "machines",
+      "montant": 48.4
+     },
+     {
+      "id": "fer",
+      "montant": 14.5
+     },
+     {
+      "id": "vehicules",
+      "montant": 13.6
+     },
+     {
+      "id": "electrique",
+      "montant": 9.1
+     },
+     {
+      "id": "carburant",
+      "montant": 8.5
+     }
+    ],
+    "rang_client": 12,
+    "rang_fournisseur": 20
+   },
+   {
+    "id": "turquie",
+    "nom": "Turquie",
+    "ventes": 356.2,
+    "vendus": [
+     {
+      "id": "cacao",
+      "montant": 202.8
+     },
+     {
+      "id": "caoutchouc",
+      "montant": 121.4
+     },
+     {
+      "id": "cajou",
+      "montant": 24.2
+     },
+     {
+      "id": "chocolat",
+      "montant": 5.3
+     },
+     {
+      "id": "bois",
+      "montant": 0.3
+     }
+    ],
+    "achats": 252.6,
+    "achetes": [
+     {
+      "id": "carburant",
+      "montant": 116.1
+     },
+     {
+      "id": "machines",
+      "montant": 16.3
+     },
+     {
+      "id": "ciment",
+      "montant": 15.1
+     },
+     {
+      "id": "electrique",
+      "montant": 9.3
+     },
+     {
+      "id": "fer",
+      "montant": 9.3
+     }
+    ],
+    "rang_client": 16,
+    "rang_fournisseur": 10
+   },
+   {
+    "id": "malaisie",
+    "nom": "Malaisie",
+    "ventes": 466.4,
+    "vendus": [
+     {
+      "id": "cacao",
+      "montant": 240.8
+     },
+     {
+      "id": "caoutchouc",
+      "montant": 177.0
+     },
+     {
+      "id": "huile",
+      "montant": 1.5
+     },
+     {
+      "id": "chocolat",
+      "montant": 1.4
+     },
+     {
+      "id": "coton",
+      "montant": 1.2
+     }
+    ],
+    "achats": 58.0,
+    "achetes": [
+     {
+      "id": "machines",
+      "montant": 31.7
+     },
+     {
+      "id": "fer",
+      "montant": 5.0
+     },
+     {
+      "id": "electrique",
+      "montant": 4.5
+     },
+     {
+      "id": "chimie",
+      "montant": 3.6
+     },
+     {
+      "id": "plastique",
+      "montant": 3.5
+     }
+    ],
+    "rang_client": 13,
+    "rang_fournisseur": 38
+   },
+   {
+    "id": "bresil",
+    "nom": "Brésil",
+    "ventes": 352.0,
+    "vendus": [
+     {
+      "id": "petrole",
+      "montant": 142.6
+     },
+     {
+      "id": "cacao",
+      "montant": 139.3
+     },
+     {
+      "id": "caoutchouc",
+      "montant": 26.3
+     },
+     {
+      "id": "cajou",
+      "montant": 3.0
+     },
+     {
+      "id": "chocolat",
+      "montant": 1.3
+     }
+    ],
+    "achats": 151.7,
+    "achetes": [
+     {
+      "id": "sucre",
+      "montant": 34.3
+     },
+     {
+      "id": "viande",
+      "montant": 30.2
+     },
+     {
+      "id": "carburant",
+      "montant": 29.4
+     },
+     {
+      "id": "machines",
+      "montant": 9.3
+     },
+     {
+      "id": "boissons",
+      "montant": 7.7
+     }
+    ],
+    "rang_client": 17,
+    "rang_fournisseur": 19
+   },
+   {
+    "id": "burkina-faso",
+    "nom": "Burkina Faso",
+    "ventes": 420.5,
+    "vendus": [
+     {
+      "id": "carburant",
+      "montant": 89.1
+     },
+     {
+      "id": "huile",
+      "montant": 40.7
+     },
+     {
+      "id": "beaute",
+      "montant": 33.9
+     },
+     {
+      "id": "electricite",
+      "montant": 28.1
+     },
+     {
+      "id": "cafe",
+      "montant": 17.9
+     }
+    ],
+    "achats": 45.0,
+    "achetes": [
+     {
+      "id": "animaux",
+      "montant": 36.4
+     },
+     {
+      "id": "legumes",
+      "montant": 3.8
+     },
+     {
+      "id": "boissons",
+      "montant": 2.3
+     },
+     {
+      "id": "vehicules",
+      "montant": 0.4
+     },
+     {
+      "id": "machines",
+      "montant": 0.3
+     }
+    ],
+    "rang_client": 14,
+    "rang_fournisseur": 41
+   },
+   {
+    "id": "ghana",
+    "nom": "Ghana",
+    "ventes": 271.3,
+    "vendus": [
+     {
+      "id": "beaute",
+      "montant": 73.9
+     },
+     {
+      "id": "carburant",
+      "montant": 57.9
+     },
+     {
+      "id": "petrole",
+      "montant": 37.0
+     },
+     {
+      "id": "huile",
+      "montant": 4.1
+     },
+     {
+      "id": "fruits",
+      "montant": 3.0
+     }
+    ],
+    "achats": 179.0,
+    "achetes": [
+     {
+      "id": "ciment",
+      "montant": 58.7
+     },
+     {
+      "id": "fer",
+      "montant": 6.1
+     },
+     {
+      "id": "poisson",
+      "montant": 6.1
+     },
+     {
+      "id": "plastique",
+      "montant": 2.5
+     },
+     {
+      "id": "boissons",
+      "montant": 2.5
+     }
+    ],
+    "rang_client": 20,
+    "rang_fournisseur": 17
+   },
+   {
+    "id": "afrique-du-sud",
+    "nom": "Afrique du Sud",
+    "ventes": 277.1,
+    "vendus": [
+     {
+      "id": "or",
+      "montant": 252.0
+     },
+     {
+      "id": "chocolat",
+      "montant": 9.9
+     },
+     {
+      "id": "caoutchouc",
+      "montant": 9.0
+     },
+     {
+      "id": "cajou",
+      "montant": 3.7
+     },
+     {
+      "id": "beaute",
+      "montant": 1.3
+     }
+    ],
+    "achats": 100.4,
+    "achetes": [
+     {
+      "id": "vehicules",
+      "montant": 34.8
+     },
+     {
+      "id": "machines",
+      "montant": 11.3
+     },
+     {
+      "id": "plastique",
+      "montant": 9.6
+     },
+     {
+      "id": "papier",
+      "montant": 3.9
+     },
+     {
+      "id": "fer",
+      "montant": 3.3
+     }
+    ],
+    "rang_client": 19,
+    "rang_fournisseur": 26
+   },
+   {
+    "id": "canada",
+    "nom": "Canada",
+    "ventes": 321.4,
+    "vendus": [
+     {
+      "id": "cacao",
+      "montant": 274.0
+     },
+     {
+      "id": "chocolat",
+      "montant": 28.9
+     },
+     {
+      "id": "caoutchouc",
+      "montant": 13.4
+     },
+     {
+      "id": "cajou",
+      "montant": 3.1
+     },
+     {
+      "id": "bois",
+      "montant": 0.3
+     }
+    ],
+    "achats": 38.1,
+    "achetes": [
+     {
+      "id": "engrais",
+      "montant": 20.3
+     },
+     {
+      "id": "machines",
+      "montant": 4.9
+     },
+     {
+      "id": "vehicules",
+      "montant": 3.8
+     },
+     {
+      "id": "viande",
+      "montant": 1.6
+     },
+     {
+      "id": "poisson",
+      "montant": 1.2
+     }
+    ],
+    "rang_client": 18,
+    "rang_fournisseur": 44
+   },
+   {
+    "id": "egypte",
+    "nom": "Égypte",
+    "ventes": 26.0,
+    "vendus": [
+     {
+      "id": "caoutchouc",
+      "montant": 10.7
+     },
+     {
+      "id": "chocolat",
+      "montant": 10.7
+     },
+     {
+      "id": "coton",
+      "montant": 0.9
+     },
+     {
+      "id": "bois",
+      "montant": 0.5
+     },
+     {
+      "id": "cajou",
+      "montant": 0.1
+     }
+    ],
+    "achats": 278.5,
+    "achetes": [
+     {
+      "id": "carburant",
+      "montant": 157.9
+     },
+     {
+      "id": "ciment",
+      "montant": 58.9
+     },
+     {
+      "id": "plastique",
+      "montant": 12.2
+     },
+     {
+      "id": "chimie",
+      "montant": 6.8
+     },
+     {
+      "id": "electrique",
+      "montant": 6.7
+     }
+    ],
+    "rang_client": 49,
+    "rang_fournisseur": 8
+   },
+   {
+    "id": "russie",
+    "nom": "Russie",
+    "ventes": 21.7,
+    "vendus": [
+     {
+      "id": "cacao",
+      "montant": 17.7
+     },
+     {
+      "id": "chocolat",
+      "montant": 3.3
+     },
+     {
+      "id": "cajou",
+      "montant": 0.1
+     },
+     {
+      "id": "carburant",
+      "montant": 0.1
+     }
+    ],
+    "achats": 260.3,
+    "achetes": [
+     {
+      "id": "carburant",
+      "montant": 180.2
+     },
+     {
+      "id": "engrais",
+      "montant": 58.0
+     },
+     {
+      "id": "poisson",
+      "montant": 20.2
+     },
+     {
+      "id": "medicaments",
+      "montant": 0.8
+     },
+     {
+      "id": "machines",
+      "montant": 0.1
+     }
+    ],
+    "rang_client": 52,
+    "rang_fournisseur": 9
+   },
+   {
+    "id": "maroc",
+    "nom": "Maroc",
+    "ventes": 32.7,
+    "vendus": [
+     {
+      "id": "caoutchouc",
+      "montant": 13.0
+     },
+     {
+      "id": "huile",
+      "montant": 5.3
+     },
+     {
+      "id": "bois",
+      "montant": 4.9
+     },
+     {
+      "id": "chocolat",
+      "montant": 0.8
+     },
+     {
+      "id": "fruits",
+      "montant": 0.8
+     }
+    ],
+    "achats": 214.9,
+    "achetes": [
+     {
+      "id": "engrais",
+      "montant": 88.2
+     },
+     {
+      "id": "poisson",
+      "montant": 42.7
+     },
+     {
+      "id": "medicaments",
+      "montant": 12.8
+     },
+     {
+      "id": "papier",
+      "montant": 11.9
+     },
+     {
+      "id": "carburant",
+      "montant": 11.9
+     }
+    ],
+    "rang_client": 42,
+    "rang_fournisseur": 13
+   },
+   {
+    "id": "japon",
+    "nom": "Japon",
+    "ventes": 42.7,
+    "vendus": [
+     {
+      "id": "caoutchouc",
+      "montant": 26.2
+     },
+     {
+      "id": "cacao",
+      "montant": 9.1
+     },
+     {
+      "id": "chocolat",
+      "montant": 4.1
+     }
+    ],
+    "achats": 188.0,
+    "achetes": [
+     {
+      "id": "vehicules",
+      "montant": 103.4
+     },
+     {
+      "id": "machines",
+      "montant": 44.8
+     },
+     {
+      "id": "chimie",
+      "montant": 8.9
+     },
+     {
+      "id": "poisson",
+      "montant": 3.9
+     },
+     {
+      "id": "ciment",
+      "montant": 3.2
+     }
+    ],
+    "rang_client": 36,
+    "rang_fournisseur": 16
+   },
+   {
+    "id": "coree-du-sud",
+    "nom": "Corée du Sud",
+    "ventes": 87.5,
+    "vendus": [
+     {
+      "id": "caoutchouc",
+      "montant": 85.6
+     }
+    ],
+    "achats": 119.5,
+    "achetes": [
+     {
+      "id": "vehicules",
+      "montant": 37.7
+     },
+     {
+      "id": "chimie",
+      "montant": 21.0
+     },
+     {
+      "id": "machines",
+      "montant": 18.6
+     },
+     {
+      "id": "plastique",
+      "montant": 16.4
+     },
+     {
+      "id": "poisson",
+      "montant": 14.3
+     }
+    ],
+    "rang_client": 29,
+    "rang_fournisseur": 23
+   },
+   {
+    "id": "pologne",
+    "nom": "Pologne",
+    "ventes": 149.5,
+    "vendus": [
+     {
+      "id": "caoutchouc",
+      "montant": 71.2
+     },
+     {
+      "id": "chocolat",
+      "montant": 51.5
+     },
+     {
+      "id": "cacao",
+      "montant": 17.8
+     },
+     {
+      "id": "cajou",
+      "montant": 1.7
+     },
+     {
+      "id": "bois",
+      "montant": 0.1
+     }
+    ],
+    "achats": 52.8,
+    "achetes": [
+     {
+      "id": "viande",
+      "montant": 14.5
+     },
+     {
+      "id": "machines",
+      "montant": 8.1
+     },
+     {
+      "id": "ble",
+      "montant": 5.4
+     },
+     {
+      "id": "papier",
+      "montant": 3.2
+     },
+     {
+      "id": "poisson",
+      "montant": 2.6
+     }
+    ],
+    "rang_client": 21,
+    "rang_fournisseur": 39
+   },
+   {
+    "id": "senegal",
+    "nom": "Sénégal",
+    "ventes": 109.7,
+    "vendus": [
+     {
+      "id": "beaute",
+      "montant": 18.5
+     },
+     {
+      "id": "cafe",
+      "montant": 18.2
+     },
+     {
+      "id": "fruits",
+      "montant": 9.0
+     },
+     {
+      "id": "carburant",
+      "montant": 4.1
+     },
+     {
+      "id": "chocolat",
+      "montant": 3.6
+     }
+    ],
+    "achats": 91.4,
+    "achetes": [
+     {
+      "id": "poisson",
+      "montant": 63.2
+     },
+     {
+      "id": "carburant",
+      "montant": 6.8
+     },
+     {
+      "id": "ciment",
+      "montant": 5.4
+     },
+     {
+      "id": "electrique",
+      "montant": 3.1
+     },
+     {
+      "id": "boissons",
+      "montant": 1.5
+     }
+    ],
+    "rang_client": 23,
+    "rang_fournisseur": 30
+   },
+   {
+    "id": "togo",
+    "nom": "Togo",
+    "ventes": 93.2,
+    "vendus": [
+     {
+      "id": "carburant",
+      "montant": 32.9
+     },
+     {
+      "id": "beaute",
+      "montant": 24.2
+     },
+     {
+      "id": "huile",
+      "montant": 5.0
+     },
+     {
+      "id": "cafe",
+      "montant": 1.4
+     },
+     {
+      "id": "coton",
+      "montant": 0.8
+     }
+    ],
+    "achats": 99.3,
+    "achetes": [
+     {
+      "id": "carburant",
+      "montant": 53.2
+     },
+     {
+      "id": "animaux",
+      "montant": 44.0
+     },
+     {
+      "id": "sucre",
+      "montant": 0.8
+     },
+     {
+      "id": "medicaments",
+      "montant": 0.7
+     },
+     {
+      "id": "plastique",
+      "montant": 0.1
+     }
+    ],
+    "rang_client": 27,
+    "rang_fournisseur": 28
+   },
+   {
+    "id": "emirats-arabes-unis",
+    "nom": "Émirats arabes unis",
+    "ventes": 33.1,
+    "vendus": [
+     {
+      "id": "cajou",
+      "montant": 14.8
+     },
+     {
+      "id": "beaute",
+      "montant": 3.5
+     },
+     {
+      "id": "chocolat",
+      "montant": 3.2
+     },
+     {
+      "id": "bois",
+      "montant": 1.8
+     },
+     {
+      "id": "or",
+      "montant": 1.3
+     }
+    ],
+    "achats": 158.9,
+    "achetes": [
+     {
+      "id": "ciment",
+      "montant": 26.6
+     },
+     {
+      "id": "machines",
+      "montant": 22.9
+     },
+     {
+      "id": "plastique",
+      "montant": 18.6
+     },
+     {
+      "id": "vehicules",
+      "montant": 17.1
+     },
+     {
+      "id": "vetements",
+      "montant": 11.3
+     }
+    ],
+    "rang_client": 41,
+    "rang_fournisseur": 18
+   },
+   {
+    "id": "mexique",
+    "nom": "Mexique",
+    "ventes": 144.8,
+    "vendus": [
+     {
+      "id": "chocolat",
+      "montant": 44.9
+     },
+     {
+      "id": "cacao",
+      "montant": 19.2
+     },
+     {
+      "id": "caoutchouc",
+      "montant": 7.1
+     },
+     {
+      "id": "bois",
+      "montant": 0.5
+     },
+     {
+      "id": "carburant",
+      "montant": 0.1
+     }
+    ],
+    "achats": 23.4,
+    "achetes": [
+     {
+      "id": "poisson",
+      "montant": 8.2
+     },
+     {
+      "id": "machines",
+      "montant": 4.1
+     },
+     {
+      "id": "electrique",
+      "montant": 2.5
+     },
+     {
+      "id": "vehicules",
+      "montant": 2.0
+     },
+     {
+      "id": "fer",
+      "montant": 1.5
+     }
+    ],
+    "rang_client": 22,
+    "rang_fournisseur": 52
+   },
+   {
+    "id": "indonesie",
+    "nom": "Indonésie",
+    "ventes": 89.5,
+    "vendus": [
+     {
+      "id": "cacao",
+      "montant": 79.9
+     },
+     {
+      "id": "caoutchouc",
+      "montant": 4.6
+     },
+     {
+      "id": "huile",
+      "montant": 0.3
+     },
+     {
+      "id": "chocolat",
+      "montant": 0.2
+     }
+    ],
+    "achats": 64.0,
+    "achetes": [
+     {
+      "id": "papier",
+      "montant": 14.4
+     },
+     {
+      "id": "machines",
+      "montant": 7.1
+     },
+     {
+      "id": "chimie",
+      "montant": 5.1
+     },
+     {
+      "id": "fer",
+      "montant": 4.5
+     },
+     {
+      "id": "electrique",
+      "montant": 3.7
+     }
+    ],
+    "rang_client": 28,
+    "rang_fournisseur": 36
+   },
+   {
+    "id": "colombie",
+    "nom": "Colombie",
+    "ventes": 1.1,
+    "vendus": [
+     {
+      "id": "huile",
+      "montant": 0.6
+     },
+     {
+      "id": "beaute",
+      "montant": 0.1
+     }
+    ],
+    "achats": 133.1,
+    "achetes": [
+     {
+      "id": "petrole",
+      "montant": 129.3
+     },
+     {
+      "id": "electrique",
+      "montant": 0.5
+     },
+     {
+      "id": "sucre",
+      "montant": 0.3
+     },
+     {
+      "id": "viande",
+      "montant": 0.2
+     },
+     {
+      "id": "machines",
+      "montant": 0.1
+     }
+    ],
+    "rang_client": 97,
+    "rang_fournisseur": 21
+   },
+   {
+    "id": "arabie-saoudite",
+    "nom": "Arabie saoudite",
+    "ventes": 5.1,
+    "vendus": [
+     {
+      "id": "chocolat",
+      "montant": 3.3
+     },
+     {
+      "id": "cajou",
+      "montant": 0.8
+     },
+     {
+      "id": "bois",
+      "montant": 0.8
+     }
+    ],
+    "achats": 124.3,
+    "achetes": [
+     {
+      "id": "plastique",
+      "montant": 95.2
+     },
+     {
+      "id": "carburant",
+      "montant": 18.6
+     },
+     {
+      "id": "ciment",
+      "montant": 6.1
+     },
+     {
+      "id": "chimie",
+      "montant": 1.0
+     },
+     {
+      "id": "medicaments",
+      "montant": 0.8
+     }
+    ],
+    "rang_client": 73,
+    "rang_fournisseur": 22
+   },
+   {
+    "id": "chili",
+    "nom": "Chili",
+    "ventes": 0.7,
+    "vendus": [
+     {
+      "id": "caoutchouc",
+      "montant": 0.2
+     },
+     {
+      "id": "beaute",
+      "montant": 0.1
+     }
+    ],
+    "achats": 112.1,
+    "achetes": [
+     {
+      "id": "poisson",
+      "montant": 109.9
+     },
+     {
+      "id": "vehicules",
+      "montant": 1.3
+     },
+     {
+      "id": "machines",
+      "montant": 0.1
+     }
+    ],
+    "rang_client": 103,
+    "rang_fournisseur": 24
+   },
+   {
+    "id": "roumanie",
+    "nom": "Roumanie",
+    "ventes": 103.0,
+    "vendus": [
+     {
+      "id": "petrole",
+      "montant": 87.7
+     },
+     {
+      "id": "caoutchouc",
+      "montant": 11.3
+     },
+     {
+      "id": "bois",
+      "montant": 3.0
+     },
+     {
+      "id": "chocolat",
+      "montant": 0.8
+     },
+     {
+      "id": "cajou",
+      "montant": 0.1
+     }
+    ],
+    "achats": 8.0,
+    "achetes": [
+     {
+      "id": "fer",
+      "montant": 1.7
+     },
+     {
+      "id": "vehicules",
+      "montant": 1.3
+     },
+     {
+      "id": "ble",
+      "montant": 1.1
+     },
+     {
+      "id": "electrique",
+      "montant": 1.1
+     },
+     {
+      "id": "machines",
+      "montant": 0.4
+     }
+    ],
+    "rang_client": 24,
+    "rang_fournisseur": 70
+   },
+   {
+    "id": "thailande",
+    "nom": "Thaïlande",
+    "ventes": 0.2,
+    "vendus": [],
+    "achats": 99.7,
+    "achetes": [
+     {
+      "id": "riz",
+      "montant": 42.2
+     },
+     {
+      "id": "vehicules",
+      "montant": 20.9
+     },
+     {
+      "id": "machines",
+      "montant": 11.9
+     },
+     {
+      "id": "fer",
+      "montant": 7.6
+     },
+     {
+      "id": "chimie",
+      "montant": 3.8
+     }
+    ],
+    "rang_client": 116,
+    "rang_fournisseur": 27
+   },
+   {
+    "id": "estonie",
+    "nom": "Estonie",
+    "ventes": 96.6,
+    "vendus": [
+     {
+      "id": "cacao",
+      "montant": 43.0
+     },
+     {
+      "id": "chocolat",
+      "montant": 39.1
+     },
+     {
+      "id": "cajou",
+      "montant": 0.1
+     }
+    ],
+    "achats": 2.6,
+    "achetes": [
+     {
+      "id": "ble",
+      "montant": 1.3
+     },
+     {
+      "id": "viande",
+      "montant": 0.6
+     },
+     {
+      "id": "electrique",
+      "montant": 0.4
+     },
+     {
+      "id": "machines",
+      "montant": 0.1
+     },
+     {
+      "id": "medicaments",
+      "montant": 0.1
+     }
+    ],
+    "rang_client": 26,
+    "rang_fournisseur": 87
+   },
+   {
+    "id": "argentine",
+    "nom": "Argentine",
+    "ventes": 0.8,
+    "vendus": [
+     {
+      "id": "caoutchouc",
+      "montant": 0.8
+     }
+    ],
+    "achats": 96.3,
+    "achetes": [
+     {
+      "id": "poisson",
+      "montant": 4.4
+     },
+     {
+      "id": "lait",
+      "montant": 4.3
+     },
+     {
+      "id": "viande",
+      "montant": 3.2
+     },
+     {
+      "id": "medicaments",
+      "montant": 1.6
+     },
+     {
+      "id": "chimie",
+      "montant": 0.4
+     }
+    ],
+    "rang_client": 99,
+    "rang_fournisseur": 29
+   }
+  ],
+  "zones": [
+   {
+    "nom": "Union européenne",
+    "ventes": 36.2,
+    "achats": 20.3
+   },
+   {
+    "nom": "Afrique",
+    "ventes": 15.6,
+    "achats": 21.6
+   },
+   {
+    "nom": "Asie",
+    "ventes": 18.8,
+    "achats": 39.8
+   },
+   {
+    "nom": "Reste de l'Europe",
+    "ventes": 18.3,
+    "achats": 4.7
+   },
+   {
+    "nom": "Amérique",
+    "ventes": 10.3,
+    "achats": 10.7
+   }
+  ],
+  "voisins": {
+   "ventes": 10.3,
+   "achats": 3.0
+  }
+ }
+}

@@ -181,6 +181,17 @@
     padding-right: 12px;
   }
 
+  /* Quatre sujets sans nombre tiennent sur une ligne, un peu plus serrés. */
+  .sansNombre:first-child:nth-last-child(4),
+  .sansNombre:first-child:nth-last-child(4) ~ li {
+    font-size: 17px;
+  }
+
+  .sansNombre:first-child:nth-last-child(4),
+  .sansNombre:first-child:nth-last-child(4) ~ li:not(:last-child) {
+    padding-right: 8px;
+  }
+
   .legendes > section {
     max-width: 360px;
     padding-top: 5px;

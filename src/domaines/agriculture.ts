@@ -2,7 +2,7 @@
 import { INSECABLE } from '../contenu/format';
 import type { Agriculture, Culture, IdCulture } from '../data/types';
 import type { ChiffreDePage } from './catalogue';
-import { francs, nombre } from './outils';
+import { enPart, francs, nombre, rang } from './outils';
 
 interface Portrait {
   /** « du cacao », pour finir une phrase. */
@@ -54,18 +54,6 @@ export function prixDuKilo(culture: Culture): { prix: number; nom: string; avant
   const { prix, nom } = liste.at(-1)!;
   return { prix, nom, avant: parMois(culture) ? null : (liste.at(-2)?.prix ?? null) };
 }
-
-/** Un haut de courbe rond, avec sa moitié : 2 359 → 0, 1 500 et 3 000. */
-export function echelle(max: number): [number, number, number] {
-  const dix = 10 ** Math.floor(Math.log10(max));
-  const haut = [1, 2, 3, 4, 5, 6, 8, 10].map((n) => n * dix).find((n) => n >= max)!;
-  return [0, haut / 2, haut];
-}
-
-/** 36,1 → « 36,1 % », et 43 → « 43 % » : des parts plus ou moins précises selon la source. */
-export const enPart = (n: number): string => `${nombre(n, 1)}${INSECABLE}%`;
-
-export const rang = (n: number): string => (n === 1 ? '1re' : `${n}e`);
 
 export function listeAgriculture({ cultures, filieres }: Agriculture): ChiffreDePage[] {
   const parCulture = cultures.map((culture) => {

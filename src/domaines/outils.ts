@@ -92,3 +92,15 @@ export const champTelephone = (o: Enregistrement): Cellule => ({ texte: texteOu(
 
 /** Les fichiers JSON donnent des objets typés ; les listes n'ont besoin que de champs. */
 export const enregistrements = (liste: readonly object[]): readonly Enregistrement[] => liste as readonly Enregistrement[];
+
+/** Un haut de courbe rond, avec sa moitié : 2 359 → 0, 1 500 et 3 000. */
+export function echelle(max: number): [number, number, number] {
+  const dix = 10 ** Math.floor(Math.log10(max));
+  const haut = [1, 2, 3, 4, 5, 6, 8, 10].map((n) => n * dix).find((n) => n >= max)!;
+  return [0, haut / 2, haut];
+}
+
+/** 36,1 → « 36,1 % », et 43 → « 43 % » : des parts plus ou moins précises selon la source. */
+export const enPart = (n: number): string => `${nombre(n, 1)}${INSECABLE}%`;
+
+export const rang = (n: number): string => (n === 1 ? '1re' : `${n}e`);
