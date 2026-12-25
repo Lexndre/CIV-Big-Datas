@@ -1,7 +1,8 @@
 /** Les écoles, les élèves et les enseignants : une liste à plat, et de quoi comparer les régions. */
 import { INSECABLE } from '../contenu/format';
 import type { Ecoles, EcolesAnnee, EcolesRegion } from '../data/types';
-import { taux, type ChiffreEducation } from './education';
+import type { ChiffreDePage } from './catalogue';
+import { taux } from './education';
 import { nombre } from './outils';
 
 export const NIVEAUX = [
@@ -23,12 +24,12 @@ export const anneeScolaire = (rentree: number) => `${rentree}-${rentree + 1}`;
 
 const ecolesDe = (id: (typeof NIVEAUX)[number]['id']) => (id === 'secondaire' ? 'établissements' : 'écoles');
 
-export function listeEcoles(ecoles: Ecoles): ChiffreEducation[] {
+export function listeEcoles(ecoles: Ecoles): ChiffreDePage[] {
   const { annees, classes, regions, batiments, lire } = ecoles;
   const derniere = annees.liste.at(-1)!.annee;
   const date = String(derniere + 1);
   const parAnnee = (a: EcolesAnnee) =>
-    NIVEAUX.map(({ id, nom, mots }): ChiffreEducation => {
+    NIVEAUX.map(({ id, nom, mots }): ChiffreDePage => {
       const n = a[id];
       return {
         id: `eleves-${id}-${a.annee}`,
@@ -44,7 +45,7 @@ export function listeEcoles(ecoles: Ecoles): ChiffreEducation[] {
     });
   return [
     ...annees.liste.toReversed().flatMap(parAnnee),
-    ...lire.liste.toReversed().map((l): ChiffreEducation => ({
+    ...lire.liste.toReversed().map((l): ChiffreDePage => ({
       id: `lire-${l.annee}`,
       nom: `Savent lire et écrire en ${l.annee}`,
       valeur: taux(l.ensemble),
@@ -56,10 +57,10 @@ export function listeEcoles(ecoles: Ecoles): ChiffreEducation[] {
       preuve: lire,
     })),
     { id: 'centres-alphabetisation', nom: "Centres d'alphabétisation", valeur: nombre(lire.centres), detail: `dans le pays, ${nombre(lire.apprenants)} personnes y apprennent`, mots: 'lire écrire adultes', lien: '#lire', sorte: 'Petite donnée', date, preuve: lire },
-    ...classes.liste.map((c): ChiffreEducation => ({ id: `classe-${c.nom}`, nom: `Élèves en classe de ${c.nom}`, valeur: nombre(c.eleves), detail: `dans le pays, en ${anneeScolaire(derniere)}`, mots: 'niveau', lien: '#classes', sorte: 'Petite donnée', date, preuve: classes })),
-    ...batiments.liste.map((b): ChiffreEducation => ({ id: `ecoles-${b.nom}`, nom: `Écoles primaires avec ${b.nom[0]!.toLowerCase()}${b.nom.slice(1)}`, valeur: taux(b.ensemble), detail: `des écoles primaires, ${taux(b.village)} au village et ${taux(b.ville)} en ville`, mots: 'latrines eau électricité', lien: '#batiments', sorte: 'Petite donnée', date, preuve: batiments })),
+    ...classes.liste.map((c): ChiffreDePage => ({ id: `classe-${c.nom}`, nom: `Élèves en classe de ${c.nom}`, valeur: nombre(c.eleves), detail: `dans le pays, en ${anneeScolaire(derniere)}`, mots: 'niveau', lien: '#classes', sorte: 'Petite donnée', date, preuve: classes })),
+    ...batiments.liste.map((b): ChiffreDePage => ({ id: `ecoles-${b.nom}`, nom: `Écoles primaires avec ${b.nom[0]!.toLowerCase()}${b.nom.slice(1)}`, valeur: taux(b.ensemble), detail: `des écoles primaires, ${taux(b.village)} au village et ${taux(b.ville)} en ville`, mots: 'latrines eau électricité', lien: '#batiments', sorte: 'Petite donnée', date, preuve: batiments })),
     ...regions.liste.flatMap((r) =>
-      NIVEAUX.map(({ id, nom, mots }): ChiffreEducation => ({
+      NIVEAUX.map(({ id, nom, mots }): ChiffreDePage => ({
         id: `eleves-${id}-region-${r.id}`,
         nom: `Élèves, ${nom.toLowerCase()}, région ${r.nom}`,
         valeur: nombre(r[id].eleves),

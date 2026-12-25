@@ -85,7 +85,7 @@ Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, m�
 | Prix du riz, de l'huile, du pain et d'autres vivres | Non | En place, à relever chaque semaine |
 | Prix de l'attiéké | Non | Terrain |
 | Prix du carburant et du gaz | Non | En place, à relever chaque mois |
-| Inflation, taux de change, taux de crédit | Non | À chercher (ANStat, BCEAO) |
+| Inflation, taux de change, taux de crédit | Non | Inflation et dollar en ligne ; taux de crédit à chercher (BCEAO) |
 
 ### Commerce et sorties
 
@@ -109,8 +109,8 @@ Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, m�
 
 | Information | Carte | État |
 |---|---|---|
-| PIB, croissance, dette | Non | À chercher (Banque mondiale, BCEAO) |
-| Budget de l'État, impôts | Non | À chercher (ministère du Budget) |
+| PIB, croissance, dette | Non | En ligne, depuis 1960 (dette depuis 2007) |
+| Budget de l'État, impôts | Non | En ligne, de 2007 à 2027 |
 | Importations et exportations | Non | À chercher (Douanes) |
 | Cacao, café, anacarde, hévéa, coton : production et prix au producteur | Non | À chercher (Conseil du Café-Cacao, FAO) |
 | Élevage, pêche, mines, pétrole | Non | À chercher (ministères) |
@@ -243,7 +243,7 @@ Chaque étape suit le même chemin : chercher la donnée, vérifier la source, l
 
 ### Chantier 5 : économie, travail et agriculture
 
-1. Économie : PIB, croissance, inflation, dette, budget.
+1. Économie : PIB, croissance, inflation, dette, budget. **Fait le 25 décembre 2026** : page `/economie`, la richesse et les prix de 1960 à 2025, un calcul de ce que vaut l'argent d'avant, les secteurs, le budget, le déficit et la dette de 2007 à 2027, et douze mots expliqués. Restent à trouver : l'inflation mois par mois et les taux de crédit.
 2. Travail : emploi, salaires, entreprises.
 3. Agriculture : cacao, café, anacarde, hévéa, coton.
 4. Commerce extérieur : ce que le pays vend et achète.

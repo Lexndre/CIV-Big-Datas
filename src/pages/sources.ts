@@ -1,4 +1,4 @@
-import type { Ecoles, Education, NumeroUtile, Population, PrixMarche, PrixOfficiels, Transport } from '../data/types';
+import type { Ecoles, Economie, Education, NumeroUtile, Population, PrixMarche, PrixOfficiels, Transport } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -48,6 +48,13 @@ export const sourcesDeLEducation = ({ anciennes, sessions, directions }: Educati
     { quoi: 'les écoles et les élèves', sources: annees.sources },
     { quoi: 'lire et écrire', sources: lire.sources },
     { quoi: 'les examens de 1960 à 2012', sources: anciennes.sources },
+  ]);
+
+export const sourcesDeLEconomie = ({ annees, etat, budget }: Economie) =>
+  regrouperSources([
+    { quoi: 'la richesse et les prix', sources: annees.sources },
+    { quoi: "l'argent de l'État", sources: etat.sources },
+    { quoi: `le budget de ${budget.annee}`, sources: budget.sources },
   ]);
 
 export const sourcesDeLaPopulation = ({ pays, ages, regions, villes, croissance, reperes, annees, villes_seules, langues, prenoms, peuples, religions, nationalites }: Population) =>

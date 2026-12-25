@@ -70,7 +70,7 @@ it('cherche sans accents et exporte un CSV lisible', () => {
 it('le catalogue réunit tout, une seule fois', async () => {
   const donnees = await rassembler();
   expect(new Set(donnees.map((d) => d.id)).size).toBe(donnees.length);
-  expect(new Set(donnees.map((d) => d.domaine))).toEqual(new Set([...REGISTRE.map((d) => d.nom), 'Population', 'Éducation', 'Abidjan', 'Numéros utiles', 'Démarches', 'Prix officiels', 'Prix du marché', 'Transport']));
+  expect(new Set(donnees.map((d) => d.domaine))).toEqual(new Set([...REGISTRE.map((d) => d.nom), 'Population', 'Éducation', 'Économie', 'Abidjan', 'Numéros utiles', 'Démarches', 'Prix officiels', 'Prix du marché', 'Transport']));
   expect(JSON.stringify(donnees)).not.toMatch(/NaN|undefined/);
 });
 

@@ -13,7 +13,7 @@ export const FAMILLES = [
   { id: 'sante-ecole', nom: 'Santé et école', aVenir: [] },
   { id: 'argent-courses', nom: 'Argent et courses', aVenir: ['Marchés et sorties'] },
   { id: 'maison-trajets', nom: 'Maison et trajets', aVenir: ['Logement, eau et énergie', 'Téléphone et internet'] },
-  { id: 'travail-economie', nom: 'Travail et économie', aVenir: ['Travail et entreprises', 'Économie du pays'] },
+  { id: 'travail-economie', nom: 'Travail et économie', aVenir: ['Travail et entreprises'] },
   { id: 'habitants-etat', nom: 'Habitants et État', aVenir: ['Administration', 'Sécurité et secours'] },
   { id: 'nature-culture', nom: 'Nature et culture', aVenir: ['Nature et climat', 'Culture, sport et histoire', 'Petites données'] },
 ] as const satisfies readonly { id: string; nom: string; aVenir: readonly string[] }[];
@@ -93,6 +93,15 @@ export const PRATIQUES: readonly PagePratique[] = [
     mots: 'école examens résultats réussite cepe bepc bac baccalauréat brevet certificat élèves admis drena collège lycée primaire maternelle enseignants alphabétisation',
     detail: 'Examens, écoles, élèves et enseignants',
     charger: () => import('../pages/Education/Education'),
+  },
+  {
+    id: 'economie',
+    famille: 'travail-economie',
+    nom: 'Économie',
+    chemin: '/economie',
+    mots: 'argent pays richesse pib croissance inflation prix hausse vie chère dette budget état impôts déficit dollar dévaluation franc cfa agriculture industrie services',
+    detail: 'Richesse du pays, prix, budget et dette',
+    charger: () => import('../pages/Economie/Economie'),
   },
   {
     id: 'population',

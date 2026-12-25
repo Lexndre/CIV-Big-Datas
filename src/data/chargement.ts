@@ -17,6 +17,7 @@ const FICHIERS: { [D in keyof Donnees]: () => Promise<{ default: unknown }> } = 
   population: () => import('../../donnees/population.json'),
   education: () => import('../../donnees/education.json'),
   ecoles: () => import('../../donnees/ecoles.json'),
+  economie: () => import('../../donnees/economie.json'),
   demarches: () => import('../../donnees/demarches.json'),
   'numeros-utiles': () => import('../../donnees/numeros-utiles.json'),
   'petites-donnees': () => import('../../donnees/petites-donnees.json'),

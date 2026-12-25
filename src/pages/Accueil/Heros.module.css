@@ -191,6 +191,19 @@
     font-size: 21px;
   }
 
+  /* Un seul sujet : il tient à côté du titre. */
+  .legendes > section:has(li:only-child) {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2px;
+  }
+
+  .sujets li:only-child {
+    border-top: 0;
+  }
+
   .legendes > section:has(.bientot) {
     padding-bottom: 6px;
     line-height: 1.3;

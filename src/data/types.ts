@@ -480,6 +480,46 @@ export interface Ecoles {
   lire: PreuvePrix & { liste: { annee: number; ensemble: number; hommes: number; femmes: number; jeunes: number }[]; centres: number; apprenants: number; femmes: number };
 }
 
+/** Les montants du pays et de l'État sont en milliards de francs CFA, les parts et les taux en %. */
+export interface EconomieAnnee {
+  annee: number;
+  pib: number;
+  par_habitant: number;
+  /** Sans la hausse des prix : en francs de l'année `base`. */
+  par_habitant_constant: number;
+  croissance: number | null;
+  inflation: number | null;
+  /** Indice des prix : seul le rapport entre deux années a un sens. */
+  prix: number;
+  dollar: number;
+  /** Absents de 1996 à 2014 : un tiers du PIB n'y est classé nulle part. */
+  agriculture?: number;
+  industrie?: number;
+  services?: number;
+  note?: string;
+}
+
+export interface EtatAnnee {
+  annee: number;
+  budget: number;
+  /** En % du PIB, comme le déficit. */
+  dette: number | null;
+  dette_exterieure: number | null;
+  dette_interieure: number | null;
+  deficit: number;
+  recettes: number | null;
+  impots: number | null;
+  depenses: number | null;
+  investissements: number | null;
+}
+
+export interface Economie {
+  annees: PreuvePrix & { base: number; prevision: { annee: number; croissance: number; inflation: number }; liste: EconomieAnnee[] };
+  etat: PreuvePrix & { /** À partir de cette année, des prévisions. */ previsions_des: number; liste: EtatAnnee[] };
+  /** Chaque liste fait 100. `domaines` ne compte pas la dette. */
+  budget: PreuvePrix & { annee: number; total: number; vote_le: string } & Record<'ressources' | 'depenses' | 'domaines', { nom: string; part: number }[]>;
+}
+
 export interface Transport {
   tickets: PreuvePrix & { lignes: { id: string; nom: string; detail: string | null; mots: string; montant: number }[] };
   /** Par mois. */
@@ -511,4 +551,5 @@ export interface Donnees {
   population: Population;
   education: Education;
   ecoles: Ecoles;
+  economie: Economie;
 }

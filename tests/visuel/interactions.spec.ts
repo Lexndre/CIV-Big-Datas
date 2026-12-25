@@ -211,6 +211,8 @@ test('les caisses marchent au clavier et sans animation', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: /^Habitants et État.*Ouvre la caisse/ })).toBeFocused();
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: /^Travail et économie.*Ouvre la caisse/ })).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(caisse).toBeFocused();
   await expect(caisse.locator('[data-ajout]').first()).toHaveCSS('opacity', '1');
   await page.keyboard.press('Enter');
@@ -224,7 +226,7 @@ test('les caisses marchent au clavier et sans animation', async ({ page }) => {
 test('les cartes et la bande finale mènent quelque part', async ({ page }) => {
   page.setDefaultTimeout(5000);
   await page.goto('/');
-  await expect(page.locator('[data-legendes] a')).toHaveCount(11);
+  await expect(page.locator('[data-legendes] a')).toHaveCount(12);
   await page.locator('[data-legendes] a', { hasText: 'Pharmacies' }).click();
   await expect(page).toHaveURL('/pharmacies');
   await page.goBack();

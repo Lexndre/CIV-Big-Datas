@@ -16,6 +16,7 @@ const REGLAGES: Partial<Record<IdFamille, { couleur: string; depart: number }>> 
   'sante-ecole': { couleur: '#1c4d92', depart: 1.8 },
   'argent-courses': { couleur: '#7a4a00', depart: 2.3 },
   'maison-trajets': { couleur: '#1b6f80', depart: 2.6 },
+  'travail-economie': { couleur: '#8a4b1c', depart: 2.8 },
   'habitants-etat': { couleur: '#6d3a83', depart: 2.9 },
 };
 

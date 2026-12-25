@@ -1,12 +1,13 @@
-/* Trois niveaux, trois colonnes, ou une seule : jamais deux et un trou. */
-.trois {
+/* Trois niveaux, trois colonnes, ou une seule : jamais deux et un trou.
+   Le nom doublé passe devant les styles de la page Population, quel que soit l'ordre de chargement. */
+.trois.trois {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px 36px;
   margin-top: 18px;
 }
 
-.examen > p {
+.examen.examen.examen > p {
   margin: 2px 0 0;
 }
 
@@ -160,21 +161,21 @@
 }
 
 @media (max-width: 1000px) {
-  .trois {
+  .trois.trois {
     gap: 18px 24px;
   }
 
-  .trois h3 b {
+  .trois.trois h3 b {
     font-size: 24px;
   }
 }
 
 @media (max-width: 719px) {
-  .trois {
+  .trois.trois {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .trois h3 b {
+  .trois.trois h3 b {
     font-size: 30px;
   }
 }
