@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
-import { bebes, entre, groupeDe, listePopulation, nomAge, trouverVilles } from '../../src/domaines/population';
+import { bebes, entre, groupeDe, jourDeNaissance, listePopulation, nomAge, trouverVilles } from '../../src/domaines/population';
 import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
 
 const somme = (nombres: number[]) => nombres.reduce((t, n) => t + n, 0);
@@ -76,4 +76,36 @@ it('l’évolution finit là où le recensement commence', async () => {
 it('calcule les bébés de l’année', async () => {
   const { annees } = await charger('population');
   expect(bebes({ ...annees.liste[0]!, habitants: 1_000_000, natalite: 40.06 })).toBe(40_100);
+});
+
+it('les langues, les peuples, les religions et les nationalités redonnent leurs totaux', async () => {
+  const { pays, langues, peuples, religions, nationalites, croissance, prenoms } = await charger('population');
+  // L'enquête compte aussi 2,7 % d'autres langues.
+  presque(somme(langues.liste.map((l) => l.ensemble)), 97.3, 0.3, 'langues');
+  for (const l of langues.liste) if (l.village !== null) expect(l.ensemble >= Math.min(l.ville, l.village) && l.ensemble <= Math.max(l.ville, l.village), l.nom).toBe(true);
+  expect(somme(peuples.liste.map((p) => p.en_2021)) + peuples.naturalises + peuples.sans_precision).toBe(peuples.ivoiriens);
+  presque(peuples.ivoiriens + nationalites.total, pays.habitants, 5_000, 'nationalités');
+  expect(somme(nationalites.liste.map((n) => n.en_2021))).toBeLessThan(nationalites.total);
+  religions.annees.forEach((annee, i) => {
+    const habitants = croissance.recensements.find((r) => r.annee === annee)!.habitants;
+    presque(somme(religions.liste.map((r) => r.valeurs[i] ?? 0)), habitants, annee === 2021 ? 115_000 : 0, `religions, ${annee}`);
+  });
+  expect(new Set(prenoms.jours.flatMap((j) => [j.garcon, j.fille])).size).toBe(14);
+});
+
+it('trouve le jour de naissance, sans dépendre du fuseau horaire', async () => {
+  const { prenoms } = await charger('population');
+  const jourDe = (date: string) => prenoms.jours[jourDeNaissance(date)!]!.jour;
+  expect([jourDe('1960-08-07'), jourDe('2000-02-29'), jourDe('2021-12-14')]).toEqual(['dimanche', 'mardi', 'mardi']);
+  expect([jourDeNaissance(''), jourDeNaissance('0019-03-04'), jourDeNaissance('2000')]).toEqual([null, null, null]);
+});
+
+it('la recherche mène aux langues, aux religions et aux prénoms', async () => {
+  const matiere = await CHARGEMENTS[0]!();
+  const liens = (q: string) => chercherPartout(matiere, q).find((g) => g.nom === 'Population')?.resultats.map((r) => r.lien) ?? [];
+  expect(liens('langue baoulé')).toContain('/population#langues');
+  expect(liens('religion')).toContain('/population#religions');
+  expect(liens('ethnie')).toContain('/population#peuples');
+  expect(liens('prénom')).toContain('/population#prenoms');
+  expect(liens('étrangers')).toContain('/population#nationalites');
 });

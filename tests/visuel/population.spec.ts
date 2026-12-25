@@ -69,3 +69,16 @@ test('sur un petit téléphone, rien ne déborde des caisses', async ({ page }) 
   const debordent = await page.locator('main article li').evaluateAll((lignes) => lignes.filter((l) => l.scrollHeight > l.clientHeight + 1).map((l) => l.textContent));
   expect(debordent).toEqual([]);
 });
+
+test('je trouve mon prénom baoulé avec ma date de naissance', async ({ page }) => {
+  await page.goto('/population');
+  await page.getByRole('link', { name: 'Langues et cultures' }).click();
+  const caisse = page.locator('#prenoms');
+  await expect(caisse).toBeInViewport();
+  await page.getByLabel('Ta date de naissance').fill('2000-02-29');
+  await expect(caisse).toContainText(/C'est un mardi\s: Kouadio pour un garçon, Adjoua pour une fille\./);
+  await page.getByLabel('Ta date de naissance').fill('');
+  await expect(caisse).toContainText('Chez les Baoulé');
+  await expect(page.locator('#langues tbody tr')).toHaveCount(14);
+  await expect(page.locator('#religions tbody tr').first()).toContainText('42,5');
+});

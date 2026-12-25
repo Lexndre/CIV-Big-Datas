@@ -2,7 +2,7 @@
 import { INSECABLE } from '../contenu/format';
 import type { AnneePopulation, GroupeAge, Population, PreuvePrix, RegionPeuplee } from '../data/types';
 import type { Donnee } from './catalogue';
-import { nombre } from './outils';
+import { nombre, somme } from './outils';
 import { normaliser } from './recherche';
 
 export const partFine = (part: number): string => `${nombre(part * 100, 1)}${INSECABLE}%`;
@@ -35,6 +35,13 @@ export function trouverVilles(villes: Population['villes']['liste'], demande: st
   return [...trouvees.filter((v) => normaliser(v.nom) === cherche), ...trouvees.filter((v) => normaliser(v.nom) !== cherche)];
 }
 
+/** « 1998-03-04 » → 3, pour mercredi. null tant que la date n'est pas complète. */
+export function jourDeNaissance(date: string): number | null {
+  const [annee, mois, jour] = date.split('-').map(Number);
+  if (!annee || annee < 1900 || !mois || !jour) return null;
+  return new Date(Date.UTC(annee, mois - 1, jour)).getUTCDay();
+}
+
 export interface ChiffrePopulation {
   id: string;
   nom: string;
@@ -49,7 +56,8 @@ export interface ChiffrePopulation {
   preuve: PreuvePrix;
 }
 
-export function listePopulation({ pays, ages, regions, villes, croissance, reperes, annees, villes_seules }: Population): ChiffrePopulation[] {
+export function listePopulation({ pays, ages, regions, villes, croissance, reperes, annees, villes_seules, langues, prenoms, peuples, religions, nationalites }: Population): ChiffrePopulation[] {
+  const religieux = somme(religions.liste, (r) => r.valeurs.at(-1));
   const national = (id: string, nom: string, valeur: string, detail: string, mots = ''): ChiffrePopulation => ({ id: `pays-${id}`, nom, valeur, detail, mots, lien: '#pays', sorte: 'Chiffre clé', preuve: pays });
   const de2024 = annees.liste.at(-1)!;
   const parAn = (a: AnneePopulation): ChiffrePopulation[] => {
@@ -94,6 +102,12 @@ export function listePopulation({ pays, ages, regions, villes, croissance, reper
     ...croissance.projections.map((p): ChiffrePopulation => ({ id: `projection-${p.annee}`, nom: `Côte d'Ivoire en ${p.annee}`, valeur: nombre(p.habitants), detail: 'habitants, projection moyenne', mots: 'futur avenir croissance', lien: '#croissance', sorte: 'Estimation', preuve: croissance })),
     ...croissance.recensements.slice(0, -1).map((r): ChiffrePopulation => ({ id: `recensement-${r.annee}`, nom: `Côte d'Ivoire en ${r.annee}`, valeur: nombre(r.habitants), detail: 'habitants au recensement', mots: 'croissance', lien: '#croissance', sorte: 'Chiffre clé', date: String(r.annee), preuve: croissance })),
     ...reperes.indicateurs.flatMap((r) => r.valeurs.map((v, i): ChiffrePopulation => ({ id: `repere-${r.id}-${reperes.annees[i]}`, nom: `${r.nom}, recensement de ${reperes.annees[i]}`, valeur: nombre(v, 1), detail: r.unite, mots: 'natalité mortalité fécondité marier', lien: '#reperes', sorte: 'Chiffre clé', date: String(reperes.annees[i]), preuve: reperes }))),
+    ...langues.liste.map((l): ChiffrePopulation => ({ id: `langue-${normaliser(l.nom)}`, nom: `${l.nom}, langue de la maison`, valeur: `${nombre(l.ensemble, 1)}${INSECABLE}%`, detail: `des adultes la parlent le plus chez eux, selon une enquête auprès de ${nombre(langues.personnes)} personnes`, mots: `langues parler ${l.mots}`, lien: '#langues', sorte: 'Estimation', preuve: langues })),
+    ...peuples.liste.map((p): ChiffrePopulation => ({ id: `peuple-${p.id}`, nom: p.nom, valeur: nombre(p.en_2021), detail: `Ivoiriens de ce groupe (${p.exemples.join(', ')}…)`, mots: 'peuples ethnie groupe', lien: '#peuples', sorte: 'Chiffre clé', preuve: peuples })),
+    ...religions.liste.map((r): ChiffrePopulation => ({ id: `religion-${r.id}`, nom: r.nom, valeur: partFine(r.valeurs.at(-1)! / religieux), detail: `des habitants, soit ${nombre(r.valeurs.at(-1)!)} personnes`, mots: `religion ${r.mots}`, lien: '#religions', sorte: 'Chiffre clé', preuve: religions })),
+    { id: 'nationalites', nom: "Habitants d'une autre nationalité", valeur: nombre(nationalites.total), detail: `${partFine(nationalites.total / pays.habitants)} de la population`, mots: 'étrangers non ivoiriens immigration', lien: '#nationalites', sorte: 'Chiffre clé', preuve: nationalites },
+    ...nationalites.liste.map((n): ChiffrePopulation => ({ id: `nationalite-${normaliser(n.nom).replaceAll(' ', '-')}`, nom: `Nationalité, ${n.nom}`, valeur: nombre(n.en_2021), detail: "habitants de la Côte d'Ivoire", mots: 'étrangers', lien: '#nationalites', sorte: 'Chiffre clé', preuve: nationalites })),
+    ...prenoms.jours.map((j): ChiffrePopulation => ({ id: `prenom-${j.jour}`, nom: `Prénoms baoulé du ${j.jour}`, valeur: `${j.garcon}, ${j.fille}`, detail: 'pour un garçon, pour une fille', mots: 'prénom naissance jour', lien: '#prenoms', sorte: 'Petite donnée', preuve: prenoms })),
     ...villes_seules.liste.map((v, i): ChiffrePopulation => ({ id: `ville-seule-${i}`, nom: `${v.nom} en 2014, sans les villages`, valeur: nombre(v.en_2014), detail: v.en_1975 ? `habitants, contre ${nombre(v.en_1975)} en 1975` : 'habitants', mots: 'ville croissance', lien: '#croissance-villes', sorte: 'Petite donnée', preuve: villes_seules })),
     ...annees.liste.slice(0, -1).reverse().flatMap(parAn),
   ];

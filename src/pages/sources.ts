@@ -41,7 +41,7 @@ const NOMS_TRANSPORT: Record<keyof Transport, string> = { tickets: 'tickets de b
 export const sourcesDuTransport = (t: Transport) =>
   regrouperSources((Object.keys(NOMS_TRANSPORT) as (keyof Transport)[]).map((k) => ({ quoi: NOMS_TRANSPORT[k], sources: t[k]?.sources ?? [] })));
 
-export const sourcesDeLaPopulation = ({ pays, ages, regions, villes, croissance, reperes, annees, villes_seules }: Population) =>
+export const sourcesDeLaPopulation = ({ pays, ages, regions, villes, croissance, reperes, annees, villes_seules, langues, prenoms, peuples, religions, nationalites }: Population) =>
   regrouperSources([
     { quoi: 'le pays', sources: pays.sources },
     { quoi: 'les âges', sources: ages.sources },
@@ -51,4 +51,9 @@ export const sourcesDeLaPopulation = ({ pays, ages, regions, villes, croissance,
     { quoi: 'naissances et décès aux recensements', sources: reperes.sources },
     { quoi: 'les chiffres de chaque année', sources: annees.sources },
     { quoi: 'les villes sans leurs villages', sources: villes_seules.sources },
+    { quoi: 'les langues', sources: langues.sources },
+    { quoi: 'les prénoms', sources: prenoms.sources },
+    { quoi: 'les peuples', sources: peuples.sources },
+    { quoi: 'les religions', sources: religions.sources },
+    { quoi: 'les nationalités', sources: nationalites.sources },
   ]);

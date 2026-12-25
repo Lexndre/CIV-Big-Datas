@@ -348,11 +348,95 @@
     padding-left: 6px;
     font-size: 16px;
   }
+
+  .reperes td:last-child {
+    font-size: 18px;
+  }
 }
 
-.saut {
+.sauts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.sauts a {
   padding: 10px 0;
   font-weight: 600;
   line-height: 24px;
   text-underline-offset: 4px;
+}
+
+/* Côte à côte, les tableaux ont la même hauteur : les lignes se partagent la place. */
+.cultures article table {
+  flex: 1;
+}
+
+.langues td {
+  font-variant-numeric: tabular-nums;
+}
+
+.langues td:last-child {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.langues tr > :nth-child(2) {
+  width: 40%;
+}
+
+.langues i {
+  display: block;
+  height: 14px;
+  background: #ffffff;
+  border-radius: 0 4px 4px 0;
+}
+
+.date {
+  margin-top: 12px;
+  font-size: 20px;
+}
+
+.jours th::first-letter {
+  text-transform: uppercase;
+}
+
+.jours tr > :nth-child(n + 2) {
+  text-align: left;
+  white-space: normal;
+}
+
+.jours .mien {
+  color: #2b1a2e;
+  background: #ffd98a;
+}
+
+@media (max-width: 600px) {
+  .langues tr > :nth-child(2) {
+    display: none;
+  }
+
+  .langues :is(th, td) {
+    padding-left: 6px;
+    font-size: 16px;
+  }
+
+  .langues thead th {
+    vertical-align: bottom;
+    white-space: normal;
+  }
+
+  .langues td:last-child {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .reperes :is(th, td) {
+    padding-left: 4px;
+  }
+
+  .reperes tbody th {
+    font-size: 15px;
+  }
 }

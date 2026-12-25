@@ -891,5 +891,160 @@
     "fiabilite": "C",
     "collecte_le": "2026-12-25",
     "verifie_le": null
+  },
+  "langues": {
+    "personnes": 1200,
+    "marge": 3,
+    "francais_2021": 39.3,
+    "liste": [
+      { "nom": "Français", "mots": "", "ensemble": 32.1, "ville": 44.8, "village": 15.8 },
+      { "nom": "Baoulé", "mots": "", "ensemble": 15.7, "ville": 8.8, "village": 24.6 },
+      { "nom": "Dioula", "mots": "jula", "ensemble": 12.1, "ville": 17.2, "village": 5.4 },
+      { "nom": "Sénoufo", "mots": "", "ensemble": 7.0, "ville": 4.6, "village": 10.0 },
+      { "nom": "Malinké", "mots": "maninka mandingue", "ensemble": 6.6, "ville": 7.3, "village": 5.7 },
+      { "nom": "Yacouba", "mots": "dan", "ensemble": 3.3, "ville": 1.6, "village": 5.4 },
+      { "nom": "Koulango", "mots": "", "ensemble": 2.7, "ville": 0.8, "village": 5.1 },
+      { "nom": "Agni", "mots": "anyin", "ensemble": 2.6, "ville": 1.1, "village": 4.4 },
+      { "nom": "Attié", "mots": "akyé", "ensemble": 2.5, "ville": 1.9, "village": 3.2 },
+      { "nom": "Gouro", "mots": "guro", "ensemble": 2.5, "ville": 2.4, "village": 2.6 },
+      { "nom": "Guéré", "mots": "wè", "ensemble": 2.0, "ville": 1.7, "village": 2.5 },
+      { "nom": "Lobi", "mots": "", "ensemble": 1.5, "ville": 0.1, "village": 3.3 },
+      { "nom": "Abidji", "mots": "", "ensemble": 1.3, "ville": 0.3, "village": 2.6 },
+      { "nom": "Bété", "mots": "", "ensemble": 1.2, "ville": 1.0, "village": 1.5 },
+      { "nom": "Djimini", "mots": "", "ensemble": 0.9, "ville": 0.1, "village": 1.9 },
+      { "nom": "Koyaka", "mots": "", "ensemble": 0.8, "ville": 0.8, "village": 0.8 },
+      { "nom": "Abron", "mots": "", "ensemble": 0.6, "ville": 0.7, "village": 0.5 },
+      { "nom": "Adjoukrou", "mots": "", "ensemble": 0.5, "ville": 0.8, "village": null },
+      { "nom": "Dida", "mots": "", "ensemble": 0.5, "ville": 0.2, "village": 0.9 },
+      { "nom": "Abbey", "mots": "abé", "ensemble": 0.4, "ville": 0.8, "village": null },
+      { "nom": "Bambara", "mots": "", "ensemble": 0.4, "ville": 0.7, "village": 0.1 }
+    ],
+    "debut": "2024-01-16",
+    "fin": null,
+    "sources": [
+      { "nom": "Afrobaromètre, enquête de janvier 2024 (question 2)", "adresse": "https://www.afrobarometer.org/wp-content/uploads/2026/01/CDI_R10.Resume-des-resultats_Afrobarometer-6juin24-rev-1nov25.pdf", "date": "2025-11-01" }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "prenoms": {
+    "jours": [
+      {
+        "jour": "dimanche",
+        "garcon": "Kouamé",
+        "fille": "Amoin"
+      },
+      {
+        "jour": "lundi",
+        "garcon": "Kouassi",
+        "fille": "Akissi"
+      },
+      {
+        "jour": "mardi",
+        "garcon": "Kouadio",
+        "fille": "Adjoua"
+      },
+      {
+        "jour": "mercredi",
+        "garcon": "Konan",
+        "fille": "Amenan ou Amlan"
+      },
+      {
+        "jour": "jeudi",
+        "garcon": "Kouakou",
+        "fille": "Ahou"
+      },
+      {
+        "jour": "vendredi",
+        "garcon": "Yao",
+        "fille": "Aya"
+      },
+      {
+        "jour": "samedi",
+        "garcon": "Koffi",
+        "fille": "Affoué"
+      }
+    ],
+    "debut": "2026-12-25",
+    "fin": null,
+    "sources": [
+      { "nom": "Rezo-Ivoire, les noms baoulé", "adresse": "https://rezoivoire.net/ivoire/patrimoine/1672/les-noms-baoule-et-signification.html", "date": null },
+      { "nom": "baoule.ci, les noms et prénoms", "adresse": "https://baoule.ci/lonomastique-baoule-une-etude-approfondie-des-noms-et-prenoms-et-un-guide-pratique-pour-les-parents/", "date": null },
+      { "nom": "Coastsystems, cours de baoulé", "adresse": "https://coastsystems.net/fr/docs/cours/baoule/2025-03-01-noms-baoule/", "date": "2025-03-01" }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "peuples": {
+    "ivoiriens": 22924530,
+    "liste": [
+      { "id": "akan", "nom": "Akan", "exemples": [ "Baoulé", "Agni", "Attié", "Abron" ], "en_1998": 4780797, "en_2021": 8719247 },
+      { "id": "mande-du-nord", "nom": "Mandé du Nord", "exemples": [ "Malinké", "Dioula", "Mahou", "Koyaka" ], "en_1998": 1873200, "en_2021": 5036063 },
+      { "id": "gur", "nom": "Voltaïques (Gur)", "exemples": [ "Sénoufo", "Koulango", "Lobi" ], "en_1998": 2002625, "en_2021": 5028720 },
+      { "id": "krou", "nom": "Krou", "exemples": [ "Bété", "Dida", "Guéré", "Wobé" ], "en_1998": 1446790, "en_2021": 2092097 },
+      { "id": "mande-du-sud", "nom": "Mandé du Sud", "exemples": [ "Yacouba", "Gouro", "Gagou", "Toura" ], "en_1998": 1142336, "en_2021": 1979228 }
+    ],
+    "naturalises": 58135,
+    "sans_precision": 11040,
+    "debut": "2021-12-14",
+    "fin": null,
+    "sources": [
+      { "nom": "ANStat, synoptique des recensements de 1975 à 2021", "adresse": "https://api-rp2021.anstat.ci/documents/rapports/7487a23d-c634-4c34-aeb6-b5e7a0a1a21e.pdf", "date": "2023" },
+      { "nom": "Fraternité Matin, les peuples de chaque groupe", "adresse": "https://www.fratmat.info/article/2644164/societe/cote-divoire-mosaique-vivante-quand-mariatou-kone-devoile-une-nation-en-perpetuel-brassage", "date": null }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "religions": {
+    "annees": [
+      1975,
+      1988,
+      1998,
+      2021
+    ],
+    "liste": [
+      { "id": "musulmans", "nom": "Musulmans", "mots": "islam mosquée", "valeurs": [ 2231044, 4182410, 5931958, 12453840 ] },
+      { "id": "chretiens", "nom": "Chrétiens", "mots": "christianisme église catholique protestant évangélique", "valeurs": [ 1935298, 2972207, 4662435, 11808614 ] },
+      { "id": "sans-religion", "nom": "Sans religion", "mots": "athée", "valeurs": [ 412659, 1452132, 2569032, 3685173 ] },
+      { "id": "animistes", "nom": "Animistes", "mots": "religion traditionnelle", "valeurs": [ 2013326, 1840297, 1827675, 629938 ] },
+      { "id": "autres", "nom": "Autres religions", "mots": "", "valeurs": [ 70872, 368648, 266924, 53051 ] },
+      { "id": "non-declare", "nom": "Non déclaré", "mots": "", "valeurs": [ 46401, null, 108648, 646044 ] }
+    ],
+    "catholiques": 4984388,
+    "debut": "2021-12-14",
+    "fin": null,
+    "sources": [
+      { "nom": "ANStat, synoptique des recensements de 1975 à 2021", "adresse": "https://api-rp2021.anstat.ci/documents/rapports/7487a23d-c634-4c34-aeb6-b5e7a0a1a21e.pdf", "date": "2023" }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "nationalites": {
+    "total": 6460062,
+    "total_1998": 4000047,
+    "liste": [
+      { "nom": "Burkina Faso", "en_1998": 2238548, "en_2021": 4043945 },
+      { "nom": "Mali", "en_1998": 792258, "en_2021": 1104867 },
+      { "nom": "Guinée", "en_1998": 230387, "en_2021": 300151 },
+      { "nom": "Niger", "en_1998": 102220, "en_2021": 219570 },
+      { "nom": "Togo", "en_1998": 72892, "en_2021": 189782 },
+      { "nom": "Bénin", "en_1998": 107499, "en_2021": 164518 },
+      { "nom": "Ghana", "en_1998": 133221, "en_2021": 122106 },
+      { "nom": "Nigeria", "en_1998": 71355, "en_2021": 98090 },
+      { "nom": "Sénégal", "en_1998": 43213, "en_2021": 42218 },
+      { "nom": "Liberia", "en_1998": 78177, "en_2021": 24386 }
+    ],
+    "debut": "2021-12-14",
+    "fin": null,
+    "sources": [
+      { "nom": "ANStat, synoptique des recensements de 1975 à 2021", "adresse": "https://api-rp2021.anstat.ci/documents/rapports/7487a23d-c634-4c34-aeb6-b5e7a0a1a21e.pdf", "date": "2023" }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
   }
 }

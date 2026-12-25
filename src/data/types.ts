@@ -401,6 +401,14 @@ export interface Population {
   annees: PreuvePrix & { liste: AnneePopulation[] };
   /** Les villes sans leurs villages. Le recensement de 2021 ne les donne pas encore. */
   villes_seules: PreuvePrix & { liste: { nom: string; en_1975: number | null; en_1988: number | null; en_1998: number | null; en_2014: number }[] };
+  /** Une enquête auprès de quelques personnes, pas un recensement. En % des réponses. */
+  langues: PreuvePrix & { personnes: number; /** En points. */ marge: number; francais_2021: number; liste: { nom: string; mots: string; ensemble: number; ville: number; village: number | null }[] };
+  /** Les prénoms baoulé selon le jour de naissance. De dimanche à samedi, comme `Date.getUTCDay()`. */
+  prenoms: PreuvePrix & { jours: { jour: string; garcon: string; fille: string }[] };
+  /** Les Ivoiriens par grand groupe, selon leur réponse au recensement. */
+  peuples: PreuvePrix & { ivoiriens: number; liste: { id: string; nom: string; exemples: string[]; en_1998: number; en_2021: number }[]; naturalises: number; sans_precision: number };
+  religions: PreuvePrix & { annees: number[]; liste: { id: string; nom: string; mots: string; valeurs: (number | null)[] }[]; catholiques: number };
+  nationalites: PreuvePrix & { total: number; total_1998: number; liste: { nom: string; en_1998: number; en_2021: number }[] };
 }
 
 export interface Transport {

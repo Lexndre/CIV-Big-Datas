@@ -19,6 +19,7 @@ import { Quantite, lireNombre } from '../Quantite';
 import { Tableau } from '../Tableau';
 import communs from '../pratique.module.css';
 import { sourcesDeLaPopulation } from '../sources';
+import { Cultures } from './Cultures';
 import { Evolution } from './Evolution';
 import styles from './Population.module.css';
 
@@ -230,9 +231,10 @@ export default function Population() {
           <div className={communs.accroche}>
             <h1>Qui vit en Côte d'Ivoire{INSECABLE}?</h1>
             <p>Recensement du {jour(donnees.pays.debut)}, le dernier en date.</p>
-            <a href="#evolution" className={styles.saut}>
-              Voir comment ça change
-            </a>
+            <p className={styles.sauts}>
+              <a href="#evolution">Voir comment ça change</a>
+              <a href="#cultures">Langues et cultures</a>
+            </p>
           </div>
           <div className={`${prix.caisses} ${styles.remplies}`}>
             <Pays {...donnees} />
@@ -245,6 +247,7 @@ export default function Population() {
             <Villes key={ville} {...donnees} depart={ville} />
           </div>
           <Evolution {...donnees} />
+          <Cultures {...donnees} />
         </div>
 
         <div className={communs.fond}>
@@ -279,7 +282,22 @@ export default function Population() {
                 <b>Projections</b>{INSECABLE}: le scénario moyen de l'ANStat. Personne ne connaît l'avenir, prends-les comme un ordre de grandeur.
               </p>
               <p>
-                <b>Croissance des villes</b>{INSECABLE}: elle s'arrête à 2014, car nous n'avons pas encore le nombre de 2021 pour les villes sans leurs villages. Nous montrons celles qui dépassaient 100{INSECABLE}000 habitants en 2014. Projet indépendant, sans lien avec les services cités.
+                <b>Croissance des villes</b>{INSECABLE}: elle s'arrête à 2014, car nous n'avons pas encore le nombre de 2021 pour les villes sans leurs villages. Nous montrons celles qui dépassaient 100{INSECABLE}000 habitants en 2014.
+              </p>
+              <p>
+                <b>Langues</b>{INSECABLE}: une enquête d'Afrobaromètre en janvier 2024, auprès de {nombre(donnees.langues.personnes)} adultes. C'est un ordre de grandeur, pas un comptage. Fin 2021, la même question donnait {nombre(donnees.langues.francais_2021, 1)}{INSECABLE}% pour le français. Nous montrons les langues citées par au moins 1{INSECABLE}% des personnes.
+              </p>
+              <p>
+                <b>Prénoms</b>{INSECABLE}: ceux du jour de naissance chez les Baoulé, donnés à l'identique par trois sites. D'autres sources décalent tout d'un jour, et l'usage change d'un peuple à l'autre. Nous n'avons trouvé aucun classement officiel des prénoms les plus donnés dans le pays.
+              </p>
+              <p>
+                <b>Peuples</b>{INSECABLE}: les cinq groupes du recensement, d'après la réponse de chacun. S'y ajoutent {nombre(donnees.peuples.naturalises)} personnes naturalisées et {nombre(donnees.peuples.sans_precision)} sans précision. Les exemples viennent d'un article de Fraternité Matin et ne citent pas tous les peuples.
+              </p>
+              <p>
+                <b>Religions</b>{INSECABLE}: les parts portent sur les personnes de ce tableau, un peu moins nombreuses que tous les habitants en 2021. Les chrétiens réunissent {nombre(donnees.religions.catholiques)} catholiques et toutes les autres Églises.
+              </p>
+              <p>
+                <b>Nationalités</b>{INSECABLE}: les dix pays les plus représentés parmi ceux que l'ANStat détaille. Une personne née en Côte d'Ivoire peut avoir une autre nationalité. Projet indépendant, sans lien avec les services cités.
               </p>
             </div>
             <ListeSources sources={sourcesDeLaPopulation(donnees)} />
