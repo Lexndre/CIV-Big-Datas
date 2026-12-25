@@ -1,0 +1,170 @@
+{
+  "tickets": {
+    "lignes": [
+      { "id": "monbus", "nom": "Monbus", "detail": null, "mots": "urbain ordinaire", "montant": 200 },
+      { "id": "monbus-bingerville", "nom": "Monbus", "detail": "Adjamé et Bingerville", "mots": "", "montant": 250 },
+      { "id": "marche-bus", "nom": "Marché bus", "detail": null, "mots": "marchebus", "montant": 200 },
+      { "id": "monbato", "nom": "Monbato", "detail": "bateau-bus", "mots": "bateau lagune", "montant": 150 },
+      { "id": "wibus", "nom": "Wibus", "detail": null, "mots": "", "montant": 300 },
+      { "id": "express", "nom": "Express", "detail": null, "mots": "", "montant": 500 },
+      { "id": "navette", "nom": "Navette", "detail": null, "mots": "", "montant": 500 }
+    ],
+    "debut": "2024-07-31",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Afrik Soir, liste publiée par la SOTRA",
+        "adresse": "https://afriksoir.net/cote-ivoire-sotra-publie-ses-tarifs-nos-lignes-evoluent-mais-les-couts-restent-inchanges-sercom/",
+        "date": "2024-07-31"
+      },
+      {
+        "nom": "Koaci, juillet 2024",
+        "adresse": "https://www.koaci.com/article/2024/07/28/cote-divoire/societe/cote-divoire-dementi-de-la-sotra-sur-la-hausse-des-prix-du-ticket-des-lignes-monbus-le-tarif-reste-inchange-a-200frs_179780.html",
+        "date": "2024-07-28"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "abonnements": {
+    "formules": [
+      { "id": "eleve", "nom": "Élève, étudiant, stagiaire", "montant": 3000 },
+      { "id": "fonctionnaire", "nom": "Fonctionnaire, agent de l'État", "montant": 7500 },
+      { "id": "prive", "nom": "Privé", "montant": 15000 },
+      { "id": "permanent", "nom": "Permanent", "montant": 19000 },
+      { "id": "abo-wibus", "nom": "Wibus", "montant": 20000 },
+      { "id": "abo-express", "nom": "Express", "montant": 25000 },
+      { "id": "prestige", "nom": "Prestige", "montant": 28000 }
+    ],
+    "debut": "2026-11-20",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Linfodrome, novembre 2026",
+        "adresse": "https://www.linfodrome.com/societe/127870-transport-a-abidjan-trois-moyens-de-payer-son-trajet-a-la-sotra-sans-especes-ni-ticket-papier",
+        "date": "2026-11-20"
+      },
+      {
+        "nom": "SOTRA, inscription en ligne",
+        "adresse": "https://enrolement.sotra.ci/",
+        "date": null
+      },
+      {
+        "nom": "Abidjan.net, bus de Bouaké",
+        "adresse": "https://news.abidjan.net/articles/727385/mobilite-urbaine-la-sotra-ameliore-ses-services-a-bouake",
+        "date": null
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "gbaka": {
+    "depart": "Bingerville",
+    "trajets": [
+      { "arrivee": "Fêkessé", "montant": 200 },
+      { "arrivee": "Nouveau Goudron", "montant": 300 },
+      { "arrivee": "Adjamé", "montant": 500 }
+    ],
+    "debut": "2026-10-19",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Linfodrome, novembre 2026",
+        "adresse": "https://www.linfodrome.com/societe/127929-gbaka-de-bingerville-la-mairie-fixe-les-tarifs-par-zone-les-fraudeurs-sanctionnes",
+        "date": "2026-11-23"
+      },
+      {
+        "nom": "Linfodrome, octobre 2026",
+        "adresse": "https://www.linfodrome.com/societe/126930-gbakas-pour-bingerville-les-nouveaux-tarifs-de-transport-sous-surveillance",
+        "date": "2026-10-27"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "woro_woro": null,
+  "cars": {
+    "depart": "Abidjan",
+    "trajets": [
+      { "arrivee": "Yamoussoukro", "mini": 3000, "maxi": 5000 },
+      { "arrivee": "Bouaké", "mini": 5000, "maxi": 8000 },
+      { "arrivee": "San-Pédro", "mini": 6000, "maxi": 10000 },
+      { "arrivee": "Man", "mini": 8000, "maxi": 12000 },
+      { "arrivee": "Korhogo", "mini": 8000, "maxi": 13000 }
+    ],
+    "debut": "2026-01-10",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "ErooambaHub, décembre 2026",
+        "adresse": "https://erooamba.com/simulateurs/voyage-compagnies-transport-cote-divoire",
+        "date": "2026-12-22"
+      },
+      {
+        "nom": "AbidjanExpress, janvier 2026",
+        "adresse": "http://www.abidjanexpress.com/2026/01/10/rapport-danalyse-strategique-le-marche-du-transport-interurbain-en-cote-divoire-2024-2026/",
+        "date": "2026-01-10"
+      }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "peages": {
+    "routes": [
+      { "id": "nord", "nom": "Autoroute du Nord", "postes": ["Attinguié", "Singrobo", "Tiébissou", "Djébonoua"], "montant": 1000 },
+      { "id": "bassam", "nom": "Route de Grand-Bassam", "postes": ["Grand-Bassam"], "montant": 1000 },
+      { "id": "assinie", "nom": "Route d'Assinie", "postes": ["Mondoukou"], "montant": 1000 },
+      { "id": "katiola", "nom": "Bouaké à Katiola", "postes": ["Katiola"], "montant": 500 },
+      { "id": "est", "nom": "Abengourou à Bondoukou", "postes": ["Ebouassué"], "montant": 500 },
+      { "id": "gagnoa", "nom": "N'Douci à Gagnoa", "postes": ["Eticoon-Tollakro", "Lakota"], "montant": 500 },
+      { "id": "pont-3", "nom": "3e pont d'Abidjan", "postes": ["Pont HKB"], "montant": 500 },
+      { "id": "pont-4", "nom": "4e pont d'Abidjan", "postes": ["Yopougon à Adjamé"], "montant": 500 }
+    ],
+    "debut": "2025-02-10",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Afrique sur 7, février 2025",
+        "adresse": "https://www.afrique-sur7.fr/cote-divoire-baisse-des-tarifs-de-peage",
+        "date": "2025-02-08"
+      },
+      {
+        "nom": "Le360 Afrique, février 2025",
+        "adresse": "https://afrique.le360.ma/economie/cote-divoire-les-tarifs-de-peage-autoroutiers-baissent-pas-les-reclamations_OS3V4YTHVRGMHMHNLRO4D3OSSU/",
+        "date": "2025-02-16"
+      },
+      {
+        "nom": "Koaci, Mondoukou et Grand-Bassam",
+        "adresse": "https://www.koaci.com/index.php/article/2026/04/01/cote-divoire/societe/cote-divoire-mise-en-service-officielle-mardi-du-poste-de-peage-de-mondoukou-voici-les-tarifs_195503.html",
+        "date": "2026-04-01"
+      },
+      {
+        "nom": "Koaci, Tiébissou",
+        "adresse": "https://www.koaci.com/article/2023/01/07/cote-divoire/societe/cote-divoire-mise-en-service-officielle-lundi-du-poste-a-peage-de-tiebissou-voici-tous-les-tarifs-qui-seront-appliques_166050.html",
+        "date": "2023-01-07"
+      },
+      {
+        "nom": "Koaci, Djébonoua",
+        "adresse": "https://www.koaci.com/article/2023/09/09/cote-divoire/societe/cote-divoire-mise-en-service-du-poste-a-peage-de-djebonoua-voici-les-tarifs-appliques_172156.html",
+        "date": "2023-09-09"
+      },
+      {
+        "nom": "Koaci, 4e pont",
+        "adresse": "https://www.koaci.com/index.php/article/2024/06/27/cote-divoire/societe/cote-divoire-ouverture-officielle-du-peage-du-4e-pont-dabidjan-le-lundi-1er-juillet-voici-les-tarifs-appliques_179007.html",
+        "date": "2024-06-27"
+      },
+      {
+        "nom": "Abidjan.net, 3e pont",
+        "adresse": "https://news.abidjan.net/articles/519606/cote-divoire-le-peage-effectif-sur-le-pont-hkb-vendredi",
+        "date": null
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  }
+}

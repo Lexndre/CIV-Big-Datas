@@ -1,0 +1,901 @@
+[
+  {
+    "id": "acte-naissance",
+    "nom": "Acte de naissance",
+    "mots": "extrait état civil copie intégrale mairie bébé",
+    "cas": [
+      {
+        "id": "acte-copie",
+        "nom": "Une copie",
+        "pieces": [
+          {
+            "texte": "Les références de l'acte : son numéro, sa date, le nom et le prénom",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Une ancienne copie ou une photocopie, si elle donne tout cela",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 2500,
+        "detail_montant": "Pour une copie intégrale. Pour un simple extrait, un dépliant de 2013 parlait d'un timbre de 500 F.",
+        "delai": "48 heures",
+        "lieu": "À la mairie du lieu de naissance",
+        "etapes": [
+          "Retrouve les références sur un ancien extrait.",
+          "Va au service de l'état civil de la mairie.",
+          "Paie, puis reviens chercher la copie."
+        ],
+        "service": null,
+        "remarque": null,
+        "sources": [
+          {
+            "nom": "Service Public, copies intégrales de naissance, de décès et de mariage",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/277/1",
+            "date": null
+          },
+          {
+            "nom": "Dépliant officiel sur la déclaration de naissance",
+            "adresse": "https://www.etatcivil.pw/wp-content/uploads/sites/5/2018/02/DEPLIANT-DECLARATION-DES-NAISSANCES.pdf",
+            "date": "2013"
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      },
+      {
+        "id": "acte-declarer",
+        "nom": "Déclarer une naissance",
+        "pieces": [
+          {
+            "texte": "Le certificat de naissance signé et tamponné par la maternité",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "La pièce d'identité de la mère, et celle du père si besoin",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "La copie de l'acte de mariage ou le livret de famille",
+            "si": "Parents mariés",
+            "vers": null
+          },
+          {
+            "texte": "Sa pièce d'identité",
+            "si": "Quelqu'un d'autre déclare",
+            "vers": null
+          }
+        ],
+        "montant": 0,
+        "detail_montant": "Pendant les 3 mois qui suivent la naissance.",
+        "delai": null,
+        "lieu": "À la mairie ou à la sous-préfecture du lieu de naissance",
+        "etapes": [
+          "Demande le certificat de naissance à la maternité.",
+          "Va à l'état civil avant les 3 mois de l'enfant.",
+          "Vérifie les noms et les dates avant de partir.",
+          "Après 3 mois : il faut un jugement du tribunal du lieu de naissance, entre 12 000 et 30 000 F."
+        ],
+        "service": null,
+        "remarque": "Jamais déclaré ? Une procédure spéciale et gratuite existe jusqu'en décembre 2027. Demande à la mairie.",
+        "sources": [
+          {
+            "nom": "Service Public, déclarer une naissance",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/269/1",
+            "date": null
+          },
+          {
+            "nom": "ONEF, déclaration des naissances",
+            "adresse": "https://www.etatcivil.pw/presentation-de-la-procedure-et-des-actions-en-faveur-de-la-declaration-des-naissances-en-cote-divoire-onef/",
+            "date": null
+          },
+          {
+            "nom": "Dépliant officiel sur la déclaration de naissance",
+            "adresse": "https://www.etatcivil.pw/wp-content/uploads/sites/5/2018/02/DEPLIANT-DECLARATION-DES-NAISSANCES.pdf",
+            "date": "2013"
+          },
+          {
+            "nom": "Agence Ivoirienne de Presse, déclaration des naissances",
+            "adresse": "https://www.aip.ci/cote-divoire-aip-le-sous-prefet-de-dabakala-appelle-les-parents-a-declarer-les-faits-detat-civil-pour-donner-une-existence-legale-aux-enfants/",
+            "date": "2026-08-10"
+          }
+        ],
+        "fiabilite": "B",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      },
+      {
+        "id": "acte-poste",
+        "nom": "Par la Poste",
+        "pieces": [
+          {
+            "texte": "Une copie de l'acte, ou ses références",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 3500,
+        "detail_montant": "Par copie. 5 000 F si tu la retires dans une autre région.",
+        "delai": "5 jours ouvrés, ou 10 pour une sous-préfecture",
+        "lieu": "Dans un bureau de La Poste de Côte d'Ivoire",
+        "etapes": [
+          "Donne les références de l'acte au guichet.",
+          "Choisis où tu veux retirer la copie.",
+          "Paie, puis attends l'arrivée du courrier."
+        ],
+        "service": null,
+        "remarque": "Utile si tu habites loin de ton lieu de naissance.",
+        "sources": [
+          {
+            "nom": "Service Public, acte de naissance par la Poste",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/299/1",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      },
+      {
+        "id": "acte-perdu",
+        "nom": "Références perdues",
+        "pieces": [
+          {
+            "texte": "Un courrier avec ton nom, tes prénoms, ta date de naissance et le motif",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Les noms et prénoms de ton père et de ta mère, dans ce courrier",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 0,
+        "detail_montant": "Pour la recherche.",
+        "delai": null,
+        "lieu": "À la mairie ou à la sous-préfecture du lieu de naissance",
+        "etapes": [
+          "Envoie ou dépose ton courrier.",
+          "Si l'acte reste introuvable, demande un certificat de recherche infructueuse.",
+          "Avec ce certificat, va au greffe du tribunal."
+        ],
+        "service": null,
+        "remarque": null,
+        "sources": [
+          {
+            "nom": "Service Public, extrait d'acte de naissance égaré",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/480/1",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      }
+    ]
+  },
+  {
+    "id": "certificat-nationalite",
+    "nom": "Certificat de nationalité",
+    "mots": "ivoirien tribunal justice",
+    "cas": [
+      {
+        "id": "nationalite",
+        "nom": "Né d'un parent ivoirien",
+        "pieces": [
+          {
+            "texte": "L'original de ton extrait d'acte de naissance",
+            "si": null,
+            "vers": "acte-copie"
+          },
+          {
+            "texte": "La photocopie de la carte d'identité d'un de tes parents, même ancienne",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 3000,
+        "detail_montant": "2 500 F, plus 500 F de timbre ou de frais de service.",
+        "delai": "24 heures après le dépôt",
+        "lieu": "Au tribunal, ou en ligne",
+        "etapes": [
+          "Fais la demande en ligne ou au tribunal.",
+          "Dépose les papiers et paie.",
+          "Retire le certificat. La carte d'identité en demande un de moins de 2 ans."
+        ],
+        "service": {
+          "nom": "e-justice.ci",
+          "adresse": "https://e-justice.ci"
+        },
+        "remarque": "Par mariage, adoption ou naturalisation, il faut d'autres papiers : la liste est sur la page du Service Public.",
+        "sources": [
+          {
+            "nom": "Service Public, certificat de nationalité",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/573/13",
+            "date": null
+          },
+          {
+            "nom": "e-Justice, demande en ligne",
+            "adresse": "https://e-justice.ci",
+            "date": null
+          }
+        ],
+        "fiabilite": "B",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      }
+    ]
+  },
+  {
+    "id": "carte-identite",
+    "nom": "Carte d'identité",
+    "mots": "cni pièce papier oneci",
+    "cas": [
+      {
+        "id": "cni-premiere",
+        "nom": "Première demande",
+        "pieces": [
+          {
+            "texte": "Un acte de naissance de moins de 2 ans, copie intégrale ou extrait",
+            "si": null,
+            "vers": "acte-copie"
+          },
+          {
+            "texte": "Un certificat de nationalité de moins de 2 ans",
+            "si": null,
+            "vers": "nationalite"
+          },
+          {
+            "texte": "Le reçu du timbre d'enrôlement",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Le reçu d'enrôlement",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Un acte de naissance avec la mention du mariage, l'acte de mariage ou le livret de famille",
+            "si": "Femme mariée",
+            "vers": null
+          },
+          {
+            "texte": "Un justificatif",
+            "si": "Profession réglementée",
+            "vers": null
+          }
+        ],
+        "montant": 5000,
+        "detail_montant": null,
+        "delai": null,
+        "lieu": "Dans un centre d'enrôlement de l'ONECI",
+        "etapes": [
+          "Remplis le formulaire et achète le timbre sur rnpp.ci.",
+          "Imprime le reçu et le formulaire.",
+          "Va dans un centre d'enrôlement avec tes papiers.",
+          "Attends le SMS, puis retire ta carte avec le récépissé."
+        ],
+        "service": {
+          "nom": "rnpp.ci",
+          "adresse": "https://www.rnpp.ci"
+        },
+        "remarque": "À Abidjan, le timbre se vend aussi dans les centres de l'ONECI. Le Service Public écrit que le délai est « indéterminé ». C'est le SMS qui prévient.",
+        "sources": [
+          {
+            "nom": "ONECI, documents à fournir pour la carte d'identité",
+            "adresse": "https://www.oneci.ci/nos-produits/carte-identite/documents-a-fournir",
+            "date": null
+          },
+          {
+            "nom": "Service Public, nouvelle carte d'identité",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/205/38",
+            "date": null
+          },
+          {
+            "nom": "KOACI, l'achat du timbre de la carte d'identité",
+            "adresse": "https://www.koaci.com/article/2025/10/14/cote-divoire/societe/cote-divoire-cni-un-nouveau-dispositif-innovant-est-desormais-operationnel-pour-lachat-des-timbres_191101.html",
+            "date": "2025-10-14"
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      },
+      {
+        "id": "cni-renouvellement",
+        "nom": "Renouvellement",
+        "pieces": [
+          {
+            "texte": "L'ancienne carte, sa photocopie, ou un document qui porte son numéro",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "L'original d'un acte de naissance de moins de 2 ans",
+            "si": null,
+            "vers": "acte-copie"
+          },
+          {
+            "texte": "Un certificat de nationalité de moins de 2 ans",
+            "si": null,
+            "vers": "nationalite"
+          },
+          {
+            "texte": "Le reçu du timbre d'enrôlement",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Le reçu d'enrôlement",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Un justificatif",
+            "si": "Profession réglementée",
+            "vers": null
+          }
+        ],
+        "montant": 5000,
+        "detail_montant": null,
+        "delai": "45 jours",
+        "lieu": "Dans un centre d'enrôlement de l'ONECI",
+        "etapes": [
+          "Remplis le formulaire et achète le timbre sur rnpp.ci.",
+          "Imprime le reçu et le formulaire.",
+          "Va dans un centre d'enrôlement avec tes papiers.",
+          "Attends le SMS, puis retire ta carte avec le récépissé."
+        ],
+        "service": {
+          "nom": "rnpp.ci",
+          "adresse": "https://www.rnpp.ci"
+        },
+        "remarque": "À Abidjan, le timbre se vend aussi dans les centres de l'ONECI.",
+        "sources": [
+          {
+            "nom": "ONECI, documents à fournir pour la carte d'identité",
+            "adresse": "https://www.oneci.ci/nos-produits/carte-identite/documents-a-fournir",
+            "date": null
+          },
+          {
+            "nom": "Service Public, renouveler la carte d'identité",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/220/38",
+            "date": null
+          },
+          {
+            "nom": "KOACI, l'achat du timbre de la carte d'identité",
+            "adresse": "https://www.koaci.com/article/2025/10/14/cote-divoire/societe/cote-divoire-cni-un-nouveau-dispositif-innovant-est-desormais-operationnel-pour-lachat-des-timbres_191101.html",
+            "date": "2025-10-14"
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      },
+      {
+        "id": "cni-perdue",
+        "nom": "Carte perdue",
+        "pieces": [
+          {
+            "texte": "La déclaration de perte",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Une copie de la carte perdue, ou un document qui porte ton numéro national",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Un acte de naissance",
+            "si": null,
+            "vers": "acte-copie"
+          },
+          {
+            "texte": "Le reçu du timbre d'enrôlement",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Le reçu d'enrôlement",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 5000,
+        "detail_montant": null,
+        "delai": "45 jours",
+        "lieu": "Dans un centre d'enrôlement de l'ONECI",
+        "etapes": [
+          "Fais une déclaration de perte.",
+          "Remplis le formulaire et achète le timbre sur rnpp.ci.",
+          "Va dans un centre d'enrôlement avec tes papiers.",
+          "Attends le SMS, puis retire ta carte avec le récépissé."
+        ],
+        "service": {
+          "nom": "rnpp.ci",
+          "adresse": "https://www.rnpp.ci"
+        },
+        "remarque": "À Abidjan, le timbre se vend aussi dans les centres de l'ONECI.",
+        "sources": [
+          {
+            "nom": "ONECI, documents à fournir pour la carte d'identité",
+            "adresse": "https://www.oneci.ci/nos-produits/carte-identite/documents-a-fournir",
+            "date": null
+          },
+          {
+            "nom": "Service Public, carte d'identité égarée",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/206/38",
+            "date": null
+          },
+          {
+            "nom": "KOACI, l'achat du timbre de la carte d'identité",
+            "adresse": "https://www.koaci.com/article/2025/10/14/cote-divoire/societe/cote-divoire-cni-un-nouveau-dispositif-innovant-est-desormais-operationnel-pour-lachat-des-timbres_191101.html",
+            "date": "2025-10-14"
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      }
+    ]
+  },
+  {
+    "id": "passeport",
+    "nom": "Passeport",
+    "mots": "voyage biométrique snedai enfant mineur",
+    "cas": [
+      {
+        "id": "passeport-premier",
+        "nom": "Première demande",
+        "pieces": [
+          {
+            "texte": "Une photo d'identité récente",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Ta carte d'identité valide, original et copie",
+            "si": null,
+            "vers": "cni-premiere"
+          },
+          {
+            "texte": "L'original de l'extrait de naissance",
+            "si": null,
+            "vers": "acte-copie"
+          },
+          {
+            "texte": "Les trois papiers envoyés par monpasseport.ci : reçu de paiement, rendez-vous et formulaire",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "L'original de l'acte de mariage",
+            "si": "Tu veux porter le nom de ton époux",
+            "vers": null
+          },
+          {
+            "texte": "Le registre de commerce ou l'attestation de travail",
+            "si": "Commerçant ou chauffeur",
+            "vers": null
+          }
+        ],
+        "montant": 40000,
+        "detail_montant": null,
+        "delai": "72 heures après l'accord de la police",
+        "lieu": "À l'agence SNEDAI de Cocody, Marcory, Yopougon ou Angré Djibi",
+        "etapes": [
+          "Crée ton compte sur monpasseport.ci et remplis le formulaire.",
+          "Prends rendez-vous et paie en ligne.",
+          "Imprime les trois papiers reçus par courriel.",
+          "Va à l'agence pour la photo et les empreintes.",
+          "Retire le passeport toi-même, avec le récépissé."
+        ],
+        "service": {
+          "nom": "monpasseport.ci",
+          "adresse": "https://monpasseport.ci"
+        },
+        "remarque": "Tu peux aussi payer à la BACI, chez Ecobank ou NSIA. Mais un reçu de banque ne permet pas de prendre rendez-vous en ligne.",
+        "sources": [
+          {
+            "nom": "SNEDAI, passeport en Côte d'Ivoire",
+            "adresse": "https://snedai.com/passeport-en-cote-divoire/",
+            "date": null
+          },
+          {
+            "nom": "monpasseport.ci, questions fréquentes",
+            "adresse": "https://monpasseport.ci/faq",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      },
+      {
+        "id": "passeport-renouvellement",
+        "nom": "Renouvellement",
+        "pieces": [
+          {
+            "texte": "Une photo d'identité récente",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "L'ancien passeport, original et copie",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Les trois papiers envoyés par monpasseport.ci : reçu de paiement, rendez-vous et formulaire",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "La carte d'identité et l'extrait de naissance, en plus",
+            "si": "Passeport déjà expiré",
+            "vers": "passeport-premier"
+          }
+        ],
+        "montant": 40000,
+        "detail_montant": null,
+        "delai": "72 heures après l'accord de la police",
+        "lieu": "À l'agence SNEDAI de Cocody, Marcory, Yopougon ou Angré Djibi",
+        "etapes": [
+          "Crée ton compte sur monpasseport.ci et remplis le formulaire.",
+          "Prends rendez-vous et paie en ligne.",
+          "Imprime les trois papiers reçus par courriel.",
+          "Va à l'agence pour la photo et les empreintes.",
+          "Retire le passeport toi-même, avec le récépissé."
+        ],
+        "service": {
+          "nom": "monpasseport.ci",
+          "adresse": "https://monpasseport.ci"
+        },
+        "remarque": "Un mineur ou une personne naturalisée refait le dossier complet.",
+        "sources": [
+          {
+            "nom": "SNEDAI, passeport en Côte d'Ivoire",
+            "adresse": "https://snedai.com/passeport-en-cote-divoire/",
+            "date": null
+          },
+          {
+            "nom": "monpasseport.ci, questions fréquentes",
+            "adresse": "https://monpasseport.ci/faq",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      },
+      {
+        "id": "passeport-mineur",
+        "nom": "Moins de 18 ans",
+        "pieces": [
+          {
+            "texte": "Une photo d'identité récente",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "L'original de l'extrait de naissance",
+            "si": null,
+            "vers": "acte-copie"
+          },
+          {
+            "texte": "Une autorisation parentale légalisée à la mairie",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "La carte d'identité du parent qui autorise, original et copie",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Les trois papiers envoyés par monpasseport.ci : reçu de paiement, rendez-vous et formulaire",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Sa propre carte d'identité, original et copie",
+            "si": "À partir de 14 ans",
+            "vers": "cni-premiere"
+          }
+        ],
+        "montant": 40000,
+        "detail_montant": null,
+        "delai": "72 heures après l'accord de la police",
+        "lieu": "À l'agence SNEDAI de Cocody, Marcory, Yopougon ou Angré Djibi",
+        "etapes": [
+          "Crée ton compte sur monpasseport.ci et remplis le formulaire.",
+          "Prends rendez-vous et paie en ligne.",
+          "Imprime les trois papiers reçus par courriel.",
+          "Va à l'agence avec l'enfant : son tuteur légal l'accompagne.",
+          "Retire le passeport avec le récépissé."
+        ],
+        "service": {
+          "nom": "monpasseport.ci",
+          "adresse": "https://monpasseport.ci"
+        },
+        "remarque": null,
+        "sources": [
+          {
+            "nom": "SNEDAI, passeport en Côte d'Ivoire",
+            "adresse": "https://snedai.com/passeport-en-cote-divoire/",
+            "date": null
+          },
+          {
+            "nom": "monpasseport.ci, questions fréquentes",
+            "adresse": "https://monpasseport.ci/faq",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      },
+      {
+        "id": "passeport-perdu",
+        "nom": "Passeport perdu",
+        "pieces": [
+          {
+            "texte": "La déclaration de perte",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Les trois papiers envoyés par monpasseport.ci : reçu de paiement, rendez-vous et formulaire",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 40000,
+        "detail_montant": null,
+        "delai": "72 heures après l'accord de la police",
+        "lieu": "À l'agence SNEDAI de Cocody, Marcory, Yopougon ou Angré Djibi",
+        "etapes": [
+          "Fais vite une déclaration de perte.",
+          "Crée ton compte sur monpasseport.ci et remplis le formulaire.",
+          "Prends rendez-vous et paie en ligne.",
+          "Appelle l'agence pour la liste complète, puis vas-y."
+        ],
+        "service": {
+          "nom": "monpasseport.ci",
+          "adresse": "https://monpasseport.ci"
+        },
+        "remarque": "La liste complète n'est pas donnée pour ce cas. Demande-la au 27 22 51 08 08 avant de te déplacer.",
+        "sources": [
+          {
+            "nom": "monpasseport.ci, questions fréquentes",
+            "adresse": "https://monpasseport.ci/faq",
+            "date": null
+          },
+          {
+            "nom": "SNEDAI, passeport en Côte d'Ivoire",
+            "adresse": "https://snedai.com/passeport-en-cote-divoire/",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      }
+    ]
+  },
+  {
+    "id": "permis-conduire",
+    "nom": "Permis de conduire",
+    "mots": "voiture moto auto-école duplicata cgi",
+    "cas": [
+      {
+        "id": "permis-premier",
+        "nom": "Premier permis",
+        "pieces": [
+          {
+            "texte": "Ta pièce d'identité valide, original et photocopie",
+            "si": null,
+            "vers": "cni-premiere"
+          },
+          {
+            "texte": "Le certificat de réussite au code",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Le certificat de réussite à la conduite",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "L'attestation d'enregistrement",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Le certificat médical d'aptitude",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 23500,
+        "detail_montant": "Pour une voiture (B) : 16 000 F d'enregistrement et 7 500 F d'édition. Moto : 18 500 F. Camion ou transport : 28 500 F. L'auto-école n'est pas comprise.",
+        "delai": "Un mois au minimum",
+        "lieu": "Dans un centre de gestion intégrée (CGI)",
+        "etapes": [
+          "Inscris-toi dans une auto-école.",
+          "Passe le code, puis la conduite.",
+          "Prends rendez-vous au CGI.",
+          "Dépose tes papiers et paie l'édition."
+        ],
+        "service": {
+          "nom": "eservices.cgi.ci",
+          "adresse": "https://www.eservices.cgi.ci"
+        },
+        "remarque": "Le Service Public affiche 29 500 F pour un permis de toutes les catégories (ABCDE).",
+        "sources": [
+          {
+            "nom": "Ministère des Transports, documents et tarifs du permis",
+            "adresse": "https://www.transports.gouv.ci/sites/default/files/permis_de_conduire.pdf",
+            "date": "2021-07-29"
+          },
+          {
+            "nom": "Service Public, permis de conduire ABCDE",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/159/24",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      },
+      {
+        "id": "permis-renouvellement",
+        "nom": "Renouvellement",
+        "pieces": [
+          {
+            "texte": "Ta pièce d'identité valide, original et photocopie",
+            "si": null,
+            "vers": "cni-premiere"
+          },
+          {
+            "texte": "L'original du permis, ou la déclaration de perte",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "L'attestation de non-retrait du permis, en plus de la déclaration",
+            "si": "Permis perdu ou volé",
+            "vers": null
+          },
+          {
+            "texte": "L'attestation d'authenticité",
+            "si": "Permis absent du fichier national",
+            "vers": null
+          }
+        ],
+        "montant": 13500,
+        "detail_montant": "3 500 F d'examen et 10 000 F d'édition.",
+        "delai": null,
+        "lieu": "Dans un centre de gestion intégrée (CGI)",
+        "etapes": [
+          "Rassemble tes papiers.",
+          "Prends rendez-vous au CGI.",
+          "Passe l'examen, puis paie l'édition."
+        ],
+        "service": {
+          "nom": "eservices.cgi.ci",
+          "adresse": "https://www.eservices.cgi.ci"
+        },
+        "remarque": "Ancien permis à trois volets : le passage au format carte coûte aussi 13 500 F.",
+        "sources": [
+          {
+            "nom": "Ministère des Transports, documents et tarifs du permis",
+            "adresse": "https://www.transports.gouv.ci/sites/default/files/permis_de_conduire.pdf",
+            "date": "2021-07-29"
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      },
+      {
+        "id": "permis-perdu",
+        "nom": "Perdu ou abîmé",
+        "pieces": [
+          {
+            "texte": "Ta pièce d'identité valide, original et photocopie",
+            "si": null,
+            "vers": "cni-premiere"
+          },
+          {
+            "texte": "La déclaration de perte, ou l'original abîmé",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "L'attestation de non-retrait du permis, en plus de la déclaration",
+            "si": "Permis perdu ou volé",
+            "vers": null
+          }
+        ],
+        "montant": 10000,
+        "detail_montant": null,
+        "delai": null,
+        "lieu": "Dans un centre de gestion intégrée (CGI)",
+        "etapes": [
+          "Fais une déclaration de perte.",
+          "Demande l'attestation de non-retrait à l'administration des transports.",
+          "Dépose tes papiers au CGI et paie."
+        ],
+        "service": {
+          "nom": "eservices.cgi.ci",
+          "adresse": "https://www.eservices.cgi.ci"
+        },
+        "remarque": null,
+        "sources": [
+          {
+            "nom": "Ministère des Transports, documents et tarifs du permis",
+            "adresse": "https://www.transports.gouv.ci/sites/default/files/permis_de_conduire.pdf",
+            "date": "2021-07-29"
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      },
+      {
+        "id": "permis-international",
+        "nom": "International",
+        "pieces": [
+          {
+            "texte": "Ta pièce d'identité valide, original et photocopie",
+            "si": null,
+            "vers": "cni-premiere"
+          },
+          {
+            "texte": "Une photocopie du permis national",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 15000,
+        "detail_montant": "Prix du ministère des Transports. Le Service Public affiche 18 500 F.",
+        "delai": "1 jour",
+        "lieu": "Dans un centre de gestion intégrée (CGI)",
+        "etapes": [
+          "Vérifie que ton permis national est encore valide.",
+          "Dépose tes papiers au CGI et paie."
+        ],
+        "service": {
+          "nom": "eservices.cgi.ci",
+          "adresse": "https://www.eservices.cgi.ci"
+        },
+        "remarque": "Les deux sources ne donnent pas le même prix : prévois le plus élevé.",
+        "sources": [
+          {
+            "nom": "Ministère des Transports, documents et tarifs du permis",
+            "adresse": "https://www.transports.gouv.ci/sites/default/files/permis_de_conduire.pdf",
+            "date": "2021-07-29"
+          },
+          {
+            "nom": "Service Public, permis international",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/3/69/24",
+            "date": null
+          }
+        ],
+        "fiabilite": "D",
+        "collecte_le": "2026-12-25",
+        "verifie_le": null
+      }
+    ]
+  }
+]

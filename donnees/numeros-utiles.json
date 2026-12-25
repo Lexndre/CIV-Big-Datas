@@ -1,0 +1,362 @@
+[
+ {
+  "id": "samu",
+  "groupe": "Urgence",
+  "nom": "SAMU",
+  "numero": "185",
+  "autres": [],
+  "quand": "Une urgence médicale : un malaise grave, un blessé, un accouchement.",
+  "cout": "Gratuit",
+  "horaires": null,
+  "remarque": null,
+  "sources": [
+   {
+    "nom": "Ministère des Affaires étrangères, numéros utiles",
+    "adresse": "https://www.diplomatie.gouv.ci/numeros-utiles",
+    "date": null
+   },
+   {
+    "nom": "ARTCI, plan national de numérotation",
+    "adresse": "https://artci.ci/plan-national-de-numerotation/",
+    "date": "2014-01-20"
+   },
+   {
+    "nom": "Orange Côte d'Ivoire, numéros utiles",
+    "adresse": "https://www.orange.ci/fr/fixe-numeros-utiles.html",
+    "date": null
+   },
+   {
+    "nom": "Gouvernement britannique, conseils aux voyageurs",
+    "adresse": "https://www.gov.uk/foreign-travel-advice/cote-d-ivoire/getting-help",
+    "date": null
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null
+ },
+ {
+  "id": "pompiers",
+  "groupe": "Urgence",
+  "nom": "Pompiers",
+  "numero": "180",
+  "autres": [],
+  "quand": "Un incendie, un accident de la route, une personne à secourir.",
+  "cout": "Gratuit",
+  "horaires": null,
+  "remarque": null,
+  "sources": [
+   {
+    "nom": "Ministère des Affaires étrangères, numéros utiles",
+    "adresse": "https://www.diplomatie.gouv.ci/numeros-utiles",
+    "date": null
+   },
+   {
+    "nom": "ARTCI, plan national de numérotation",
+    "adresse": "https://artci.ci/plan-national-de-numerotation/",
+    "date": "2014-01-20"
+   },
+   {
+    "nom": "Orange Côte d'Ivoire, numéros utiles",
+    "adresse": "https://www.orange.ci/fr/fixe-numeros-utiles.html",
+    "date": null
+   },
+   {
+    "nom": "Gouvernement britannique, conseils aux voyageurs",
+    "adresse": "https://www.gov.uk/foreign-travel-advice/cote-d-ivoire/getting-help",
+    "date": null
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null
+ },
+ {
+  "id": "police",
+  "groupe": "Urgence",
+  "nom": "Police secours",
+  "numero": "170",
+  "autres": [
+   "111",
+   "110"
+  ],
+  "quand": "Une agression, un vol, un danger dans la rue.",
+  "cout": "Gratuit",
+  "horaires": null,
+  "remarque": "Le ministère des Affaires étrangères range le 110 et le 170 sous « Gendarmerie » et donne aussi le 100 pour la police.",
+  "sources": [
+   {
+    "nom": "ARTCI, plan national de numérotation",
+    "adresse": "https://artci.ci/plan-national-de-numerotation/",
+    "date": "2014-01-20"
+   },
+   {
+    "nom": "Orange Côte d'Ivoire, numéros utiles",
+    "adresse": "https://www.orange.ci/fr/fixe-numeros-utiles.html",
+    "date": null
+   },
+   {
+    "nom": "Gouvernement britannique, conseils aux voyageurs",
+    "adresse": "https://www.gov.uk/foreign-travel-advice/cote-d-ivoire/getting-help",
+    "date": null
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null
+ },
+ {
+  "id": "violences",
+  "groupe": "Se protéger et se soigner",
+  "nom": "Violences faites aux femmes",
+  "numero": "1308",
+  "autres": [],
+  "quand": "Tu subis des violences liées au genre, ou tu en es témoin.",
+  "cout": "Gratuit",
+  "horaires": "24h/24, 7j/7",
+  "remarque": null,
+  "sources": [
+   {
+    "nom": "Ministère de la Femme, de la Famille et de l'Enfant",
+    "adresse": "https://famille.gouv.ci/faq",
+    "date": null
+   },
+   {
+    "nom": "Plateforme des organisations de la société civile",
+    "adresse": "https://plateforme-osci.org/numeros-utiles",
+    "date": null
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null
+ },
+ {
+  "id": "enfants",
+  "groupe": "Se protéger et se soigner",
+  "nom": "Enfant en détresse",
+  "numero": "116",
+  "autres": [],
+  "quand": "Un enfant est maltraité, exploité ou en danger.",
+  "cout": "Gratuit",
+  "horaires": "24h/24, 7j/7",
+  "remarque": null,
+  "sources": [
+   {
+    "nom": "Ministère de la Femme, de la Famille et de l'Enfant",
+    "adresse": "https://famille.gouv.ci/faq",
+    "date": null
+   },
+   {
+    "nom": "ARTCI, plan national de numérotation",
+    "adresse": "https://artci.ci/plan-national-de-numerotation/",
+    "date": "2014-01-20"
+   },
+   {
+    "nom": "Plateforme des organisations de la société civile",
+    "adresse": "https://plateforme-osci.org/numeros-utiles",
+    "date": null
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null
+ },
+ {
+  "id": "allo-sante",
+  "groupe": "Se protéger et se soigner",
+  "nom": "Allô Santé",
+  "numero": "143",
+  "autres": [],
+  "quand": "Une question de santé, une alerte sanitaire, un problème dans un centre de santé.",
+  "cout": "Gratuit",
+  "horaires": "24h/24, 7j/7",
+  "remarque": null,
+  "sources": [
+   {
+    "nom": "Institut national d'hygiène publique (INHP)",
+    "adresse": "https://www.inhp.ci/",
+    "date": null
+   },
+   {
+    "nom": "ARTCI, plan national de numérotation",
+    "adresse": "https://artci.ci/plan-national-de-numerotation/",
+    "date": "2014-01-20"
+   },
+   {
+    "nom": "Destination Côte d'Ivoire, assistance",
+    "adresse": "https://destinationci.com/assistance",
+    "date": null
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null
+ },
+ {
+  "id": "eau",
+  "groupe": "À la maison",
+  "nom": "SODECI, l'eau",
+  "numero": "175",
+  "autres": [],
+  "quand": "Une fuite, une coupure d'eau, une question sur ta facture.",
+  "cout": "Gratuit selon la SODECI",
+  "horaires": null,
+  "remarque": "Orange annonce 103 F CFA l'appel depuis un téléphone fixe.",
+  "sources": [
+   {
+    "nom": "SODECI, nous contacter",
+    "adresse": "https://sodeci.ci/nous-contacter",
+    "date": null
+   },
+   {
+    "nom": "ARTCI, plan national de numérotation",
+    "adresse": "https://artci.ci/plan-national-de-numerotation/",
+    "date": "2014-01-20"
+   },
+   {
+    "nom": "Orange Côte d'Ivoire, numéros utiles",
+    "adresse": "https://www.orange.ci/fr/fixe-numeros-utiles.html",
+    "date": null
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null
+ },
+ {
+  "id": "electricite",
+  "groupe": "À la maison",
+  "nom": "CIE, l'électricité",
+  "numero": "179",
+  "autres": [],
+  "quand": "Une panne de courant, un câble dangereux, une question sur ta facture.",
+  "cout": "103 F CFA l'appel depuis un fixe Orange",
+  "horaires": null,
+  "remarque": null,
+  "sources": [
+   {
+    "nom": "ARTCI, plan national de numérotation",
+    "adresse": "https://artci.ci/plan-national-de-numerotation/",
+    "date": "2014-01-20"
+   },
+   {
+    "nom": "Orange Côte d'Ivoire, numéros utiles",
+    "adresse": "https://www.orange.ci/fr/fixe-numeros-utiles.html",
+    "date": null
+   },
+   {
+    "nom": "Plateforme des organisations de la société civile",
+    "adresse": "https://plateforme-osci.org/numeros-utiles",
+    "date": null
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null
+ },
+ {
+  "id": "allo-101",
+  "groupe": "Tes droits et l'administration",
+  "nom": "Allô 101",
+  "numero": "101",
+  "autres": [],
+  "quand": "Le gouvernement répond : une démarche, une rumeur à vérifier, une situation à signaler.",
+  "cout": "Gratuit",
+  "horaires": "24h/24, 7j/7",
+  "remarque": null,
+  "sources": [
+   {
+    "nom": "Annuaire des services publics",
+    "adresse": "https://annuaire.gouv.ci/accueil/contact",
+    "date": null
+   },
+   {
+    "nom": "CICG, communiqué sur Allô 101",
+    "adresse": "https://www.africa-newsroom.com/press/cote-divoire-allo-101-le-gouvernement-renforce-lecoute-des-citoyens?lang=fr",
+    "date": null
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null
+ },
+ {
+  "id": "prix",
+  "groupe": "Tes droits et l'administration",
+  "nom": "Abus sur les prix",
+  "numero": "1343",
+  "autres": [],
+  "quand": "Un commerçant dépasse un prix plafonné ou n'affiche pas ses prix.",
+  "cout": "Gratuit",
+  "horaires": null,
+  "remarque": null,
+  "sources": [
+   {
+    "nom": "Agence ivoirienne de presse",
+    "adresse": "https://www.aip.ci/cote-divoire-aip-le-cnlvc-lance-loperation-daffichage-des-prix-plafonnes-des-produits-de-grande-consommation/",
+    "date": "2026-07-30"
+   },
+   {
+    "nom": "Connectionivoirienne",
+    "adresse": "https://connectionivoirienne.net/2026/07/31/lutte-contre-la-vie-chere-le-gouvernement-lance-laffichage-obligatoire-des-prix-plafonnes-des-produits-de-grande-consommation/",
+    "date": "2026-07-31"
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null
+ },
+ {
+  "id": "corruption",
+  "groupe": "Tes droits et l'administration",
+  "nom": "Corruption",
+  "numero": "800 800 11",
+  "autres": [],
+  "quand": "Tu veux dénoncer un acte de corruption à la Haute Autorité pour la Bonne Gouvernance.",
+  "cout": "Gratuit (numéro vert)",
+  "horaires": null,
+  "remarque": null,
+  "sources": [
+   {
+    "nom": "Haute Autorité pour la Bonne Gouvernance",
+    "adresse": "https://habg.ci/blog/La-HABG-renforce-son-dispositif-de-recueil-de-plaintes-et-de-denonciations",
+    "date": null
+   },
+   {
+    "nom": "Plateforme des organisations de la société civile",
+    "adresse": "https://plateforme-osci.org/numeros-utiles",
+    "date": null
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null
+ },
+ {
+  "id": "douane",
+  "groupe": "Tes droits et l'administration",
+  "nom": "Racket à la douane",
+  "numero": "800 800 70",
+  "autres": [],
+  "quand": "Un agent des douanes te demande de l'argent sans raison.",
+  "cout": "Gratuit (numéro vert)",
+  "horaires": null,
+  "remarque": null,
+  "sources": [
+   {
+    "nom": "Douanes ivoiriennes",
+    "adresse": "https://www.douanes.ci/",
+    "date": null
+   },
+   {
+    "nom": "Plateforme des organisations de la société civile",
+    "adresse": "https://plateforme-osci.org/numeros-utiles",
+    "date": null
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-25",
+  "verifie_le": null
+ }
+]

@@ -1,0 +1,374 @@
+{
+  "bulletin": {
+    "villes": [
+      { "id": "agboville", "nom": "Agboville", "region": "Agnéby-Tiassa" },
+      { "id": "toumodi", "nom": "Toumodi", "region": "Bélier" },
+      { "id": "abidjan", "nom": "Abidjan", "region": "District d'Abidjan" },
+      { "id": "yamoussoukro", "nom": "Yamoussoukro", "region": "District de Yamoussoukro" },
+      { "id": "minignan", "nom": "Minignan", "region": "Folon" },
+      { "id": "bouake", "nom": "Bouaké", "region": "Gbêkê" },
+      { "id": "dabou", "nom": "Dabou", "region": "Grands-Ponts" },
+      { "id": "gagnoa", "nom": "Gagnoa", "region": "Gôh" },
+      { "id": "bondoukou", "nom": "Bondoukou", "region": "Gontougo" },
+      { "id": "duekoue", "nom": "Duékoué", "region": "Guémon" },
+      { "id": "daloa", "nom": "Daloa", "region": "Haut-Sassandra" },
+      { "id": "abengourou", "nom": "Abengourou", "region": "Indénié-Djuablin" },
+      { "id": "odienne", "nom": "Odienné", "region": "Kabadougou" },
+      { "id": "adzope", "nom": "Adzopé", "region": "La Mé" },
+      { "id": "bouafle", "nom": "Bouaflé", "region": "Marahoué" },
+      { "id": "bongouanou", "nom": "Bongouanou", "region": "Moronou" },
+      { "id": "meagui", "nom": "Méagui", "region": "Nawa" },
+      { "id": "dimbokro", "nom": "Dimbokro", "region": "N'Zi" },
+      { "id": "korhogo", "nom": "Korhogo", "region": "Poro" },
+      { "id": "san-pedro", "nom": "San-Pédro", "region": "San-Pédro" },
+      { "id": "aboisso", "nom": "Aboisso", "region": "Sud-Comoé" },
+      { "id": "ouangolodougou", "nom": "Ouangolodougou", "region": "Tchologo" },
+      { "id": "man", "nom": "Man", "region": "Tonkpi" },
+      { "id": "seguela", "nom": "Séguéla", "region": "Worodougou" }
+    ],
+    "produits": [
+      {
+        "id": "riz-importe",
+        "nom": "Riz importé",
+        "precision": null,
+        "mots": "brisé blanc grande consommation",
+        "prix": {
+          "agboville": [600, 600, 600],
+          "toumodi": [500, 500, 500],
+          "abidjan": [500, 650, 595],
+          "yamoussoukro": [500, 500, 500],
+          "minignan": null,
+          "bouake": [500, 500, 500],
+          "dabou": [450, 450, 450],
+          "gagnoa": null,
+          "bondoukou": [500, 500, 500],
+          "duekoue": [500, 500, 500],
+          "daloa": [400, 400, 400],
+          "abengourou": [550, 550, 550],
+          "odienne": [400, 400, 400],
+          "adzope": [450, 450, 450],
+          "bouafle": [450, 450, 450],
+          "bongouanou": [500, 500, 500],
+          "meagui": [500, 500, 500],
+          "dimbokro": [500, 500, 500],
+          "korhogo": [500, 500, 500],
+          "san-pedro": [530, 530, 530],
+          "aboisso": [400, 400, 400],
+          "ouangolodougou": null,
+          "man": [450, 450, 450],
+          "seguela": [500, 500, 500]
+        }
+      },
+      {
+        "id": "riz-local",
+        "nom": "Riz local",
+        "precision": "blanchi",
+        "mots": "danané pays",
+        "prix": {
+          "agboville": [500, 500, 500],
+          "toumodi": null,
+          "abidjan": [700, 700, 700],
+          "yamoussoukro": [500, 500, 500],
+          "minignan": [400, 400, 400],
+          "bouake": [500, 600, 550],
+          "dabou": [500, 500, 500],
+          "gagnoa": null,
+          "bondoukou": [600, 600, 600],
+          "duekoue": [500, 500, 500],
+          "daloa": [450, 450, 450],
+          "abengourou": [600, 600, 600],
+          "odienne": [400, 400, 400],
+          "adzope": null,
+          "bouafle": [350, 350, 350],
+          "bongouanou": [500, 500, 500],
+          "meagui": [500, 500, 500],
+          "dimbokro": null,
+          "korhogo": [350, 380, 360],
+          "san-pedro": [650, 650, 650],
+          "aboisso": [600, 600, 600],
+          "ouangolodougou": [450, 450, 450],
+          "man": [400, 400, 400],
+          "seguela": [350, 350, 350]
+        }
+      },
+      {
+        "id": "banane-plantain",
+        "nom": "Banane plantain",
+        "precision": null,
+        "mots": "alloco foutou aloko",
+        "prix": {
+          "agboville": [340, 350, 350],
+          "toumodi": [160, 160, 160],
+          "abidjan": [180, 435, 295],
+          "yamoussoukro": [280, 290, 280],
+          "minignan": [340, 340, 340],
+          "bouake": [550, 600, 580],
+          "dabou": [350, 430, 390],
+          "gagnoa": [320, 320, 320],
+          "bondoukou": [210, 250, 230],
+          "duekoue": [220, 220, 220],
+          "daloa": [250, 260, 250],
+          "abengourou": [400, 420, 410],
+          "odienne": [320, 320, 320],
+          "adzope": [280, 310, 290],
+          "bouafle": [90, 90, 90],
+          "bongouanou": [260, 260, 260],
+          "meagui": [290, 350, 320],
+          "dimbokro": [100, 110, 110],
+          "korhogo": [280, 300, 290],
+          "san-pedro": [270, 280, 270],
+          "aboisso": [410, 540, 480],
+          "ouangolodougou": [350, 540, 440],
+          "man": [220, 230, 220],
+          "seguela": [140, 150, 140]
+        }
+      },
+      {
+        "id": "manioc",
+        "nom": "Manioc doux",
+        "precision": null,
+        "mots": "placali foutou",
+        "prix": {
+          "agboville": [470, 490, 480],
+          "toumodi": [160, 160, 160],
+          "abidjan": [200, 325, 255],
+          "yamoussoukro": [220, 230, 220],
+          "minignan": [270, 270, 270],
+          "bouake": [760, 760, 760],
+          "dabou": [220, 360, 290],
+          "gagnoa": [190, 190, 190],
+          "bondoukou": [110, 110, 110],
+          "duekoue": [250, 260, 250],
+          "daloa": [60, 60, 60],
+          "abengourou": [140, 150, 140],
+          "odienne": [240, 240, 240],
+          "adzope": [290, 310, 300],
+          "bouafle": [160, 160, 160],
+          "bongouanou": [160, 160, 160],
+          "meagui": [160, 170, 160],
+          "dimbokro": [110, 130, 120],
+          "korhogo": [250, 250, 250],
+          "san-pedro": [270, 270, 270],
+          "aboisso": null,
+          "ouangolodougou": [210, 250, 230],
+          "man": [130, 130, 130],
+          "seguela": [120, 170, 140]
+        }
+      },
+      {
+        "id": "oignon",
+        "nom": "Oignon",
+        "precision": "Hollande",
+        "mots": "ognon légume",
+        "prix": {
+          "agboville": [1000, 1000, 1000],
+          "toumodi": [800, 800, 800],
+          "abidjan": [700, 800, 725],
+          "yamoussoukro": null,
+          "minignan": [800, 800, 800],
+          "bouake": [700, 700, 700],
+          "dabou": [800, 800, 800],
+          "gagnoa": [800, 800, 800],
+          "bondoukou": [1000, 1090, 1040],
+          "duekoue": [750, 750, 750],
+          "daloa": [700, 700, 700],
+          "abengourou": [800, 800, 800],
+          "odienne": [700, 700, 700],
+          "adzope": [700, 700, 700],
+          "bouafle": [800, 800, 800],
+          "bongouanou": [700, 700, 700],
+          "meagui": [600, 600, 600],
+          "dimbokro": [800, 800, 800],
+          "korhogo": [750, 800, 780],
+          "san-pedro": [700, 700, 700],
+          "aboisso": null,
+          "ouangolodougou": [720, 810, 760],
+          "man": [800, 800, 800],
+          "seguela": [800, 800, 800]
+        }
+      },
+      {
+        "id": "tomate",
+        "nom": "Tomate",
+        "precision": "Sodefel",
+        "mots": "légume",
+        "prix": {
+          "agboville": [800, 800, 800],
+          "toumodi": [1000, 1000, 1000],
+          "abidjan": [900, 900, 900],
+          "yamoussoukro": [900, 1000, 950],
+          "minignan": [1500, 1500, 1500],
+          "bouake": [500, 700, 600],
+          "dabou": [1000, 1000, 1000],
+          "gagnoa": [900, 900, 900],
+          "bondoukou": [670, 770, 720],
+          "duekoue": [1000, 1000, 1000],
+          "daloa": [700, 800, 750],
+          "abengourou": [800, 800, 800],
+          "odienne": [1250, 1250, 1250],
+          "adzope": [800, 1200, 1000],
+          "bouafle": [600, 600, 600],
+          "bongouanou": [500, 500, 500],
+          "meagui": [1000, 1100, 1050],
+          "dimbokro": [1000, 1000, 1000],
+          "korhogo": [1000, 1000, 1000],
+          "san-pedro": [900, 900, 900],
+          "aboisso": null,
+          "ouangolodougou": [1000, 1110, 1060],
+          "man": [1200, 1200, 1200],
+          "seguela": [1000, 1000, 1000]
+        }
+      },
+      {
+        "id": "boeuf",
+        "nom": "Bœuf",
+        "precision": "avec os",
+        "mots": "viande boeuf",
+        "prix": {
+          "agboville": [3200, 3200, 3200],
+          "toumodi": [3000, 3000, 3000],
+          "abidjan": [3500, 4000, 3860],
+          "yamoussoukro": [3000, 3000, 3000],
+          "minignan": [2000, 2000, 2000],
+          "bouake": [2800, 3000, 2900],
+          "dabou": [3000, 3000, 3000],
+          "gagnoa": [3200, 3200, 3200],
+          "bondoukou": [2800, 2800, 2800],
+          "duekoue": [3500, 3500, 3500],
+          "daloa": [3000, 3000, 3000],
+          "abengourou": [3000, 3000, 3000],
+          "odienne": [2500, 2500, 2500],
+          "adzope": [3200, 3200, 3200],
+          "bouafle": [3000, 3000, 3000],
+          "bongouanou": [3000, 3000, 3000],
+          "meagui": [3200, 3200, 3200],
+          "dimbokro": [3000, 3000, 3000],
+          "korhogo": [2500, 2500, 2500],
+          "san-pedro": [3600, 3600, 3600],
+          "aboisso": [3500, 3500, 3500],
+          "ouangolodougou": [2000, 2000, 2000],
+          "man": null,
+          "seguela": [2300, 2300, 2300]
+        }
+      },
+      {
+        "id": "chinchard",
+        "nom": "Chinchard",
+        "precision": "congelé",
+        "mots": "poisson",
+        "prix": {
+          "agboville": [1800, 1800, 1800],
+          "toumodi": [1800, 1800, 1800],
+          "abidjan": [1600, 2000, 1770],
+          "yamoussoukro": [1980, 2030, 2000],
+          "minignan": [2000, 2000, 2000],
+          "bouake": [1700, 1800, 1750],
+          "dabou": [1800, 1800, 1800],
+          "gagnoa": [1800, 1800, 1800],
+          "bondoukou": [2000, 2000, 2000],
+          "duekoue": [2000, 2000, 2000],
+          "daloa": [1700, 1700, 1700],
+          "abengourou": [1800, 1800, 1800],
+          "odienne": [1800, 1800, 1800],
+          "adzope": [1800, 1800, 1800],
+          "bouafle": [2000, 2000, 2000],
+          "bongouanou": [2000, 2000, 2000],
+          "meagui": [2000, 2000, 2000],
+          "dimbokro": [1800, 1800, 1800],
+          "korhogo": [1900, 1900, 1900],
+          "san-pedro": [1800, 1800, 1800],
+          "aboisso": [1800, 1800, 1800],
+          "ouangolodougou": [1900, 1900, 1900],
+          "man": [1750, 1750, 1750],
+          "seguela": [1700, 2000, 1850]
+        }
+      }
+    ],
+    "debut": "2026-12-14",
+    "fin": "2026-12-20",
+    "sources": [
+      {
+        "nom": "Bulletin des prix de l'OCPV, ministère du Commerce",
+        "adresse": "https://www.ocpv-ci.com/doc/prix_consomation/2026/PRIX_A_LA_CONSOMMATION__14_12_AU_20_12_2026.pdf",
+        "date": "2026-12-20"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "pain": {
+    "baguettes": [
+      { "grammes": 174, "montant": 150 },
+      { "grammes": 232, "montant": 200 }
+    ],
+    "debut": "2022-03-30",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Koaci, août 2026",
+        "adresse": "https://www.koaci.com/article/2026/08/19/cote-divoire/societe/cote-divoire-descente-musclee-de-la-bcr-a-cocody-une-boulangerie-epinglee-pour-non-respect-du-poids-du-pain-risque-une-amende-100000-a-5-millions-fcfa_199679.html",
+        "date": "2026-08-19"
+      },
+      {
+        "nom": "Gouvernement, prix du pain",
+        "adresse": "https://www.gouv.ci/uploads/publications/175074950240.pdf",
+        "date": null
+      }
+    ],
+    "fiabilite": "B",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "huile_raffinee": {
+    "bouteilles": [
+      { "litres": 0.5, "montant": 700 },
+      { "litres": 0.9, "montant": 1200 },
+      { "litres": 1.5, "montant": 1775 },
+      { "litres": 5, "montant": 6100 }
+    ],
+    "debut": "2022-07-15",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Gouvernement, grille des prix maximum",
+        "adresse": "https://www.gouv.ci/uploads/publications/17514292997.pdf",
+        "date": null
+      },
+      {
+        "nom": "Lebanco, juillet 2022",
+        "adresse": "https://lebanco.net/news/45121-cote-divoire-les-prix-plafonnes-ne-sont-pas-respectes-au-marche-dadjame.html",
+        "date": "2022-07-15"
+      },
+      {
+        "nom": "Afrique sur 7, novembre 2026",
+        "adresse": "https://www.afrique-sur7.fr/pouvoir-dachat-en-cote-divoire-panier-marche",
+        "date": "2026-11-20"
+      }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "huile_rouge": {
+    "releves": [
+      { "lieu": "Yamoussoukro", "unite": "litre", "montant": 1000, "date": "2026-10-25" },
+      { "lieu": "Korhogo", "unite": "litre", "montant": 1200, "date": "2026-10-25" },
+      { "lieu": "Man", "unite": "litre", "montant": 1300, "date": "2026-10-25" },
+      { "lieu": "Abidjan", "unite": "litre", "montant": 1900, "date": "2026-10-25" }
+    ],
+    "debut": "2026-10-25",
+    "fin": "2026-10-25",
+    "sources": [
+      {
+        "nom": "Sika Finance, relevés du Conseil national de lutte contre la vie chère",
+        "adresse": "https://www.sikafinance.com/conso/liste_des_prix",
+        "date": "2026-10-25"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "attieke": null
+}

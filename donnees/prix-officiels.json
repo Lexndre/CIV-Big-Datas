@@ -1,0 +1,326 @@
+{
+  "carburant": {
+    "produits": [
+      {
+        "id": "super",
+        "nom": "Super sans plomb",
+        "mots": "essence voiture litre",
+        "montant": 905,
+        "historique": [
+          {
+            "depuis": "2026-01-01",
+            "montant": 820
+          },
+          {
+            "depuis": "2026-05-01",
+            "montant": 875
+          },
+          {
+            "depuis": "2026-08-01",
+            "montant": 905
+          }
+        ]
+      },
+      {
+        "id": "gasoil",
+        "nom": "Gasoil",
+        "mots": "diesel gazole litre",
+        "montant": 725,
+        "historique": [
+          {
+            "depuis": "2026-01-01",
+            "montant": 675
+          },
+          {
+            "depuis": "2026-05-01",
+            "montant": 700
+          },
+          {
+            "depuis": "2026-08-01",
+            "montant": 725
+          }
+        ]
+      },
+      {
+        "id": "petrole",
+        "nom": "Pétrole lampant",
+        "mots": "lampe litre",
+        "montant": 780,
+        "historique": [
+          {
+            "depuis": "2026-01-01",
+            "montant": 705
+          },
+          {
+            "depuis": "2026-05-01",
+            "montant": 745
+          },
+          {
+            "depuis": "2026-08-01",
+            "montant": 780
+          }
+        ]
+      }
+    ],
+    "debut": "2026-12-01",
+    "fin": "2026-12-31",
+    "sources": [
+      {
+        "nom": "Akwaba News, barème de décembre de la Direction des hydrocarbures",
+        "adresse": "https://www.akwabanews.ci/economie/cote-divoire-voici-les-prix-du-carburant-et-du-gaz-butane-pour-decembre-2026/",
+        "date": "2026-11-30"
+      },
+      {
+        "nom": "RTI Info, prix de décembre",
+        "adresse": "https://rti.info/les-prix-de-lessence-et-du-gasoil-restent-inchanges-en-decembre-tandis-que-les-combustibles-industriels-baissent-jusqua-54/",
+        "date": null
+      },
+      {
+        "nom": "Finances AO, hausse de mai 2026",
+        "adresse": "https://financesao.com/cote-divoire-hausse-des-prix-des-carburants-en-mai-2026/",
+        "date": "2026-05-04"
+      },
+      {
+        "nom": "Ivoire Matin, prix de juillet 2026",
+        "adresse": "https://www.ivoirematin.com/fr/news/Economie/ce-quil-faut-savoir-sur-les-prix-du-carburant-et-du-gaz-en-juillet-2026_n_122992.html",
+        "date": "2026-07-02"
+      }
+    ],
+    "fiabilite": "B",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "gaz": {
+    "bouteilles": [
+      {
+        "id": "gaz-6",
+        "kilos": 6,
+        "montant": 2000
+      },
+      {
+        "id": "gaz-12",
+        "kilos": 12.5,
+        "montant": 5200
+      },
+      {
+        "id": "gaz-15",
+        "kilos": 15,
+        "montant": 6965
+      },
+      {
+        "id": "gaz-17",
+        "kilos": 17.5,
+        "montant": 8125
+      },
+      {
+        "id": "gaz-25",
+        "kilos": 25,
+        "montant": 11610
+      },
+      {
+        "id": "gaz-28",
+        "kilos": 28,
+        "montant": 13000
+      }
+    ],
+    "debut": "2026-12-01",
+    "fin": "2026-12-31",
+    "sources": [
+      {
+        "nom": "Akwaba News, barème de décembre de la Direction des hydrocarbures",
+        "adresse": "https://www.akwabanews.ci/economie/cote-divoire-voici-les-prix-du-carburant-et-du-gaz-butane-pour-decembre-2026/",
+        "date": "2026-11-30"
+      },
+      {
+        "nom": "RTI Info, prix de décembre",
+        "adresse": "https://rti.info/les-prix-de-lessence-et-du-gasoil-restent-inchanges-en-decembre-tandis-que-les-combustibles-industriels-baissent-jusqua-54/",
+        "date": null
+      }
+    ],
+    "fiabilite": "B",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "smig": {
+    "montant": 75000,
+    "avant": 60000,
+    "texte": "Décret n° 2022-986 du 21 décembre 2022",
+    "debut": "2023-01-01",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Juriste CI, le SMIG",
+        "adresse": "https://juriste-ci.com/guides/smig-cote-divoire",
+        "date": "2026-10-29"
+      },
+      {
+        "nom": "Abidjan.net, hausse du SMIG",
+        "adresse": "https://news.abidjan.net/articles/716222/emploi-et-protection-sociale-le-smig-passe-de-60-000-fcfa-a-75-000-fcfa-au-1er-janvier-2023",
+        "date": null
+      },
+      {
+        "nom": "Africa Paie RH, le SMIG en 2026",
+        "adresse": "https://africapaierh.com/blog/smig-cote-divoire-2026/",
+        "date": "2026-09-29"
+      }
+    ],
+    "fiabilite": "B",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "electricite": {
+    "compteurs": [
+      {
+        "id": "social",
+        "nom": "Social, 5 ampères",
+        "kva": 1.1,
+        "prime_par_kva": false,
+        "prime": 614.9,
+        "seuil": 80,
+        "seuil_par_kva": false,
+        "premiere": 31.72,
+        "ensuite": 65.11,
+        "plafond": 200,
+        "taxes": {
+          "fixe": 100,
+          "par_kwh": 3
+        }
+      },
+      {
+        "id": "general-5",
+        "nom": "Général, 5 ampères",
+        "kva": 1.1,
+        "prime_par_kva": true,
+        "prime": 1618.04,
+        "seuil": 180,
+        "seuil_par_kva": true,
+        "premiere": 86.92,
+        "ensuite": 75.34,
+        "plafond": null,
+        "taxes": {
+          "fixe": 100,
+          "par_kwh": 3.06
+        }
+      },
+      {
+        "id": "general-10",
+        "nom": "Général, 10 ampères",
+        "kva": 2.2,
+        "prime_par_kva": true,
+        "prime": 1618.04,
+        "seuil": 180,
+        "seuil_par_kva": true,
+        "premiere": 86.92,
+        "ensuite": 75.34,
+        "plafond": null,
+        "taxes": {
+          "fixe": 2100,
+          "par_kwh": 1.06
+        }
+      },
+      {
+        "id": "general-15",
+        "nom": "Général, 15 ampères",
+        "kva": 3.3,
+        "prime_par_kva": true,
+        "prime": 1779.84,
+        "seuil": 180,
+        "seuil_par_kva": true,
+        "premiere": 95.62,
+        "ensuite": 82.86,
+        "plafond": null,
+        "taxes": {
+          "fixe": 2100,
+          "par_kwh": 1.06
+        }
+      }
+    ],
+    "ordures": {
+      "abidjan": 2.5,
+      "ailleurs": 1
+    },
+    "debut": "2024-01-01",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "CIE, tarifs des particuliers",
+        "adresse": "https://www.cie.ci/particuliers/tarifs-electricite",
+        "date": null
+      },
+      {
+        "nom": "ANARE-CI, prix de l'électricité",
+        "adresse": "https://anare.ci/le-marche/prix-de-lelectricite/",
+        "date": "2019-01-02"
+      },
+      {
+        "nom": "KOACI, hausse de 10 % de l'électricité",
+        "adresse": "https://www.koaci.com/article/2023/12/26/cote-divoire/economie/cote-divoire-sangafwoa-annonce-une-augmentation-de-10-du-cout-de-lelectricite-a-compter-du-1er-janvier-2024_174686.html",
+        "date": "2023-12-26"
+      }
+    ],
+    "fiabilite": "B",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  },
+  "eau": {
+    "minimum": 9,
+    "tranches": [
+      {
+        "id": "eau-1",
+        "jusqua": 18,
+        "montant": 235,
+        "avec_assainissement": 250.3
+      },
+      {
+        "id": "eau-2",
+        "jusqua": 90,
+        "montant": 367.3,
+        "avec_assainissement": 403.3
+      },
+      {
+        "id": "eau-3",
+        "jusqua": 300,
+        "montant": 586.8,
+        "avec_assainissement": 664
+      },
+      {
+        "id": "eau-4",
+        "jusqua": null,
+        "montant": 684.3,
+        "avec_assainissement": null
+      }
+    ],
+    "debut": "2004-08-06",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Décret n° 2004-378, prix de l'eau",
+        "adresse": "https://onepci.net/wp-content/uploads/2025/12/decret_portant_fixation_et_tarif_de_vente_deau_pour_la_periode_2003-2007.pdf",
+        "date": "2004-08-06"
+      },
+      {
+        "nom": "Fraternité Matin, tarif de l'eau inchangé",
+        "adresse": "https://www.fratmat.info/article/2647146/societe/eau-potable-a-abidjan-la-sodeci-mise-sur-la-modernisation-et-la-rigueur-sanitaire",
+        "date": "2026-12-10"
+      },
+      {
+        "nom": "Loidici, calcul d'une facture SODECI",
+        "adresse": "https://loidici.biz/2018/12/29/methode-de-calcul-dune-facture-sodeci-eau/rappels-utiles/13037/naty/",
+        "date": "2018-12-29"
+      },
+      {
+        "nom": "Le Banco, prix des premières tranches",
+        "adresse": "https://lebanco.net/news/51479-lenquete-du-jeudi-cote-divoire-manque-deau-1-2-a-chacun-son-forage.html",
+        "date": "2026-05-28"
+      },
+      {
+        "nom": "Pacte national pour l'eau, révision prévue du tarif",
+        "adresse": "https://www.worldbank.org/content/dam/theworldbankgroupasset/document/2026/water-forward-compacts/Pacte%20Eau%20CDI_2026_FR.pdf",
+        "date": "2026-04"
+      }
+    ],
+    "fiabilite": "B",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null
+  }
+}
