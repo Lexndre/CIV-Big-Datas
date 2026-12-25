@@ -1,0 +1,355 @@
+{
+ "source": "Décret n° 80-1184 du 18 octobre 1980",
+ "lien": "https://loidici.biz/?p=6483",
+ "note": "« carte » est le nom du même quartier sur la carte. null : le quartier n'y est pas placé. Ces rapprochements sont faits à la main.",
+ "communes": {
+  "Plateau": [
+   {
+    "nom": "Plateau",
+    "carte": "commune"
+   },
+   {
+    "nom": "Indénié",
+    "carte": "Indénié"
+   }
+  ],
+  "Treichville": [
+   {
+    "nom": "Treichville",
+    "carte": "commune"
+   },
+   {
+    "nom": "Zone portuaire",
+    "carte": null
+   },
+   {
+    "nom": "Zone 2-B",
+    "carte": "Zone 2b"
+   },
+   {
+    "nom": "Zone 3",
+    "carte": "Zone 3"
+   }
+  ],
+  "Adjamé": [
+   {
+    "nom": "Adjamé-Etranger",
+    "carte": null
+   },
+   {
+    "nom": "Adjamé-Nord",
+    "carte": null
+   },
+   {
+    "nom": "Bramakoté",
+    "carte": "Bromakoté"
+   },
+   {
+    "nom": "Abidjan-Nord",
+    "carte": null
+   },
+   {
+    "nom": "220 Logements",
+    "carte": "220 logements"
+   },
+   {
+    "nom": "Adjamé-Nord-Est",
+    "carte": null
+   },
+   {
+    "nom": "Williamsville",
+    "carte": "Williamsville"
+   }
+  ],
+  "Port-Bouët": [
+   {
+    "nom": "Zone industrielle de Vridi",
+    "carte": null
+   },
+   {
+    "nom": "SO.GE.FI.HA. – Vridi",
+    "carte": null
+   },
+   {
+    "nom": "Petit Bassam",
+    "carte": "Petit Bassam"
+   },
+   {
+    "nom": "Abattoir",
+    "carte": null
+   },
+   {
+    "nom": "SO.GE.FI.HA. – I",
+    "carte": null
+   },
+   {
+    "nom": "Camp-Militaire-Aéroport",
+    "carte": null
+   },
+   {
+    "nom": "Port-Bouët",
+    "carte": "commune"
+   },
+   {
+    "nom": "Gonzagueville",
+    "carte": "Gonzagueville"
+   },
+   {
+    "nom": "Abouabou",
+    "carte": "Abouabou"
+   },
+   {
+    "nom": "Brakré",
+    "carte": null
+   },
+   {
+    "nom": "Vridi",
+    "carte": "Vridi"
+   }
+  ],
+  "Attécoubé": [
+   {
+    "nom": "Attécoubé",
+    "carte": "commune"
+   },
+   {
+    "nom": "Adjamé-Santé",
+    "carte": null
+   },
+   {
+    "nom": "Agban",
+    "carte": "Agban-village"
+   },
+   {
+    "nom": "Cité-Fairmont",
+    "carte": "Cité Fairmont 2"
+   },
+   {
+    "nom": "Agban-Attié",
+    "carte": "Agban-Attié"
+   },
+   {
+    "nom": "Santé II",
+    "carte": null
+   },
+   {
+    "nom": "Santé III",
+    "carte": "Santé III"
+   },
+   {
+    "nom": "Parc national du Banco",
+    "carte": "parc"
+   },
+   {
+    "nom": "Locodjoro",
+    "carte": "Locodjro"
+   },
+   {
+    "nom": "Abobo-Doumé",
+    "carte": "Abobo Doumé"
+   },
+   {
+    "nom": "Djindin",
+    "carte": null
+   },
+   {
+    "nom": "Namatoulaye",
+    "carte": "Attécoubé Nimatoulaye"
+   }
+  ],
+  "Koumassi": [
+   {
+    "nom": "Koumassi",
+    "carte": "commune"
+   },
+   {
+    "nom": "Zone industrielle de Koumassi",
+    "carte": null
+   },
+   {
+    "nom": "SICOGI-Koumassi",
+    "carte": "Koumassi Sicogi"
+   },
+   {
+    "nom": "Prodomo-Koumassi",
+    "carte": "Prodomo"
+   },
+   {
+    "nom": "SOPIM-Koumassi",
+    "carte": null
+   },
+   {
+    "nom": "SOGEFIHA-Koumassi",
+    "carte": null
+   }
+  ],
+  "Marcory": [
+   {
+    "nom": "Ancien village Koumassi",
+    "carte": "Ancien Koumassi"
+   },
+   {
+    "nom": "Biétri",
+    "carte": "Biétri"
+   },
+   {
+    "nom": "Zone-4",
+    "carte": "Zone 4"
+   },
+   {
+    "nom": "SICOGI (Marcory Poto-Poto)",
+    "carte": null
+   },
+   {
+    "nom": "Anoumabo",
+    "carte": "Anoumabo"
+   },
+   {
+    "nom": "Zone résidentielle de Marcory",
+    "carte": "Marcory Résidentiel"
+   },
+   {
+    "nom": "Quartier TSF",
+    "carte": null
+   }
+  ],
+  "Cocody": [
+   {
+    "nom": "Cocody-résidentiel",
+    "carte": null
+   },
+   {
+    "nom": "Vieux-Cocody",
+    "carte": "Vieux Cocody"
+   },
+   {
+    "nom": "Cocody-Les-Deux-Plateaux",
+    "carte": "Deux Plateaux"
+   },
+   {
+    "nom": "Danga-Nord",
+    "carte": "Danga Nord"
+   },
+   {
+    "nom": "Danga-Sud",
+    "carte": null
+   },
+   {
+    "nom": "Quartier C.H.U",
+    "carte": null
+   },
+   {
+    "nom": "Riviéra",
+    "carte": "Riviéra 1"
+   },
+   {
+    "nom": "Blokosso",
+    "carte": "Blockauss"
+   },
+   {
+    "nom": "Cocody-Village",
+    "carte": null
+   },
+   {
+    "nom": "Anono",
+    "carte": "Anono"
+   },
+   {
+    "nom": "Akouédo",
+    "carte": "Akouédo"
+   },
+   {
+    "nom": "M’Pouto",
+    "carte": "M’pouto"
+   },
+   {
+    "nom": "M’Badon",
+    "carte": "M’Badon"
+   }
+  ],
+  "Abobo": [
+   {
+    "nom": "Abobo-Gare",
+    "carte": null
+   },
+   {
+    "nom": "Abobo-Té",
+    "carte": "Abobo Té"
+   },
+   {
+    "nom": "Abobo-Baoulé",
+    "carte": "Abobo Baoulé"
+   },
+   {
+    "nom": "Anonkouakou-Té",
+    "carte": "Anonkoua"
+   },
+   {
+    "nom": "Kilomètre-18",
+    "carte": null
+   },
+   {
+    "nom": "Djirogobité I",
+    "carte": "Djorogobité"
+   },
+   {
+    "nom": "Djirogobité II",
+    "carte": null
+   }
+  ],
+  "Yopougon": [
+   {
+    "nom": "Yopougon-Gare",
+    "carte": null
+   },
+   {
+    "nom": "Andokoua",
+    "carte": "Andokoi"
+   },
+   {
+    "nom": "Yopougon-Kouté",
+    "carte": "Kouté"
+   },
+   {
+    "nom": "Yopougon-Santé",
+    "carte": "Yopougon-Santé"
+   },
+   {
+    "nom": "Adiapo-Doumé",
+    "carte": "Adiopodoumé"
+   },
+   {
+    "nom": "Niangon-Adjamé",
+    "carte": "Niangon Adjamé"
+   },
+   {
+    "nom": "Niangon-Lokoa",
+    "carte": "Niangon Lokoa"
+   },
+   {
+    "nom": "Azito",
+    "carte": "Azito Village"
+   },
+   {
+    "nom": "Biago",
+    "carte": "Béago"
+   },
+   {
+    "nom": "M’Bakié",
+    "carte": null
+   },
+   {
+    "nom": "Niangon-attié",
+    "carte": null
+   },
+   {
+    "nom": "PK-17",
+    "carte": null
+   },
+   {
+    "nom": "Elizabethville",
+    "carte": null
+   }
+  ]
+ }
+}
