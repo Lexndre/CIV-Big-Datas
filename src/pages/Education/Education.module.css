@@ -76,7 +76,7 @@
   outline-offset: 3px;
 }
 
-.rang {
+.rang.rang {
   columns: 3 180px;
   column-gap: 28px;
 }

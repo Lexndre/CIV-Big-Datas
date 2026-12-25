@@ -101,9 +101,9 @@ Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, m�
 | Information | Carte | État |
 |---|---|---|
 | SMIG | Non | En place |
-| Salaires par métier | Non | À chercher (textes officiels), terrain |
-| Emploi, chômage, secteur informel | Non | À chercher (ANStat) |
-| Entreprises créées, secteurs, plus grandes entreprises | Non | À chercher (CEPICI) |
+| Salaires par métier | Non | Fonctionnaires en ligne, par catégorie ; privé à chercher (ANStat, CNPS), terrain |
+| Emploi, chômage, secteur informel | Non | En ligne, à mettre à jour chaque trimestre |
+| Entreprises créées, secteurs, plus grandes entreprises | Non | Secteurs, régions et créations en ligne ; plus grandes entreprises à chercher |
 
 ### Économie du pays
 
@@ -244,7 +244,7 @@ Chaque étape suit le même chemin : chercher la donnée, vérifier la source, l
 ### Chantier 5 : économie, travail et agriculture
 
 1. Économie : PIB, croissance, inflation, dette, budget. **Fait le 25 décembre 2026** : page `/economie`, la richesse et les prix de 1960 à 2025, un calcul de ce que vaut l'argent d'avant, les secteurs, le budget, le déficit et la dette de 2007 à 2027, et douze mots expliqués. Restent à trouver : l'inflation mois par mois et les taux de crédit.
-2. Travail : emploi, salaires, entreprises.
+2. Travail : emploi, salaires, entreprises. **Fait le 25 décembre 2026** : page `/travail`, qui travaille et dans quoi, le chômage par âge, sexe et lieu, les métiers de 1991 à 2025, le salaire des fonctionnaires comparé au SMIG, les entreprises par secteur et par région, et douze mots expliqués. Restent à trouver : les salaires du privé et le nombre d'entreprises créées en 2024.
 3. Agriculture : cacao, café, anacarde, hévéa, coton.
 4. Commerce extérieur : ce que le pays vend et achète.
 

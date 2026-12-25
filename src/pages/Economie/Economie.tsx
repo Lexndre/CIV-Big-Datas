@@ -17,9 +17,11 @@ import education from '../Education/Education.module.css';
 import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
 import population from '../Population/Population.module.css';
+import { Parts } from '../Parts';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { Quantite, lireNombre } from '../Quantite';
+import { Lignes, useAnnee } from '../annees';
 import communs from '../pratique.module.css';
 import { sourcesDeLEconomie } from '../sources';
 import styles from './Economie.module.css';
@@ -33,27 +35,6 @@ const MONTANT_MAX = 1_000_000_000;
 const ANNEES_SECTEURS = [1960, 1980, 1995, 2015];
 const COLONNES = `${population.courbes} ${education.trois} ${education.rentree}`;
 
-/** Une année tapée au clavier ou désignée sur une courbe. Hors des bornes, on garde celle par défaut et on le dit. */
-function useAnnee(liste: readonly { annee: number }[], depart: string | null, defaut = liste.at(-1)!.annee) {
-  const debut = liste[0]!.annee;
-  const fin = liste.at(-1)!.annee;
-  const [saisie, setSaisie] = useState(depart ?? String(defaut));
-  const lue = lireNombre(saisie, fin);
-  const valable = lue !== null && lue >= debut;
-  return { debut, fin, saisie, setSaisie, annee: valable ? lue : defaut, consigne: valable ? null : `Écris une année entre ${debut} et ${fin}. En attendant, voici ${defaut}.` };
-}
-
-const Lignes = ({ lignes }: { lignes: readonly (readonly [nom: string, valeur: string])[] }) => (
-  <dl>
-    {lignes.map(([nom, valeur]) => (
-      <div key={nom}>
-        <dt>{nom}</dt>
-        <dd>{valeur}</dd>
-      </div>
-    ))}
-  </dl>
-);
-
 const ouNd = (n: number | null, ecrire: (n: number) => string) => (n === null ? 'n.d.' : ecrire(n));
 
 /** La moyenne des dix années qui finissent à `i`, ou null s'il en manque une. */
@@ -64,7 +45,8 @@ function moyenneDeDixAns(liste: readonly EconomieAnnee[], i: number, quoi: 'croi
 
 function Annee({ annees, depart }: Donnees & { depart: string | null }) {
   const { liste, base, prevision } = annees;
-  const { debut, fin, saisie, setSaisie, annee, consigne } = useAnnee(liste, depart);
+  const [debut, fin] = [liste[0]!.annee, liste.at(-1)!.annee];
+  const { saisie, setSaisie, annee, consigne } = useAnnee(debut, fin, depart);
   const i = annee - debut;
   const a = liste[i]!;
   const avant = liste[i - 1];
@@ -133,7 +115,8 @@ function Annee({ annees, depart }: Donnees & { depart: string | null }) {
 function Valeur({ annees, depart }: Donnees & { depart: string | null }) {
   const { liste } = annees;
   const dernier = liste.at(-1)!;
-  const { debut, fin, saisie, setSaisie, annee, consigne } = useAnnee(liste, depart, DEPUIS_PAR_DEFAUT);
+  const [debut, fin] = [liste[0]!.annee, liste.at(-1)!.annee];
+  const { saisie, setSaisie, annee, consigne } = useAnnee(debut, fin, depart, DEPUIS_PAR_DEFAUT);
   const [somme, setSomme] = useState('1000');
   const montant = lireNombre(somme, MONTANT_MAX) || 1000;
   const alors = liste[annee - debut]!;
@@ -206,7 +189,8 @@ function Secteurs({ annees }: Donnees) {
 
 function Etat({ etat, depart }: Donnees & { depart: string | null }) {
   const { liste, previsions_des: previsions } = etat;
-  const { debut, fin, saisie, setSaisie, annee, consigne } = useAnnee(liste, depart, previsions - 1);
+  const [debut, fin] = [liste[0]!.annee, liste.at(-1)!.annee];
+  const { saisie, setSaisie, annee, consigne } = useAnnee(debut, fin, depart, previsions - 1);
   const e = liste[annee - debut]!;
   const axe = { debut, annee, annees: [2010, 2015, 2020, 2025], choisir: (n: number) => setSaisie(String(n)) };
   return (
@@ -285,17 +269,7 @@ function Budget({ budget }: Donnees) {
           <div key={id}>
             <h3>{nom}</h3>
             <p>{detail}</p>
-            <ol>
-              {budget[id].map((p) => (
-                <li key={p.nom}>
-                  <span>{p.nom}</span>
-                  <b>{nombre(p.part)}</b>
-                  <i aria-hidden="true">
-                    <i style={{ width: `${(p.part / max) * 100}%` }} />
-                  </i>
-                </li>
-              ))}
-            </ol>
+            <Parts titre={nom} lignes={budget[id]} max={max} ecrire={nombre} />
           </div>
         ))}
       </div>

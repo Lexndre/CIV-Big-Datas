@@ -226,7 +226,7 @@ test('les caisses marchent au clavier et sans animation', async ({ page }) => {
 test('les cartes et la bande finale mènent quelque part', async ({ page }) => {
   page.setDefaultTimeout(5000);
   await page.goto('/');
-  await expect(page.locator('[data-legendes] a')).toHaveCount(12);
+  await expect(page.locator('[data-legendes] a')).toHaveCount(13);
   await page.locator('[data-legendes] a', { hasText: 'Pharmacies' }).click();
   await expect(page).toHaveURL('/pharmacies');
   await page.goBack();

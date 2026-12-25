@@ -1,0 +1,371 @@
+{
+  "emploi": {
+    "debut": "2026-07",
+    "fin": null,
+    "sources": [
+      { "nom": "ANStat, bulletin du marché du travail, 3e trimestre 2026", "adresse": "https://www.anstat.ci/assets/publications/files/File_val_indicateur_20261214200832_789b4243e3277653.pdf", "date": "2026-12-14" }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null,
+    "periode": "juillet à septembre 2026",
+    "personnes": 13.7,
+    "part": 69.0,
+    "participation": 72.1,
+    "sexes": [
+      { "nom": "Hommes", "part": 77.1 },
+      { "nom": "Femmes", "part": 60.0 }
+    ],
+    "ages": [
+      { "nom": "16 à 24 ans", "part": 38.4 },
+      { "nom": "25 à 35 ans", "part": 78.9 },
+      { "nom": "36 à 64 ans", "part": 87.2 },
+      { "nom": "65 ans ou plus", "part": 45.4 }
+    ],
+    "branches": [
+      { "nom": "Agriculture", "part": 41.2 },
+      { "nom": "Commerce", "part": 21.6 },
+      { "nom": "Usines et mines", "part": 10.7 },
+      { "nom": "Tout le reste", "part": 26.5 }
+    ],
+    "statuts": [
+      { "nom": "À leur compte", "part": 72.6 },
+      { "nom": "Pour quelqu'un d'autre", "part": 27.4 }
+    ],
+    "informel": 87.0,
+    "salaries": 19.0,
+    "deux_emplois": 7.5
+  },
+  "chomage": {
+    "debut": "2026-07",
+    "fin": null,
+    "sources": [
+      { "nom": "ANStat, bulletin du marché du travail, 3e trimestre 2026", "adresse": "https://www.anstat.ci/assets/publications/files/File_val_indicateur_20261214200832_789b4243e3277653.pdf", "date": "2026-12-14" }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null,
+    "taux": 4.3,
+    "marge": 0.9,
+    "elargi": {
+      "ensemble": 11.4,
+      "hommes": 6.8,
+      "femmes": 17.2
+    },
+    "groupes": [
+      { "nom": "Hommes", "sorte": "sexe", "taux": 2.0 },
+      { "nom": "Femmes", "sorte": "sexe", "taux": 7.4 },
+      { "nom": "16 à 24 ans", "sorte": "age", "taux": 9.6 },
+      { "nom": "25 à 35 ans", "sorte": "age", "taux": 5.2 },
+      { "nom": "36 à 64 ans", "sorte": "age", "taux": 2.0 },
+      { "nom": "65 ans ou plus", "sorte": "age", "taux": 0.9 },
+      { "nom": "Abidjan", "sorte": "lieu", "taux": 9.0 },
+      { "nom": "Autres villes", "sorte": "lieu", "taux": 4.7 },
+      { "nom": "Villages", "sorte": "lieu", "taux": 1.9 }
+    ]
+  },
+  "periodes": {
+    "debut": "2014",
+    "fin": null,
+    "sources": [
+      { "nom": "ANStat, bulletin du marché du travail, 3e trimestre 2026", "adresse": "https://www.anstat.ci/assets/publications/files/File_val_indicateur_20261214200832_789b4243e3277653.pdf", "date": "2026-12-14" }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null,
+    "liste": [
+      { "nom": "2013-2014", "date": "2014", "emploi": 56.1, "chomage": 5.3 },
+      { "nom": "2019", "date": "2019", "emploi": 61.3, "chomage": 2.9 },
+      { "nom": "Janvier à mars 2025", "date": "2025-03", "emploi": 67.5, "chomage": 4.1 },
+      { "nom": "Avril à juin 2025", "date": "2025-06", "emploi": 67.7, "chomage": 4.6 },
+      { "nom": "Juillet à septembre 2025", "date": "2025-09", "emploi": 68.2, "chomage": 4.7 },
+      { "nom": "Octobre à décembre 2025", "date": "2025-12", "emploi": 67.9, "chomage": 3.4 },
+      { "nom": "Janvier à mars 2026", "date": "2026-03", "emploi": 65.0, "chomage": 3.7 },
+      { "nom": "Avril à juin 2026", "date": "2026-06", "emploi": 69.0, "chomage": 4.7 },
+      { "nom": "Juillet à septembre 2026", "date": "2026-09", "emploi": 69.0, "chomage": 4.3 }
+    ]
+  },
+  "salaires": {
+    "debut": "2026-07",
+    "fin": null,
+    "sources": [
+      { "nom": "ANStat, bulletin du marché du travail, 3e trimestre 2026", "adresse": "https://www.anstat.ci/assets/publications/files/File_val_indicateur_20261214200832_789b4243e3277653.pdf", "date": "2026-12-14" }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null,
+    "moyen": 400822,
+    "median": 365926,
+    "minimum": 181418,
+    "dix_ans": 456860,
+    "quinze_ans": 497563,
+    "categories": [
+      { "nom": "A", "montant": 554944 },
+      { "nom": "B", "montant": 362812 },
+      { "nom": "C", "montant": 260198 },
+      { "nom": "D", "montant": 200594 }
+    ]
+  },
+  "entreprises": {
+    "debut": "2024",
+    "fin": null,
+    "sources": [
+      { "nom": "ANStat, recensement des entreprises de 2024", "adresse": "https://www.anstat.ci/assets/publications/files/File_val_indicateur_20261218134847_4e44de0db6c0bfeb.pdf", "date": "2026-12-15" }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null,
+    "total": 1501189,
+    "formelles": 92913,
+    "emplois": {
+      "formelles": 914334,
+      "informelles": 1903349
+    },
+    "ventes": {
+      "formelles": 48120.5,
+      "informelles": 4283.8
+    },
+    "femmes": 57.9,
+    "jeunes": 66.6,
+    "regions": [
+      { "id": "abidjan", "nom": "Abidjan", "formelles": 60695, "informelles": 785695, "pour_mille": 123 },
+      { "id": "haut-sassandra", "nom": "Haut-Sassandra", "formelles": 1844, "informelles": 41291, "pour_mille": 23 },
+      { "id": "tonkpi", "nom": "Tonkpi", "formelles": 1410, "informelles": 33447, "pour_mille": 23 },
+      { "id": "gbeke", "nom": "Gbêkê", "formelles": 3098, "informelles": 80578, "pour_mille": 58 },
+      { "id": "nawa", "nom": "Nawa", "formelles": 1383, "informelles": 27895, "pour_mille": 24 },
+      { "id": "loh-djiboua", "nom": "Lôh-Djiboua", "formelles": 1401, "informelles": 25651, "pour_mille": 23 },
+      { "id": "san-pedro", "nom": "San-Pédro", "formelles": 2421, "informelles": 25820, "pour_mille": 25 },
+      { "id": "poro", "nom": "Poro", "formelles": 1789, "informelles": 39865, "pour_mille": 36 },
+      { "id": "goh", "nom": "Gôh", "formelles": 1338, "informelles": 23205, "pour_mille": 23 },
+      { "id": "marahoue", "nom": "Marahoué", "formelles": 844, "informelles": 15537, "pour_mille": 16 },
+      { "id": "guemon", "nom": "Guémon", "formelles": 858, "informelles": 14985, "pour_mille": 16 },
+      { "id": "gontougo", "nom": "Gontougo", "formelles": 823, "informelles": 15311, "pour_mille": 16 },
+      { "id": "agneby-tiassa", "nom": "Agnéby-Tiassa", "formelles": 1098, "informelles": 24649, "pour_mille": 28 },
+      { "id": "sud-comoe", "nom": "Sud-Comoé", "formelles": 2404, "informelles": 26987, "pour_mille": 35 },
+      { "id": "la-me", "nom": "La Mé", "formelles": 828, "informelles": 14970, "pour_mille": 20 },
+      { "id": "indenie-djuablin", "nom": "Indénié-Djuablin", "formelles": 1600, "informelles": 22982, "pour_mille": 32 },
+      { "id": "cavally", "nom": "Cavally", "formelles": 946, "informelles": 14294, "pour_mille": 20 },
+      { "id": "hambol", "nom": "Hambol", "formelles": 457, "informelles": 16751, "pour_mille": 26 },
+      { "id": "tchologo", "nom": "Tchologo", "formelles": 544, "informelles": 12467, "pour_mille": 19 },
+      { "id": "bagoue", "nom": "Bagoué", "formelles": 411, "informelles": 13099, "pour_mille": 24 },
+      { "id": "bere", "nom": "Béré", "formelles": 298, "informelles": 6497, "pour_mille": 12 },
+      { "id": "gbokle", "nom": "Gbôklé", "formelles": 405, "informelles": 5590, "pour_mille": 12 },
+      { "id": "grands-ponts", "nom": "Grands-Ponts", "formelles": 900, "informelles": 19509, "pour_mille": 43 },
+      { "id": "moronou", "nom": "Moronou", "formelles": 519, "informelles": 6753, "pour_mille": 15 },
+      { "id": "worodougou", "nom": "Worodougou", "formelles": 363, "informelles": 6511, "pour_mille": 14 },
+      { "id": "bounkani", "nom": "Bounkani", "formelles": 308, "informelles": 7714, "pour_mille": 17 },
+      { "id": "yamoussoukro", "nom": "Yamoussoukro", "formelles": 1736, "informelles": 30193, "pour_mille": 71 },
+      { "id": "belier", "nom": "Bélier", "formelles": 492, "informelles": 7277, "pour_mille": 17 },
+      { "id": "iffou", "nom": "Iffou", "formelles": 528, "informelles": 9711, "pour_mille": 25 },
+      { "id": "kabadougou", "nom": "Kabadougou", "formelles": 406, "informelles": 8788, "pour_mille": 30 },
+      { "id": "bafing", "nom": "Bafing", "formelles": 308, "informelles": 10382, "pour_mille": 38 },
+      { "id": "n-zi", "nom": "N'Zi", "formelles": 347, "informelles": 8096, "pour_mille": 32 },
+      { "id": "folon", "nom": "Folon", "formelles": 111, "informelles": 5776, "pour_mille": 37 }
+    ],
+    "secteurs": [
+      { "nom": "Commerce", "entreprises": 881345, "formelles": 4.46 },
+      { "nom": "Hôtels et restaurants", "entreprises": 210713, "formelles": 2.38 },
+      { "nom": "Fabrication", "entreprises": 206901, "formelles": 3.81 },
+      { "nom": "Autres services", "entreprises": 99766, "formelles": 1.31 },
+      { "nom": "Argent et assurance", "entreprises": 17583, "formelles": 29.72 },
+      { "nom": "Information et télécoms", "entreprises": 15691, "formelles": 20.26 },
+      { "nom": "Construction", "entreprises": 10255, "formelles": 62.28 },
+      { "nom": "Services aux entreprises", "entreprises": 9221, "formelles": 35.29 },
+      { "nom": "Art, sport et loisirs", "entreprises": 7772, "formelles": 4.32 },
+      { "nom": "Enseignement", "entreprises": 7745, "formelles": 74.63 },
+      { "nom": "Électricité et gaz", "entreprises": 7624, "formelles": 2.26 },
+      { "nom": "Conseil et technique", "entreprises": 7035, "formelles": 71.06 },
+      { "nom": "Transport et stockage", "entreprises": 4490, "formelles": 76.93 },
+      { "nom": "Agriculture et pêche", "entreprises": 4265, "formelles": 15.69 },
+      { "nom": "Santé et action sociale", "entreprises": 3571, "formelles": 60.54 },
+      { "nom": "Immobilier", "entreprises": 2164, "formelles": 74.31 },
+      { "nom": "Eau et déchets", "entreprises": 1470, "formelles": 30.48 },
+      { "nom": "Mines et carrières", "entreprises": 656, "formelles": 94.66 },
+      { "nom": "Non précisé", "entreprises": 2922, "formelles": 38.22 }
+    ],
+    "activites": [
+      { "nom": "Vente sur table ou étagère", "entreprises": 111073, "emplois": 122051, "ventes_mois": 226757 },
+      { "nom": "Fruits et légumes au marché", "entreprises": 110473, "emplois": 120532, "ventes_mois": 212371 },
+      { "nom": "Vêtements, sacs et accessoires", "entreprises": 104555, "emplois": 120369, "ventes_mois": 254391 },
+      { "nom": "Maquis, restaurant, bar ou cave", "entreprises": 103262, "emplois": 157805, "ventes_mois": 267986 },
+      { "nom": "Produits agricoles", "entreprises": 101277, "emplois": 114653, "ventes_mois": 215341 },
+      { "nom": "Coiffure et beauté", "entreprises": 92990, "emplois": 130646, "ventes_mois": 282690 },
+      { "nom": "Repas vendus sur étal", "entreprises": 79059, "emplois": 90174, "ventes_mois": 228582 },
+      { "nom": "Atelier de couture", "entreprises": 75818, "emplois": 131229, "ventes_mois": 255319 },
+      { "nom": "Eau, glaces et boissons sans alcool", "entreprises": 60057, "emplois": 62376, "ventes_mois": 209642 },
+      { "nom": "Boutique ou supérette", "entreprises": 59175, "emplois": 78092, "ventes_mois": 301070 }
+    ],
+    "obstacles": {
+      "formelles": [
+        { "nom": "Impôts et taxes trop élevés", "part": 49.3 },
+        { "nom": "Besoin d'argent", "part": 47.7 },
+        { "nom": "Électricité trop chère", "part": 30.4 },
+        { "nom": "Concurrence déloyale", "part": 15.7 },
+        { "nom": "Crédit difficile à obtenir", "part": 15.1 },
+        { "nom": "Routes en mauvais état", "part": 14.6 },
+        { "nom": "Transport cher", "part": 13.9 },
+        { "nom": "Insécurité", "part": 10.8 },
+        { "nom": "Trop de formalités", "part": 10.5 },
+        { "nom": "Marchés de l'État hors de portée", "part": 9.2 }
+      ],
+      "informelles": [
+        { "nom": "Besoin d'argent", "part": 86.9 },
+        { "nom": "Crédit difficile à obtenir", "part": 32.7 },
+        { "nom": "Impôts et taxes trop élevés", "part": 30.3 },
+        { "nom": "Marchandises et matières difficiles à trouver", "part": 27.9 },
+        { "nom": "Pas de local ou de terrain", "part": 27.2 },
+        { "nom": "Électricité trop chère", "part": 24.5 },
+        { "nom": "Transport cher", "part": 23.4 },
+        { "nom": "Concurrence déloyale", "part": 20.4 },
+        { "nom": "Routes en mauvais état", "part": 19.4 },
+        { "nom": "Insécurité", "part": 18.6 }
+      ]
+    }
+  },
+  "creations": {
+    "debut": "2025",
+    "fin": null,
+    "sources": [
+      { "nom": "Invest Afrique, bilan 2023 du CEPICI", "adresse": "https://investafrique.info/2024/02/26/cote-divoire-plus-de-1000-milliards-fcfa-dinvestissements-agrees-en-2023-cepici/", "date": "2024-02-26" },
+      { "nom": "Hub24, bilan 2025 du CEPICI", "adresse": "https://hub24.info/investissements-agrees-cepici-2021-2025-4242-milliards-fcfa/", "date": null },
+      { "nom": "Abidjan.net, bilan 2025 du CEPICI", "adresse": "https://news.abidjan.net/articles/746752/cote-divoire-le-cepici-realise-un-volume-dinvestissements-agrees-de-812-milliards-fcfa-contre-74146-milliards-fcfa-en-2024", "date": null },
+      { "nom": "Connectionivoirienne, bilan 2025 du CEPICI", "adresse": "https://connectionivoirienne.net/2026/02/19/cepici-solange-amichia-dresse-le-bilan-2024-2025-et-devoile-les-perspectives-2026/", "date": "2026-02-19" }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null,
+    "liste": [
+      { "annee": 2022, "nombre": 23940 },
+      { "annee": 2023, "nombre": 25429 },
+      { "annee": 2025, "nombre": 26948 }
+    ],
+    "autres_bilans": [
+      26988,
+      26998
+    ]
+  },
+  "metiers": {
+    "debut": "2025",
+    "fin": null,
+    "sources": [
+      { "nom": "Banque mondiale, emploi par secteur (estimations du BIT)", "adresse": "https://data.worldbank.org/indicator/SL.AGR.EMPL.ZS?locations=CI", "date": "2025" },
+      { "nom": "Banque mondiale, chômage (estimations du BIT)", "adresse": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=CI", "date": "2025" }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-25",
+    "verifie_le": null,
+    "debut_serie": 1991,
+    "chomage_bit": 2.3,
+    "agriculture": [
+      49.9,
+      49.8,
+      49.8,
+      49.6,
+      49.3,
+      48.9,
+      48.3,
+      48.1,
+      47.8,
+      47.9,
+      48.1,
+      48.4,
+      48.7,
+      48.3,
+      48.0,
+      47.8,
+      47.7,
+      47.4,
+      47.0,
+      46.6,
+      47.2,
+      46.3,
+      45.3,
+      47.9,
+      50.5,
+      52.9,
+      50.5,
+      48.4,
+      45.9,
+      47.7,
+      48.2,
+      48.0,
+      47.1,
+      46.3,
+      45.4
+    ],
+    "industrie": [
+      14.0,
+      13.8,
+      13.6,
+      13.4,
+      13.5,
+      13.6,
+      13.8,
+      13.8,
+      13.7,
+      13.5,
+      13.2,
+      12.9,
+      12.5,
+      12.5,
+      12.4,
+      12.3,
+      12.2,
+      12.2,
+      12.2,
+      12.2,
+      11.5,
+      11.5,
+      11.7,
+      10.1,
+      8.6,
+      7.3,
+      8.3,
+      9.3,
+      10.4,
+      11.4,
+      12.4,
+      13.6,
+      13.8,
+      14.0,
+      14.3
+    ],
+    "services": [
+      36.1,
+      36.4,
+      36.6,
+      37.0,
+      37.2,
+      37.5,
+      37.9,
+      38.1,
+      38.4,
+      38.6,
+      38.7,
+      38.7,
+      38.8,
+      39.2,
+      39.6,
+      39.8,
+      40.1,
+      40.4,
+      40.8,
+      41.2,
+      41.3,
+      42.2,
+      43.0,
+      42.0,
+      40.9,
+      39.7,
+      41.2,
+      42.3,
+      43.6,
+      41.0,
+      39.4,
+      38.4,
+      39.1,
+      39.7,
+      40.3
+    ]
+  }
+}

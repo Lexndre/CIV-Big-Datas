@@ -520,6 +520,59 @@ export interface Economie {
   budget: PreuvePrix & { annee: number; total: number; vote_le: string } & Record<'ressources' | 'depenses' | 'domaines', { nom: string; part: number }[]>;
 }
 
+interface Part {
+  nom: string;
+  /** En %. */
+  part: number;
+}
+
+/** Formelle : enregistrée, avec une vraie comptabilité. Informelle : toutes les autres. */
+type ParStatut<T> = Record<'formelles' | 'informelles', T>;
+
+export interface RegionEntreprises extends ParStatut<number> {
+  id: string;
+  nom: string;
+  /** Entreprises pour 1 000 habitants. */
+  pour_mille: number;
+}
+
+export interface Travail {
+  /** `part`, `sexes` et `ages` : sur 100 personnes de 16 ans ou plus. Le reste : sur 100 personnes qui travaillent. */
+  emploi: PreuvePrix & {
+    periode: string;
+    /** En millions. */
+    personnes: number;
+    part: number;
+    participation: number;
+    informel: number;
+    salaries: number;
+    deux_emplois: number;
+  } & Record<'sexes' | 'ages' | 'branches' | 'statuts', Part[]>;
+  chomage: PreuvePrix & { taux: number; marge: number; elargi: Record<'ensemble' | 'hommes' | 'femmes', number>; groupes: { nom: string; sorte: 'sexe' | 'age' | 'lieu'; taux: number }[] };
+  periodes: PreuvePrix & { liste: { nom: string; date: string; emploi: number; chomage: number }[] };
+  /** Une valeur par an depuis `debut_serie`, sur 100 personnes qui travaillent. */
+  metiers: PreuvePrix & { debut_serie: number; /** Le chômage de la dernière année, calculé pour comparer les pays. */ chomage_bit: number } & Record<'agriculture' | 'industrie' | 'services', number[]>;
+  /** Fonctionnaires, en francs par mois. */
+  salaires: PreuvePrix & { moyen: number; median: number; minimum: number; dix_ans: number; quinze_ans: number; categories: { nom: string; montant: number }[] };
+  entreprises: PreuvePrix & {
+    total: number;
+    formelles: number;
+    emplois: ParStatut<number>;
+    /** En milliards de francs par an. */
+    ventes: ParStatut<number>;
+    /** Dirigeantes, et dirigeants de 40 ans ou moins, en %. */
+    femmes: number;
+    jeunes: number;
+    regions: RegionEntreprises[];
+    /** `formelles` : en % du secteur. */
+    secteurs: { nom: string; entreprises: number; formelles: number }[];
+    /** Les dix plus courantes, sans les entreprises formelles. */
+    activites: { nom: string; entreprises: number; emplois: number; ventes_mois: number }[];
+    obstacles: ParStatut<Part[]>;
+  };
+  creations: PreuvePrix & { liste: { annee: number; nombre: number }[]; /** Ce que d'autres journaux écrivent pour la dernière année. */ autres_bilans: number[] };
+}
+
 export interface Transport {
   tickets: PreuvePrix & { lignes: { id: string; nom: string; detail: string | null; mots: string; montant: number }[] };
   /** Par mois. */
@@ -552,4 +605,5 @@ export interface Donnees {
   education: Education;
   ecoles: Ecoles;
   economie: Economie;
+  travail: Travail;
 }

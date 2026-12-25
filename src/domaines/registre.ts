@@ -13,7 +13,7 @@ export const FAMILLES = [
   { id: 'sante-ecole', nom: 'Santé et école', aVenir: [] },
   { id: 'argent-courses', nom: 'Argent et courses', aVenir: ['Marchés et sorties'] },
   { id: 'maison-trajets', nom: 'Maison et trajets', aVenir: ['Logement, eau et énergie', 'Téléphone et internet'] },
-  { id: 'travail-economie', nom: 'Travail et économie', aVenir: ['Travail et entreprises'] },
+  { id: 'travail-economie', nom: 'Travail et économie', aVenir: [] },
   { id: 'habitants-etat', nom: 'Habitants et État', aVenir: ['Administration', 'Sécurité et secours'] },
   { id: 'nature-culture', nom: 'Nature et culture', aVenir: ['Nature et climat', 'Culture, sport et histoire', 'Petites données'] },
 ] as const satisfies readonly { id: string; nom: string; aVenir: readonly string[] }[];
@@ -93,6 +93,15 @@ export const PRATIQUES: readonly PagePratique[] = [
     mots: 'école examens résultats réussite cepe bepc bac baccalauréat brevet certificat élèves admis drena collège lycée primaire maternelle enseignants alphabétisation',
     detail: 'Examens, écoles, élèves et enseignants',
     charger: () => import('../pages/Education/Education'),
+  },
+  {
+    id: 'travail',
+    famille: 'travail-economie',
+    nom: 'Travail',
+    chemin: '/travail',
+    mots: 'emploi chômage chômeurs métiers boulot salaire salaires smig fonctionnaires entreprises entreprise société informel secteur commerce patron entrepreneur créer',
+    detail: 'Emploi, chômage, salaires et entreprises',
+    charger: () => import('../pages/Travail/Travail'),
   },
   {
     id: 'economie',

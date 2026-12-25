@@ -1,0 +1,110 @@
+.trimestres {
+  flex: 1;
+}
+
+.trimestres td {
+  font-variant-numeric: tabular-nums;
+}
+
+.trimestres td:last-child {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.titres h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.titres h3 + p {
+  margin: 0;
+}
+
+.titres > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.deux {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 36px;
+  margin-top: 18px;
+}
+
+/* Quelques lignes qui occupent toute la hauteur de la caisse. */
+.remplir {
+  display: flex;
+  flex: 1;
+}
+
+.remplir.remplir dl {
+  flex: 1;
+  grid-auto-rows: 1fr;
+}
+
+.remplir.remplir dl > div {
+  align-items: center;
+}
+
+.balances {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: space-around;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.balances li {
+  font-weight: 600;
+}
+
+.balances small {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Les rangées se partagent la hauteur de la caisse d'à côté. */
+.secteurs.secteurs {
+  display: grid;
+  flex: 1;
+  grid-template-rows: repeat(10, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: 4px 36px;
+}
+
+.secteurs li {
+  align-content: center;
+  height: auto;
+  min-height: 34px;
+}
+
+@media (max-width: 719px) {
+  .deux {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .secteurs.secteurs {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+  }
+}
+
+@media (max-width: 430px) {
+  .trimestres :is(th, td) {
+    padding-left: 6px;
+    font-size: 16px;
+  }
+
+  .trimestres td:last-child {
+    font-size: 17px;
+  }
+}

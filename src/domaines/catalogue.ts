@@ -12,6 +12,7 @@ import { listeEconomie } from './economie';
 import { listeEducation } from './education';
 import { listePopulation } from './population';
 import { listeTransport } from './transport';
+import { listeTravail } from './travail';
 import { CHEMIN_ABIDJAN, REGISTRE } from './registre';
 import { tableau } from './tableau';
 import type { Fait, Liste, Origine } from './types';
@@ -24,6 +25,7 @@ export const TRANSPORT = 'Transport';
 export const POPULATION = 'Population';
 export const EDUCATION = 'Éducation';
 export const ECONOMIE = 'Économie';
+export const TRAVAIL = 'Travail';
 
 /** Une donnée du catalogue, avec tout ce qu'il faut pour la citer seule. */
 export interface Donnee extends Origine {
@@ -52,7 +54,7 @@ export interface ChiffreDePage {
 
 /** Réunit toutes les données du site, de la plus grande à la plus insignifiante. */
 export async function rassembler(): Promise<Donnee[]> {
-  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, abidjan, communes, ...domaines] = await Promise.all([
+  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, abidjan, communes, ...domaines] = await Promise.all([
     charger('petites-donnees'),
     charger('numeros-utiles'),
     charger('demarches'),
@@ -63,6 +65,7 @@ export async function rassembler(): Promise<Donnee[]> {
     charger('education'),
     charger('ecoles'),
     charger('economie'),
+    charger('travail'),
     ouvrirAbidjan(),
     chiffresDesCommunes(),
     ...REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })),
@@ -151,6 +154,7 @@ export async function rassembler(): Promise<Donnee[]> {
   });
   const examens = [...listeEducation(education), ...listeEcoles(ecoles)].map(dePage(EDUCATION, '/education'));
   const argent = listeEconomie(economie).map(dePage(ECONOMIE, '/economie'));
+  const emplois = listeTravail(travail).map(dePage(TRAVAIL, '/travail'));
   const deLaCarte = abidjan.faits.map((f): Donnee => ({
     id: `abidjan-${f.id}`,
     valeur: f.valeur,
@@ -202,7 +206,7 @@ export async function rassembler(): Promise<Donnee[]> {
     );
     return { petites: contenu.petites.map(fait('Petite donnée')), chiffres: contenu.chiffres.map(fait('Chiffre clé')), points };
   });
-  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...examens, ...argent, ...recensement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...rangees.flatMap((r) => r.points)];
+  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...examens, ...argent, ...emplois, ...recensement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...rangees.flatMap((r) => r.points)];
 }
 
 export const listeCatalogue = (donnees: readonly Donnee[]): Liste => ({
