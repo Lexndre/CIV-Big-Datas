@@ -387,6 +387,40 @@ export interface VieCulturelle {
   musiques: PreuvePrix & { liste: { id: string; nom: string; quand: string; ou: string; texte: string }[] };
 }
 
+/** Une valeur par année, à la suite. */
+export type SerieAnnuelle = PreuvePrix & { debut_serie: number; valeurs: number[] };
+
+export interface AireProtegee {
+  id: string;
+  nom: string;
+  genre: 'parc' | 'reserve';
+  annee: number;
+  hectares: number;
+  ou: string;
+  texte: string;
+  mots: string;
+}
+
+/** Les surfaces sont en km², sauf celles des parcs, en hectares. */
+export interface Nature {
+  /** Douze mois, de janvier à décembre : la pluie en mm, la chaleur en °C. */
+  climat: PreuvePrix & { annees: [number, number]; villes: { id: string; nom: string; pluie: number[]; chaleur: number[] }[] };
+  chaleur: SerieAnnuelle;
+  pluie: SerieAnnuelle;
+  air: SerieAnnuelle & { repere_oms: number; monde: number };
+  co2: SerieAnnuelle & { monde: number };
+  foret: SerieAnnuelle & { pays: number; inventaire: { annee: number; surface: number; part: number } };
+  sol: PreuvePrix & { couvertures: { id: string; nom: string; pays: number; parcs: number; classees: number; campagne: number }[] };
+  parcs: PreuvePrix & { liste: AireProtegee[] };
+  animaux: PreuvePrix & { observations: number; vus: { id: string; nom: string; nombre: number; mots: string }[]; especes: { id: string; nom: string; nombre: number }[] };
+  /** `part` : sur 100 parcelles visitées dans le pays, combien ont cet arbre. */
+  arbres: PreuvePrix & { mesures: number; especes: number; liste: { id: string; nom: string; part: number; texte: string; mots: string }[] };
+  fleuves: PreuvePrix & { liste: { id: string; nom: string; km: number; texte: string }[] };
+  reliefs: PreuvePrix & { liste: { id: string; nom: string; valeur: string; detail: string; mots: string }[] };
+  /** Pluie tombée en 24 heures. `seuil` : au-delà, la météo parle de fortes pluies. */
+  orages: PreuvePrix & { seuil: number; liste: { id: string; nom: string; mm: number }[] };
+}
+
 /** Un prix relevé dans une ville ou un marché. */
 export interface ReleveMarche {
   lieu: string;
@@ -765,4 +799,5 @@ export interface Donnees {
   agriculture: Agriculture;
   'commerce-exterieur': CommerceExterieur;
   culture: VieCulturelle;
+  nature: Nature;
 }

@@ -15,7 +15,7 @@ export const FAMILLES = [
   { id: 'maison-trajets', nom: 'Maison et trajets', aVenir: ['Logement, eau et énergie', 'Téléphone et internet'] },
   { id: 'travail-economie', nom: 'Travail et économie', aVenir: [] },
   { id: 'habitants-etat', nom: 'Habitants et État', aVenir: ['Administration', 'Sécurité et secours'] },
-  { id: 'nature-culture', nom: 'Nature et culture', aVenir: ['Nature et climat', 'Petites données'] },
+  { id: 'nature-culture', nom: 'Nature et culture', aVenir: ['Petites données'] },
 ] as const satisfies readonly { id: string; nom: string; aVenir: readonly string[] }[];
 
 export type IdFamille = (typeof FAMILLES)[number]['id'];
@@ -165,6 +165,15 @@ export const PRATIQUES: readonly PagePratique[] = [
     mots: "histoire fêtes jours fériés calendrier foot football éléphants can coupe d'afrique coupe du monde champion clubs stades médailles jeux olympiques basket handball rugby patrimoine unesco musique danse masque pagne plats cuisine manger dates capitale indépendance drapeau",
     detail: 'Jours fériés, Éléphants, patrimoine, plats et histoire',
     charger: () => import('../pages/Culture/Culture'),
+  },
+  {
+    id: 'nature',
+    famille: 'nature-culture',
+    nom: 'Nature et climat',
+    chemin: '/nature',
+    mots: 'météo temps pluie saison chaleur température harmattan réchauffement climatique air pollution poussière co2 carbone forêt déforestation arbres bois parc national réserve animaux éléphant chimpanzé fleuve rivière lac lagune mer montagne environnement inondation',
+    detail: 'Pluie, chaleur, forêt, parcs, animaux et fleuves',
+    charger: () => import('../pages/Nature/Nature'),
   },
 ];
 

@@ -169,7 +169,7 @@
   }
 
   .legendes {
-    gap: 6px;
+    gap: 4px;
   }
 
   /* Deux sujets par ligne dès qu'ils tiennent. */
@@ -194,8 +194,8 @@
 
   .legendes > section {
     max-width: 360px;
-    padding-top: 5px;
-    padding-bottom: 2px;
+    padding-top: 4px;
+    padding-bottom: 0;
   }
 
   .legendes h2 {

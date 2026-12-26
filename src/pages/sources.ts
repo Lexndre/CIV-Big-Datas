@@ -1,5 +1,5 @@
 import type { Matiere } from '../domaines/regions';
-import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Transport, Travail, VieCulturelle } from '../data/types';
+import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Transport, Travail, VieCulturelle } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -125,3 +125,7 @@ export const sourcesDuCommerce = ({ annees, produits, pays }: CommerceExterieur)
 const NOMS_CULTURE: Record<keyof VieCulturelle, string> = { feries: 'jours fériés', histoire: 'dates et capitales', can: "Coupe d'Afrique", mondial: 'Coupe du monde', championnat: 'champions de Côte d\'Ivoire', coupes: "coupes d'Afrique des clubs", medailles: 'médailles', autres: 'autres sports', stades: 'stades', patrimoine: 'patrimoine', fetes: 'fêtes et festivals', plats: 'plats', musiques: 'musiques' };
 
 export const sourcesDeLaCulture = (c: VieCulturelle) => regrouperSources((Object.keys(NOMS_CULTURE) as (keyof VieCulturelle)[]).map((k) => ({ quoi: NOMS_CULTURE[k], sources: c[k].sources })));
+
+const NOMS_NATURE: Record<keyof Nature, string> = { climat: 'climat par ville', chaleur: 'chaleur', pluie: 'pluie', air: "qualité de l'air", co2: 'gaz carbonique', foret: 'surface de forêt', sol: 'usage du sol', parcs: 'parcs et réserves', animaux: 'animaux', arbres: 'arbres', fleuves: 'fleuves', reliefs: 'sommets, lacs et côte', orages: 'grosses pluies' };
+
+export const sourcesDeLaNature = (n: Nature) => regrouperSources((Object.keys(NOMS_NATURE) as (keyof Nature)[]).map((k) => ({ quoi: NOMS_NATURE[k], sources: n[k].sources })));

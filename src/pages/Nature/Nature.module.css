@@ -1,0 +1,195 @@
+/* Douze mois : le nom, la barre de pluie, les millimètres, la chaleur. */
+.mois.mois button {
+  grid-template-columns: 5.6em minmax(0, 1fr) 3.4em 4em;
+}
+
+.mois.mois b:last-child {
+  font-weight: 400;
+}
+
+.titres {
+  display: grid;
+  grid-template-columns: 5.6em minmax(0, 1fr) 3.4em 4em;
+  gap: 12px;
+  margin: 0;
+  font-size: 15px;
+  text-align: right;
+}
+
+.titres span:first-child {
+  grid-column: 2 / 4;
+}
+
+.sousTitre.sousTitre {
+  margin: 18px 0 -4px;
+  font-size: 20px;
+}
+
+.deux {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  flex: 1;
+  gap: 18px 44px;
+  margin-top: 14px;
+}
+
+.courbe {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.courbe > p {
+  margin: 0;
+}
+
+/* Cent carrés pour cent parts du pays. */
+.carres {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: 420px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carres li {
+  aspect-ratio: 1;
+  border-radius: 3px;
+}
+
+.terres {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.terres li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  flex: 1;
+  gap: 12px;
+  align-items: center;
+  padding: 7px 0;
+  line-height: 1.2;
+  border-top: 1px solid rgb(255 255 255 / 35%);
+}
+
+.terres i {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+}
+
+.terres b {
+  text-align: right;
+}
+
+.terres small {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.sol {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  flex: 1;
+  gap: 22px 48px;
+  margin-top: 16px;
+}
+
+/* Une liste où l'on touche un nom. Deux colonnes quand la fiche passe dessous. */
+.parcs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parcs li {
+  break-inside: avoid;
+}
+
+.parcs button {
+  box-sizing: border-box;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 10px;
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.parcs span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.parcs b {
+  flex: none;
+}
+
+.parcs button[aria-pressed='true'] {
+  color: #ffffff;
+  background: #2b1a2e;
+}
+
+.parcs button:focus-visible {
+  outline: 3px solid #2b1a2e;
+  outline-offset: 3px;
+}
+
+.sombre dl > div {
+  border-color: rgb(43 26 46 / 35%);
+}
+
+.lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .deux,
+  .sol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .parcs {
+    columns: 2 220px;
+    column-gap: 24px;
+  }
+
+  .carres {
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .carres {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+
+  .mois.mois button,
+  .titres {
+    grid-template-columns: 5.2em minmax(0, 1fr) 2.4em 3.4em;
+    gap: 6px;
+  }
+}

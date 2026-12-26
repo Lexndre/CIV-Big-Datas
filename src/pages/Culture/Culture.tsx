@@ -1,4 +1,4 @@
-import { use, useState, type ReactNode } from 'react';
+import { use, useState } from 'react';
 import { Cadre } from '../../app/Cadre';
 import { useAncre } from '../../app/useAncre';
 import { useParametre } from '../../app/useParametre';
@@ -11,9 +11,7 @@ import { nombre, somme } from '../../domaines/outils';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
-import agriculture from '../Agriculture/Agriculture.module.css';
 import economie from '../Economie/Economie.module.css';
-import education from '../Education/Education.module.css';
 import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
 import { Parts } from '../Parts';
@@ -25,6 +23,7 @@ import { useAnnee } from '../annees';
 import communs from '../pratique.module.css';
 import { sourcesDeLaCulture } from '../sources';
 import styles from './Culture.module.css';
+import { Choix, Faits } from './Faits';
 
 let lecture: Promise<Donnees> | null = null;
 const lire = () => (lecture ??= charger('culture'));
@@ -34,36 +33,6 @@ const A_ESSAYER = [1960, 1983, 1992, 2015, 2024];
 
 /** Les espaces avant « : » et les guillemets ne se coupent pas. */
 const propre = (texte: string) => texte.replaceAll(/ ([:%»])/g, `${INSECABLE}$1`).replaceAll('« ', `«${INSECABLE}`);
-
-interface ChoixProps<T extends string> {
-  nom: string;
-  options: readonly { id: T; nom: string }[];
-  choisi: string;
-  choisir: (id: T) => void;
-  /** Sur un fond clair. */
-  clair?: boolean;
-}
-
-const Choix = <T extends string>({ nom, options, choisi, choisir, clair }: ChoixProps<T>) => (
-  <div className={`${clair ? education.choix : agriculture.choix} ${styles.boutons}`} style={{ flexWrap: 'wrap' }} role="group" aria-label={nom}>
-    {options.map((o) => (
-      <button key={o.id} type="button" aria-pressed={o.id === choisi} onClick={() => choisir(o.id)}>
-        {o.nom}
-      </button>
-    ))}
-  </div>
-);
-
-const Faits = ({ lignes }: { lignes: readonly (readonly [nom: string, valeur: ReactNode])[] }) => (
-  <dl className={styles.faits}>
-    {lignes.map(([nom, valeur], i) => (
-      <div key={`${nom}-${i}`}>
-        <dt>{nom}</dt>
-        <dd>{valeur}</dd>
-      </div>
-    ))}
-  </dl>
-);
 
 function Annee({ culture, depart }: { culture: Donnees; depart: string | null }) {
   const debut = culture.histoire.capitales[0]!.depuis;

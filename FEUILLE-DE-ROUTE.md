@@ -163,9 +163,9 @@ Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, m�
 
 | Information | Carte | État |
 |---|---|---|
-| Pluie, chaleur, saisons, qualité de l'air | Non | À chercher (SODEXAM) |
-| Parcs, forêts, lacs, fleuves, plages | Oui | En partie (Abidjan) |
-| Recul de la forêt, animaux protégés | Non | À chercher (ministère, FAO) |
+| Pluie, chaleur, saisons, qualité de l'air | Non | En place, à confirmer (SODEXAM) |
+| Parcs, forêts, lacs, fleuves, plages | Oui | En liste pour le pays, sur la carte pour Abidjan |
+| Recul de la forêt, animaux protégés | Non | En place (FAO, inventaire de l'État) |
 
 ### Culture, sport et histoire
 
@@ -270,7 +270,7 @@ Chaque étape suit le même chemin : chercher la donnée, vérifier la source, l
 Un sujet à la fois, dans l'ordre de ton choix :
 
 1. Culture, sport et histoire. **Fait le 26 décembre 2026** : page `/culture`, le prochain jour férié et le calendrier jusqu'en 2028, une année au choix depuis 1893, les Éléphants à la CAN et à la Coupe du monde, les champions de Côte d'Ivoire depuis 1960, les médailles, les 10 inscriptions de l'UNESCO, six fêtes, 16 plats, deux musiques, 16 dates et douze mots expliqués. Une grande part vient de Wikipédia : à comparer aux fédérations et au ministère. Restent à trouver : le cinéma, les livres, l'origine des noms de quartiers, les autres championnats et les fêtes de village.
-2. Nature et climat.
+2. Nature et climat. **Fait le 26 décembre 2026** : page `/nature`, la pluie et la chaleur mois par mois dans neuf villes, la chaleur et la pluie depuis 1901, l'air et le gaz carbonique, la forêt depuis 1990, le pays en cent carrés, les 8 parcs et 10 réserves, les animaux et les arbres de l'inventaire de 2021, les fleuves, les grosses pluies d'Abidjan et douze mots expliqués. Restent à trouver : les relevés de la SODEXAM, l'air de chaque ville, l'érosion de la côte, les déchets, l'orpaillage et les plages.
 3. Téléphone et internet.
 4. Logement, eau et énergie.
 5. Vie publique et élections.

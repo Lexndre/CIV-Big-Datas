@@ -1,0 +1,786 @@
+{
+ "climat": {
+  "debut": "2001",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "NASA POWER, climat par satellite",
+    "adresse": "https://power.larc.nasa.gov/",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "annees": [2001, 2020],
+  "villes": [
+   {
+    "id": "abidjan",
+    "nom": "Abidjan",
+    "pluie": [26, 63, 129, 157, 201, 260, 98, 46, 99, 182, 110, 50],
+    "chaleur": [27.3, 27.9, 27.5, 27.1, 26.6, 25.6, 24.6, 24.4, 25.2, 26.0, 26.6, 26.9]
+   },
+   {
+    "id": "bouake",
+    "nom": "Bouaké",
+    "pluie": [13, 48, 92, 127, 150, 189, 145, 133, 190, 150, 56, 22],
+    "chaleur": [26.8, 28.6, 28.4, 27.7, 26.9, 25.6, 24.8, 25.0, 25.3, 25.8, 26.3, 26.2]
+   },
+   {
+    "id": "yamoussoukro",
+    "nom": "Yamoussoukro",
+    "pluie": [14, 52, 102, 125, 149, 197, 119, 90, 141, 150, 73, 25],
+    "chaleur": [27.4, 28.7, 28.2, 27.6, 26.9, 25.6, 25.0, 25.4, 25.7, 26.0, 26.5, 26.7]
+   },
+   {
+    "id": "daloa",
+    "nom": "Daloa",
+    "pluie": [14, 60, 116, 143, 165, 215, 132, 127, 159, 149, 74, 27],
+    "chaleur": [25.9, 27.4, 27.3, 26.9, 26.4, 25.3, 24.6, 24.8, 25.0, 25.5, 26.0, 25.7]
+   },
+   {
+    "id": "korhogo",
+    "nom": "Korhogo",
+    "pluie": [3, 15, 43, 76, 92, 120, 161, 205, 165, 95, 18, 2],
+    "chaleur": [25.6, 28.3, 29.7, 29.4, 28.5, 27.1, 25.6, 24.9, 25.2, 26.2, 26.6, 25.3]
+   },
+   {
+    "id": "odienne",
+    "nom": "Odienné",
+    "pluie": [4, 13, 44, 70, 87, 134, 174, 246, 179, 89, 20, 2],
+    "chaleur": [24.7, 27.4, 29.3, 29.2, 28.3, 26.8, 25.3, 24.6, 24.8, 25.8, 26.0, 24.5]
+   },
+   {
+    "id": "man",
+    "nom": "Man",
+    "pluie": [10, 45, 91, 131, 171, 228, 195, 259, 262, 171, 75, 24],
+    "chaleur": [24.0, 26.1, 26.6, 26.3, 25.5, 24.4, 23.5, 23.4, 23.7, 24.3, 24.6, 23.7]
+   },
+   {
+    "id": "bondoukou",
+    "nom": "Bondoukou",
+    "pluie": [7, 29, 65, 115, 139, 157, 155, 139, 202, 141, 32, 9],
+    "chaleur": [26.1, 28.7, 29.0, 28.2, 27.2, 25.7, 24.8, 24.7, 25.0, 25.6, 26.2, 25.6]
+   },
+   {
+    "id": "san-pedro",
+    "nom": "San-Pédro",
+    "pluie": [38, 76, 122, 145, 225, 378, 186, 135, 217, 223, 113, 61],
+    "chaleur": [25.7, 26.2, 26.3, 26.3, 26.0, 25.0, 24.1, 23.8, 24.4, 25.2, 25.7, 25.8]
+   }
+  ]
+ },
+ "chaleur": {
+  "debut": "2024",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Banque mondiale, portail du climat (mesures CRU)",
+    "adresse": "https://climateknowledgeportal.worldbank.org/country/cote-divoire/climate-data-historical",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "debut_serie": 1901,
+  "valeurs": [26.52, 26.5, 26.45, 26.39, 26.4, 26.43, 26.34, 26.43, 26.4, 26.5, 26.34, 26.58, 26.45, 26.49, 26.47, 26.34, 26.32, 26.21, 26.32, 26.4, 26.35, 26.34, 26.25, 26.29, 26.05, 26.24, 25.62, 25.68, 25.63, 25.9, 26.44, 26.31, 26.34, 26.5, 26.36, 26.28, 26.89, 26.97, 26.73, 26.47, 26.81, 26.54, 26.18, 26.67, 26.49, 26.26, 26.58, 26.15, 26.54, 26.13, 26.57, 26.5, 26.5, 26.24, 26.18, 26.19, 26.37, 26.5, 26.46, 26.37, 26.23, 26.21, 26.53, 26.09, 26.05, 26.48, 26.07, 26.37, 26.72, 26.6, 25.88, 26.13, 26.58, 25.94, 25.81, 25.65, 26.24, 26.03, 26.33, 26.38, 26.46, 26.12, 26.68, 26.59, 26.46, 26.25, 27.07, 26.58, 26.34, 26.59, 26.48, 26.28, 26.47, 26.35, 26.64, 26.68, 26.67, 27.18, 26.56, 26.62, 26.69, 26.87, 26.87, 26.86, 27.05, 26.8, 26.89, 26.57, 26.88, 27.18, 26.9, 26.6, 26.83, 26.9, 27.03, 27.31, 27.17, 27.08, 26.94, 27.21, 27.37, 26.81, 27.32, 27.38]
+ },
+ "pluie": {
+  "debut": "2024",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Banque mondiale, portail du climat (mesures CRU)",
+    "adresse": "https://climateknowledgeportal.worldbank.org/country/cote-divoire/climate-data-historical",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "debut_serie": 1901,
+  "valeurs": [1322, 1317, 1315, 1308, 1333, 1469, 1375, 1367, 1566, 1469, 1702, 1380, 1308, 1300, 1458, 1364, 1398, 1243, 1089, 1180, 1287, 1343, 1318, 1524, 1466, 1388, 1499, 1499, 1491, 1383, 1572, 1325, 1623, 1286, 1400, 1346, 1364, 1467, 1338, 1337, 1403, 1259, 1511, 1413, 1327, 1134, 1470, 1223, 1549, 1251, 1595, 1578, 1489, 1580, 1663, 1271, 1703, 1100, 1553, 1486, 1225, 1577, 1687, 1405, 1317, 1447, 1209, 1716, 1320, 1264, 1377, 1280, 1262, 1287, 1294, 1258, 1186, 1241, 1450, 1367, 1231, 1219, 931, 1341, 1342, 1126, 1335, 1300, 1379, 1168, 1201, 1128, 1208, 1290, 1352, 1350, 1147, 1177, 1376, 1288, 1398, 1289, 1406, 1304, 1260, 1376, 1259, 1323, 1358, 1575, 1342, 1235, 1167, 1450, 1126, 1254, 1145, 1456, 1427, 1323, 1364, 1400, 1283, 1239]
+ },
+ "air": {
+  "debut": "2023",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Banque mondiale, poussières fines PM2,5",
+    "adresse": "https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3?locations=CI",
+    "date": "2026-12-16"
+   },
+   {
+    "nom": "Santé publique France, les repères de l'OMS",
+    "adresse": "https://www.santepubliquefrance.fr/les-actualites/2021/pollution-de-l-air-l-oms-revise-ses-seuils-de-reference-pour-les-principaux-polluants-atmospheriques",
+    "date": "2021"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "repere_oms": 5,
+  "monde": 32.9,
+  "debut_serie": 1990,
+  "valeurs": [25.1, 23.8, 23.9, 24.0, 24.1, 21.3, 24.2, 24.3, 24.4, 24.5, 26.0, 20.5, 24.7, 20.2, 30.8, 24.4, 24.4, 25.7, 26.4, 23.5, 20.1, 24.2, 22.5, 18.5, 17.7, 26.2, 23.8, 21.4, 19.9, 18.8, 22.1, 21.4, 21.8, 20.4]
+ },
+ "co2": {
+  "debut": "2024",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Banque mondiale, gaz carbonique par habitant",
+    "adresse": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5?locations=CI",
+    "date": "2026-12-16"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "monde": 4.69,
+  "debut_serie": 1970,
+  "valeurs": [0.48, 0.47, 0.5, 0.49, 0.48, 0.5, 0.55, 0.53, 0.59, 0.53, 0.48, 0.42, 0.39, 0.44, 0.37, 0.33, 0.33, 0.31, 0.3, 0.28, 0.24, 0.24, 0.23, 0.24, 0.24, 0.25, 0.3, 0.35, 0.33, 0.42, 0.39, 0.38, 0.4, 0.3, 0.31, 0.32, 0.31, 0.3, 0.32, 0.29, 0.33, 0.31, 0.38, 0.41, 0.43, 0.45, 0.44, 0.46, 0.45, 0.47, 0.46, 0.58, 0.61, 0.58, 0.59]
+ },
+ "foret": {
+  "debut": "2025",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Banque mondiale et FAO, surface de forêt",
+    "adresse": "https://data.worldbank.org/indicator/AG.LND.FRST.K2?locations=CI",
+    "date": "2026-12-16"
+   },
+   {
+    "nom": "IFFN, inventaire des forêts et des animaux (ONF International)",
+    "adresse": "https://ci.chm-cbd.net/sites/ci/files/2022-05/ONFI_IFFN_Cote_Ivoire-1.pdf",
+    "date": "2021"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "inventaire": {
+   "annee": 2021,
+   "surface": 29728,
+   "part": 9.2
+  },
+  "pays": 322203,
+  "debut_serie": 1990,
+  "valeurs": [82971, 80836, 78702, 76568, 74433, 72299, 70164, 68030, 65895, 63761, 61626, 60461, 59297, 58132, 56967, 55802, 54637, 53472, 52308, 51143, 49978, 48880, 47781, 46682, 45584, 44485, 43945, 43404, 42864, 42323, 41782, 40974, 40166, 39358, 38550, 37741]
+ },
+ "sol": {
+  "debut": "2021-06-04",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "IFFN, rapport final de l'inventaire forestier",
+    "adresse": "https://ci.chm-cbd.net/sites/ci/files/2022-04/Rapport%20Inventaire%20National%20For%C3%AAt.pdf",
+    "date": "2021-06-04"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "couvertures": [
+   {
+    "id": "foret",
+    "nom": "La forêt",
+    "pays": 29728,
+    "parcs": 6745,
+    "classees": 5580,
+    "campagne": 17403
+   },
+   {
+    "id": "brousse",
+    "nom": "La brousse et la savane",
+    "pays": 90869,
+    "parcs": 12128,
+    "classees": 10343,
+    "campagne": 68399
+   },
+   {
+    "id": "cacao",
+    "nom": "Le cacao et le café",
+    "pays": 70484,
+    "parcs": 1014,
+    "classees": 15155,
+    "campagne": 54315
+   },
+   {
+    "id": "champs",
+    "nom": "Les champs et les jeunes jachères",
+    "pays": 74680,
+    "parcs": 342,
+    "classees": 7003,
+    "campagne": 67336
+   },
+   {
+    "id": "plantations",
+    "nom": "L'anacarde, l'hévéa et le palmier",
+    "pays": 39709,
+    "parcs": 83,
+    "classees": 2435,
+    "campagne": 37191
+   },
+   {
+    "id": "eau",
+    "nom": "L'eau et les marais",
+    "pays": 9089,
+    "parcs": 519,
+    "classees": 799,
+    "campagne": 7771
+   },
+   {
+    "id": "villes",
+    "nom": "Les villes, les routes et les rochers",
+    "pays": 7643,
+    "parcs": 119,
+    "classees": 496,
+    "campagne": 7028
+   }
+  ]
+ },
+ "parcs": {
+  "debut": "2024-03",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "UICN et OIPR, parcs et réserves de Côte d'Ivoire",
+    "adresse": "https://ci.chm-cbd.net/sites/ci/files/2022-04/parcs_reserves_cote_divoire_rappam.pdf",
+    "date": "2008"
+   },
+   {
+    "nom": "Wikipédia, aires protégées de Côte d'Ivoire",
+    "adresse": "https://fr.wikipedia.org/wiki/Aires_prot%C3%A9g%C3%A9es_de_C%C3%B4te_d%27Ivoire",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Abidjan.net, les limites du parc de Taï étendues",
+    "adresse": "https://news.abidjan.net/articles/638109/les-limites-du-parc-de-tai-etendues",
+    "date": "2018"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "parc-comoe",
+    "nom": "Comoé",
+    "genre": "parc",
+    "annee": 1968,
+    "hectares": 1149150,
+    "ou": "Le nord-est",
+    "texte": "Le plus vaste parc d'Afrique de l'Ouest. On passe de la savane à la forêt le long du fleuve. Éléphants, buffles, antilopes, hippopotames et onze espèces de singes.",
+    "mots": "bouna téhini lion"
+   },
+   {
+    "id": "parc-tai",
+    "nom": "Taï",
+    "genre": "parc",
+    "annee": 1972,
+    "hectares": 508186,
+    "ou": "Le sud-ouest",
+    "texte": "L'un des derniers grands morceaux de la vieille forêt humide. Chimpanzés, éléphants de forêt et hippopotames nains.",
+    "mots": "guiglo soubré"
+   },
+   {
+    "id": "parc-marahoue",
+    "nom": "Marahoué",
+    "genre": "parc",
+    "annee": 1968,
+    "hectares": 101000,
+    "ou": "Bouaflé, au centre-ouest",
+    "texte": "Forêt et savane se touchent, au bord du Bandama. Les champs l'ont beaucoup entamé.",
+    "mots": "bouaflé"
+   },
+   {
+    "id": "parc-sangbe",
+    "nom": "Mont Sangbé",
+    "genre": "parc",
+    "annee": 1976,
+    "hectares": 95000,
+    "ou": "L'ouest, près de Man",
+    "texte": "Des savanes et des buttes de granit qui montent à 1 100 m. Le Sassandra le borde.",
+    "mots": "biankouma touba montagne"
+   },
+   {
+    "id": "parc-peko",
+    "nom": "Mont Péko",
+    "genre": "parc",
+    "annee": 1968,
+    "hectares": 34000,
+    "ou": "L'ouest, près de Duékoué",
+    "texte": "Une forêt humide sur un massif de 1 002 m. Chimpanzés et panthères.",
+    "mots": "bangolo montagne"
+   },
+   {
+    "id": "parc-azagny",
+    "nom": "Azagny",
+    "genre": "parc",
+    "annee": 1981,
+    "hectares": 21850,
+    "ou": "Grand-Lahou, sur la côte",
+    "texte": "Des marécages, une mangrove et une savane au bord de la mer. Éléphants, buffles et lamantins.",
+    "mots": "lagune assagny"
+   },
+   {
+    "id": "parc-banco",
+    "nom": "Banco",
+    "genre": "parc",
+    "annee": 1953,
+    "hectares": 3474,
+    "ou": "Abidjan",
+    "texte": "Une vraie forêt au milieu de la ville. Une rivière la traverse, et on y trouve encore des singes.",
+    "mots": "abobo yopougon attécoubé adjamé"
+   },
+   {
+    "id": "parc-ehotile",
+    "nom": "Îles Ehotilé",
+    "genre": "parc",
+    "annee": 1974,
+    "hectares": 550,
+    "ou": "La lagune Aby, au sud-est",
+    "texte": "Six îles, dont une sacrée. Ce sont les Ehotilé qui ont voulu les protéger.",
+    "mots": "adiaké assinie"
+   },
+   {
+    "id": "reserve-haut-bandama",
+    "nom": "Haut Bandama",
+    "genre": "reserve",
+    "annee": 1973,
+    "hectares": 123000,
+    "ou": "Entre Katiola et Korhogo",
+    "texte": "Une savane boisée que le Bandama traverse en serpentant.",
+    "mots": "niakara faune flore"
+   },
+   {
+    "id": "reserve-cavally",
+    "nom": "Cavally",
+    "genre": "reserve",
+    "annee": 2023,
+    "hectares": 67541,
+    "ou": "L'ouest, près de Taï et de Zagné",
+    "texte": "La plus jeune : une forêt classée devenue réserve en septembre 2023.",
+    "mots": "guiglo"
+   },
+   {
+    "id": "reserve-mabi-yaya",
+    "nom": "Mabi-Yaya",
+    "genre": "reserve",
+    "annee": 2019,
+    "hectares": 61282,
+    "ou": "Alépé, à l'est d'Abidjan",
+    "texte": "Deux anciennes forêts classées réunies, le long de la Comoé.",
+    "mots": "la mé"
+   },
+   {
+    "id": "reserve-nzo",
+    "nom": "N'Zo",
+    "genre": "reserve",
+    "annee": 1972,
+    "hectares": 27830,
+    "ou": "Au nord du parc de Taï",
+    "texte": "Une forêt dense qui va jusqu'au lac de Buyo. Une partie a rejoint le parc de Taï.",
+    "mots": "buyo soubré"
+   },
+   {
+    "id": "reserve-bossematie",
+    "nom": "Bossématié",
+    "genre": "reserve",
+    "annee": 2022,
+    "hectares": 21960,
+    "ou": "Au sud d'Abengourou",
+    "texte": "Une ancienne forêt classée, qui porte le nom de sa rivière.",
+    "mots": "indénié-djuablin"
+   },
+   {
+    "id": "reserve-abokouamekro",
+    "nom": "Abokouamékro",
+    "genre": "reserve",
+    "annee": 1993,
+    "hectares": 20430,
+    "ou": "Au nord-est de Yamoussoukro",
+    "texte": "Un ancien ranch, repeuplé en buffles et en antilopes venus d'autres parcs.",
+    "mots": "aboukouamékro bélier"
+   },
+   {
+    "id": "reserve-aghien",
+    "nom": "Aghien",
+    "genre": "reserve",
+    "annee": 2020,
+    "hectares": 5675,
+    "ou": "Bingerville, près d'Abidjan",
+    "texte": "La lagune Aghien et un peu de terre autour.",
+    "mots": "lac brofodoumé"
+   },
+   {
+    "id": "reserve-nimba",
+    "nom": "Mont Nimba",
+    "genre": "reserve",
+    "annee": 1944,
+    "hectares": 5000,
+    "ou": "La frontière avec la Guinée et le Liberia",
+    "texte": "Plus de cinquante cours d'eau y naissent. On y trouve un crapaud rare, dont les petits naissent déjà formés.",
+    "mots": "danané montagne unesco"
+   },
+   {
+    "id": "reserve-lamto",
+    "nom": "Lamto",
+    "genre": "reserve",
+    "annee": 1968,
+    "hectares": 2500,
+    "ou": "Taabo, au bord du Bandama",
+    "texte": "Une savane à rôniers où des chercheurs travaillent depuis 1961.",
+    "mots": "toumodi scientifique"
+   },
+   {
+    "id": "reserve-dahliafleur",
+    "nom": "Dahliafleur",
+    "genre": "reserve",
+    "annee": 2004,
+    "hectares": 148,
+    "ou": "Bingerville, près d'Abidjan",
+    "texte": "Un petit bois où l'on se promène, avec 69 espèces d'oiseaux.",
+    "mots": "dahlia fleur"
+   }
+  ]
+ },
+ "animaux": {
+  "debut": "2021-06",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "IFFN, inventaire des forêts et des animaux (ONF International)",
+    "adresse": "https://ci.chm-cbd.net/sites/ci/files/2022-05/ONFI_IFFN_Cote_Ivoire-1.pdf",
+    "date": "2021"
+   },
+   {
+    "nom": "Wikipédia, faune de Côte d'Ivoire",
+    "adresse": "https://fr.wikipedia.org/wiki/Faune_de_C%C3%B4te_d%27Ivoire",
+    "date": "2016"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "observations": 72810,
+  "vus": [
+   {
+    "id": "guib",
+    "nom": "Guib harnaché",
+    "nombre": 17217,
+    "mots": "antilope biche"
+   },
+   {
+    "id": "lievre",
+    "nom": "Lièvre",
+    "nombre": 8268,
+    "mots": "lapin"
+   },
+   {
+    "id": "agouti",
+    "nom": "Agouti (aulacode)",
+    "nombre": 5275,
+    "mots": "viande de brousse"
+   },
+   {
+    "id": "elephant",
+    "nom": "Éléphant",
+    "nombre": 1496,
+    "mots": "emblème"
+   },
+   {
+    "id": "chimpanze",
+    "nom": "Chimpanzé",
+    "nombre": 196,
+    "mots": "singe"
+   }
+  ],
+  "especes": [
+   {
+    "id": "poissons",
+    "nom": "Poissons",
+    "nombre": 671
+   },
+   {
+    "id": "oiseaux",
+    "nom": "Oiseaux",
+    "nombre": 666
+   },
+   {
+    "id": "mammiferes",
+    "nom": "Mammifères",
+    "nombre": 252
+   },
+   {
+    "id": "reptiles",
+    "nom": "Reptiles",
+    "nombre": 153
+   },
+   {
+    "id": "amphibiens",
+    "nom": "Grenouilles et crapauds",
+    "nombre": 80
+   }
+  ]
+ },
+ "arbres": {
+  "debut": "2021-06-04",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "IFFN, rapport final de l'inventaire forestier",
+    "adresse": "https://ci.chm-cbd.net/sites/ci/files/2022-04/Rapport%20Inventaire%20National%20For%C3%AAt.pdf",
+    "date": "2021-06-04"
+   },
+   {
+    "nom": "IFFN, inventaire des forêts et des animaux (ONF International)",
+    "adresse": "https://ci.chm-cbd.net/sites/ci/files/2022-05/ONFI_IFFN_Cote_Ivoire-1.pdf",
+    "date": "2021"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "mesures": 306377,
+  "especes": 578,
+  "liste": [
+   {
+    "id": "vene",
+    "nom": "Le vène",
+    "part": 25.5,
+    "texte": "Un bois rouge très recherché.",
+    "mots": "palissandre bois de vène pterocarpus"
+   },
+   {
+    "id": "fromager",
+    "nom": "Le fromager",
+    "part": 25.4,
+    "texte": "Un géant de la forêt, avec de hauts contreforts au pied.",
+    "mots": "ceiba kapok kapokier"
+   },
+   {
+    "id": "karite",
+    "nom": "Le karité",
+    "part": 18.5,
+    "texte": "Son amande donne le beurre de karité.",
+    "mots": "beurre vitellaria"
+   },
+   {
+    "id": "parasolier",
+    "nom": "Le parasolier",
+    "part": 17.3,
+    "texte": "Il pousse vite là où la forêt a été coupée.",
+    "mots": "musanga"
+   },
+   {
+    "id": "nere",
+    "nom": "Le néré",
+    "part": 17.0,
+    "texte": "Ses graines donnent le soumara.",
+    "mots": "parkia soumbara"
+   },
+   {
+    "id": "cailcedrat",
+    "nom": "Le caïlcédrat",
+    "part": 16.6,
+    "texte": "L'acajou des savanes.",
+    "mots": "khaya acajou"
+   },
+   {
+    "id": "iroko",
+    "nom": "L'iroko",
+    "part": 15.9,
+    "texte": "Un bois dur pour les meubles et les portes.",
+    "mots": "milicia"
+   },
+   {
+    "id": "anacardier",
+    "nom": "L'anacardier",
+    "part": 13.9,
+    "texte": "L'arbre de la noix de cajou.",
+    "mots": "anacarde cajou"
+   }
+  ]
+ },
+ "fleuves": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, Bandama",
+    "adresse": "https://fr.wikipedia.org/wiki/Bandama",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Comoé",
+    "adresse": "https://fr.wikipedia.org/wiki/Como%C3%A9_(fleuve)",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Sassandra",
+    "adresse": "https://fr.wikipedia.org/wiki/Sassandra_(fleuve)",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipedia, Cavalla River",
+    "adresse": "https://en.wikipedia.org/wiki/Cavalla_River",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipedia, Bandama River",
+    "adresse": "https://en.wikipedia.org/wiki/Bandama_River",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipedia, Komoé River",
+    "adresse": "https://en.wikipedia.org/wiki/Komo%C3%A9_River",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "D",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "bandama",
+    "nom": "Bandama",
+    "km": 1050,
+    "texte": "Il naît près de Korhogo, remplit le lac de Kossou et rejoint la mer à Grand-Lahou."
+   },
+   {
+    "id": "comoe",
+    "nom": "Comoé",
+    "km": 813,
+    "texte": "Elle vient du Burkina Faso et finit près de Grand-Bassam."
+   },
+   {
+    "id": "sassandra",
+    "nom": "Sassandra",
+    "km": 650,
+    "texte": "Il descend du nord-ouest, remplit le lac de Buyo et arrive à la ville de Sassandra."
+   },
+   {
+    "id": "cavally",
+    "nom": "Cavally",
+    "km": 515,
+    "texte": "Il naît en Guinée et sert de frontière avec le Liberia."
+   }
+  ]
+ },
+ "reliefs": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, géographie de la Côte d'Ivoire",
+    "adresse": "https://fr.wikipedia.org/wiki/G%C3%A9ographie_de_la_C%C3%B4te_d%27Ivoire",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, mont Nimba",
+    "adresse": "https://fr.wikipedia.org/wiki/Mont_Nimba",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, mont Tonkoui",
+    "adresse": "https://fr.wikipedia.org/wiki/Mont_Tonkoui",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, lac de Kossou",
+    "adresse": "https://fr.wikipedia.org/wiki/Lac_de_Kossou",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, lagune Ébrié",
+    "adresse": "https://fr.wikipedia.org/wiki/Lagune_%C3%89bri%C3%A9",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "nimba",
+    "nom": "Le plus haut sommet",
+    "valeur": "1 752 m",
+    "detail": "Le mont Nimba, à la frontière avec la Guinée",
+    "mots": "montagne point culminant"
+   },
+   {
+    "id": "tonkoui",
+    "nom": "Le mont Tonkoui",
+    "valeur": "1 189 m",
+    "detail": "Près de Man",
+    "mots": "montagne sommet tonkpi"
+   },
+   {
+    "id": "cote",
+    "nom": "Le bord de mer",
+    "valeur": "515 km",
+    "detail": "Le long du golfe de Guinée",
+    "mots": "côte plage océan atlantique littoral"
+   },
+   {
+    "id": "kossou",
+    "nom": "Le plus grand lac",
+    "valeur": "Kossou",
+    "detail": "Créé par un barrage sur le Bandama en 1973",
+    "mots": "barrage lac"
+   },
+   {
+    "id": "ebrie",
+    "nom": "La lagune Ébrié",
+    "valeur": "560 km²",
+    "detail": "Autour d'Abidjan, 4,8 m de profondeur en moyenne",
+    "mots": "eau abidjan"
+   }
+  ]
+ },
+ "orages": {
+  "debut": "2018-06-19",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "EGU 2026, la pluie extrême de juin 2018 à Abidjan",
+    "adresse": "https://meetingorganizer.copernicus.org/EGU26/EGU26-15148.html",
+    "date": "2026"
+   },
+   {
+    "nom": "Wikipédia, climat de la Côte d'Ivoire",
+    "adresse": "https://fr.wikipedia.org/wiki/Climat_de_la_C%C3%B4te_d%27Ivoire",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Le360 et AFP, chiffres de la SODEXAM",
+    "adresse": "https://afrique.le360.ma/societe/saison-des-pluies-en-cote-divoire-au-moins-24-morts-en-10-jours_KMKBP3WEERABDKHJZZMVBYFXVU/",
+    "date": "2024-06"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "seuil": 50,
+  "liste": [
+   {
+    "id": "2018",
+    "nom": "Juin 2018, Cocody",
+    "mm": 302
+   },
+   {
+    "id": "2020",
+    "nom": "Juin 2020, Cocody",
+    "mm": 252
+   },
+   {
+    "id": "2024",
+    "nom": "Juin 2024, Yopougon",
+    "mm": 214
+   }
+  ]
+ }
+}
