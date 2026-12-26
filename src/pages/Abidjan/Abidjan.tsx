@@ -1,9 +1,10 @@
 import { use, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Cadre } from '../../app/Cadre';
-import { cheminCommune, CHOIX, estRond, FAMILLES, idCommune, ouvrirAbidjan, ouvrirPoints, SERVICES, type Quartier, type Reponse, type Service } from '../../carte/abidjan';
+import { cheminCommune, CHOIX, estRond, FAMILLES, idCommune, ouvrirAbidjan, ouvrirPoints, SERVICES, type Commune, type Quartier, type Reponse, type Service } from '../../carte/abidjan';
 import { Carte, communeDe, type Cible } from '../../carte/Carte';
 import { couleurQuartier } from '../../carte/couleurs';
+import { decorAbidjan } from '../../carte/decor';
 import { Dessin } from '../../carte/Dessins';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
@@ -17,11 +18,11 @@ import styles from './Abidjan.module.css';
 import { Choix } from './Choix';
 import { FicheCommune, FicheQuartier, FicheService, Pastille, trouver } from './Fiches';
 import { Teinte } from './Teinte';
-import type { Mesure } from '../../carte/teintes';
+import { teinte, valeurCourte, type Mesure } from '../../carte/teintes';
 import { Recherche } from './Recherche';
 
-function Fiche({ cible, date, points }: { cible: Cible | null; date: string; points: readonly Service[] }) {
-  if (cible?.sorte === 'commune') return <FicheCommune c={cible.commune} points={points} />;
+function Fiche({ cible, communes, date, points }: { cible: Cible | null; communes: readonly Commune[]; date: string; points: readonly Service[] }) {
+  if (cible?.sorte === 'commune') return <FicheCommune c={communes.find((c) => c.id === cible.commune.id)!} points={points} />;
   if (cible?.sorte === 'service') return <FicheService s={cible.service} date={date} />;
   if (cible) return <FicheQuartier q={cible.quartier} />;
   return (
@@ -141,6 +142,10 @@ export default function Abidjan() {
   /** Pharmacies, banques et supermarchés, une fois demandés. */
   const [charges, setCharges] = useState<readonly Service[] | null>(null);
   const [mesure, setMesure] = useState<Mesure | null>(null);
+  const teintes = useMemo(() => {
+    const commune = (nom: string) => communes.find((c) => c.nom === nom)!;
+    return mesure && { couleur: (nom: string) => teinte(mesure, commune(nom)), valeur: (nom: string) => valeurCourte(mesure, commune(nom)) };
+  }, [mesure, communes]);
   const [panne, setPanne] = useState(false);
   const [famille, setFamille] = useState<Service['type'] | null>(null);
   const donnees = useMemo(() => (charges ? { ...base, services: [...base.services, ...charges] } : base), [base, charges]);
@@ -204,7 +209,7 @@ export default function Abidjan() {
           <section ref={haut} className={styles.section} aria-label="Carte">
             <div className={`${styles.plan} ${mesure ? styles.teintee : ''}`}>
               <div className={styles.gauche}>
-                <Carte carte={carte} communes={communes} cible={cible} points={points} mesure={mesure} onChoisir={(c) => visiter(c, c?.sorte === 'commune')} voyage={voyage} />
+                <Carte carte={carte} communes={communes} cible={cible} points={points} mesure={teintes} decor={decorAbidjan(carte)} onChoisir={(c) => visiter(c, c?.sorte === 'commune')} voyage={voyage} />
                 <Teinte mesure={mesure} communes={communes} source={sourcePopulation} onChoisir={setMesure} />
                 <Choix
                   famille={famille}
@@ -235,7 +240,7 @@ export default function Abidjan() {
                   </select>
                 </label>
                 <div className={styles.fiche} aria-live="polite">
-                  <Fiche cible={cible} date={carte.date} points={points} />
+                  <Fiche cible={cible} communes={communes} date={carte.date} points={points} />
                 </div>
               </div>
             </div>

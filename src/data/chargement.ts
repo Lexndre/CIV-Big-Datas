@@ -1,4 +1,4 @@
-import type { Donnees, RuesCommune } from './types';
+import type { CarteVille, Donnees, RuesCommune } from './types';
 
 /** Un fichier par domaine, chargé à la demande. À remplacer par des appels à l'API le jour venu. */
 const FICHIERS: { [D in keyof Donnees]: () => Promise<{ default: unknown }> } = {
@@ -31,6 +31,10 @@ export async function charger<D extends keyof Donnees>(domaine: D): Promise<Donn
   return (await FICHIERS[domaine]()).default as Donnees[D];
 }
 
-const RUES = import.meta.glob<RuesCommune>('../../donnees/abidjan-rues/*.json', { import: 'default' });
-/** Les petites rues d'une commune. `nom` est celui du fichier : « port-bouet ». */
-export const chargerRues = (nom: string): Promise<RuesCommune> => RUES[`../../donnees/abidjan-rues/${nom}.json`]!();
+const RUES = import.meta.glob<RuesCommune>(['../../donnees/abidjan-rues/*.json', '../../donnees/villes/rues/*.json'], { import: 'default' });
+/** Les petites rues d'une commune d'Abidjan ou d'une ville. `nom` est celui du fichier : « port-bouet ». */
+export const chargerRues = (nom: string): Promise<RuesCommune> => (RUES[`../../donnees/abidjan-rues/${nom}.json`] ?? RUES[`../../donnees/villes/rues/${nom}.json`]!)();
+
+const VILLES = import.meta.glob<CarteVille>('../../donnees/villes/*.json', { import: 'default' });
+/** La carte d'une grande ville. null : nous ne l'avons pas encore. */
+export const chargerVille = async (id: string): Promise<CarteVille | null> => (await VILLES[`../../donnees/villes/${id}.json`]?.()) ?? null;

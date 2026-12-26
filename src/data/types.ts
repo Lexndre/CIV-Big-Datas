@@ -147,9 +147,10 @@ export interface QuartierCarte {
   trace?: Point[][];
   /** Sans contour : les pâtés de maisons proches de son point, à 800 m au plus. */
   zone?: Point[][];
+  /** Sans point à lui : placé au milieu de ces lieux, qui portent son nom. */
+  appuis?: string[];
 }
 
-/** Écrit par outils/abidjan.py. */
 /** Lieu public : police, secours, santé, marché, gare, école, mairie. */
 export interface ServiceCarte {
   id: string;
@@ -168,6 +169,7 @@ export interface ServiceCarte {
   note?: { texte: string; source: string; lien: string };
 }
 
+/** La carte d'Abidjan ou d'une grande ville. Écrite par outils/abidjan.py et outils/ville.py. */
 export interface CarteAbidjan {
   source: string;
   licence: string;
@@ -183,6 +185,17 @@ export interface CarteAbidjan {
   /** Bâtiments connus, dessinés à leur place. */
   reperes: { dessin: string; nom: string; lon: number; lat: number }[];
   services: ServiceCarte[];
+}
+
+export interface CarteVille extends CarteAbidjan {
+  id: string;
+  nom: string;
+  region: string;
+  departement: string;
+  cours: Record<'river' | 'stream', Rue[]>;
+  noms_eau: { nom: string; lon: number; lat: number }[];
+  /** Les quartiers que cite une autre source. `carte` : leur nom sur la carte, null s'ils n'y sont pas. */
+  cites: { source: { nom: string; adresse: string; date: string }; noms: { nom: string; carte: string | null }[] };
 }
 
 /** Lieux nombreux, chargés seulement quand on les demande. */

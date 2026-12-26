@@ -141,7 +141,7 @@ export function Entete() {
             Cherche
           </button>
           {/* Abidjan fait partie de la carte : le lien reste souligné. */}
-          <Link to={CHEMIN_PAYS} aria-current={[CHEMIN_PAYS, CHEMIN_ABIDJAN].some((c) => pathname === c || pathname.startsWith(`${c}/`)) ? 'page' : undefined} onClick={() => quitter()}>
+          <Link to={CHEMIN_PAYS} aria-current={[CHEMIN_PAYS, CHEMIN_ABIDJAN, '/villes'].some((c) => pathname === c || pathname.startsWith(`${c}/`)) ? 'page' : undefined} onClick={() => quitter()}>
             Carte
           </Link>
           <NavLink to={CHEMIN_DONNEES} onClick={() => quitter()}>

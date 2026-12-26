@@ -9,7 +9,7 @@ import { INSECABLE } from '../../contenu/format';
 import { jour, nombre } from '../../domaines/outils';
 import { districtDe } from '../../domaines/pays';
 import { enEntier, lireRegions, ouvrirRegion, type Etablissement, type PageRegion } from '../../domaines/regions';
-import { CHEMIN_ABIDJAN, CHEMIN_PAYS } from '../../domaines/registre';
+import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminVille, VILLES } from '../../domaines/registre';
 import abidjan from '../Abidjan/Abidjan.module.css';
 import commune from '../Abidjan/Commune.module.css';
 import { Contribuer } from '../Accueil/Contribuer';
@@ -48,6 +48,7 @@ function Panneau({ page, choisi, choisir }: { page: PageRegion; choisi: Lieu | n
   const montre = choisi ?? seul;
   const ici = (e: Etablissement) => !montre || e.departement === montre.id;
   const villages = montre && sousPrefectures.get(montre.id)!;
+  const villes = VILLES.filter((v) => v.region === region.id && (!montre || v.departement === montre.id));
   return (
     <>
       {choisi && !seul && (
@@ -112,6 +113,11 @@ function Panneau({ page, choisi, choisir }: { page: PageRegion; choisi: Lieu | n
             </ol>
           </>
         )}
+        {villes.map((v) => (
+          <p key={v.id} className={styles.suite}>
+            <Link to={cheminVille(v.id)}>Entre dans {v.nom}, quartier par quartier</Link>
+          </p>
+        ))}
         {region.id === 'abidjan' ? (
           <p className={styles.suite}>
             <Link to={CHEMIN_ABIDJAN}>Communes, quartiers, hôpitaux : ouvre la carte d'Abidjan</Link>

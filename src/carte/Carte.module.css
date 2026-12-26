@@ -101,6 +101,23 @@
   stroke-linecap: round;
 }
 
+/* Un cours d'eau, plus fin que les rues qui le traversent. */
+.zone path:is(.riviere, .ruisseau) {
+  fill: none;
+  stroke: #6fb3de;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: none;
+}
+
+.riviere {
+  stroke-width: max(30px, calc(260px / var(--k)));
+}
+
+.ruisseau {
+  stroke-width: max(12px, calc(110px / var(--k)));
+}
+
 /*
  * Largeur réelle de la voie quand elle se voit, largeur minimale sinon.
  * Les rues sont tracées en cent-millièmes de degré : 1 unité = 0,01 × --k pixel, soit environ 1 m.

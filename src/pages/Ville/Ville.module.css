@@ -1,0 +1,101 @@
+.bas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.bas > article {
+  margin: 0;
+}
+
+.cites {
+  padding: 20px 24px;
+  background: var(--blanc);
+  border-radius: var(--rayon);
+}
+
+.cites h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.cites h3 {
+  margin: 20px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.cites p {
+  margin: 8px 0 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.cites a {
+  display: inline-block;
+  min-width: 44px;
+  padding: 11px 0;
+  margin: -11px 0;
+}
+
+.manquants,
+.ecritures {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.manquants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.manquants li {
+  padding: 5px 12px;
+  font-size: 16px;
+  font-weight: 500;
+  background: var(--fond-blocs);
+  border-radius: 6px;
+}
+
+.ecritures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 0 24px;
+}
+
+.ecritures li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 16px;
+  line-height: 1.2;
+  border-top: 1px solid var(--trait);
+}
+
+.ecritures li a {
+  padding: 13px 0;
+  margin: 0;
+}
+
+.ecritures span {
+  text-align: right;
+  color: var(--discret);
+}
+
+@media (max-width: 860px) {
+  .bas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cites {
+    padding: 16px;
+  }
+}

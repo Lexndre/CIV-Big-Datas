@@ -2,7 +2,7 @@
 
 Une plateforme nationale et open source de données publiques sur la Côte d'Ivoire : santé, pharmacies, banques et supermarchés.
 
-L'accueil, les pages des quatre domaines, la page « À propos » (`/a-propos`), la carte du pays (`/carte`), une page par région (`/carte/poro`), la carte d'Abidjan (`/abidjan`), une page par commune (`/abidjan/cocody`) et le catalogue de toutes les données (`/donnees`) sont en place. L'adresse pour ajouter une donnée affiche encore « Bientôt ».
+L'accueil, les pages des quatre domaines, la page « À propos » (`/a-propos`), la carte du pays (`/carte`), une page par région (`/carte/poro`), la carte de Bouaké (`/villes/bouake`), la carte d'Abidjan (`/abidjan`), une page par commune (`/abidjan/cocody`) et le catalogue de toutes les données (`/donnees`) sont en place. L'adresse pour ajouter une donnée affiche encore « Bientôt ».
 
 Version de test en ligne : <https://statsci.vercel.app>
 
@@ -16,7 +16,7 @@ Copyright © 2026 Ivory Coast Big Data. Le site est gratuit et le restera.
 - **Les données rassemblées dans `donnees/` sont sous licence ODbL 1.0** ([donnees/LICENSE](donnees/LICENSE)). On cite « Ivory Coast Big Data », et une base qui en est tirée garde la même licence quand elle est diffusée.
 - **Ces licences couvrent notre travail, pas les droits des sources.** Chaque source garde ses propres conditions.
 - **Certaines sources de données demandent une autorisation de réutilisation.** Vérifie les conditions de chaque source avant de publier ou de reprendre ses données.
-- **Les données de la carte d'Abidjan viennent d'OpenStreetMap, sous licence ODbL.** Elle impose de citer « © les contributeurs d'OpenStreetMap » et de garder la même licence pour toute base qui en est tirée. Pour bien les distinguer, `donnees/abidjan.json`, `donnees/abidjan-lieux.json`, `donnees/abidjan-points.json` et `donnees/abidjan-rues/` restent des fichiers séparés.
+- **Les données des cartes d'Abidjan et des villes viennent d'OpenStreetMap, sous licence ODbL.** Elle impose de citer « © les contributeurs d'OpenStreetMap » et de garder la même licence pour toute base qui en est tirée. Pour bien les distinguer, `donnees/abidjan.json`, `donnees/abidjan-lieux.json`, `donnees/abidjan-points.json` `donnees/abidjan-rues/` et `donnees/villes/` restent des fichiers séparés.
 - **Les limites du pays viennent du CNTIG et d'OCHA, sous licence CC BY-IGO** (`limites` dans `donnees/pays.json`). Cite-les si tu les reprends, et dis que nous les avons simplifiées.
 
 ## Installation
@@ -65,6 +65,7 @@ npx playwright install chromium
 | `donnees/` | Les données, un fichier par domaine |
 | `donnees/abidjan.json` | Limites, quartiers, routes et eau d'Abidjan, écrits par `outils/abidjan.py` |
 | `donnees/abidjan-rues/` | Petites rues, un fichier par commune, chargées quand on s'approche |
+| `donnees/villes/` | Une carte par grande ville et ses petites rues, écrites par `outils/ville.py` |
 | `donnees/pays.json` | Districts, départements et limites du pays, écrits par `outils/pays.py` |
 | `donnees/decret-1980.json` | Quartiers que le décret de 1980 donne à chaque commune |
 | `donnees/reperes.json` | Population et santé privée : nombres partagés par plusieurs pages |
@@ -133,6 +134,8 @@ Relance ensuite `npm test` : il vérifie que les communes ne se chevauchent pas 
 - **Fiches des régions.** `src/domaines/regions.ts` rassemble les chiffres des 33 régions et districts autonomes ; `src/pages/Pays/Region.tsx` les affiche. Pour ajouter un chiffre, ajoute une entrée dans `mesurer` : le rang, le graphique et le « n.d. » se font tout seuls. Une ville est rattachée à sa région par sa sous-préfecture ; si son nom s'écrit autrement au recensement, ajoute-la à `AUTREMENT`.
 - **Pages des communes.** `src/carte/commune.ts` rassemble les chiffres, les comparaisons et les listes d'une commune ; `src/pages/Abidjan/Commune.tsx` les affiche. Les 13 pages viennent du même modèle. Le panneau à côté de la carte (`Panneau.tsx`) ouvre une famille de lieux et montre ses points. Les chiffres de pharmacies y viennent du registre officiel, et les listes de lieux d'OpenStreetMap : les deux peuvent différer.
 - **Teintes au choix.** `src/carte/teintes.ts` décrit la population et la densité : cinq tranches, une seule teinte. Pour colorier selon une nouvelle mesure, ajoute une ligne à `MESURES`. La densité divise les habitants (recensement 2021) par la surface de terre mesurée sur OpenStreetMap, sans la lagune.
+- **Grandes villes.** `python3 outils/ville.py bouake --telecharger` télécharge un extrait d'OpenStreetMap (environ 8 Mo) et réécrit `donnees/villes/bouake.json`. Pour une ville de plus : une entrée dans `VILLES` de cet outil (commune, cadre, noms remis en forme, lieux choisis un à un), puis une dans `VILLES` de `src/domaines/registre.ts`. La page, la recherche, le catalogue et les liens suivent. Elle partage la carte, le panneau et les fiches des communes d'Abidjan (`src/pages/Abidjan/Plan.tsx`) ; ce qui change d'une carte à l'autre est dans `src/carte/decor.ts` et `src/carte/ville.ts`.
+- **Quartiers placés par leurs lieux.** Quand OpenStreetMap ne nomme pas un quartier, `deduits` le place au milieu d'au moins deux lieux qui portent son nom, à 900 m au plus. Sa fiche le dit et cite ces lieux. Avec un seul lieu, il reste dans « à placer ».
 - **Lieux mis de côté.** `donnees/abidjan-lieux.json` garde la liste brute, avant ce tri. Le site ne s'en sert pas.
 
 ## Contribuer

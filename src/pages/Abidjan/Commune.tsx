@@ -1,70 +1,29 @@
-import { use, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router';
+import { use, useMemo, useState } from 'react';
+import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { Cadre } from '../../app/Cadre';
-import { cheminCommune, estRond, ouvrirAbidjan, ouvrirPoints } from '../../carte/abidjan';
-import { Carte, communeDe, type Cible } from '../../carte/Carte';
+import { cheminCommune, ouvrirAbidjan, ouvrirPoints } from '../../carte/abidjan';
 import { ouvrirCommune, type PageCommune } from '../../carte/commune';
+import { decorAbidjan } from '../../carte/decor';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { jour, texteOu } from '../../domaines/outils';
 import { CHEMIN_ABIDJAN } from '../../domaines/registre';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
-import abidjan from './Abidjan.module.css';
 import styles from './Commune.module.css';
-import { FicheQuartier, FicheService, Pastille, trouver } from './Fiches';
+import { Pastille } from './Fiches';
+import { Plan } from './Plan';
 import { Statistiques } from '../Statistiques';
-import { familleDe, Menu, Noms, typesDe } from './Panneau';
 
 function Contenu({ page }: { page: PageCommune }) {
   const { commune, faits, themes, listes, pieges } = page;
   const base = use(ouvrirAbidjan());
   const charges = use(ouvrirPoints());
   const donnees = useMemo(() => ({ ...base, services: [...base.services, ...charges] }), [base, charges]);
-  const { hash, key } = useLocation();
   const aller = useNavigate();
-  const haut = useRef<HTMLDivElement>(null);
-  /** Vrai quand la demande vient de la carte : elle ne bouge pas, et la page non plus. */
-  const surCarte = useRef(false);
-  const [voyage, setVoyage] = useState(1);
-  /** La liste ouverte. Ses points sont aussi sur la carte. */
-  const [famille, setFamille] = useState<string | null>(null);
   /** La statistique comparée. Elle reste la même en changeant de commune. */
   const [mesure, setMesure] = useState('habitants');
   const exemples = themes.some((t) => t.lignes.some((l) => l.fictif));
-  const points = useMemo(() => {
-    const types = typesDe(famille);
-    return donnees.services.filter((s) => estRond(s) && types.includes(s.type));
-  }, [donnees, famille]);
-  const liste = listes.find((l) => l.id === famille && l.lignes.length > 0);
-
-  // Le lieu choisi est dans l'adresse : on peut l'envoyer.
-  const id = decodeURIComponent(hash.slice(1));
-  const lieu = useMemo(() => trouver(donnees, id), [donnees, id]);
-  const cible: Cible = useMemo(() => (lieu && lieu.sorte !== 'commune' ? lieu : { sorte: 'commune', commune }), [lieu, commune]);
-  const ailleurs = lieu && communeDe(lieu) !== commune.nom ? communeDe(lieu) : null;
-
-  useEffect(() => {
-    // Un lieu d'une autre commune s'ouvre sur la page de celle-ci.
-    if (ailleurs) return void aller(`${cheminCommune(ailleurs)}${lieu!.sorte === 'commune' ? '' : hash}`, { replace: true });
-    if (cible.sorte === 'service') setFamille(familleDe(cible.service.type));
-    if (cible.sorte === 'quartier') setFamille('quartiers');
-    if (surCarte.current) {
-      surCarte.current = false;
-      return;
-    }
-    if (lieu) haut.current?.scrollIntoView({ block: 'nearest' });
-    else if (id) return document.getElementById(id)?.scrollIntoView();
-    setVoyage((v) => v + 1);
-    // `key` change à chaque clic, même sur la même adresse.
-  }, [key, commune]);
-
-  const choisir = (c: Cible | null) => {
-    if (c && communeDe(c) !== commune.nom) return void aller(`${cheminCommune(communeDe(c))}${c.sorte === 'service' ? `#${c.service.id}` : ''}`);
-    surCarte.current = true;
-    const suite = c?.sorte === 'quartier' ? `#${c.quartier.id}` : c?.sorte === 'service' ? `#${c.service.id}` : '';
-    void aller({ hash: suite }, { replace: true });
-  };
 
   return (
     <>
@@ -103,30 +62,15 @@ function Contenu({ page }: { page: PageCommune }) {
 
         <div className={styles.fond}>
           <div className={styles.corps}>
-            <section ref={haut} className={styles.plan} aria-label="Carte et lieux">
-              <Carte carte={base.carte} communes={base.communes} cible={cible} points={points} mesure={null} onChoisir={choisir} voyage={voyage} />
-              <div className={styles.panneau}>
-                {cible.sorte !== 'commune' ? (
-                  <>
-                    <button type="button" className={styles.retour} onClick={() => choisir(null)}>
-                      Reviens à la liste
-                    </button>
-                    <div className={`${abidjan.fiche} ${styles.lieu}`} aria-live="polite">
-                      {cible.sorte === 'quartier' ? <FicheQuartier q={cible.quartier} /> : <FicheService s={cible.service} date={base.carte.date} />}
-                    </div>
-                  </>
-                ) : liste ? (
-                  <>
-                    <button type="button" className={styles.retour} onClick={() => setFamille(null)}>
-                      Reviens au choix
-                    </button>
-                    <Noms key={`${commune.id} ${liste.id}`} liste={liste} nonPlaces={commune.nonPlaces} />
-                  </>
-                ) : (
-                  <Menu listes={listes} onChoisir={setFamille} />
-                )}
-              </div>
-            </section>
+            <Plan
+              carte={base.carte}
+              donnees={donnees}
+              commune={commune}
+              listes={listes}
+              decor={decorAbidjan(base.carte)}
+              reste={commune.nonPlaces.length > 0 ? `Le décret de 1980 cite aussi ${commune.nonPlaces.join(', ')}. La carte ne les place pas encore.` : null}
+              chemin={cheminCommune}
+            />
 
             <Statistiques nom={commune.nom} themes={themes} choix={mesure} choisir={setMesure}>
               {exemples && (

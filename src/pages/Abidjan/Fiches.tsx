@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router';
-import { cheminCommune, CHOIX, FAMILLES, fiabiliteDe, GENRES, idCommune, precision, SERVICES, type Abidjan as Donnees, type Commune, type Quartier, type Service } from '../../carte/abidjan';
+import { cheminCommune, CHOIX, FAMILLES, fiabiliteDe, GENRES, idCommune, precision, SERVICES, type Commune, type Lieux, type Quartier, type Service } from '../../carte/abidjan';
 import type { Cible } from '../../carte/Carte';
 import { couleur } from '../../carte/couleurs';
 import { INSECABLE } from '../../contenu/format';
@@ -8,7 +8,7 @@ import { jour, nombre } from '../../domaines/outils';
 import styles from './Abidjan.module.css';
 
 /** Retrouve une commune ou un quartier d'après l'adresse (#…). */
-export function trouver({ communes, quartiers, services }: Donnees, id: string): Cible | null {
+export function trouver({ communes, quartiers, services }: Lieux, id: string): Cible | null {
   const commune = communes.find((c) => c.id === id);
   if (commune) return { sorte: 'commune', commune };
   const quartier = quartiers.find((q) => q.id === id);
@@ -102,17 +102,27 @@ export function FicheCommune({ c, points }: { c: Commune; points: readonly Servi
   );
 }
 
-export function FicheQuartier({ q }: { q: Quartier }) {
+/** La commune d'un lieu. Inutile de mener à elle quand la page n'en montre qu'une. */
+const Appartient = ({ sorte, commune, seule }: { sorte: string; commune: string; seule?: boolean }) => (
+  <p className={styles.appartient}>
+    {sorte}{' '}
+    {seule ? (
+      commune
+    ) : (
+      <Link to={`#${idCommune(commune)}`}>
+        <Pastille commune={commune} />
+        {commune}
+      </Link>
+    )}
+  </p>
+);
+
+/** `seule` : la carte ne montre qu'une commune. */
+export function FicheQuartier({ q, seule }: { q: Quartier; seule?: boolean }) {
   return (
     <>
       <h2>{q.nom}</h2>
-      <p className={styles.appartient}>
-        {GENRES[q.genre]} de la commune de{' '}
-        <Link to={`#${idCommune(q.commune)}`}>
-          <Pastille commune={q.commune} />
-          {q.commune}
-        </Link>
-      </p>
+      <Appartient sorte={`${GENRES[q.genre]} de la commune de`} commune={q.commune} seule={seule} />
       {q.parent && (
         <p className={styles.note}>
           Dans le quartier <Link to={`#${q.parent.id}`}>{q.parent.nom}</Link>
@@ -140,21 +150,20 @@ export function FicheQuartier({ q }: { q: Quartier }) {
         {q.trace ? ' sur OpenStreetMap.' : q.zone ? `${INSECABLE}: les pâtés de maisons les plus proches de son point, à 800 m au plus.` : `${INSECABLE}: son contour n'est pas connu.`}
         {q.autres && ` Aussi écrit ${q.autres.join(', ')}.`}
       </p>
+      {q.appuis && (
+        <p className={styles.note}>
+          OpenStreetMap ne nomme pas ce quartier. Nous l'avons placé au milieu de {q.appuis.length} lieux qui portent son nom{INSECABLE}: {q.appuis.join(', ')}.
+        </p>
+      )}
     </>
   );
 }
 
-export function FicheService({ s, date }: { s: Service; date: string }) {
+export function FicheService({ s, date, seule }: { s: Service; date: string; seule?: boolean }) {
   return (
     <>
       <h2>{s.nom}</h2>
-      <p className={styles.appartient}>
-        {SERVICES[s.type]}, commune de{' '}
-        <Link to={`#${idCommune(s.commune)}`}>
-          <Pastille commune={s.commune} />
-          {s.commune}
-        </Link>
-      </p>
+      <Appartient sorte={`${SERVICES[s.type]}, commune de`} commune={s.commune} seule={seule} />
       {s.quartier && (
         <p className={styles.note}>
           {s.quartier.trace ? 'Dans le quartier' : 'Vers le quartier'} <Link to={`#${s.quartier.id}`}>{s.quartier.nom}</Link>

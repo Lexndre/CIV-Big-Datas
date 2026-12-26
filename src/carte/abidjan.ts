@@ -29,18 +29,29 @@ export interface Service extends ServiceCarte {
   quartier: Quartier | null;
 }
 
-export interface Commune {
+/** Ce que la carte doit savoir d'une commune, à Abidjan ou ailleurs. */
+export interface CommuneCarte {
   id: string;
   nom: string;
+  quartiers: Quartier[];
+  services: Service[];
+  /** Quartiers cités par une autre source, que la carte ne place pas. */
+  nonPlaces: string[];
+}
+
+export interface Commune extends CommuneCarte {
   population: number;
   superficie: number;
   terre: number;
   /** Habitants par km² de terre. */
   densite: number;
-  quartiers: Quartier[];
-  services: Service[];
-  /** Quartiers du décret que la carte ne place pas. */
-  nonPlaces: string[];
+}
+
+/** Tout ce qu'on peut trouver sur une carte. */
+export interface Lieux {
+  communes: readonly CommuneCarte[];
+  quartiers: readonly Quartier[];
+  services: readonly Service[];
 }
 
 export interface Abidjan {
@@ -102,7 +113,7 @@ export const precision = (q: QuartierCarte): string => PRECISIONS[q.trace ? 'con
 export const idCommune = (nom: string) => `commune-${normaliser(nom).replaceAll(' ', '-')}`;
 /** La page d'une commune : « /abidjan/port-bouet ». */
 export const cheminCommune = (nom: string) => `${CHEMIN_ABIDJAN}/${normaliser(nom).replaceAll(' ', '-')}`;
-const alphabet = (a: { nom: string }, b: { nom: string }) => a.nom.localeCompare(b.nom, 'fr', { numeric: true });
+export const alphabet = (a: { nom: string }, b: { nom: string }) => a.nom.localeCompare(b.nom, 'fr', { numeric: true });
 
 /** Les quartiers proches reçoivent des nuances différentes. */
 function nuancer(quartiers: readonly Quartier[]) {
@@ -147,7 +158,7 @@ function lireQuartiers(carte: CarteAbidjan, decret: Decret): Quartier[] {
   return quartiers;
 }
 
-function lireServices(lieux: readonly ServiceCarte[], quartiers: readonly Quartier[]): Service[] {
+export function lireServices(lieux: readonly ServiceCarte[], quartiers: readonly Quartier[]): Service[] {
   // Du plus précis au moins précis : la cité, le quartier, puis la zone approximative.
   const surfaces = quartiers
     .filter((q) => q.trace ?? q.zone)
@@ -200,18 +211,24 @@ function faits(carte: CarteAbidjan, communes: readonly Commune[], quartiers: rea
 }
 
 const origine = (carte: CarteAbidjan) => ({ source: `${carte.source} (${carte.licence})`, collecte_le: carte.date });
-const prefixe = (commune?: Commune) => (commune ? `abidjan-${commune.id.replace('commune-', '')}` : 'abidjan');
+
+/** La page d'une seule commune : son adresse, et le début du nom des fichiers. */
+export interface Seule {
+  chemin: string;
+  fichier: string;
+}
+const prefixe = (seule?: Seule) => seule?.fichier ?? 'abidjan';
 // Sur la page d'une commune, la répéter à chaque ligne ne sert à rien.
-const FILTRE_COMMUNE = (commune?: Commune) => (commune ? [] : [{ nom: 'Commune', champ: 'commune' }]);
-const COLONNE_COMMUNE = (commune?: Commune) => (commune ? [] : [{ nom: 'Commune', cellule: champ('commune') }]);
+const FILTRE_COMMUNE = (seule?: Seule) => (seule ? [] : [{ nom: 'Commune', champ: 'commune' }]);
+const COLONNE_COMMUNE = (seule?: Seule) => (seule ? [] : [{ nom: 'Commune', cellule: champ('commune') }]);
 
 /** Les lieux d'une famille, dans tout le district ou dans une commune. */
-export function listeLieux(carte: CarteAbidjan, f: (typeof FAMILLES)[number], choix: readonly Service[], commune?: Commune): Liste {
+export function listeLieux(carte: CarteAbidjan, f: (typeof FAMILLES)[number], choix: readonly Service[], seule?: Seule): Liste {
   return {
     id: f.id,
     nom: f.nom,
     exemple: f.exemple,
-    fichier: `${prefixe(commune)}-${f.id}`,
+    fichier: `${prefixe(seule)}-${f.id}`,
     lignes: enregistrements(
       choix.map((s) => ({
         id: s.id,
@@ -228,23 +245,23 @@ export function listeLieux(carte: CarteAbidjan, f: (typeof FAMILLES)[number], ch
       })),
     ),
     recherche: ['nom', 'commune', 'quartier'],
-    filtres: [...FILTRE_COMMUNE(commune), { nom: 'Sorte', champ: 'sorte' }],
+    filtres: [...FILTRE_COMMUNE(seule), { nom: 'Sorte', champ: 'sorte' }],
     colonnes: [
-      { nom: 'Nom', cellule: (o) => ({ texte: texteOu(o.nom), sous: o.remarque as string | null, lien: `${commune ? cheminCommune(commune.nom) : CHEMIN_ABIDJAN}#${o.id}` }) },
+      { nom: 'Nom', cellule: (o) => ({ texte: texteOu(o.nom), sous: o.remarque as string | null, lien: `${seule?.chemin ?? CHEMIN_ABIDJAN}#${o.id}` }) },
       { nom: 'Sorte', cellule: champ('sorte') },
-      ...COLONNE_COMMUNE(commune),
+      ...COLONNE_COMMUNE(seule),
       { nom: 'Quartier', cellule: (o) => ({ texte: texteOu(o.quartier, '') }) },
       { nom: 'Fiabilité', cellule: champ('fiabilite') },
     ],
   };
 }
 
-export function listeQuartiers(carte: CarteAbidjan, quartiers: readonly Quartier[], commune?: Commune): Liste {
+export function listeQuartiers(carte: CarteAbidjan, quartiers: readonly Quartier[], seule?: Seule): Liste {
   return {
     id: 'quartiers',
     nom: 'Quartiers',
-    exemple: commune ? 'Nom du quartier' : 'Quartier, commune',
-    fichier: `${prefixe(commune)}-quartiers`,
+    exemple: seule ? 'Nom du quartier' : 'Quartier, commune',
+    fichier: `${prefixe(seule)}-quartiers`,
     lignes: enregistrements(
       quartiers.toSorted(alphabet).map((q) => ({
         id: q.id,
@@ -261,10 +278,10 @@ export function listeQuartiers(carte: CarteAbidjan, quartiers: readonly Quartier
       })),
     ),
     recherche: ['nom', 'commune', 'autres_noms', 'dans'],
-    filtres: [...FILTRE_COMMUNE(commune), { nom: 'Sorte', champ: 'sorte' }, { nom: 'Précision', champ: 'precision' }],
+    filtres: [...FILTRE_COMMUNE(seule), { nom: 'Sorte', champ: 'sorte' }, { nom: 'Précision', champ: 'precision' }],
     colonnes: [
-      { nom: 'Quartier', cellule: (o) => ({ texte: texteOu(o.nom), sous: o.autres_noms ? `Aussi écrit : ${o.autres_noms}` : null, lien: `${commune ? cheminCommune(commune.nom) : CHEMIN_ABIDJAN}#${o.id}` }) },
-      ...COLONNE_COMMUNE(commune),
+      { nom: 'Quartier', cellule: (o) => ({ texte: texteOu(o.nom), sous: o.autres_noms ? `Aussi écrit : ${o.autres_noms}` : null, lien: `${seule?.chemin ?? CHEMIN_ABIDJAN}#${o.id}` }) },
+      ...COLONNE_COMMUNE(seule),
       { nom: 'Fait partie de', cellule: (o) => ({ texte: texteOu(o.dans, '') }) },
       { nom: 'Sorte', cellule: champ('sorte') },
       { nom: 'Précision', cellule: champ('precision') },
@@ -319,7 +336,7 @@ export interface Reponse {
 }
 
 /** « À quelle commune appartient… ? » Les noms qui commencent par la demande passent devant. */
-export function chercherQuartier({ communes, quartiers, services }: Abidjan, demande: string): Reponse[] {
+export function chercherQuartier({ communes, quartiers, services }: Lieux, demande: string): Reponse[] {
   const d = normaliser(demande).replace(/^quartier (?=.)/, '');
   if (!d) return [];
   const reponses: (Reponse & { rang: number })[] = [];
@@ -333,7 +350,7 @@ export function chercherQuartier({ communes, quartiers, services }: Abidjan, dem
   };
   for (const c of communes) {
     noter([c.nom], { cle: c.id, nom: c.nom, commune: c.nom, detail: 'Commune', quartier: null });
-    for (const nom of c.nonPlaces) noter([nom], { cle: `${c.id}-${nom}`, nom, commune: c.nom, detail: 'Cité par le décret, pas encore placé', quartier: null });
+    for (const nom of c.nonPlaces) noter([nom], { cle: `${c.id}-${nom}`, nom, commune: c.nom, detail: 'Pas encore placé sur la carte', quartier: null });
   }
   for (const q of quartiers)
     noter([q.nom, ...(q.autres ?? []), ...(q.decret ? [q.decret] : [])], { cle: q.id, nom: q.nom, commune: q.commune, detail: q.parent ? `Dans ${q.parent.nom}` : null, quartier: q });

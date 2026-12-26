@@ -1,5 +1,6 @@
 /** La recherche dans tout le site : sujets, communes, quartiers, lieux, chiffres et listes. */
-import { SERVICES, cheminCommune, chercherQuartier, ouvrirAbidjan, ouvrirPoints, type Abidjan, type Reponse, type Service } from '../carte/abidjan';
+import { SERVICES, cheminCommune, chercherQuartier, ouvrirAbidjan, ouvrirPoints, type Abidjan, type Lieux, type Reponse, type Service } from '../carte/abidjan';
+import { lireVille, type Ville } from '../carte/ville';
 import { cheminLieu, NIVEAUX, ouvrirPays, type Pays } from '../carte/pays';
 import { INSECABLE } from '../contenu/format';
 import { charger } from '../data/chargement';
@@ -19,7 +20,7 @@ import { listePrix } from '../domaines/prix';
 import { listeTransport } from '../domaines/transport';
 import { MOTS as MOTS_TRAVAIL, listeTravail } from '../domaines/travail';
 import { chercher, indexer, normaliser } from '../domaines/recherche';
-import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_DONNEES, CHEMIN_PAYS, FAMILLES, PRATIQUES, REGISTRE } from '../domaines/registre';
+import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_DONNEES, CHEMIN_PAYS, cheminVille, FAMILLES, PRATIQUES, REGISTRE, VILLES } from '../domaines/registre';
 import type { Liste } from '../domaines/types';
 
 export interface Resultat {
@@ -60,6 +61,7 @@ export interface Matiere {
   commerce?: CommerceExterieur;
   pays?: Pays;
   carte?: Abidjan;
+  villes?: Ville[];
   points?: Service[];
   catalogue?: Fouillable;
   listes?: (Fouillable & { sujet: string; chemin: string })[];
@@ -76,6 +78,7 @@ export const CHARGEMENTS: readonly (() => Promise<Matiere>)[] = [
   },
   async () => ({ pays: await ouvrirPays() }),
   async () => ({ carte: await ouvrirAbidjan() }),
+  async () => ({ villes: (await Promise.all(VILLES.map((v) => lireVille(v.id)))).filter((v) => v !== null) }),
   async () => ({ points: await ouvrirPoints() }),
   async () => ({ catalogue: fouillable(listeCatalogue(await rassembler())) }),
 ];
@@ -85,6 +88,7 @@ const PAGES: readonly (Resultat & { mots: string })[] = [
   ...PRATIQUES.map((p) => ({ cle: p.id, nom: p.nom, detail: p.detail, lien: p.chemin, mots: p.mots })),
   { cle: 'carte-pays', nom: 'Carte du pays', detail: 'Districts, régions et départements', lien: CHEMIN_PAYS, mots: "carte plan côte d'ivoire région district département découpage" },
   { cle: 'carte', nom: "Carte d'Abidjan", detail: 'Les communes et les quartiers', lien: CHEMIN_ABIDJAN, mots: 'plan commune quartier' },
+  ...VILLES.map((v) => ({ cle: `ville-${v.id}`, nom: v.nom, detail: 'La ville, ses quartiers et ses lieux', lien: cheminVille(v.id), mots: 'plan carte ville quartier' })),
   { cle: 'donnees', nom: 'Toutes les données', detail: 'Le catalogue complet', lien: CHEMIN_DONNEES, mots: 'catalogue chiffre statistique' },
   { cle: 'a-propos', nom: 'À propos', detail: 'Méthode, sources et fiabilité', lien: CHEMIN_A_PROPOS, mots: 'fiabilité méthode source licence limite vie privée projet contact' },
   ...FAMILLES.flatMap((f) => f.aVenir.map((nom) => ({ cle: nom, nom, detail: 'À venir', lien: null, mots: f.nom }))),
@@ -114,7 +118,7 @@ function dansLePays({ lieux }: Pays, mots: readonly string[]): Resultat[] {
 }
 
 /** Les réponses de la carte, puis les lieux dont le nom, la sorte et la commune réunissent tous les mots. */
-function surLaCarte(carte: Abidjan, demande: string, mots: readonly string[]): Reponse[] {
+function surLaCarte(carte: Lieux, demande: string, mots: readonly string[]): Reponse[] {
   const directes = chercherQuartier(carte, demande);
   const deja = new Set(directes.map((r) => r.cle));
   const contient = (...textes: (string | undefined)[]) => {
@@ -135,12 +139,12 @@ function surLaCarte(carte: Abidjan, demande: string, mots: readonly string[]): R
   return [...directes, ...autres];
 }
 
-const versResultat = (r: Reponse): Resultat => {
+const versResultat = (chemin: (commune: string) => string) => (r: Reponse): Resultat => {
   const id = r.service?.id ?? r.quartier?.id;
-  return { cle: r.cle, nom: r.nom, detail: r.detail ?? 'Quartier', commune: r.commune, lien: `${cheminCommune(r.commune)}${id ? `#${id}` : ''}` };
+  return { cle: r.cle, nom: r.nom, detail: r.detail ?? 'Quartier', commune: r.commune, lien: `${chemin(r.commune)}${id ? `#${id}` : ''}` };
 };
 
-export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, pays, carte, points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
+export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, pays, carte, villes = [], points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
   const mots = motsDe(demande);
   if (!mots.length) return [];
   const texte = mots.join(' ');
@@ -217,8 +221,14 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
     grouper('Prix des trajets', trajets.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${p.valeur}`, detail: p.unite, lien: `/transport#${p.ancre}` })), '/transport'),
     grouper('Sujets', pages),
     grouper('Carte du pays', pays ? dansLePays(pays, mots) : [], CHEMIN_PAYS),
-    grouper('Communes et quartiers', reponses.filter((r) => !r.service).map(versResultat)),
-    grouper("Lieux d'Abidjan", reponses.filter((r) => r.service).map(versResultat)),
+    grouper('Communes et quartiers', reponses.filter((r) => !r.service).map(versResultat(cheminCommune))),
+    grouper("Lieux d'Abidjan", reponses.filter((r) => r.service).map(versResultat(cheminCommune))),
+    ...villes.flatMap((v) => {
+      // La ville elle-même est déjà dans les sujets.
+      const siennes = surLaCarte(v, demande, mots).filter((r) => r.cle !== v.commune.id);
+      const vers = versResultat(() => cheminVille(v.carte.id));
+      return [grouper(`Quartiers de ${v.carte.nom}`, siennes.filter((r) => !r.service).map(vers)), grouper(`Lieux de ${v.carte.nom}`, siennes.filter((r) => r.service).map(vers))];
+    }),
     grouper('Mots expliqués', expliques.map((m) => ({ cle: m.id, nom: m.nom, detail: m.texte, lien: `${m.page}#${m.id}` })), `${expliques[0]?.page}#mots`),
     grouper('Agriculture', champs.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/agriculture${e.lien}` })), '/agriculture'),
     grouper('Commerce extérieur', echanges.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/commerce-exterieur${e.lien}` })), '/commerce-exterieur'),

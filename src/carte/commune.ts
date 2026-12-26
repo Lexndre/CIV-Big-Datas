@@ -244,11 +244,12 @@ export const FAMILLES_POINTS: typeof FAMILLES = [
 function assembler(donnees: Abidjan, chiffres: Chiffres, points: readonly Service[], commune: Commune): PageCommune {
   const lieux = [...commune.services, ...points.filter((s) => s.commune === commune.nom)];
   const familles = [...FAMILLES, ...FAMILLES_POINTS].map((f) => ({ f, choix: lieux.filter((s) => f.types.includes(s.type)) }));
+  const seule = { chemin: cheminCommune(commune.nom), fichier: `abidjan-${commune.id.replace('commune-', '')}` };
   return {
     commune,
     faits: faits(donnees, chiffres, commune),
     themes: themes(donnees, chiffres, commune),
-    listes: [listeQuartiers(donnees.carte, commune.quartiers, commune), ...familles.map((x) => listeLieux(donnees.carte, x.f, x.choix, commune))],
+    listes: [listeQuartiers(donnees.carte, commune.quartiers, seule), ...familles.map((x) => listeLieux(donnees.carte, x.f, x.choix, seule))],
     pieges: pieges(donnees, commune),
   };
 }

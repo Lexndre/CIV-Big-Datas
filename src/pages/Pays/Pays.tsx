@@ -10,7 +10,7 @@ import { INSECABLE } from '../../contenu/format';
 import { nombre, rang } from '../../domaines/outils';
 import { faitsDuPays, listesDuPays } from '../../domaines/pays';
 import { normaliser } from '../../domaines/recherche';
-import { CHEMIN_ABIDJAN } from '../../domaines/registre';
+import { CHEMIN_ABIDJAN, cheminVille, VILLES } from '../../domaines/registre';
 import { Listes } from '../../ui/Listes';
 import { PetitesDonnees } from '../../ui/PetitesDonnees';
 import commune from '../Abidjan/Commune.module.css';
@@ -126,6 +126,11 @@ function Fiche({ l, pays, choisir }: { l: Lieu; pays: Donnees; choisir: (l: Lieu
             <Link to={cheminLieu(l)}>{l.niveau === 'regions' ? 'Ouvre la fiche complète' : 'Vois ses villes et ses hôpitaux'}</Link>
           </p>
         )}
+        {VILLES.filter((v) => v[l.niveau === 'departements' ? 'departement' : 'region'] === l.id).map((v) => (
+          <p key={v.id} className={styles.suite}>
+            <Link to={cheminVille(v.id)}>Entre dans {v.nom}, quartier par quartier</Link>
+          </p>
+        ))}
         {l.id === 'abidjan' && (
           <p className={styles.suite}>
             <Link to={CHEMIN_ABIDJAN}>Entre dans Abidjan, quartier par quartier</Link>
@@ -175,7 +180,12 @@ export default function Pays() {
           <div className={commune.tete}>
             <h1>La Côte d'Ivoire, région par région</h1>
             <div>
-              <Link to={CHEMIN_ABIDJAN}>La carte d'Abidjan, quartier par quartier</Link>
+              <Link to={CHEMIN_ABIDJAN}>Les quartiers d'Abidjan</Link>
+              {VILLES.map((v) => (
+                <Link key={v.id} to={cheminVille(v.id)}>
+                  Les quartiers de {v.nom}
+                </Link>
+              ))}
             </div>
           </div>
         </div>

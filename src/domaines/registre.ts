@@ -166,3 +166,8 @@ export const CHEMIN_PAYS = '/carte';
 export const CHEMIN_ABIDJAN = '/abidjan';
 export const CHEMIN_DONNEES = '/donnees';
 export const CHEMIN_A_PROPOS = '/a-propos';
+
+/** Les grandes villes qui ont leur carte. Pour en ajouter une : une entrée ici, et outils/ville.py. */
+export const VILLES = [{ id: 'bouake', nom: 'Bouaké', region: 'gbeke', departement: 'bouake' }] as const;
+/** La page d'une ville : « /villes/bouake ». */
+export const cheminVille = (id: string) => `/villes/${id}`;

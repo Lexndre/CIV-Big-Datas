@@ -60,7 +60,7 @@ export const Menu = ({ listes, onChoisir }: { listes: readonly Liste[]; onChoisi
 );
 
 /** Les noms d'une famille, avec une recherche. */
-export function Noms({ liste, nonPlaces }: { liste: Liste; nonPlaces: readonly string[] }) {
+export function Noms({ liste, reste }: { liste: Liste; reste: string | null }) {
   const [texte, setTexte] = useState('');
   const cherche = useDeferredValue(texte);
   const index = useMemo(() => indexer(liste), [liste]);
@@ -83,7 +83,7 @@ export function Noms({ liste, nonPlaces }: { liste: Liste; nonPlaces: readonly s
           </li>
         ))}
         {!trouvees.length && <li className={styles.vide}>Rien trouvé. Essaie un autre mot.</li>}
-        {liste.id === 'quartiers' && !texte && nonPlaces.length > 0 && <li className={styles.vide}>Le décret de 1980 cite aussi {nonPlaces.join(', ')}. La carte ne les place pas encore.</li>}
+        {liste.id === 'quartiers' && !texte && reste && <li className={styles.vide}>{reste}</li>}
       </ul>
       <div className={styles.fichiers}>
         <button type="button" onClick={() => telecharger(`${liste.fichier}.csv`, csv(trouvees), 'text/csv;charset=utf-8')}>

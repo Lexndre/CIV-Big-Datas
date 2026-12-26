@@ -63,7 +63,7 @@ test('le menu mène à la carte du pays, puis à Abidjan et retour', async ({ pa
   if ((page.viewportSize()?.width ?? 0) < 900) await page.getByRole('button', { name: 'Menu' }).click();
   await page.getByRole('navigation', { name: 'Menu' }).getByRole('link', { name: 'Carte', exact: true }).click();
   await expect(page).toHaveURL('/carte');
-  await page.getByRole('link', { name: "La carte d'Abidjan, quartier par quartier" }).click();
+  await page.getByRole('link', { name: "Les quartiers d'Abidjan" }).click();
   await expect(page).toHaveURL('/abidjan');
   await page.getByRole('link', { name: 'Reviens à la carte du pays' }).click();
   await expect(page).toHaveURL('/carte');

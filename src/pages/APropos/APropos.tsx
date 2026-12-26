@@ -17,7 +17,8 @@ import { listePopulation } from '../../domaines/population';
 import { listePrix } from '../../domaines/prix';
 import { listeTransport } from '../../domaines/transport';
 import { listeTravail } from '../../domaines/travail';
-import { CHEMIN_ABIDJAN, CHEMIN_PAYS, REGISTRE } from '../../domaines/registre';
+import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminVille, REGISTRE } from '../../domaines/registre';
+import { ouvrirVilles } from '../../domaines/villes';
 import { regrouperSources, sourcesDesNumeros, sourcesDeLAgriculture, sourcesDeLEconomie, sourcesDeLEducation, sourcesDeLaPopulation, sourcesDesPrix, sourcesDuCommerce, sourcesDuMarche, sourcesDuPays, sourcesDuTransport, sourcesDuTravail } from '../sources';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
 import { Contribuer } from '../Accueil/Contribuer';
@@ -40,6 +41,7 @@ const preparer = async () => {
   const agriculture = await charger('agriculture');
   const commerce = await charger('commerce-exterieur');
   const pays = await charger('pays');
+  const villes = await ouvrirVilles();
   const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles), ...listeEconomie(economie), ...listeTravail(travail), ...listeAgriculture(agriculture), ...listeCommerce(commerce)].map((p) => p.preuve.fiabilite)].filter(Boolean);
   return {
     total: notes.length,
@@ -59,6 +61,7 @@ const preparer = async () => {
       { nom: 'Démarches', methode: '/demarches#methode', sources: regrouperSources(demarches.flatMap((d) => d.cas.map((c) => ({ quoi: d.nom.toLowerCase(), sources: c.sources })))) },
       { nom: 'Carte du pays', methode: `${CHEMIN_PAYS}#methode`, sources: sourcesDuPays(pays, population.villes) },
       { nom: "Carte d'Abidjan", methode: `${CHEMIN_ABIDJAN}#methode`, sources: SOURCES_CARTE },
+      ...villes.map(({ ville: { carte }, sources }) => ({ nom: `Carte de ${carte.nom}`, methode: `${cheminVille(carte.id)}#methode`, sources })),
     ],
   };
 };
