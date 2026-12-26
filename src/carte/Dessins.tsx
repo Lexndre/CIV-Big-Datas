@@ -111,6 +111,17 @@ const DESSINS: Record<string, ReactNode> = {
       <polygon points="0,-10 14,-18 14,-21 -1,-13" fill="#b9523f" />
     </>
   ),
+  basilique: (
+    <>
+      <Ombre l={22} />
+      <Pave x={0} y={0} a={18} b={18} h={7} teinte={OCRE} />
+      <path d="M-11-19V-25H11V-19Q0-13-11-19z" fill="#f1e3cf" />
+      <path d="M-12-25Q-11-41 0-43Q11-41 12-25Q0-20-12-25z" fill="#8fb6cf" />
+      <path d="M-12-25Q-11-41 0-43Q-6-36-5-23Q-9-23.500-12-25z" fill="#b9d3e2" />
+      <path d="M-1.500-43V-48H1.500V-43z" fill="#f1e3cf" />
+      <path d="M0-48V-55M-2.500-52.500H2.500" stroke="#8a5a3a" strokeWidth="1.400" />
+    </>
+  ),
   phare: (
     <>
       <Ombre l={9} />

@@ -153,7 +153,7 @@ Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, m�
 
 | Information | Carte | État |
 |---|---|---|
-| Districts, régions, départements, communes | Oui | En partie (Abidjan) |
+| Districts, régions, départements, communes | Oui | En partie (manquent les communes hors d'Abidjan) |
 | Mairies, préfectures, tribunaux, ministères | Oui | En partie (mairies d'Abidjan placées) |
 | Démarches : pièces, coût, délai | Non | En place (cinq papiers) |
 | Élections : inscrits, participation, résultats | Non | À chercher (Commission électorale) |
@@ -255,7 +255,7 @@ Chaque étape suit le même chemin : chercher la donnée, vérifier la source, l
 
 **Pourquoi ici** : la population et l'éducation par région sont alors prêtes à remplir les fiches.
 
-1. Carte nationale : districts, régions, départements.
+1. Carte nationale : districts, régions, départements. **Fait le 26 décembre 2026** : page `/carte`, les 14 districts, les 33 régions et districts autonomes et les 111 départements, avec leurs habitants, leur densité et leur évolution depuis 2014, une liste à fouiller et à télécharger, et la recherche du site. Les douze districts de l'intérieur ont été supprimés en janvier 2026 : ils servent seulement à regrouper les régions.
 2. Fiches des régions.
 3. Grandes villes, une par une : Bouaké, Yamoussoukro, San-Pédro, Korhogo, Daloa, Man.
 4. Comparer deux lieux côte à côte.

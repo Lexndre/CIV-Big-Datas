@@ -8,6 +8,7 @@ import { Dessin } from '../../carte/Dessins';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { grouper, jour, nombre } from '../../domaines/outils';
+import { CHEMIN_PAYS } from '../../domaines/registre';
 import { Listes } from '../../ui/Listes';
 import { PetitesDonnees } from '../../ui/PetitesDonnees';
 import { Contribuer } from '../Accueil/Contribuer';
@@ -196,7 +197,7 @@ export default function Abidjan() {
         <div className={styles.ouverture}>
           <h1>Chaque quartier dans sa commune</h1>
           <p>
-            Les 13 communes du district d'Abidjan et {nombre(quartiers.length)} quartiers, cités et villages.
+            Les 13 communes du district d'Abidjan et {nombre(quartiers.length)} quartiers, cités et villages. <Link to={CHEMIN_PAYS}>Reviens à la carte du pays</Link>
           </p>
         </div>
         <div className={styles.fond}>

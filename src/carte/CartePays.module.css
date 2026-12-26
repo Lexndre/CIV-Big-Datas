@@ -1,0 +1,42 @@
+.departements,
+.regions,
+.districts,
+.dedans {
+  fill: none;
+  stroke: #ffffff;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.departements {
+  stroke-width: 1.2;
+}
+
+.regions {
+  stroke-width: 2.4;
+}
+
+.districts {
+  stroke: var(--encre);
+  stroke-width: 2;
+}
+
+/* Vus seuls, les districts n'ont pas besoin d'un trait plus fort que la frontière. */
+.districts.niveau {
+  stroke-width: 1.6;
+}
+
+.dedans {
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+
+/* Quand la couleur dit un chiffre, chaque lieu est entouré de blanc. */
+.mesuree .districts {
+  stroke: #ffffff;
+  stroke-width: 3.4;
+}
+
+.fort {
+  font-weight: 700;
+}

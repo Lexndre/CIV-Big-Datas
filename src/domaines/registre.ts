@@ -162,6 +162,7 @@ export const PRATIQUES: readonly PagePratique[] = [
 /** Tout ce que montre le menu. */
 export const SUJETS: readonly (EntreeDomaine | PagePratique)[] = [...REGISTRE, ...PRATIQUES];
 
+export const CHEMIN_PAYS = '/carte';
 export const CHEMIN_ABIDJAN = '/abidjan';
 export const CHEMIN_DONNEES = '/donnees';
 export const CHEMIN_A_PROPOS = '/a-propos';

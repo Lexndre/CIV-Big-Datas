@@ -16,7 +16,7 @@ const COULEURS: Record<string, string> = {
 };
 
 const canaux = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-const eclaircir = (hex: string, part: number) =>
+export const eclaircir = (hex: string, part: number) =>
   `#${canaux(hex)
     .map((c) => Math.round(c + (255 - c) * part).toString(16).padStart(2, '0'))
     .join('')}`;

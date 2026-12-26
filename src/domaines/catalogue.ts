@@ -1,4 +1,5 @@
 import { cheminCommune, ouvrirAbidjan } from '../carte/abidjan';
+import { ouvrirPays } from '../carte/pays';
 import { chiffresDesCommunes } from '../carte/commune';
 import { charger } from '../data/chargement';
 import type { PreuvePrix } from '../data/types';
@@ -12,10 +13,11 @@ import { listeAgriculture } from './agriculture';
 import { listeCommerce } from './commerce';
 import { listeEconomie } from './economie';
 import { listeEducation } from './education';
+import { listePays } from './pays';
 import { listePopulation } from './population';
 import { listeTransport } from './transport';
 import { listeTravail } from './travail';
-import { CHEMIN_ABIDJAN, REGISTRE } from './registre';
+import { CHEMIN_ABIDJAN, CHEMIN_PAYS, REGISTRE } from './registre';
 import { tableau } from './tableau';
 import type { Fait, Liste, Origine } from './types';
 
@@ -58,7 +60,7 @@ export interface ChiffreDePage {
 
 /** Réunit toutes les données du site, de la plus grande à la plus insignifiante. */
 export async function rassembler(): Promise<Donnee[]> {
-  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, abidjan, communes, ...domaines] = await Promise.all([
+  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, pays, abidjan, communes, ...domaines] = await Promise.all([
     charger('petites-donnees'),
     charger('numeros-utiles'),
     charger('demarches'),
@@ -72,6 +74,7 @@ export async function rassembler(): Promise<Donnee[]> {
     charger('travail'),
     charger('agriculture'),
     charger('commerce-exterieur'),
+    ouvrirPays(),
     ouvrirAbidjan(),
     chiffresDesCommunes(),
     ...REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })),
@@ -158,6 +161,7 @@ export async function rassembler(): Promise<Donnee[]> {
     date: e.date,
     lien: `${chemin}${e.lien}`,
   });
+  const parDepartement = listePays(pays).map(dePage(POPULATION, CHEMIN_PAYS));
   const examens = [...listeEducation(education), ...listeEcoles(ecoles)].map(dePage(EDUCATION, '/education'));
   const argent = listeEconomie(economie).map(dePage(ECONOMIE, '/economie'));
   const emplois = listeTravail(travail).map(dePage(TRAVAIL, '/travail'));
@@ -214,7 +218,7 @@ export async function rassembler(): Promise<Donnee[]> {
     );
     return { petites: contenu.petites.map(fait('Petite donnée')), chiffres: contenu.chiffres.map(fait('Chiffre clé')), points };
   });
-  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...examens, ...argent, ...emplois, ...champs, ...echanges, ...recensement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...rangees.flatMap((r) => r.points)];
+  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...examens, ...argent, ...emplois, ...champs, ...echanges, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...rangees.flatMap((r) => r.points)];
 }
 
 export const listeCatalogue = (donnees: readonly Donnee[]): Liste => ({

@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
-import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_DONNEES, PRATIQUES, REGISTRE } from '../domaines/registre';
+import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_DONNEES, CHEMIN_PAYS, PRATIQUES, REGISTRE } from '../domaines/registre';
 import { pageDomaine } from './prechargement';
 import { Accueil } from '../pages/Accueil/Accueil';
 import { Cadre } from './Cadre';
@@ -8,6 +8,7 @@ import { Secours } from './Secours';
 
 const Domaine = lazy(pageDomaine);
 const Abidjan = lazy(() => import('../pages/Abidjan/Abidjan'));
+const Pays = lazy(() => import('../pages/Pays/Pays'));
 const Commune = lazy(() => import('../pages/Abidjan/Commune'));
 const Donnees = lazy(() => import('../pages/Donnees/Donnees'));
 const APropos = lazy(() => import('../pages/APropos/APropos'));
@@ -37,6 +38,7 @@ function Pages() {
           {Pratiques.map(({ id, chemin, Page }) => (
             <Route key={id} path={chemin} element={<Page />} />
           ))}
+          <Route path={CHEMIN_PAYS} element={<Pays />} />
           <Route path={CHEMIN_ABIDJAN} element={<Abidjan />} />
           <Route path={`${CHEMIN_ABIDJAN}/:adresse`} element={<Commune />} />
           <Route path={CHEMIN_DONNEES} element={<Donnees />} />

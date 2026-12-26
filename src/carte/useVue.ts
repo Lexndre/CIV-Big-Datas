@@ -27,9 +27,11 @@ export function useTaille(ref: RefObject<Element | null>): Taille {
   // Avant l'affichage : un voyage demandé dès l'ouverture doit connaître la vraie taille.
   useLayoutEffect(() => {
     if (!ref.current) return;
+    // Une page masquée un instant mesure 0 : on garde alors la dernière vraie taille.
+    const noter = (l: number, h: number) => l > 0 && h > 0 && setTaille({ l, h });
     const r = ref.current.getBoundingClientRect();
-    setTaille({ l: r.width, h: r.height });
-    const guet = new ResizeObserver(([e]) => e && setTaille({ l: e.contentRect.width, h: e.contentRect.height }));
+    noter(r.width, r.height);
+    const guet = new ResizeObserver(([e]) => e && noter(e.contentRect.width, e.contentRect.height));
     guet.observe(ref.current);
     return () => guet.disconnect();
   }, [ref]);

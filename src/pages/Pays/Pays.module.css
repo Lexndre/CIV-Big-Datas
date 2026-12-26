@@ -1,0 +1,341 @@
+.reglages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 12px;
+}
+
+.reglages > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reglages button {
+  min-height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--encre);
+  background: var(--blanc);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.reglages button[aria-pressed='true'] {
+  color: var(--blanc);
+  background: var(--encre);
+}
+
+.reglages small {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.plan.plan {
+  --hauteur-carte: clamp(470px, calc(100svh - 312px), 860px);
+}
+
+.carte {
+  position: relative;
+}
+
+/* Au sud-ouest, il n'y a que la mer. */
+.legende {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  max-width: 190px;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 1.3;
+  background: var(--blanc);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.legende p {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+
+.legende ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.legende li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legende i {
+  flex: 0 0 18px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.titre {
+  flex: none;
+  margin: 0;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.unite {
+  flex: none;
+  margin: 2px 0 8px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.recherche {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  margin-bottom: 6px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 17px;
+  color: var(--encre);
+  background: var(--blanc);
+  border: 2px solid var(--encre);
+  border-radius: 8px;
+}
+
+.recherche::placeholder {
+  color: var(--discret);
+}
+
+.liste,
+.fiche {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.liste,
+.enfants {
+  list-style: none;
+}
+
+.liste button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 6px 5px;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--encre);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.liste button:hover,
+.enfants button:hover {
+  background: var(--fond-blocs);
+}
+
+.liste b,
+.enfants b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.liste button > i {
+  position: absolute;
+  inset: auto 6px 4px;
+  height: 4px;
+  background: var(--trait);
+}
+
+.liste i i {
+  display: block;
+  height: 100%;
+  background: #a85086;
+  transform-origin: left;
+}
+
+.vide {
+  padding: 10px 6px;
+  font-size: 16px;
+}
+
+.lien {
+  min-width: 44px;
+  min-height: 44px;
+  margin: -11px 0;
+  padding: 0;
+  font: inherit;
+  color: var(--encre);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.habitants {
+  margin: 0;
+  font-size: 17px;
+}
+
+.habitants strong {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.lignes {
+  margin: 8px 0 0;
+  font-size: 16px;
+}
+
+.lignes div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--trait);
+}
+
+.lignes dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.fiche h3 {
+  margin: 14px 0 2px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.enfants {
+  margin: 0;
+  padding: 0;
+}
+
+.enfants li {
+  border-top: 1px solid var(--trait);
+}
+
+.enfants button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  color: var(--encre);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.note {
+  margin: 8px 0 0;
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+
+.suite {
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.suite a {
+  display: inline-block;
+  padding: 11px 0;
+}
+
+.preuve p {
+  margin: 10px 0 0;
+}
+
+.reglages button:focus-visible,
+.recherche:focus-visible,
+.lien:focus-visible {
+  outline: 3px solid var(--serie-1);
+  outline-offset: 2px;
+}
+
+.liste button:focus-visible,
+.enfants button:focus-visible {
+  outline: 3px solid var(--serie-1);
+  outline-offset: -3px;
+}
+
+@media (max-width: 860px) {
+  .plan.plan {
+    --hauteur-carte: min(64svh, 100vw, 640px);
+  }
+
+  .liste {
+    flex: none;
+    max-height: 60svh;
+  }
+
+  .fiche {
+    flex: none;
+  }
+}
+
+/* Sur téléphone, la légende passe sous la carte. */
+@media (max-width: 560px) {
+  .legende {
+    position: static;
+    max-width: none;
+    margin-top: 8px;
+  }
+
+  .legende ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+
+  .reglages > div {
+    display: grid;
+    flex: 1 1 100%;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reglages > div:first-child {
+    grid-template-columns: 1fr 1fr 1.3fr;
+  }
+
+  .reglages button {
+    padding: 0 6px;
+    font-size: 15.5px;
+  }
+
+  .reglages small {
+    display: none;
+  }
+}

@@ -14,6 +14,7 @@ const FICHIERS: { [D in keyof Donnees]: () => Promise<{ default: unknown }> } = 
   'prix-officiels': () => import('../../donnees/prix-officiels.json'),
   'prix-marche': () => import('../../donnees/prix-marche.json'),
   transport: () => import('../../donnees/transport.json'),
+  pays: () => import('../../donnees/pays.json'),
   population: () => import('../../donnees/population.json'),
   education: () => import('../../donnees/education.json'),
   ecoles: () => import('../../donnees/ecoles.json'),

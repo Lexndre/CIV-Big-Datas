@@ -17,8 +17,8 @@ import { listePopulation } from '../../domaines/population';
 import { listePrix } from '../../domaines/prix';
 import { listeTransport } from '../../domaines/transport';
 import { listeTravail } from '../../domaines/travail';
-import { CHEMIN_ABIDJAN, REGISTRE } from '../../domaines/registre';
-import { regrouperSources, sourcesDesNumeros, sourcesDeLAgriculture, sourcesDeLEconomie, sourcesDeLEducation, sourcesDeLaPopulation, sourcesDesPrix, sourcesDuCommerce, sourcesDuMarche, sourcesDuTransport, sourcesDuTravail } from '../sources';
+import { CHEMIN_ABIDJAN, CHEMIN_PAYS, REGISTRE } from '../../domaines/registre';
+import { regrouperSources, sourcesDesNumeros, sourcesDeLAgriculture, sourcesDeLEconomie, sourcesDeLEducation, sourcesDeLaPopulation, sourcesDesPrix, sourcesDuCommerce, sourcesDuMarche, sourcesDuPays, sourcesDuTransport, sourcesDuTravail } from '../sources';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
@@ -39,6 +39,7 @@ const preparer = async () => {
   const travail = await charger('travail');
   const agriculture = await charger('agriculture');
   const commerce = await charger('commerce-exterieur');
+  const pays = await charger('pays');
   const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles), ...listeEconomie(economie), ...listeTravail(travail), ...listeAgriculture(agriculture), ...listeCommerce(commerce)].map((p) => p.preuve.fiabilite)].filter(Boolean);
   return {
     total: notes.length,
@@ -56,6 +57,7 @@ const preparer = async () => {
       { nom: 'Économie', methode: '/economie#methode', sources: sourcesDeLEconomie(economie) },
       { nom: 'Population', methode: '/population#methode', sources: sourcesDeLaPopulation(population) },
       { nom: 'Démarches', methode: '/demarches#methode', sources: regrouperSources(demarches.flatMap((d) => d.cas.map((c) => ({ quoi: d.nom.toLowerCase(), sources: c.sources })))) },
+      { nom: 'Carte du pays', methode: `${CHEMIN_PAYS}#methode`, sources: sourcesDuPays(pays, population.villes) },
       { nom: "Carte d'Abidjan", methode: `${CHEMIN_ABIDJAN}#methode`, sources: SOURCES_CARTE },
     ],
   };

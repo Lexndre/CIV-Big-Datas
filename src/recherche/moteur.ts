@@ -1,5 +1,6 @@
 /** La recherche dans tout le site : sujets, communes, quartiers, lieux, chiffres et listes. */
 import { SERVICES, cheminCommune, chercherQuartier, ouvrirAbidjan, ouvrirPoints, type Abidjan, type Reponse, type Service } from '../carte/abidjan';
+import { cheminLieu, NIVEAUX, ouvrirPays, type Pays } from '../carte/pays';
 import { INSECABLE } from '../contenu/format';
 import { charger } from '../data/chargement';
 import type { Demarche, NumeroUtile, PrixMarche, PrixOfficiels, Ecoles, Economie, Education, Population, Transport, Travail, Agriculture, CommerceExterieur } from '../data/types';
@@ -12,12 +13,13 @@ import { MOTS as MOTS_ECONOMIE, listeEconomie } from '../domaines/economie';
 import { listeEducation } from '../domaines/education';
 import { listeMarche } from '../domaines/marche';
 import { francs, nombre } from '../domaines/outils';
+import { situer } from '../domaines/pays';
 import { listePopulation } from '../domaines/population';
 import { listePrix } from '../domaines/prix';
 import { listeTransport } from '../domaines/transport';
 import { MOTS as MOTS_TRAVAIL, listeTravail } from '../domaines/travail';
 import { chercher, indexer, normaliser } from '../domaines/recherche';
-import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_DONNEES, FAMILLES, PRATIQUES, REGISTRE } from '../domaines/registre';
+import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_DONNEES, CHEMIN_PAYS, FAMILLES, PRATIQUES, REGISTRE } from '../domaines/registre';
 import type { Liste } from '../domaines/types';
 
 export interface Resultat {
@@ -56,6 +58,7 @@ export interface Matiere {
   travail?: Travail;
   agriculture?: Agriculture;
   commerce?: CommerceExterieur;
+  pays?: Pays;
   carte?: Abidjan;
   points?: Service[];
   catalogue?: Fouillable;
@@ -71,6 +74,7 @@ export const CHARGEMENTS: readonly (() => Promise<Matiere>)[] = [
     const domaines = await Promise.all(REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })));
     return { listes: domaines.flatMap(({ entree, contenu }) => contenu.listes.map((l) => ({ ...fouillable(l), sujet: entree.nom, chemin: entree.chemin }))) };
   },
+  async () => ({ pays: await ouvrirPays() }),
   async () => ({ carte: await ouvrirAbidjan() }),
   async () => ({ points: await ouvrirPoints() }),
   async () => ({ catalogue: fouillable(listeCatalogue(await rassembler())) }),
@@ -79,7 +83,8 @@ export const CHARGEMENTS: readonly (() => Promise<Matiere>)[] = [
 const PAGES: readonly (Resultat & { mots: string })[] = [
   ...REGISTRE.map((d) => ({ cle: d.id, nom: d.nom, detail: 'Statistiques et listes', lien: d.chemin, mots: d.mots })),
   ...PRATIQUES.map((p) => ({ cle: p.id, nom: p.nom, detail: p.detail, lien: p.chemin, mots: p.mots })),
-  { cle: 'carte', nom: 'Carte', detail: "Les communes et les quartiers d'Abidjan", lien: CHEMIN_ABIDJAN, mots: 'abidjan plan commune quartier' },
+  { cle: 'carte-pays', nom: 'Carte du pays', detail: 'Districts, régions et départements', lien: CHEMIN_PAYS, mots: "carte plan côte d'ivoire région district département découpage" },
+  { cle: 'carte', nom: "Carte d'Abidjan", detail: 'Les communes et les quartiers', lien: CHEMIN_ABIDJAN, mots: 'plan commune quartier' },
   { cle: 'donnees', nom: 'Toutes les données', detail: 'Le catalogue complet', lien: CHEMIN_DONNEES, mots: 'catalogue chiffre statistique' },
   { cle: 'a-propos', nom: 'À propos', detail: 'Méthode, sources et fiabilité', lien: CHEMIN_A_PROPOS, mots: 'fiabilité méthode source licence limite vie privée projet contact' },
   ...FAMILLES.flatMap((f) => f.aVenir.map((nom) => ({ cle: nom, nom, detail: 'À venir', lien: null, mots: f.nom }))),
@@ -97,6 +102,16 @@ export function motsDe(demande: string): string[] {
 /** Assez pour montrer chaque famille de résultats sans noyer les autres. */
 const MAX = 5;
 const grouper = (nom: string, resultats: Resultat[], suite?: string): Groupe => ({ nom, resultats: resultats.slice(0, MAX), total: resultats.length, suite });
+
+/** Les districts, régions et départements. Ceux qui portent le nom demandé passent avant ceux dont c'est le chef-lieu. */
+function dansLePays({ lieux }: Pays, mots: readonly string[]): Resultat[] {
+  const contient = (texte: string) => mots.every((m) => ` ${normaliser(texte)}`.includes(` ${m}`));
+  return NIVEAUX.toReversed()
+    .flatMap(({ id }) => lieux[id])
+    .filter((l) => contient(`${l.sorte} ${l.nom} ${l.chef_lieu ?? ''}`))
+    .sort((a, b) => Number(contient(`${b.sorte} ${b.nom}`)) - Number(contient(`${a.sorte} ${a.nom}`)))
+    .map((l) => ({ cle: l.cle, nom: l.nom, detail: `${situer(l)}${INSECABLE}: ${nombre(l.habitants)} habitants`, lien: cheminLieu(l) }));
+}
 
 /** Les réponses de la carte, puis les lieux dont le nom, la sorte et la commune réunissent tous les mots. */
 function surLaCarte(carte: Abidjan, demande: string, mots: readonly string[]): Reponse[] {
@@ -125,7 +140,7 @@ const versResultat = (r: Reponse): Resultat => {
   return { cle: r.cle, nom: r.nom, detail: r.detail ?? 'Quartier', commune: r.commune, lien: `${cheminCommune(r.commune)}${id ? `#${id}` : ''}` };
 };
 
-export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, carte, points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
+export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, pays, carte, points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
   const mots = motsDe(demande);
   if (!mots.length) return [];
   const texte = mots.join(' ');
@@ -201,6 +216,7 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
     grouper('Prix du marché', releves.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${francs(p.montant)}`, detail: p.unite, lien: `/prix-du-marche#${p.ancre}` })), '/prix-du-marche'),
     grouper('Prix des trajets', trajets.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${p.valeur}`, detail: p.unite, lien: `/transport#${p.ancre}` })), '/transport'),
     grouper('Sujets', pages),
+    grouper('Carte du pays', pays ? dansLePays(pays, mots) : [], CHEMIN_PAYS),
     grouper('Communes et quartiers', reponses.filter((r) => !r.service).map(versResultat)),
     grouper("Lieux d'Abidjan", reponses.filter((r) => r.service).map(versResultat)),
     grouper('Mots expliqués', expliques.map((m) => ({ cle: m.id, nom: m.nom, detail: m.texte, lien: `${m.page}#${m.id}` })), `${expliques[0]?.page}#mots`),

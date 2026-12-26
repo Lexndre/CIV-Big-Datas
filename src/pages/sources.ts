@@ -1,4 +1,4 @@
-import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, NumeroUtile, Population, PrixMarche, PrixOfficiels, Transport, Travail } from '../data/types';
+import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Transport, Travail } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -55,6 +55,13 @@ export const sourcesDeLEconomie = ({ annees, etat, budget }: Economie) =>
     { quoi: 'la richesse et les prix', sources: annees.sources },
     { quoi: "l'argent de l'État", sources: etat.sources },
     { quoi: `le budget de ${budget.annee}`, sources: budget.sources },
+  ]);
+
+export const sourcesDuPays = (pays: Pays, habitants: PreuvePrix) =>
+  regrouperSources([
+    { quoi: 'les limites', sources: pays.sources.slice(0, 1) },
+    { quoi: 'le découpage', sources: pays.sources.slice(1) },
+    { quoi: 'les habitants', sources: habitants.sources },
   ]);
 
 export const sourcesDuTravail = ({ emploi, metiers, salaires, entreprises, creations }: Travail, smig: PrixOfficiels['smig']) =>

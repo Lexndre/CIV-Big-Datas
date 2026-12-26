@@ -387,6 +387,19 @@ export interface AnneePopulation {
 }
 
 /** Le recensement. `debut` est sa date. */
+/** Le découpage du pays. Les habitants des départements : l'addition de leurs sous-préfectures. */
+export interface Pays extends PreuvePrix {
+  districts: { id: string; nom: string; chef_lieu: string; /** null : toujours district autonome. */ supprime_le: string | null; regions: string[] }[];
+  /** Par région. */
+  chefs_lieux: Record<string, Point>;
+  departements: { id: string; nom: string; region: string; habitants: number; en_2014: number; superficie: number; sous_prefectures: string[] }[];
+  /**
+   * Chaque limite une seule fois : les numéros des départements de part et d'autre (-1 : hors du pays),
+   * puis le premier point et les écarts suivants, en millièmes de degré.
+   */
+  limites: number[][];
+}
+
 export interface Population {
   pays: PreuvePrix & { hommes: number; femmes: number; habitants: number; menages: number; taille: number; en_ville: number; densite: number };
   ages: PreuvePrix & { groupes: GroupeAge[]; non_declare: number };
@@ -664,6 +677,7 @@ export interface Donnees {
   'prix-officiels': PrixOfficiels;
   'prix-marche': PrixMarche;
   transport: Transport;
+  pays: Pays;
   population: Population;
   education: Education;
   ecoles: Ecoles;

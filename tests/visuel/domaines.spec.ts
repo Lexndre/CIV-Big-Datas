@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/banques', '/pharmacies', '/supermarches', '/sante', '/abidjan', '/abidjan/cocody', '/abidjan/songon', '/donnees', '/a-propos', '/numeros-utiles', '/demarches', '/prix-officiels', '/prix-du-marche', '/transport', '/population', '/education'];
+const PAGES = ['/banques', '/pharmacies', '/supermarches', '/sante', '/carte', '/abidjan', '/abidjan/cocody', '/abidjan/songon', '/donnees', '/a-propos', '/numeros-utiles', '/demarches', '/prix-officiels', '/prix-du-marche', '/transport', '/population', '/education'];
 
 for (const chemin of PAGES) {
   test(`${chemin} : largeurs, zones tactiles, contraste, aucun appel extérieur`, async ({ page }) => {

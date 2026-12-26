@@ -2,7 +2,7 @@
 
 Une plateforme nationale et open source de données publiques sur la Côte d'Ivoire : santé, pharmacies, banques et supermarchés.
 
-L'accueil, les pages des quatre domaines, la page « À propos » (`/a-propos`), la carte d'Abidjan (`/abidjan`), une page par commune (`/abidjan/cocody`) et le catalogue de toutes les données (`/donnees`) sont en place. L'adresse pour ajouter une donnée affiche encore « Bientôt ».
+L'accueil, les pages des quatre domaines, la page « À propos » (`/a-propos`), la carte du pays (`/carte`), la carte d'Abidjan (`/abidjan`), une page par commune (`/abidjan/cocody`) et le catalogue de toutes les données (`/donnees`) sont en place. L'adresse pour ajouter une donnée affiche encore « Bientôt ».
 
 Version de test en ligne : <https://statsci.vercel.app>
 
@@ -17,6 +17,7 @@ Copyright © 2026 Ivory Coast Big Data. Le site est gratuit et le restera.
 - **Ces licences couvrent notre travail, pas les droits des sources.** Chaque source garde ses propres conditions.
 - **Certaines sources de données demandent une autorisation de réutilisation.** Vérifie les conditions de chaque source avant de publier ou de reprendre ses données.
 - **Les données de la carte d'Abidjan viennent d'OpenStreetMap, sous licence ODbL.** Elle impose de citer « © les contributeurs d'OpenStreetMap » et de garder la même licence pour toute base qui en est tirée. Pour bien les distinguer, `donnees/abidjan.json`, `donnees/abidjan-lieux.json`, `donnees/abidjan-points.json` et `donnees/abidjan-rues/` restent des fichiers séparés.
+- **Les limites du pays viennent du CNTIG et d'OCHA, sous licence CC BY-IGO** (`limites` dans `donnees/pays.json`). Cite-les si tu les reprends, et dis que nous les avons simplifiées.
 
 ## Installation
 
@@ -64,6 +65,7 @@ npx playwright install chromium
 | `donnees/` | Les données, un fichier par domaine |
 | `donnees/abidjan.json` | Limites, quartiers, routes et eau d'Abidjan, écrits par `outils/abidjan.py` |
 | `donnees/abidjan-rues/` | Petites rues, un fichier par commune, chargées quand on s'approche |
+| `donnees/pays.json` | Districts, départements et limites du pays, écrits par `outils/pays.py` |
 | `donnees/decret-1980.json` | Quartiers que le décret de 1980 donne à chaque commune |
 | `donnees/reperes.json` | Population et santé privée : nombres partagés par plusieurs pages |
 | `donnees/petites-donnees.json` | Données isolées, sans domaine à elles |
@@ -93,6 +95,20 @@ Aucune donnée n'est trop petite. Tout ce qui suit apparaît aussi dans le catal
 - **La population :** tout est dans `donnees/population.json`, recopié des tableaux définitifs du recensement de 2021. Les villes y sont des sous-préfectures (la ville et ses villages). Les séries `annees` (naissances, espérance de vie) viennent de la Banque mondiale : ajoute une ligne par nouvelle année, sans trou. `villes_seules` s'arrête à 2014, en attendant les chiffres de 2021. `langues` vient d'une enquête auprès de 1 200 personnes, pas du recensement. Les jours de `prenoms` commencent par dimanche. Au prochain recensement, remplace tout d'un coup : les tests vérifient que les âges, les régions et les villes redonnent bien le total du pays. Ne prends pas les âges de la pyramide du portail de l'ANStat, ils sont approchés : le tableau « groupes d'âges quinquennaux » est le bon.
 - **Un prix relevé sur place** (attiéké, huile rouge) : `attieke` vaut `null` tant qu'aucun prix n'est relevé. Remplace-le par un bloc de la même forme que `huile_rouge` : dans `releves`, un lieu, une unité, un montant et une date par prix, puis la source et la fiabilité (`A` si tu l'as vu toi-même). N'écris jamais le nom d'un vendeur.
 - **Un domaine :** dépose ses données dans `donnees/`, déclare-les dans `src/data/types.ts` et `src/data/chargement.ts`, écris `src/domaines/<nom>.tsx` sur le modèle des autres, puis ajoute une entrée à `src/domaines/registre.ts`, avec sa famille, et retire-le de la liste `aVenir`. Le menu, la page et le catalogue suivent. Son `nombre` de lieux s'ajoute à la caisse de sa famille sur le gbaka. Les six caisses sont dessinées dans `src/scene/Caisse.tsx` et placées dans `src/scene/Pile.tsx`.
+
+## Mettre à jour la carte du pays
+
+Télécharge le fichier `civ_admin_boundaries.geojson.zip` (6 Mo) sur [HDX](https://data.humdata.org/dataset/cod-ab-civ), puis :
+
+```bash
+python3 outils/pays.py chemin/vers/civ_admin_boundaries.geojson.zip
+```
+
+- **Un nouveau département** absent du fichier s'ajoute dans `NOUVEAUX`, avec ses sous-préfectures. Le script s'arrête si une sous-préfecture du recensement n'est pas sur la carte.
+- **Un changement de district** se fait dans `DISTRICTS`. Les régions et leurs habitants restent dans `donnees/population.json`.
+- **Une mesure de plus** pour les couleurs : une entrée dans `MESURES_PAYS` (`src/carte/pays.ts`).
+
+Relance ensuite `npm test` : il vérifie que les contours se ferment, que leur surface est juste et que chaque niveau redonne le pays entier.
 
 ## Mettre à jour la carte d'Abidjan
 
