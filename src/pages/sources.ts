@@ -1,5 +1,5 @@
 import type { Matiere } from '../domaines/regions';
-import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Transport, Travail } from '../data/types';
+import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Transport, Travail, VieCulturelle } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -121,3 +121,7 @@ export const sourcesDuCommerce = ({ annees, produits, pays }: CommerceExterieur)
     { quoi: 'les produits', sources: produits.sources },
     { quoi: 'les pays', sources: pays.sources },
   ]);
+
+const NOMS_CULTURE: Record<keyof VieCulturelle, string> = { feries: 'jours fériés', histoire: 'dates et capitales', can: "Coupe d'Afrique", mondial: 'Coupe du monde', championnat: 'champions de Côte d\'Ivoire', coupes: "coupes d'Afrique des clubs", medailles: 'médailles', autres: 'autres sports', stades: 'stades', patrimoine: 'patrimoine', fetes: 'fêtes et festivals', plats: 'plats', musiques: 'musiques' };
+
+export const sourcesDeLaCulture = (c: VieCulturelle) => regrouperSources((Object.keys(NOMS_CULTURE) as (keyof VieCulturelle)[]).map((k) => ({ quoi: NOMS_CULTURE[k], sources: c[k].sources })));

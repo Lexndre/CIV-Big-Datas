@@ -76,7 +76,7 @@ test('sans animation si le visiteur le demande', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-  await expect(page.getByRole('group', { name: /santé et école 4.119, argent et courses 957.*Bientôt.*Nature et culture/ })).toBeVisible();
+  await expect(page.getByRole('group', { name: /santé et école 4.119, argent et courses 957.*nature et culture/i })).toBeVisible();
   await expect(page.locator('article').last()).toHaveCSS('opacity', '1');
 });
 
@@ -148,7 +148,7 @@ test('un arrêt se ferme avec Échap, à côté, ou quand un autre s’ouvre', a
   await page.keyboard.press('Escape');
   await expect(arret('Argent et courses')).toBeFocused();
   await expect(page.locator('header [aria-expanded=true]')).toHaveCount(0);
-  // Un arrêt sans page dit ce qui arrive.
+  // Un arrêt dit aussi ce qui arrive.
   await arret('Nature et culture').click();
   await expect(page.getByText(/^À venir.*Petites données/)).toBeVisible();
   await page.getByRole('heading', { level: 1 }).click();
@@ -209,6 +209,8 @@ test('les caisses marchent au clavier et sans animation', async ({ page }) => {
   const caisse = page.getByRole('link', { name: /^Argent et courses.*Ouvre la caisse/ });
   await page.getByRole('link', { name: /^Santé et école.*Ouvre la caisse/ }).focus();
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: /^Nature et culture.*Ouvre la caisse/ })).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: /^Habitants et État.*Ouvre la caisse/ })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: /^Travail et économie.*Ouvre la caisse/ })).toBeFocused();
@@ -226,7 +228,7 @@ test('les caisses marchent au clavier et sans animation', async ({ page }) => {
 test('les cartes et la bande finale mènent quelque part', async ({ page }) => {
   page.setDefaultTimeout(5000);
   await page.goto('/');
-  await expect(page.locator('[data-legendes] a')).toHaveCount(15);
+  await expect(page.locator('[data-legendes] a')).toHaveCount(16);
   await page.locator('[data-legendes] a', { hasText: 'Pharmacies' }).click();
   await expect(page).toHaveURL('/pharmacies');
   await page.goBack();

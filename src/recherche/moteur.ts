@@ -4,11 +4,12 @@ import { lireVille, type Ville } from '../carte/ville';
 import { cheminLieu, NIVEAUX, ouvrirPays, type Pays } from '../carte/pays';
 import { INSECABLE } from '../contenu/format';
 import { charger } from '../data/chargement';
-import type { Demarche, NumeroUtile, PrixMarche, PrixOfficiels, Ecoles, Economie, Education, Population, Transport, Travail, Agriculture, CommerceExterieur } from '../data/types';
+import type { Demarche, NumeroUtile, PrixMarche, PrixOfficiels, Ecoles, Economie, Education, Population, Transport, Travail, Agriculture, CommerceExterieur, VieCulturelle } from '../data/types';
 import { DEMARCHES, EDUCATION, MARCHE, NUMEROS, POPULATION, PRIX, TRANSPORT, listeCatalogue, rassembler, type Donnee } from '../domaines/catalogue';
 import { ouvrirDomaine } from '../domaines/contenus';
 import { MOTS as MOTS_AGRICULTURE, listeAgriculture } from '../domaines/agriculture';
 import { MOTS as MOTS_COMMERCE, listeCommerce } from '../domaines/commerce';
+import { MOTS as MOTS_CULTURE, listeCulture } from '../domaines/culture';
 import { listeEcoles } from '../domaines/ecoles';
 import { MOTS as MOTS_ECONOMIE, listeEconomie } from '../domaines/economie';
 import { listeEducation } from '../domaines/education';
@@ -59,6 +60,7 @@ export interface Matiere {
   travail?: Travail;
   agriculture?: Agriculture;
   commerce?: CommerceExterieur;
+  culture?: VieCulturelle;
   pays?: Pays;
   carte?: Abidjan;
   villes?: Ville[];
@@ -71,7 +73,7 @@ const fouillable = (liste: Liste): Fouillable => ({ liste, index: indexer(liste)
 
 /** Les chargements, du plus léger au plus lourd. Chacun complète la matière. */
 export const CHARGEMENTS: readonly (() => Promise<Matiere>)[] = [
-  async () => ({ numeros: await charger('numeros-utiles'), demarches: await charger('demarches'), prix: await charger('prix-officiels'), marche: await charger('prix-marche'), transport: await charger('transport'), population: await charger('population'), education: await charger('education'), ecoles: await charger('ecoles'), economie: await charger('economie'), travail: await charger('travail'), agriculture: await charger('agriculture'), commerce: await charger('commerce-exterieur') }),
+  async () => ({ numeros: await charger('numeros-utiles'), demarches: await charger('demarches'), prix: await charger('prix-officiels'), marche: await charger('prix-marche'), transport: await charger('transport'), population: await charger('population'), education: await charger('education'), ecoles: await charger('ecoles'), economie: await charger('economie'), travail: await charger('travail'), agriculture: await charger('agriculture'), commerce: await charger('commerce-exterieur'), culture: await charger('culture') }),
   async () => {
     const domaines = await Promise.all(REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })));
     return { listes: domaines.flatMap(({ entree, contenu }) => contenu.listes.map((l) => ({ ...fouillable(l), sujet: entree.nom, chemin: entree.chemin }))) };
@@ -145,7 +147,7 @@ const versResultat = (chemin: (commune: string) => string) => (r: Reponse): Resu
   return { cle: r.cle, nom: r.nom, detail: r.detail ?? 'Quartier', commune: r.commune, lien: `${chemin(r.commune)}${id ? `#${id}` : ''}` };
 };
 
-export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, pays, carte, villes = [], points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
+export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, pays, carte, villes = [], points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
   const mots = motsDe(demande);
   if (!mots.length) return [];
   const texte = mots.join(' ');
@@ -212,7 +214,8 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
   const emplois = travail ? listeTravail(travail).filter((e) => tousDans(`travail ${e.nom} ${e.mots}`)) : [];
   const champs = agriculture ? listeAgriculture(agriculture).filter((e) => tousDans(`agriculture ${e.nom} ${e.mots}`)) : [];
   const echanges = commerce ? listeCommerce(commerce).filter((e) => tousDans(`commerce extérieur ${e.nom} ${e.mots}`)) : [];
-  const expliques = [...(economie ? MOTS_ECONOMIE.map((m) => ({ ...m, page: '/economie' })) : []), ...(travail ? MOTS_TRAVAIL.map((m) => ({ ...m, page: '/travail' })) : []), ...(agriculture ? MOTS_AGRICULTURE.map((m) => ({ ...m, page: '/agriculture' })) : []), ...(commerce ? MOTS_COMMERCE.map((m) => ({ ...m, page: '/commerce-exterieur' })) : [])].filter((m) => tousDans(`mot définition ${m.nom}`));
+  const fetesEtSport = culture ? listeCulture(culture).filter((e) => tousDans(`${e.nom} ${e.valeur} ${e.mots}`)) : [];
+  const expliques = [...(economie ? MOTS_ECONOMIE.map((m) => ({ ...m, page: '/economie' })) : []), ...(travail ? MOTS_TRAVAIL.map((m) => ({ ...m, page: '/travail' })) : []), ...(agriculture ? MOTS_AGRICULTURE.map((m) => ({ ...m, page: '/agriculture' })) : []), ...(commerce ? MOTS_COMMERCE.map((m) => ({ ...m, page: '/commerce-exterieur' })) : []), ...(culture ? MOTS_CULTURE.map((m) => ({ ...m, page: '/culture' })) : [])].filter((m) => tousDans(`mot définition ${m.nom}`));
   return [
     // En premier : on le cherche souvent dans l'urgence.
     grouper('Numéros à appeler', aAppeler.map((n) => ({ cle: n.id, nom: `${n.numero}, ${n.nom}`, detail: n.quand, lien: `/numeros-utiles#${n.id}` }))),
@@ -233,6 +236,7 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
     grouper('Mots expliqués', expliques.map((m) => ({ cle: m.id, nom: m.nom, detail: m.texte, lien: `${m.page}#${m.id}` })), `${expliques[0]?.page}#mots`),
     grouper('Agriculture', champs.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/agriculture${e.lien}` })), '/agriculture'),
     grouper('Commerce extérieur', echanges.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/commerce-exterieur${e.lien}` })), '/commerce-exterieur'),
+    grouper('Culture et sport', fetesEtSport.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/culture${e.lien}` })), '/culture'),
     grouper('Travail', emplois.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/travail${e.lien}` })), '/travail'),
     grouper('Économie', argent.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/economie${e.lien}` })), '/economie'),
     grouper('Examens', examens.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/education${e.lien}` })), '/education'),

@@ -15,7 +15,7 @@ export const FAMILLES = [
   { id: 'maison-trajets', nom: 'Maison et trajets', aVenir: ['Logement, eau et énergie', 'Téléphone et internet'] },
   { id: 'travail-economie', nom: 'Travail et économie', aVenir: [] },
   { id: 'habitants-etat', nom: 'Habitants et État', aVenir: ['Administration', 'Sécurité et secours'] },
-  { id: 'nature-culture', nom: 'Nature et culture', aVenir: ['Nature et climat', 'Culture, sport et histoire', 'Petites données'] },
+  { id: 'nature-culture', nom: 'Nature et culture', aVenir: ['Nature et climat', 'Petites données'] },
 ] as const satisfies readonly { id: string; nom: string; aVenir: readonly string[] }[];
 
 export type IdFamille = (typeof FAMILLES)[number]['id'];
@@ -156,6 +156,15 @@ export const PRATIQUES: readonly PagePratique[] = [
     mots: 'papiers pièces administration mairie carte identité cni passeport acte naissance extrait nationalité permis conduire',
     detail: 'Papiers à fournir, prix et délai',
     charger: () => import('../pages/Demarches/Demarches'),
+  },
+  {
+    id: 'culture',
+    famille: 'nature-culture',
+    nom: 'Culture et sport',
+    chemin: '/culture',
+    mots: "histoire fêtes jours fériés calendrier foot football éléphants can coupe d'afrique coupe du monde champion clubs stades médailles jeux olympiques basket handball rugby patrimoine unesco musique danse masque pagne plats cuisine manger dates capitale indépendance drapeau",
+    detail: 'Jours fériés, Éléphants, patrimoine, plats et histoire',
+    charger: () => import('../pages/Culture/Culture'),
   },
 ];
 

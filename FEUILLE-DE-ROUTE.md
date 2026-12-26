@@ -172,9 +172,9 @@ Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, m�
 | Information | Carte | État |
 |---|---|---|
 | Stades, monuments, musées, lieux de culte | Oui | En partie |
-| Clubs, championnats, palmarès des Éléphants | Non | À chercher (fédérations) |
-| Musique, cinéma, livres, plats, fêtes, masques et tissus | Non | À chercher, contributions |
-| Dates importantes, origine des noms de quartiers | Non | À chercher, contributions |
+| Clubs, championnats, palmarès des Éléphants | Non | En place, à confirmer (fédérations) |
+| Musique, cinéma, livres, plats, fêtes, masques et tissus | Non | En partie, contributions |
+| Dates importantes, origine des noms de quartiers | Non | Dates en place, noms à chercher |
 
 ### Les petites données
 
@@ -269,7 +269,7 @@ Chaque étape suit le même chemin : chercher la donnée, vérifier la source, l
 
 Un sujet à la fois, dans l'ordre de ton choix :
 
-1. Culture, sport et histoire.
+1. Culture, sport et histoire. **Fait le 26 décembre 2026** : page `/culture`, le prochain jour férié et le calendrier jusqu'en 2028, une année au choix depuis 1893, les Éléphants à la CAN et à la Coupe du monde, les champions de Côte d'Ivoire depuis 1960, les médailles, les 10 inscriptions de l'UNESCO, six fêtes, 16 plats, deux musiques, 16 dates et douze mots expliqués. Une grande part vient de Wikipédia : à comparer aux fédérations et au ministère. Restent à trouver : le cinéma, les livres, l'origine des noms de quartiers, les autres championnats et les fêtes de village.
 2. Nature et climat.
 3. Téléphone et internet.
 4. Logement, eau et énergie.

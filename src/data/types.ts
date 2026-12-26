@@ -321,6 +321,72 @@ export interface PrixOfficiels {
   eau: PreuvePrix & { /** Facturés même si on consomme moins. */ minimum: number; tranches: TrancheEau[] };
 }
 
+/** Jusqu'où une équipe est allée. Les trois derniers : elle n'a pas joué. */
+export type Parcours = 'champions' | 'finalistes' | 'troisiemes' | 'quatriemes' | 'quarts' | 'huitiemes' | 'seiziemes' | 'groupes' | 'non-qualifies' | 'exclus' | 'non-inscrits';
+
+export interface EditionCan {
+  annee: number;
+  /** L'année de la finale : la CAN 2023 s'est jouée en 2024. */
+  finie: number;
+  /** « au Sénégal ». */
+  ou: string;
+  resultat: Parcours;
+  /** null : l'équipe n'a pas joué. Un match gagné ou perdu aux tirs au but compte comme nul. */
+  bilan: { gagnes: number; nuls: number; perdus: number; pour: number; contre: number } | null;
+  finale: { contre: string; score: string; /** null : gagnée ou perdue sans tirs au but. */ tirs: string | null } | null;
+}
+
+export interface JourFerie {
+  id: string;
+  nom: string;
+  /** Une date par année connue. */
+  dates: string[];
+  /** Le jour dépend de la lune : il est annoncé peu avant. */
+  lune: boolean;
+  /** Le lundi est chômé aussi si la fête tombe un dimanche. */
+  lendemain: boolean;
+  mots: string;
+}
+
+export interface Bien {
+  id: string;
+  nom: string;
+  genre: 'lieu' | 'savoir';
+  /** L'année où l'UNESCO l'a inscrit. */
+  annee: number;
+  ou: string;
+  texte: string;
+  mots: string;
+}
+
+export interface Medaille {
+  id: string;
+  jeux: 'olympiques' | 'paralympiques';
+  annee: number;
+  ville: string;
+  metal: 'or' | 'argent' | 'bronze';
+  sport: string;
+  epreuve: string;
+}
+
+/** Fêtes, patrimoine, sport et histoire. Aucun nom de personne, sauf celui que porte un lieu. */
+export interface VieCulturelle {
+  feries: PreuvePrix & { jours: JourFerie[] };
+  histoire: PreuvePrix & { capitales: { nom: string; depuis: number }[]; dates: { id: string; annee: number; quand: string; nom: string; texte: string }[] };
+  can: PreuvePrix & { editions: EditionCan[] };
+  mondial: PreuvePrix & { editions: { annee: number; ou: string; resultat: Parcours; matchs: { contre: string; /** Nos buts d'abord. */ score: string }[] }[] };
+  /** `champions` : l'identifiant du club, une année après l'autre depuis `debut_serie`. */
+  championnat: PreuvePrix & { debut_serie: number; champions: string[]; clubs: { id: string; nom: string; ville: string }[] };
+  coupes: PreuvePrix & { liste: { club: string; annee: number; coupe: string }[] };
+  medailles: PreuvePrix & { liste: Medaille[] };
+  autres: PreuvePrix & { liste: { id: string; nom: string; titre: string; quand: string }[] };
+  stades: PreuvePrix & { liste: { id: string; nom: string; ville: string; places: number; mots: string }[] };
+  patrimoine: PreuvePrix & { biens: Bien[] };
+  fetes: PreuvePrix & { liste: { id: string; nom: string; ou: string; quand: string; texte: string; mots: string }[] };
+  plats: PreuvePrix & { liste: { id: string; nom: string; base: 'manioc' | 'banane' | 'cereales' | 'sauces' | 'viandes'; texte: string }[] };
+  musiques: PreuvePrix & { liste: { id: string; nom: string; quand: string; ou: string; texte: string }[] };
+}
+
 /** Un prix relevé dans une ville ou un marché. */
 export interface ReleveMarche {
   lieu: string;
@@ -698,4 +764,5 @@ export interface Donnees {
   travail: Travail;
   agriculture: Agriculture;
   'commerce-exterieur': CommerceExterieur;
+  culture: VieCulturelle;
 }

@@ -63,5 +63,6 @@ it('la recherche mène au prix de la bonne ville', async () => {
   expect(groupe('viande')!.resultats[0]!.nom).toContain('Bœuf à Abidjan');
   expect(groupe('pain')!.resultats[0]!.lien).toBe('/prix-du-marche#pain');
   // Pas encore de prix : la page reste trouvable.
-  expect(chercherPartout(matiere, 'attiéké').flatMap((g) => g.resultats).map((r) => r.lien)).toEqual(['/prix-du-marche']);
+  expect(groupe('attiéké')).toBeUndefined();
+  expect(chercherPartout(matiere, 'attiéké').find((g) => g.nom === 'Sujets')!.resultats.map((r) => r.lien)).toEqual(['/prix-du-marche']);
 });

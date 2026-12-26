@@ -1,0 +1,266 @@
+/* Une liste de faits : le nom à gauche, la valeur à droite. Elle passe à la ligne si la valeur est longue. */
+.faits {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 14px 0 0;
+}
+
+.faits > div {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  line-height: 1.25;
+  border-top: 1px solid rgb(255 255 255 / 35%);
+}
+
+.faits dd {
+  margin: 0 0 0 auto;
+  text-align: right;
+  font-weight: 700;
+}
+
+.faits small {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+
+.evenement.evenement {
+  margin: 14px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+
+.suite.suite {
+  margin-top: 4px;
+}
+
+.boutons {
+  margin-top: 14px;
+}
+
+.compte {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(36px, 4.4vw, 56px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.jours {
+  flex: 1;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  columns: 2 230px;
+  column-gap: 28px;
+}
+
+.jours li {
+  padding: 5px 10px;
+  break-inside: avoid;
+  line-height: 1.25;
+  border-top: 1px solid rgb(43 26 46 / 35%);
+}
+
+.jours b {
+  display: block;
+}
+
+.jours .venir {
+  color: #ffffff;
+  background: #2b1a2e;
+}
+
+.can {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 18px 44px;
+  margin-top: 16px;
+}
+
+.editions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 6px;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.editions button {
+  box-sizing: border-box;
+  display: grid;
+  gap: 2px;
+  align-content: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 4px;
+  color: #ffffff;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.1;
+  text-align: center;
+  background: #4c2360;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.editions b {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.editions .champions {
+  color: #2b1a2e;
+  background: #f5b32a;
+}
+
+.editions .podium {
+  color: #2b1a2e;
+  background: #ffffff;
+}
+
+.editions .absent {
+  background: none;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 55%);
+}
+
+.editions button[aria-pressed='true'] {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.editions button:focus-visible {
+  outline: 3px solid #f5b32a;
+  outline-offset: 3px;
+}
+
+.edition {
+  display: flex;
+  flex-direction: column;
+}
+
+.edition h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.clubs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 18px 44px;
+  margin-top: 12px;
+}
+
+.liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste button {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 2em;
+  gap: 12px;
+  align-items: center;
+  width: calc(100% + 20px);
+  min-height: 44px;
+  margin: 0 -10px;
+  padding: 4px 10px;
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.liste span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.liste i {
+  display: block;
+  height: 14px;
+  background: #f5b32a;
+  border-radius: 0 4px 4px 0;
+}
+
+.liste b {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.liste button[aria-pressed='true'] {
+  color: #2b1a2e;
+  background: #f5b32a;
+}
+
+.liste button[aria-pressed='true'] i {
+  background: #2b1a2e;
+}
+
+.liste button:focus-visible {
+  outline: 3px solid #f5b32a;
+  outline-offset: 3px;
+}
+
+.annees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+}
+
+/* Un lieu, une date : la ligne en gras sous un nom. */
+.ou {
+  display: block;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .can,
+  .clubs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .editions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .editions button {
+    padding: 4px 0;
+  }
+
+  .editions b {
+    font-size: 15px;
+  }
+
+  .liste button {
+    grid-template-columns: minmax(0, 9em) minmax(0, 1fr) 1.6em;
+    gap: 8px;
+  }
+}

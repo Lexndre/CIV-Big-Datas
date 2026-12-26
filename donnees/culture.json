@@ -1,0 +1,1731 @@
+{
+ "feries": {
+  "debut": "2015-07",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, fêtes et jours fériés en Côte d'Ivoire",
+    "adresse": "https://fr.wikipedia.org/wiki/F%C3%AAtes_et_jours_f%C3%A9ri%C3%A9s_en_C%C3%B4te_d%27Ivoire",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "jours": [
+   {
+    "id": "jour-de-l-an",
+    "nom": "Jour de l'an",
+    "dates": [
+     "2026-01-01",
+     "2027-01-01",
+     "2028-01-01"
+    ],
+    "lune": false,
+    "lendemain": false,
+    "mots": "nouvel an bonne année"
+   },
+   {
+    "id": "nuit-du-destin",
+    "nom": "Lendemain de la Nuit du destin",
+    "dates": [
+     "2026-03-16",
+     "2027-03-06",
+     "2028-02-23"
+    ],
+    "lune": true,
+    "lendemain": false,
+    "mots": "ramadan musulman laylat al-qadr"
+   },
+   {
+    "id": "ramadan",
+    "nom": "Fête du Ramadan",
+    "dates": [
+     "2026-03-20",
+     "2027-03-10",
+     "2028-02-27"
+    ],
+    "lune": true,
+    "lendemain": true,
+    "mots": "aïd el-fitr musulman korité"
+   },
+   {
+    "id": "lundi-de-paques",
+    "nom": "Lundi de Pâques",
+    "dates": [
+     "2026-04-06",
+     "2027-03-29",
+     "2028-04-17"
+    ],
+    "lune": false,
+    "lendemain": false,
+    "mots": "chrétien"
+   },
+   {
+    "id": "fete-du-travail",
+    "nom": "Fête du Travail",
+    "dates": [
+     "2026-05-01",
+     "2027-05-01",
+     "2028-05-01"
+    ],
+    "lune": false,
+    "lendemain": true,
+    "mots": "premier mai"
+   },
+   {
+    "id": "ascension",
+    "nom": "Ascension",
+    "dates": [
+     "2026-05-14",
+     "2027-05-06",
+     "2028-05-25"
+    ],
+    "lune": false,
+    "lendemain": false,
+    "mots": "chrétien"
+   },
+   {
+    "id": "pentecote",
+    "nom": "Lundi de Pentecôte",
+    "dates": [
+     "2026-05-25",
+     "2027-05-17",
+     "2028-06-05"
+    ],
+    "lune": false,
+    "lendemain": false,
+    "mots": "chrétien"
+   },
+   {
+    "id": "tabaski",
+    "nom": "Tabaski",
+    "dates": [
+     "2026-05-27",
+     "2027-05-17",
+     "2028-05-05"
+    ],
+    "lune": true,
+    "lendemain": true,
+    "mots": "aïd el-kébir mouton musulman"
+   },
+   {
+    "id": "independance",
+    "nom": "Fête de l'Indépendance",
+    "dates": [
+     "2026-08-07",
+     "2027-08-07",
+     "2028-08-07"
+    ],
+    "lune": false,
+    "lendemain": true,
+    "mots": "fête nationale 7 août"
+   },
+   {
+    "id": "assomption",
+    "nom": "Assomption",
+    "dates": [
+     "2026-08-15",
+     "2027-08-15",
+     "2028-08-15"
+    ],
+    "lune": false,
+    "lendemain": false,
+    "mots": "chrétien marie"
+   },
+   {
+    "id": "maouloud",
+    "nom": "Lendemain du Maouloud",
+    "dates": [
+     "2026-08-26",
+     "2027-08-15",
+     "2028-08-03"
+    ],
+    "lune": true,
+    "lendemain": false,
+    "mots": "mawlid naissance prophète musulman"
+   },
+   {
+    "id": "toussaint",
+    "nom": "Toussaint",
+    "dates": [
+     "2026-11-01",
+     "2027-11-01",
+     "2028-11-01"
+    ],
+    "lune": false,
+    "lendemain": false,
+    "mots": "chrétien"
+   },
+   {
+    "id": "journee-de-la-paix",
+    "nom": "Journée nationale de la paix",
+    "dates": [
+     "2026-11-15",
+     "2027-11-15",
+     "2028-11-15"
+    ],
+    "lune": false,
+    "lendemain": false,
+    "mots": ""
+   },
+   {
+    "id": "noel",
+    "nom": "Noël",
+    "dates": [
+     "2026-12-25",
+     "2027-12-25",
+     "2028-12-25"
+    ],
+    "lune": false,
+    "lendemain": true,
+    "mots": "chrétien"
+   }
+  ]
+ },
+ "histoire": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, histoire de la Côte d'Ivoire",
+    "adresse": "https://fr.wikipedia.org/wiki/Histoire_de_la_C%C3%B4te_d%27Ivoire",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipedia, History of Ivory Coast",
+    "adresse": "https://en.wikipedia.org/wiki/History_of_Ivory_Coast",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Yamoussoukro",
+    "adresse": "https://fr.wikipedia.org/wiki/Yamoussoukro",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Bingerville",
+    "adresse": "https://fr.wikipedia.org/wiki/Bingerville",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, drapeau de la Côte d'Ivoire",
+    "adresse": "https://fr.wikipedia.org/wiki/Drapeau_de_la_C%C3%B4te_d%27Ivoire",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, L'Abidjanaise",
+    "adresse": "https://fr.wikipedia.org/wiki/L%27Abidjanaise",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, canal de Vridi",
+    "adresse": "https://fr.wikipedia.org/wiki/Canal_de_Vridi",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, pont Félix-Houphouët-Boigny",
+    "adresse": "https://fr.wikipedia.org/wiki/Pont_F%C3%A9lix-Houphou%C3%ABt-Boigny",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, basilique de Yamoussoukro",
+    "adresse": "https://fr.wikipedia.org/wiki/Basilique_Notre-Dame-de-la-Paix_de_Yamoussoukro",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, musée des civilisations",
+    "adresse": "https://fr.wikipedia.org/wiki/Mus%C3%A9e_des_civilisations_de_C%C3%B4te_d%27Ivoire",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "capitales": [
+   {
+    "nom": "Grand-Bassam",
+    "depuis": 1893
+   },
+   {
+    "nom": "Bingerville",
+    "depuis": 1900
+   },
+   {
+    "nom": "Abidjan",
+    "depuis": 1934
+   },
+   {
+    "nom": "Yamoussoukro",
+    "depuis": 1983
+   }
+  ],
+  "dates": [
+   {
+    "id": "colonie",
+    "annee": 1893,
+    "quand": "10 mars 1893",
+    "nom": "La colonie française",
+    "texte": "La Côte d'Ivoire devient une colonie de la France. Grand-Bassam est sa première capitale."
+   },
+   {
+    "id": "bingerville",
+    "annee": 1900,
+    "quand": "1900",
+    "nom": "Bingerville devient capitale",
+    "texte": "La fièvre jaune a tué beaucoup de monde à Grand-Bassam en 1899. On déménage."
+   },
+   {
+    "id": "aof",
+    "annee": 1904,
+    "quand": "1904",
+    "nom": "Dans l'Afrique-Occidentale française",
+    "texte": "La colonie rejoint un grand groupe de colonies françaises, jusqu'en 1958."
+   },
+   {
+    "id": "abidjan",
+    "annee": 1934,
+    "quand": "1934",
+    "nom": "Abidjan devient capitale",
+    "texte": "Après Bingerville, le gouvernement de la colonie s'installe au bord de la lagune."
+   },
+   {
+    "id": "musee",
+    "annee": 1942,
+    "quand": "1942",
+    "nom": "Un centre d'artisans au Plateau",
+    "texte": "Il deviendra le musée des civilisations de Côte d'Ivoire."
+   },
+   {
+    "id": "travail-force",
+    "annee": 1946,
+    "quand": "11 avril 1946",
+    "nom": "La fin du travail forcé",
+    "texte": "Une loi interdit d'obliger les gens à travailler sans leur accord."
+   },
+   {
+    "id": "vridi",
+    "annee": 1950,
+    "quand": "1950",
+    "nom": "Le canal de Vridi",
+    "texte": "On creuse un passage entre la lagune et la mer. Le port d'Abidjan peut naître."
+   },
+   {
+    "id": "pont",
+    "annee": 1957,
+    "quand": "1957",
+    "nom": "Le premier pont en dur d'Abidjan",
+    "texte": "Il relie le Plateau à Treichville et remplace un pont flottant."
+   },
+   {
+    "id": "republique",
+    "annee": 1958,
+    "quand": "Décembre 1958",
+    "nom": "Une république autonome",
+    "texte": "Le pays gère une partie de ses affaires, mais reste lié à la France."
+   },
+   {
+    "id": "drapeau",
+    "annee": 1959,
+    "quand": "3 décembre 1959",
+    "nom": "Le drapeau",
+    "texte": "Orange pour la savane, blanc pour la paix, vert pour la forêt et l'espoir."
+   },
+   {
+    "id": "independance",
+    "annee": 1960,
+    "quand": "7 août 1960",
+    "nom": "L'indépendance",
+    "texte": "Le pays se gouverne seul. L'Abidjanaise est devenue son hymne le 27 juillet."
+   },
+   {
+    "id": "yamoussoukro",
+    "annee": 1983,
+    "quand": "21 mars 1983",
+    "nom": "Yamoussoukro devient capitale",
+    "texte": "C'est la quatrième capitale en 90 ans. Mais l'essentiel de l'État travaille toujours à Abidjan."
+   },
+   {
+    "id": "basilique",
+    "annee": 1989,
+    "quand": "1989",
+    "nom": "La basilique de Yamoussoukro",
+    "texte": "Trois ans de chantier pour bâtir Notre-Dame de la Paix."
+   },
+   {
+    "id": "coup-d-etat",
+    "annee": 1999,
+    "quand": "Décembre 1999",
+    "nom": "Un coup d'État",
+    "texte": "Des militaires prennent le pouvoir à Noël."
+   },
+   {
+    "id": "crise",
+    "annee": 2002,
+    "quand": "19 septembre 2002",
+    "nom": "Le début de la crise",
+    "texte": "Une tentative de coup d'État ouvre des années de conflit."
+   },
+   {
+    "id": "apres-election",
+    "annee": 2011,
+    "quand": "11 avril 2011",
+    "nom": "La fin de la crise électorale",
+    "texte": "Après l'élection de 2010, deux présidents avaient prêté serment, puis des combats avaient éclaté."
+   }
+  ]
+ },
+ "can": {
+  "debut": "2026-01",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipedia, équipe de football de Côte d'Ivoire",
+    "adresse": "https://en.wikipedia.org/wiki/Ivory_Coast_national_football_team",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipedia, Ivory Coast at the Africa Cup of Nations",
+    "adresse": "https://en.wikipedia.org/wiki/Ivory_Coast_at_the_Africa_Cup_of_Nations",
+    "date": "2026-12"
+   },
+   {
+    "nom": "RSSSF, vainqueurs de la CAN",
+    "adresse": "https://www.rsssf.org/tablesa/afrchamp.html",
+    "date": "2026"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "editions": [
+   {
+    "annee": 1965,
+    "finie": 1965,
+    "ou": "en Tunisie",
+    "resultat": "troisiemes",
+    "bilan": {
+     "gagnes": 2,
+     "nuls": 0,
+     "perdus": 1,
+     "pour": 5,
+     "contre": 4
+    },
+    "finale": null
+   },
+   {
+    "annee": 1968,
+    "finie": 1968,
+    "ou": "en Éthiopie",
+    "resultat": "troisiemes",
+    "bilan": {
+     "gagnes": 3,
+     "nuls": 0,
+     "perdus": 2,
+     "pour": 9,
+     "contre": 6
+    },
+    "finale": null
+   },
+   {
+    "annee": 1970,
+    "finie": 1970,
+    "ou": "au Soudan",
+    "resultat": "quatriemes",
+    "bilan": {
+     "gagnes": 2,
+     "nuls": 0,
+     "perdus": 3,
+     "pour": 11,
+     "contre": 9
+    },
+    "finale": null
+   },
+   {
+    "annee": 1972,
+    "finie": 1972,
+    "ou": "au Cameroun",
+    "resultat": "non-qualifies",
+    "bilan": null,
+    "finale": null
+   },
+   {
+    "annee": 1974,
+    "finie": 1974,
+    "ou": "en Égypte",
+    "resultat": "groupes",
+    "bilan": {
+     "gagnes": 0,
+     "nuls": 1,
+     "perdus": 2,
+     "pour": 2,
+     "contre": 5
+    },
+    "finale": null
+   },
+   {
+    "annee": 1976,
+    "finie": 1976,
+    "ou": "en Éthiopie",
+    "resultat": "non-qualifies",
+    "bilan": null,
+    "finale": null
+   },
+   {
+    "annee": 1978,
+    "finie": 1978,
+    "ou": "au Ghana",
+    "resultat": "exclus",
+    "bilan": null,
+    "finale": null
+   },
+   {
+    "annee": 1980,
+    "finie": 1980,
+    "ou": "au Nigeria",
+    "resultat": "groupes",
+    "bilan": {
+     "gagnes": 0,
+     "nuls": 2,
+     "perdus": 1,
+     "pour": 2,
+     "contre": 3
+    },
+    "finale": null
+   },
+   {
+    "annee": 1982,
+    "finie": 1982,
+    "ou": "en Libye",
+    "resultat": "non-inscrits",
+    "bilan": null,
+    "finale": null
+   },
+   {
+    "annee": 1984,
+    "finie": 1984,
+    "ou": "en Côte d'Ivoire",
+    "resultat": "groupes",
+    "bilan": {
+     "gagnes": 1,
+     "nuls": 0,
+     "perdus": 2,
+     "pour": 4,
+     "contre": 4
+    },
+    "finale": null
+   },
+   {
+    "annee": 1986,
+    "finie": 1986,
+    "ou": "en Égypte",
+    "resultat": "troisiemes",
+    "bilan": {
+     "gagnes": 3,
+     "nuls": 0,
+     "perdus": 2,
+     "pour": 7,
+     "contre": 5
+    },
+    "finale": null
+   },
+   {
+    "annee": 1988,
+    "finie": 1988,
+    "ou": "au Maroc",
+    "resultat": "groupes",
+    "bilan": {
+     "gagnes": 0,
+     "nuls": 3,
+     "perdus": 0,
+     "pour": 2,
+     "contre": 2
+    },
+    "finale": null
+   },
+   {
+    "annee": 1990,
+    "finie": 1990,
+    "ou": "en Algérie",
+    "resultat": "groupes",
+    "bilan": {
+     "gagnes": 1,
+     "nuls": 0,
+     "perdus": 2,
+     "pour": 3,
+     "contre": 5
+    },
+    "finale": null
+   },
+   {
+    "annee": 1992,
+    "finie": 1992,
+    "ou": "au Sénégal",
+    "resultat": "champions",
+    "bilan": {
+     "gagnes": 2,
+     "nuls": 3,
+     "perdus": 0,
+     "pour": 4,
+     "contre": 0
+    },
+    "finale": {
+     "contre": "le Ghana",
+     "score": "0-0",
+     "tirs": "11-10"
+    }
+   },
+   {
+    "annee": 1994,
+    "finie": 1994,
+    "ou": "en Tunisie",
+    "resultat": "troisiemes",
+    "bilan": {
+     "gagnes": 3,
+     "nuls": 1,
+     "perdus": 1,
+     "pour": 11,
+     "contre": 5
+    },
+    "finale": null
+   },
+   {
+    "annee": 1996,
+    "finie": 1996,
+    "ou": "en Afrique du Sud",
+    "resultat": "groupes",
+    "bilan": {
+     "gagnes": 1,
+     "nuls": 0,
+     "perdus": 2,
+     "pour": 2,
+     "contre": 5
+    },
+    "finale": null
+   },
+   {
+    "annee": 1998,
+    "finie": 1998,
+    "ou": "au Burkina Faso",
+    "resultat": "quarts",
+    "bilan": {
+     "gagnes": 2,
+     "nuls": 2,
+     "perdus": 0,
+     "pour": 10,
+     "contre": 6
+    },
+    "finale": null
+   },
+   {
+    "annee": 2000,
+    "finie": 2000,
+    "ou": "au Ghana et au Nigeria",
+    "resultat": "groupes",
+    "bilan": {
+     "gagnes": 1,
+     "nuls": 1,
+     "perdus": 1,
+     "pour": 3,
+     "contre": 4
+    },
+    "finale": null
+   },
+   {
+    "annee": 2002,
+    "finie": 2002,
+    "ou": "au Mali",
+    "resultat": "groupes",
+    "bilan": {
+     "gagnes": 0,
+     "nuls": 1,
+     "perdus": 2,
+     "pour": 1,
+     "contre": 4
+    },
+    "finale": null
+   },
+   {
+    "annee": 2004,
+    "finie": 2004,
+    "ou": "en Tunisie",
+    "resultat": "non-qualifies",
+    "bilan": null,
+    "finale": null
+   },
+   {
+    "annee": 2006,
+    "finie": 2006,
+    "ou": "en Égypte",
+    "resultat": "finalistes",
+    "bilan": {
+     "gagnes": 3,
+     "nuls": 2,
+     "perdus": 1,
+     "pour": 6,
+     "contre": 5
+    },
+    "finale": {
+     "contre": "l'Égypte",
+     "score": "0-0",
+     "tirs": "2-4"
+    }
+   },
+   {
+    "annee": 2008,
+    "finie": 2008,
+    "ou": "au Ghana",
+    "resultat": "quatriemes",
+    "bilan": {
+     "gagnes": 4,
+     "nuls": 0,
+     "perdus": 2,
+     "pour": 16,
+     "contre": 9
+    },
+    "finale": null
+   },
+   {
+    "annee": 2010,
+    "finie": 2010,
+    "ou": "en Angola",
+    "resultat": "quarts",
+    "bilan": {
+     "gagnes": 1,
+     "nuls": 1,
+     "perdus": 1,
+     "pour": 5,
+     "contre": 4
+    },
+    "finale": null
+   },
+   {
+    "annee": 2012,
+    "finie": 2012,
+    "ou": "au Gabon et en Guinée équatoriale",
+    "resultat": "finalistes",
+    "bilan": {
+     "gagnes": 5,
+     "nuls": 1,
+     "perdus": 0,
+     "pour": 9,
+     "contre": 0
+    },
+    "finale": {
+     "contre": "la Zambie",
+     "score": "0-0",
+     "tirs": "7-8"
+    }
+   },
+   {
+    "annee": 2013,
+    "finie": 2013,
+    "ou": "en Afrique du Sud",
+    "resultat": "quarts",
+    "bilan": {
+     "gagnes": 2,
+     "nuls": 1,
+     "perdus": 1,
+     "pour": 8,
+     "contre": 5
+    },
+    "finale": null
+   },
+   {
+    "annee": 2015,
+    "finie": 2015,
+    "ou": "en Guinée équatoriale",
+    "resultat": "champions",
+    "bilan": {
+     "gagnes": 3,
+     "nuls": 3,
+     "perdus": 0,
+     "pour": 9,
+     "contre": 4
+    },
+    "finale": {
+     "contre": "le Ghana",
+     "score": "0-0",
+     "tirs": "9-8"
+    }
+   },
+   {
+    "annee": 2017,
+    "finie": 2017,
+    "ou": "au Gabon",
+    "resultat": "groupes",
+    "bilan": {
+     "gagnes": 0,
+     "nuls": 2,
+     "perdus": 1,
+     "pour": 2,
+     "contre": 3
+    },
+    "finale": null
+   },
+   {
+    "annee": 2019,
+    "finie": 2019,
+    "ou": "en Égypte",
+    "resultat": "quarts",
+    "bilan": {
+     "gagnes": 3,
+     "nuls": 1,
+     "perdus": 1,
+     "pour": 7,
+     "contre": 3
+    },
+    "finale": null
+   },
+   {
+    "annee": 2021,
+    "finie": 2022,
+    "ou": "au Cameroun",
+    "resultat": "huitiemes",
+    "bilan": {
+     "gagnes": 2,
+     "nuls": 2,
+     "perdus": 0,
+     "pour": 6,
+     "contre": 3
+    },
+    "finale": null
+   },
+   {
+    "annee": 2023,
+    "finie": 2024,
+    "ou": "en Côte d'Ivoire",
+    "resultat": "champions",
+    "bilan": {
+     "gagnes": 4,
+     "nuls": 1,
+     "perdus": 2,
+     "pour": 8,
+     "contre": 8
+    },
+    "finale": {
+     "contre": "le Nigeria",
+     "score": "2-1",
+     "tirs": null
+    }
+   },
+   {
+    "annee": 2025,
+    "finie": 2026,
+    "ou": "au Maroc",
+    "resultat": "quarts",
+    "bilan": {
+     "gagnes": 3,
+     "nuls": 1,
+     "perdus": 1,
+     "pour": 10,
+     "contre": 6
+    },
+    "finale": null
+   }
+  ]
+ },
+ "mondial": {
+  "debut": "2026-07",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipedia, équipe de football de Côte d'Ivoire",
+    "adresse": "https://en.wikipedia.org/wiki/Ivory_Coast_national_football_team",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipedia, Coupe du monde 2026, groupe E",
+    "adresse": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_Group_E",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipedia, Coupe du monde 2026, phase finale",
+    "adresse": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_knockout_stage",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "editions": [
+   {
+    "annee": 2006,
+    "ou": "en Allemagne",
+    "resultat": "groupes",
+    "matchs": [
+     {
+      "contre": "Argentine",
+      "score": "1-2"
+     },
+     {
+      "contre": "Pays-Bas",
+      "score": "1-2"
+     },
+     {
+      "contre": "Serbie-et-Monténégro",
+      "score": "3-2"
+     }
+    ]
+   },
+   {
+    "annee": 2010,
+    "ou": "en Afrique du Sud",
+    "resultat": "groupes",
+    "matchs": [
+     {
+      "contre": "Portugal",
+      "score": "0-0"
+     },
+     {
+      "contre": "Brésil",
+      "score": "1-3"
+     },
+     {
+      "contre": "Corée du Nord",
+      "score": "3-0"
+     }
+    ]
+   },
+   {
+    "annee": 2014,
+    "ou": "au Brésil",
+    "resultat": "groupes",
+    "matchs": [
+     {
+      "contre": "Japon",
+      "score": "2-1"
+     },
+     {
+      "contre": "Colombie",
+      "score": "1-2"
+     },
+     {
+      "contre": "Grèce",
+      "score": "1-2"
+     }
+    ]
+   },
+   {
+    "annee": 2026,
+    "ou": "aux États-Unis, au Canada et au Mexique",
+    "resultat": "seiziemes",
+    "matchs": [
+     {
+      "contre": "Équateur",
+      "score": "1-0"
+     },
+     {
+      "contre": "Allemagne",
+      "score": "1-2"
+     },
+     {
+      "contre": "Curaçao",
+      "score": "2-0"
+     },
+     {
+      "contre": "Norvège, en seizième",
+      "score": "1-2"
+     }
+    ]
+   }
+  ]
+ },
+ "championnat": {
+  "debut": "2026-06",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, championnat de Côte d'Ivoire",
+    "adresse": "https://fr.wikipedia.org/wiki/Championnat_de_C%C3%B4te_d%27Ivoire_de_football",
+    "date": "2026-12"
+   },
+   {
+    "nom": "RSSSF, champions de Côte d'Ivoire",
+    "adresse": "https://www.rsssf.org/tablesi/ivochamp.html",
+    "date": "2026-11"
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "debut_serie": 1960,
+  "champions": [
+   "bassam",
+   "bassam",
+   "stade",
+   "asec",
+   "stade",
+   "stade",
+   "stade",
+   "africa",
+   "africa",
+   "stade",
+   "asec",
+   "africa",
+   "asec",
+   "asec",
+   "asec",
+   "asec",
+   "gagnoa",
+   "africa",
+   "africa",
+   "stella",
+   "asec",
+   "stella",
+   "africa",
+   "africa",
+   "stella",
+   "africa",
+   "africa",
+   "africa",
+   "africa",
+   "africa",
+   "asec",
+   "asec",
+   "asec",
+   "asec",
+   "asec",
+   "asec",
+   "africa",
+   "asec",
+   "asec",
+   "africa",
+   "asec",
+   "asec",
+   "asec",
+   "asec",
+   "asec",
+   "asec",
+   "asec",
+   "africa",
+   "africa",
+   "asec",
+   "asec",
+   "africa",
+   "sewe",
+   "sewe",
+   "sewe",
+   "tanda",
+   "tanda",
+   "asec",
+   "asec",
+   "soa",
+   "racing",
+   "asec",
+   "asec",
+   "asec",
+   "san-pedro",
+   "stade",
+   "asec"
+  ],
+  "clubs": [
+   {
+    "id": "asec",
+    "nom": "ASEC Mimosas",
+    "ville": "Abidjan"
+   },
+   {
+    "id": "africa",
+    "nom": "Africa Sports",
+    "ville": "Abidjan"
+   },
+   {
+    "id": "stade",
+    "nom": "Stade d'Abidjan",
+    "ville": "Abidjan"
+   },
+   {
+    "id": "stella",
+    "nom": "Stella Club d'Adjamé",
+    "ville": "Abidjan"
+   },
+   {
+    "id": "sewe",
+    "nom": "Séwé Sport",
+    "ville": "San-Pédro"
+   },
+   {
+    "id": "bassam",
+    "nom": "USC Bassam",
+    "ville": "Grand-Bassam"
+   },
+   {
+    "id": "tanda",
+    "nom": "AS Tanda",
+    "ville": "Tanda"
+   },
+   {
+    "id": "gagnoa",
+    "nom": "SC Gagnoa",
+    "ville": "Gagnoa"
+   },
+   {
+    "id": "soa",
+    "nom": "SOA",
+    "ville": "Yamoussoukro"
+   },
+   {
+    "id": "racing",
+    "nom": "Racing Club d'Abidjan",
+    "ville": "Abidjan"
+   },
+   {
+    "id": "san-pedro",
+    "nom": "FC San-Pédro",
+    "ville": "San-Pédro"
+   }
+  ]
+ },
+ "coupes": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, Ligue des champions de la CAF",
+    "adresse": "https://fr.wikipedia.org/wiki/Ligue_des_champions_de_la_CAF",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Coupe d'Afrique des vainqueurs de coupe",
+    "adresse": "https://fr.wikipedia.org/wiki/Coupe_d%27Afrique_des_vainqueurs_de_coupe_de_football",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Coupe de la CAF",
+    "adresse": "https://fr.wikipedia.org/wiki/Coupe_de_la_CAF",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Supercoupe de la CAF",
+    "adresse": "https://fr.wikipedia.org/wiki/Supercoupe_de_la_CAF",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "liste": [
+   {
+    "club": "stade",
+    "annee": 1966,
+    "coupe": "Coupe des clubs champions"
+   },
+   {
+    "club": "africa",
+    "annee": 1992,
+    "coupe": "Coupe des coupes"
+   },
+   {
+    "club": "africa",
+    "annee": 1993,
+    "coupe": "Supercoupe"
+   },
+   {
+    "club": "stella",
+    "annee": 1993,
+    "coupe": "Coupe de la CAF"
+   },
+   {
+    "club": "asec",
+    "annee": 1998,
+    "coupe": "Ligue des champions"
+   },
+   {
+    "club": "asec",
+    "annee": 1999,
+    "coupe": "Supercoupe"
+   },
+   {
+    "club": "africa",
+    "annee": 1999,
+    "coupe": "Coupe des coupes"
+   }
+  ]
+ },
+ "medailles": {
+  "debut": "2024-09",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Olympedia, Côte d'Ivoire",
+    "adresse": "https://www.olympedia.org/countries/CIV",
+    "date": "2024"
+   },
+   {
+    "nom": "Wikipedia, Ivory Coast at the Olympics",
+    "adresse": "https://en.wikipedia.org/wiki/Ivory_Coast_at_the_Olympics",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Côte d'Ivoire aux Jeux paralympiques",
+    "adresse": "https://fr.wikipedia.org/wiki/C%C3%B4te_d%27Ivoire_aux_Jeux_paralympiques",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "jo-1984",
+    "jeux": "olympiques",
+    "annee": 1984,
+    "ville": "Los Angeles",
+    "metal": "argent",
+    "sport": "Athlétisme",
+    "epreuve": "400 m, hommes"
+   },
+   {
+    "id": "jo-2016-or",
+    "jeux": "olympiques",
+    "annee": 2016,
+    "ville": "Rio",
+    "metal": "or",
+    "sport": "Taekwondo",
+    "epreuve": "moins de 80 kg, hommes"
+   },
+   {
+    "id": "jo-2016-bronze",
+    "jeux": "olympiques",
+    "annee": 2016,
+    "ville": "Rio",
+    "metal": "bronze",
+    "sport": "Taekwondo",
+    "epreuve": "moins de 67 kg, femmes"
+   },
+   {
+    "id": "jo-2020",
+    "jeux": "olympiques",
+    "annee": 2020,
+    "ville": "Tokyo",
+    "metal": "bronze",
+    "sport": "Taekwondo",
+    "epreuve": "moins de 67 kg, femmes"
+   },
+   {
+    "id": "jo-2024",
+    "jeux": "olympiques",
+    "annee": 2024,
+    "ville": "Paris",
+    "metal": "bronze",
+    "sport": "Taekwondo",
+    "epreuve": "plus de 80 kg, hommes"
+   },
+   {
+    "id": "para-1996-400",
+    "jeux": "paralympiques",
+    "annee": 1996,
+    "ville": "Atlanta",
+    "metal": "or",
+    "sport": "Athlétisme",
+    "epreuve": "400 m, hommes"
+   },
+   {
+    "id": "para-1996-800",
+    "jeux": "paralympiques",
+    "annee": 1996,
+    "ville": "Atlanta",
+    "metal": "or",
+    "sport": "Athlétisme",
+    "epreuve": "800 m, hommes"
+   },
+   {
+    "id": "para-2000-or",
+    "jeux": "paralympiques",
+    "annee": 2000,
+    "ville": "Sydney",
+    "metal": "or",
+    "sport": "Athlétisme",
+    "epreuve": "800 m, hommes"
+   },
+   {
+    "id": "para-2000-bronze",
+    "jeux": "paralympiques",
+    "annee": 2000,
+    "ville": "Sydney",
+    "metal": "bronze",
+    "sport": "Athlétisme",
+    "epreuve": "800 m malvoyants, hommes"
+   },
+   {
+    "id": "para-2016",
+    "jeux": "paralympiques",
+    "annee": 2016,
+    "ville": "Rio",
+    "metal": "argent",
+    "sport": "Athlétisme",
+    "epreuve": "saut en longueur, femmes"
+   }
+  ]
+ },
+ "autres": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, basket masculin",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89quipe_de_C%C3%B4te_d%27Ivoire_masculine_de_basket-ball",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, handball féminin",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89quipe_de_C%C3%B4te_d%27Ivoire_f%C3%A9minine_de_handball",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, football féminin",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89quipe_de_C%C3%B4te_d%27Ivoire_f%C3%A9minine_de_football",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, rugby à XV",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89quipe_de_C%C3%B4te_d%27Ivoire_de_rugby_%C3%A0_XV",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "basket",
+    "nom": "Basket, hommes",
+    "titre": "2 fois champions d'Afrique",
+    "quand": "1981 et 1985"
+   },
+   {
+    "id": "handball",
+    "nom": "Handball, femmes",
+    "titre": "2 fois championnes d'Afrique",
+    "quand": "1987 et 1996"
+   },
+   {
+    "id": "football-femmes",
+    "nom": "Football, femmes",
+    "titre": "Troisièmes d'Afrique",
+    "quand": "2014, puis la Coupe du monde 2015"
+   },
+   {
+    "id": "rugby",
+    "nom": "Rugby, hommes",
+    "titre": "Une Coupe du monde jouée",
+    "quand": "1995"
+   }
+  ]
+ },
+ "stades": {
+  "debut": "2024-01",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, CAN 2023",
+    "adresse": "https://fr.wikipedia.org/wiki/Coupe_d%27Afrique_des_nations_de_football_2023",
+    "date": "2024"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "ebimpe",
+    "nom": "Stade Alassane-Ouattara",
+    "ville": "Abidjan",
+    "places": 60000,
+    "mots": "ébimpé anyama olympique"
+   },
+   {
+    "id": "felicia",
+    "nom": "Stade Félix-Houphouët-Boigny",
+    "ville": "Abidjan",
+    "places": 40000,
+    "mots": "plateau félicia"
+   },
+   {
+    "id": "paix",
+    "nom": "Stade de la Paix",
+    "ville": "Bouaké",
+    "places": 40000,
+    "mots": ""
+   },
+   {
+    "id": "banny",
+    "nom": "Stade Charles-Konan-Banny",
+    "ville": "Yamoussoukro",
+    "places": 20000,
+    "mots": ""
+   },
+   {
+    "id": "pokou",
+    "nom": "Stade Laurent-Pokou",
+    "ville": "San-Pédro",
+    "places": 20000,
+    "mots": ""
+   },
+   {
+    "id": "coulibaly",
+    "nom": "Stade Amadou-Gon-Coulibaly",
+    "ville": "Korhogo",
+    "places": 20000,
+    "mots": ""
+   }
+  ]
+ },
+ "patrimoine": {
+  "debut": "2024-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "UNESCO, patrimoine immatériel de Côte d'Ivoire",
+    "adresse": "https://ich.unesco.org/fr/etat/cote-d-ivoire-CI?info=elements-sur-les-listes",
+    "date": "2024-12"
+   },
+   {
+    "nom": "Wikipédia, patrimoine mondial en Côte d'Ivoire",
+    "adresse": "https://fr.wikipedia.org/wiki/Liste_du_patrimoine_mondial_en_C%C3%B4te_d%27Ivoire",
+    "date": "2021"
+   },
+   {
+    "nom": "Wikipedia, World Heritage Sites in Côte d'Ivoire",
+    "adresse": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_C%C3%B4te_d%27Ivoire",
+    "date": "2023"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "biens": [
+   {
+    "id": "attieke",
+    "nom": "L'attiéké",
+    "genre": "savoir",
+    "annee": 2024,
+    "ou": "Le sud, au bord des lagunes",
+    "texte": "Le manioc est broyé, fermenté, séché, puis cuit à la vapeur. Les femmes le préparent et le vendent. Les hommes cultivent et broient le manioc.",
+    "mots": "plat manioc semoule cuisine"
+   },
+   {
+    "id": "balafon",
+    "nom": "Le balafon",
+    "genre": "savoir",
+    "annee": 2024,
+    "ou": "Le nord, avec le Mali et le Burkina Faso",
+    "texte": "Un instrument fait de lames de bois de plusieurs longueurs, que l'on frappe. Il est inscrit avec le kolintang, son cousin d'Indonésie.",
+    "mots": "musique instrument xylophone sénoufo"
+   },
+   {
+    "id": "pagne-tisse",
+    "nom": "Le tissage du pagne",
+    "genre": "savoir",
+    "annee": 2023,
+    "ou": "Chez les Baoulé, les Sénoufo, les Gouro, les Dida…",
+    "texte": "Le coton est tissé en bandes étroites, cousues ensemble pour faire un pagne. Chez les Dida, on tisse le raphia.",
+    "mots": "tissu coton raphia tisserand vêtement baoulé sénoufo kita"
+   },
+   {
+    "id": "zaouli",
+    "nom": "Le Zaouli",
+    "genre": "savoir",
+    "annee": 2017,
+    "ou": "Bouaflé et Zuénoula, chez les Gouro",
+    "texte": "Une danse masquée en hommage à la beauté des femmes. Elle a sept masques, et chacun raconte une légende.",
+    "mots": "masque danse gouro musique"
+   },
+   {
+    "id": "gbofe",
+    "nom": "Le Gbofe d'Afounkaha",
+    "genre": "savoir",
+    "annee": 2008,
+    "ou": "Afounkaha, chez les Tagbana",
+    "texte": "Six trompes en racine, couvertes de peau de vache. Leurs sons imitent des mots tagbana, et le chœur des femmes les traduit.",
+    "mots": "musique trompe tagbana katiola"
+   },
+   {
+    "id": "mosquees",
+    "nom": "Les mosquées de style soudanais",
+    "genre": "lieu",
+    "annee": 2021,
+    "ou": "Kong, Tengréla, Kouto, Samatiguila…",
+    "texte": "Huit petites mosquées en terre, avec des bois qui dépassent des murs. La plupart datent des années 1600 à 1800.",
+    "mots": "monument terre islam nord religion"
+   },
+   {
+    "id": "grand-bassam",
+    "nom": "La ville historique de Grand-Bassam",
+    "genre": "lieu",
+    "annee": 2012,
+    "ou": "Grand-Bassam",
+    "texte": "La première capitale de la colonie. Ses vieilles maisons voisinent avec un village de pêcheurs nzema.",
+    "mots": "monument quartier france plage"
+   },
+   {
+    "id": "comoe",
+    "nom": "Le parc national de la Comoé",
+    "genre": "lieu",
+    "annee": 1983,
+    "ou": "Le nord-est",
+    "texte": "Le plus grand des trois sites naturels classés : 11 500 km², de la savane à la forêt. Il a été sur la liste en péril de 2003 à 2017.",
+    "mots": "nature animaux savane éléphant bouna"
+   },
+   {
+    "id": "tai",
+    "nom": "Le parc national de Taï",
+    "genre": "lieu",
+    "annee": 1982,
+    "ou": "Le sud-ouest",
+    "texte": "L'un des derniers grands morceaux de la forêt qui couvrait l'Afrique de l'Ouest. Des chimpanzés et des hippopotames nains y vivent.",
+    "mots": "nature animaux forêt singe chimpanzé"
+   },
+   {
+    "id": "nimba",
+    "nom": "Le mont Nimba",
+    "genre": "lieu",
+    "annee": 1982,
+    "ou": "L'ouest, à la frontière de la Guinée",
+    "texte": "Un sommet de 1 752 m. La partie guinéenne est classée depuis 1981. Le site est sur la liste en péril depuis 1992.",
+    "mots": "montagne nature sommet man danané"
+   }
+  ]
+ },
+ "fetes": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, Abissa",
+    "adresse": "https://fr.wikipedia.org/wiki/Abissa",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, fête des ignames",
+    "adresse": "https://fr.wikipedia.org/wiki/F%C3%AAte_des_ignames",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Popo Carnaval",
+    "adresse": "https://fr.wikipedia.org/wiki/Popo_Carnaval",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, MASA",
+    "adresse": "https://fr.wikipedia.org/wiki/March%C3%A9_des_arts_du_spectacle_africain_d%27Abidjan",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, FEMUA",
+    "adresse": "https://fr.wikipedia.org/wiki/Festival_des_musiques_urbaines_d%27Anoumabo",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Site du FEMUA",
+    "adresse": "https://femua.com/fr/accueil/",
+    "date": "2026-06"
+   },
+   {
+    "nom": "Wikipédia, fêtes et jours fériés en Côte d'Ivoire",
+    "adresse": "https://fr.wikipedia.org/wiki/F%C3%AAtes_et_jours_f%C3%A9ri%C3%A9s_en_C%C3%B4te_d%27Ivoire",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "abissa",
+    "nom": "L'Abissa",
+    "ou": "Grand-Bassam et Tiapoum",
+    "quand": "Octobre ou novembre",
+    "texte": "Le nouvel an du peuple nzema : une semaine de danses autour du tambour sacré.",
+    "mots": "nzima apollo tradition"
+   },
+   {
+    "id": "ignames",
+    "nom": "La fête des ignames",
+    "ou": "L'est et le nord",
+    "quand": "De juillet à février, selon le lieu",
+    "texte": "La fin de la récolte chez les Agni, les Abron, les Koulango… À Abengourou, elle tombe en février.",
+    "mots": "igname akan tradition abengourou bondoukou"
+   },
+   {
+    "id": "popo",
+    "nom": "Le Popo Carnaval",
+    "ou": "Bonoua",
+    "quand": "À Pâques",
+    "texte": "Défilés, masques et danses du peuple abouré. « Popo » veut dire « masque ».",
+    "mots": "abouré masque"
+   },
+   {
+    "id": "masa",
+    "nom": "Le MASA",
+    "ou": "Abidjan",
+    "quand": "Tous les deux ans, au printemps",
+    "texte": "Un grand marché de la musique, du théâtre et de la danse, depuis 1993.",
+    "mots": "arts spectacle théâtre danse festival"
+   },
+   {
+    "id": "femua",
+    "nom": "Le FEMUA",
+    "ou": "Abidjan, à Anoumabo",
+    "quand": "Fin avril",
+    "texte": "Des concerts gratuits depuis 2008. La 18e édition a eu lieu en 2026.",
+    "mots": "musique concert festival marcory"
+   },
+   {
+    "id": "generations",
+    "nom": "La fête des générations",
+    "ou": "Tiagba",
+    "quand": "Février",
+    "texte": "Une fête du village lagunaire de Tiagba.",
+    "mots": "tradition jacqueville lagune"
+   }
+  ]
+ },
+ "plats": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, cuisine ivoirienne",
+    "adresse": "https://fr.wikipedia.org/wiki/Cuisine_ivoirienne",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "attieke",
+    "nom": "Attiéké",
+    "base": "manioc",
+    "texte": "Une semoule de manioc cuite à la vapeur, avec du poisson ou du poulet."
+   },
+   {
+    "id": "attoukpou",
+    "nom": "Attoukpou",
+    "base": "manioc",
+    "texte": "Le cousin de l'attiéké, en galettes souples."
+   },
+   {
+    "id": "placali",
+    "nom": "Placali",
+    "base": "manioc",
+    "texte": "Une pâte de manioc fermenté, remuée sur le feu, avec une sauce graine ou gombo."
+   },
+   {
+    "id": "alloco",
+    "nom": "Alloco",
+    "base": "banane",
+    "texte": "De la banane plantain mûre, coupée et frite."
+   },
+   {
+    "id": "foutou",
+    "nom": "Foutou",
+    "base": "banane",
+    "texte": "De la banane plantain bouillie puis pilée en boule, avec du manioc. On en fait aussi à l'igname."
+   },
+   {
+    "id": "cococha",
+    "nom": "Foufou de banane",
+    "base": "banane",
+    "texte": "Des bananes plantains mûres écrasées au mortier. Les Ébrié disent « cococha »."
+   },
+   {
+    "id": "riz-gras",
+    "nom": "Riz gras",
+    "base": "cereales",
+    "texte": "Du riz cuit avec de la viande et des légumes."
+   },
+   {
+    "id": "to",
+    "nom": "Tô",
+    "base": "cereales",
+    "texte": "Une pâte de farine de maïs."
+   },
+   {
+    "id": "kabato",
+    "nom": "Kabato",
+    "base": "cereales",
+    "texte": "Une autre pâte de maïs, venue du nord."
+   },
+   {
+    "id": "graine",
+    "nom": "Sauce graine",
+    "base": "sauces",
+    "texte": "Faite avec les graines du palmier à huile."
+   },
+   {
+    "id": "gombo",
+    "nom": "Sauce gombo",
+    "base": "sauces",
+    "texte": "Au gombo frais, ou au gombo séché : la sauce djoumblé."
+   },
+   {
+    "id": "arachide",
+    "nom": "Sauce arachide",
+    "base": "sauces",
+    "texte": "À la pâte d'arachide."
+   },
+   {
+    "id": "claire",
+    "nom": "Sauce claire",
+    "base": "sauces",
+    "texte": "À l'aubergine, relevée d'akpi, l'amande d'un arbre de la forêt."
+   },
+   {
+    "id": "kedjenou",
+    "nom": "Kédjénou",
+    "base": "viandes",
+    "texte": "Un ragoût de volaille cuit à l'étouffée, marmite fermée. En baoulé, le mot veut dire « secoue »."
+   },
+   {
+    "id": "choukouya",
+    "nom": "Choukouya",
+    "base": "viandes",
+    "texte": "Du mouton ou du bœuf grillé aux épices."
+   },
+   {
+    "id": "gouagouassou",
+    "nom": "Gouagouassou",
+    "base": "viandes",
+    "texte": "Un ragoût de viandes et de poissons, avec aubergines et gombos."
+   }
+  ]
+ },
+ "musiques": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, zouglou",
+    "adresse": "https://fr.wikipedia.org/wiki/Zouglou",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, coupé-décalé",
+    "adresse": "https://fr.wikipedia.org/wiki/Coup%C3%A9-d%C3%A9cal%C3%A9",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-26",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "zouglou",
+    "nom": "Le zouglou",
+    "quand": "Début des années 1990",
+    "ou": "Les cités universitaires d'Abidjan",
+    "texte": "Des chansons drôles et graves sur la vie des étudiants et des quartiers. Dans le monde entier, on le découvre en 1999."
+   },
+   {
+    "id": "coupe-decale",
+    "nom": "Le coupé-décalé",
+    "quand": "Début des années 2000",
+    "ou": "Paris, chez les Ivoiriens",
+    "texte": "Une musique pour danser, arrivée à Abidjan vers 2002. Pendant le couvre-feu, on dansait en plein jour."
+   }
+  ]
+ }
+}
