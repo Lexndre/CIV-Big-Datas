@@ -82,7 +82,7 @@ it('les listes, les faits et la recherche connaissent le découpage', async () =
   expect(JSON.stringify(faitsDuPays(pays))).not.toMatch(/NaN|undefined|Infinity/);
   const matiere = Object.assign({}, ...(await Promise.all(CHARGEMENTS.map((c) => c()))));
   const trouves = (q: string) => chercherPartout(matiere, q).find((g) => g.nom === 'Carte du pays')?.resultats ?? [];
-  expect(trouves('bouaké')[0]).toMatchObject({ nom: 'Bouaké', lien: '/carte?niveau=departements&lieu=bouake' });
+  expect(trouves('bouaké')[0]).toMatchObject({ nom: 'Bouaké', lien: '/carte/gbeke?departement=bouake' });
   expect(trouves('bouaké').map((r) => r.nom)).toContain('Gbêkê');
   expect(trouves('région poro')[0]!.nom).toBe('Poro');
   expect(trouves('Ouellé')[0]!.detail).toContain('Iffou');

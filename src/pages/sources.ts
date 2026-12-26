@@ -1,3 +1,4 @@
+import type { Matiere } from '../domaines/regions';
 import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Transport, Travail } from '../data/types';
 
 interface Appui {
@@ -62,6 +63,18 @@ export const sourcesDuPays = (pays: Pays, habitants: PreuvePrix) =>
     { quoi: 'les limites', sources: pays.sources.slice(0, 1) },
     { quoi: 'le découpage', sources: pays.sources.slice(1) },
     { quoi: 'les habitants', sources: habitants.sources },
+  ]);
+
+/** Les sources d'une fiche de région : une par domaine compté. */
+export const sourcesDesRegions = ({ pays, population, ecoles, education, travail, 'prix-marche': marche }: Matiere) =>
+  regrouperSources([
+    { quoi: 'les limites', sources: pays.decoupage.sources.slice(0, 1) },
+    { quoi: 'la population', sources: population.regions.sources },
+    { quoi: 'les villes', sources: population.villes.sources },
+    { quoi: "l'école", sources: ecoles.regions.sources },
+    { quoi: 'les examens', sources: education.directions.sources },
+    { quoi: 'les entreprises', sources: travail.entreprises.sources },
+    { quoi: 'les prix au marché', sources: marche.bulletin.sources },
   ]);
 
 export const sourcesDuTravail = ({ emploi, metiers, salaires, entreprises, creations }: Travail, smig: PrixOfficiels['smig']) =>

@@ -9,6 +9,7 @@ import { Secours } from './Secours';
 const Domaine = lazy(pageDomaine);
 const Abidjan = lazy(() => import('../pages/Abidjan/Abidjan'));
 const Pays = lazy(() => import('../pages/Pays/Pays'));
+const Region = lazy(() => import('../pages/Pays/Region'));
 const Commune = lazy(() => import('../pages/Abidjan/Commune'));
 const Donnees = lazy(() => import('../pages/Donnees/Donnees'));
 const APropos = lazy(() => import('../pages/APropos/APropos'));
@@ -39,6 +40,7 @@ function Pages() {
             <Route key={id} path={chemin} element={<Page />} />
           ))}
           <Route path={CHEMIN_PAYS} element={<Pays />} />
+          <Route path={`${CHEMIN_PAYS}/:adresse`} element={<Region />} />
           <Route path={CHEMIN_ABIDJAN} element={<Abidjan />} />
           <Route path={`${CHEMIN_ABIDJAN}/:adresse`} element={<Commune />} />
           <Route path={CHEMIN_DONNEES} element={<Donnees />} />

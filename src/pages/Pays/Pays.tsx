@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import { Cadre } from '../../app/Cadre';
 import { useAncre } from '../../app/useAncre';
 import { CartePays } from '../../carte/CartePays';
-import { MESURES_PAYS, NIVEAUX, nomDeTranche, ouvrirPays, signe, type Lieu, type MesurePays, type Niveau, type Pays as Donnees } from '../../carte/pays';
+import { cheminLieu, MESURES_PAYS, NIVEAUX, nomDeTranche, ouvrirPays, signe, type Lieu, type MesurePays, type Niveau, type Pays as Donnees } from '../../carte/pays';
 import { TEINTES } from '../../carte/teintes';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
@@ -64,7 +64,6 @@ function Fiche({ l, pays, choisir }: { l: Lieu; pays: Donnees; choisir: (l: Lieu
   const dessous = NIVEAUX[NIVEAUX.findIndex((n) => n.id === l.niveau) + 1];
   const supprime = l.niveau === 'districts' && pays.decoupage.districts.find((d) => d.id === l.id)!.supprime_le;
   const villages = l.niveau === 'departements' ? pays.decoupage.departements.find((d) => d.id === l.id)!.sous_prefectures : [];
-  const region = l.niveau === 'regions' ? l : null;
   const lignes = [
     { nom: 'Rang', valeur: `${rang(l.rang).replace('1re', un === 'Région' ? '1re' : '1er')} sur ${freres}` },
     { nom: 'Depuis 2014', valeur: signe(Math.round((l.habitants / l.en_2014 - 1) * 100)) },
@@ -122,9 +121,9 @@ function Fiche({ l, pays, choisir }: { l: Lieu; pays: Donnees; choisir: (l: Lieu
             <p className={styles.note}>{villages.join(', ')}.</p>
           </>
         )}
-        {region && (
+        {l.niveau !== 'districts' && (
           <p className={styles.suite}>
-            <Link to={`/population?region=${region.id}#region`}>Âges et ménages de la région</Link>
+            <Link to={cheminLieu(l)}>{l.niveau === 'regions' ? 'Ouvre la fiche complète' : 'Vois ses villes et ses hôpitaux'}</Link>
           </p>
         )}
         {l.id === 'abidjan' && (
@@ -182,7 +181,7 @@ export default function Pays() {
         </div>
         <div className={commune.fond}>
           <div className={commune.corps}>
-            <section aria-label="Carte et lieux">
+            <section id="carte" aria-label="Carte et lieux">
               <div className={styles.reglages}>
                 <div role="group" aria-label="Découpage">
                   {NIVEAUX.map((n) => (

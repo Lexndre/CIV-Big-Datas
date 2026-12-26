@@ -1,20 +1,19 @@
-import { use, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { use, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router';
 import { Cadre } from '../../app/Cadre';
 import { cheminCommune, estRond, ouvrirAbidjan, ouvrirPoints } from '../../carte/abidjan';
 import { Carte, communeDe, type Cible } from '../../carte/Carte';
 import { ouvrirCommune, type PageCommune } from '../../carte/commune';
-import { DESSINS } from '../../domaines/dessins';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { jour, texteOu } from '../../domaines/outils';
 import { CHEMIN_ABIDJAN } from '../../domaines/registre';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
-import { Figure } from '../Domaine/Figure';
 import abidjan from './Abidjan.module.css';
 import styles from './Commune.module.css';
 import { FicheQuartier, FicheService, Pastille, trouver } from './Fiches';
+import { Statistiques } from '../Statistiques';
 import { familleDe, Menu, Noms, typesDe } from './Panneau';
 
 function Contenu({ page }: { page: PageCommune }) {
@@ -32,8 +31,6 @@ function Contenu({ page }: { page: PageCommune }) {
   const [famille, setFamille] = useState<string | null>(null);
   /** La statistique comparée. Elle reste la même en changeant de commune. */
   const [mesure, setMesure] = useState('habitants');
-  const ligne = themes.flatMap((t) => t.lignes).find((l) => l.id === mesure)!;
-  const ouvert = themes.findIndex((t) => t.lignes.includes(ligne));
   const exemples = themes.some((t) => t.lignes.some((l) => l.fictif));
   const points = useMemo(() => {
     const types = typesDe(famille);
@@ -131,41 +128,13 @@ function Contenu({ page }: { page: PageCommune }) {
               </div>
             </section>
 
-            <section id="statistiques" className={styles.statistiques}>
-              <h2>{commune.nom} en statistiques</h2>
+            <Statistiques nom={commune.nom} themes={themes} choix={mesure} choisir={setMesure}>
               {exemples && (
                 <p className={styles.avis}>
                   <b>Page en construction.</b> Les valeurs marquées « Exemple » sont inventées. Elles gardent la place des vraies, qui arriveront avec leur source.
                 </p>
               )}
-              <div className={styles.tableau} style={{ '--rangees': Math.ceil(themes.length / 2) } as CSSProperties}>
-                {themes.map((t, i) => (
-                  <div key={t.id} className={styles.theme} style={{ '--ordre': i * 2 } as CSSProperties}>
-                    <h3>
-                      <svg viewBox="0 0 96 96" aria-hidden="true">
-                        {DESSINS[t.dessin]}
-                      </svg>
-                      {t.nom}
-                    </h3>
-                    <ul>
-                      {t.lignes.map((l) => (
-                        <li key={l.id}>
-                          <button type="button" aria-pressed={l === ligne} onClick={() => setMesure(l.id)}>
-                            <span>
-                              {l.nom} {l.fictif ? <small className={styles.exemple}>Exemple</small> : l.detail && <small>{l.detail}</small>}
-                            </span>{' '}
-                            <b>{l.valeur}</b>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-                <div className={`${styles.graphique} ${ligne.fictif ? styles.fictif : ''}`} style={{ '--sous-theme': ouvert * 2 + 1, '--sous-rangee': (ouvert | 1) * 2 + 1 } as CSSProperties} aria-live="polite">
-                  <Figure s={ligne.graphique} />
-                </div>
-              </div>
-            </section>
+            </Statistiques>
 
             <div className={styles.bas}>
               {pieges.length > 0 && (

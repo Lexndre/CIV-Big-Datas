@@ -2,6 +2,7 @@ import { cheminLieu, MESURES_PAYS, NIVEAUX, type Lieu, type Niveau, type Pays } 
 import { INSECABLE } from '../contenu/format';
 import type { ChiffreDePage } from './catalogue';
 import { enregistrements, nombre, texteOu } from './outils';
+import { CHEMIN_PAYS } from './registre';
 import type { Fait, Liste } from './types';
 
 const [, DENSITE, EVOLUTION] = MESURES_PAYS as [unknown, (typeof MESURES_PAYS)[number], (typeof MESURES_PAYS)[number]];
@@ -19,7 +20,7 @@ export const listePays = ({ lieux, population }: Pays): ChiffreDePage[] =>
     valeur: nombre(l.habitants),
     detail: `habitants, région ${l.parent!.nom}`,
     mots: `densité superficie ${districtDe(l).nom}`,
-    lien: cheminLieu(l).slice(cheminLieu(l).indexOf('?')),
+    lien: cheminLieu(l).slice(CHEMIN_PAYS.length),
     sorte: 'Chiffre clé',
     date: population.debut,
     preuve: population,
@@ -54,7 +55,7 @@ export const listesDuPays = ({ lieux, population, decoupage }: Pays): Liste[] =>
     recherche: ['nom', ...(id === 'departements' ? ['region'] : ['chef_lieu']), ...(id === 'districts' ? [] : ['district'])],
     filtres: id === 'districts' ? [] : [{ nom: 'District', champ: 'district' }],
     colonnes: [
-      { nom: 'Nom', cellule: (o) => ({ texte: texteOu(o.nom), lien: cheminLieu({ niveau: id, id: String(o.id) }) }) },
+      { nom: 'Nom', cellule: (o) => ({ texte: texteOu(o.nom), lien: cheminLieu(lieux[id].find((l) => l.id === o.id)!) }) },
       id === 'departements' ? { nom: 'Région', cellule: (o) => ({ texte: texteOu(o.region) }) } : { nom: 'Chef-lieu', cellule: (o) => ({ texte: texteOu(o.chef_lieu) }) },
       { nom: 'Habitants', cellule: (o) => ({ texte: nombre(o.habitants_2021 as number), nombre: true }) },
       { nom: 'Depuis 2014', cellule: (o) => ({ texte: EVOLUTION.ecrire(o.evolution_2014_2021_pourcent as number), nombre: true }) },

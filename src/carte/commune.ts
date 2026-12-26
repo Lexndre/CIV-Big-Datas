@@ -1,6 +1,7 @@
 import { charger } from '../data/chargement';
 import type { IndicateurCommune, Reperes, ThemeCommune, TerritoirePharmacies, TerritoireSante } from '../data/types';
 import { INSECABLE } from '../contenu/format';
+import { barres, type Ligne, type Theme } from '../domaines/comparaison';
 import { decroissant, nombre, pourcent, somme } from '../domaines/outils';
 import type { Fait, Liste, Statistique } from '../domaines/types';
 import { cheminCommune, FAMILLES, listeLieux, listeQuartiers, ouvrirAbidjan, ouvrirPoints, type Abidjan, type Commune, type Service } from './abidjan';
@@ -11,23 +12,6 @@ export interface FaitCommune extends Fait {
   detail: string;
   /** De quoi parle la source, dans la ligne des sources. */
   sujet: string;
-}
-
-export interface Ligne {
-  id: string;
-  nom: string;
-  valeur: string;
-  /** Le rang de la commune, ou rien si la valeur est inventée. */
-  detail: string | null;
-  fictif: boolean;
-  graphique: Statistique;
-}
-
-export interface Theme {
-  id: string;
-  nom: string;
-  dessin: Statistique['dessin'];
-  lignes: Ligne[];
 }
 
 export interface PageCommune {
@@ -130,12 +114,7 @@ function faits({ carte, communes, sourcePopulation }: Abidjan, chiffres: Chiffre
   ];
 }
 
-/** Les barres des 13 communes, celle de la page dans une autre couleur. */
-const barres = (c: Commune, lignes: readonly { nom: string; valeur: number }[], ecrire: (n: number) => string = nombre): Statistique['forme'] => ({
-  type: 'barres',
-  legende: [{ nom: c.nom, serie: 2 }, { nom: 'Les autres communes', serie: 1 }],
-  lignes: [...lignes].sort(decroissant((l) => l.valeur)).map((l) => ({ nom: l.nom, parts: [{ valeur: l.valeur, serie: l.nom === c.nom ? 2 : 1 }], libelle: ecrire(l.valeur) })),
-});
+const comparer = (c: Commune, lignes: readonly { nom: string; valeur: number }[], ecrire?: (n: number) => string) => barres(c.nom, 'Les autres communes', lignes, ecrire);
 
 function reelles({ carte, communes, sourcePopulation }: Abidjan, chiffres: Chiffres, c: Commune): Statistique[] {
   const { date } = chiffres.reperes.population;
@@ -159,7 +138,7 @@ function reelles({ carte, communes, sourcePopulation }: Abidjan, chiffres: Chiff
       dessin: 'p-gens',
       titre: 'Combien de gens y vivent',
       unite: 'Habitants par commune en 2021',
-      forme: barres(c, communes.map((x) => ({ nom: x.nom, valeur: x.population }))),
+      forme: comparer(c, communes.map((x) => ({ nom: x.nom, valeur: x.population }))),
       lecture: [`Avec ${nombre(c.population)} habitants, ${c.nom} compte ${compare(c.population, moyenne)} la moyenne des ${communes.length} communes (${nombre(moyenne)}).`],
       source: sourcePopulation,
       date,
@@ -169,7 +148,7 @@ function reelles({ carte, communes, sourcePopulation }: Abidjan, chiffres: Chiff
       dessin: 'h-maison',
       titre: "Où l'on vit le plus serré",
       unite: 'Habitants par km² de terre',
-      forme: barres(c, communes.map((x) => ({ nom: x.nom, valeur: x.densite }))),
+      forme: comparer(c, communes.map((x) => ({ nom: x.nom, valeur: x.densite }))),
       lecture: [`On compte ${nombre(c.densite)} habitants par km² ${ici}, ${compare(c.densite, densite)} dans l'ensemble du district (${nombre(densite)}).`],
       limite: "la lagune n'est pas comptée dans la surface. Les limites viennent d'OpenStreetMap et ne sont pas officielles.",
       source: `Calcul : ${sourcePopulation} ; ${carte.source}`,
@@ -180,7 +159,7 @@ function reelles({ carte, communes, sourcePopulation }: Abidjan, chiffres: Chiff
       dessin: 'p-croix',
       titre: 'Combien de gens pour une pharmacie',
       unite: 'Habitants par pharmacie inscrite au registre',
-      forme: barres(c, parPharmacie),
+      forme: comparer(c, parPharmacie),
       lecture: [
         mienne
           ? `Une pharmacie sert en moyenne ${nombre(mienne)} habitants ${ici}, ${compare(mienne, auDistrict)} dans l'ensemble des communes comptées (${nombre(auDistrict)}). Plus ce nombre est petit, mieux la commune est servie.`
@@ -211,7 +190,7 @@ function lireIndicateur(i: IndicateurCommune, c: Commune, dessin: Statistique['d
       dessin,
       titre: i.nom,
       unite: i.unite,
-      forme: barres(c, connues, ecrire),
+      forme: comparer(c, connues, ecrire),
       lecture: i.fictif ? ['Exemple. Ces valeurs sont inventées, pour montrer la place de la future statistique. Ne les cite pas.'] : [],
       source: i.source,
       date: i.date,

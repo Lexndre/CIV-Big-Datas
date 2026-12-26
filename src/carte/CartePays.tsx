@@ -59,14 +59,16 @@ const Terre = memo(function Terre({ pays, niveau, mesure }: Fond) {
 
 interface CartePaysProps extends Fond {
   choisi: Lieu | null;
+  /** La région de la page : la carte s'ouvre sur elle, et voile le reste. */
+  foyer?: Lieu;
   onChoisir: (l: Lieu | null) => void;
 }
 
-export function CartePays({ pays, niveau, mesure, choisi, onChoisir }: CartePaysProps) {
+export function CartePays({ pays, niveau, mesure, choisi, foyer, onChoisir }: CartePaysProps) {
   const zone = useRef<HTMLDivElement>(null);
   const taille = useTaille(zone);
   const { cadre } = pays;
-  const { vue, kMin, poser, aller } = useVue(cadre, cadre, taille);
+  const { vue, kMin, poser, aller } = useVue(foyer?.cadre ?? cadre, cadre, taille);
   const { x: cx, y: cy, k } = vue;
   const [survol, setSurvol] = useState<{ lieu: Lieu; x: number; y: number } | null>(null);
   const lieux = pays.lieux[niveau];
@@ -79,6 +81,8 @@ export function CartePays({ pays, niveau, mesure, choisi, onChoisir }: CartePays
   const [largeur, choix] = [taille.l, choisi?.cle];
   const quitte = useRef(choix);
   useEffect(() => {
+    // Les départements du foyer sont déjà tous sous les yeux.
+    if (foyer) return;
     if (choisi) aller(vueDe(choisi));
     // Sans lieu choisi, la carte ne bouge que si on vient d'en quitter un.
     else if (quitte.current) aller(vueSur(cadre, taille));
@@ -100,6 +104,8 @@ export function CartePays({ pays, niveau, mesure, choisi, onChoisir }: CartePays
       toujours: l === choisi,
       sinon: [-14, 14, 22],
     });
+    /** Autour du foyer, une région voisine se nomme d'un seul trait. */
+    const autour = (r: Lieu): Etiquette => ({ cle: r.cle, texte: r.nom, x: r.centre[0] * k, y: r.centre[1] * k, taille: 14, genre: 'repere' });
     /** Un nom bien plus large que son lieu ferait croire qu'il nomme le voisin. */
     const tient = (l: Lieu) => {
       const b = boite(nom(l));
@@ -107,10 +113,11 @@ export function CartePays({ pays, niveau, mesure, choisi, onChoisir }: CartePays
     };
     return placer(
       [
-        ...lieux
-          .filter(tient)
+        ...(foyer?.enfants ?? lieux)
+          .filter((l) => foyer || tient(l))
           .sort((a, b) => Number(b === choisi) - Number(a === choisi) || Number(autonome(b)) - Number(autonome(a)) || b.superficie - a.superficie)
           .map(nom),
+        ...(foyer ? pays.lieux.regions.filter((r) => r !== foyer).map(autour) : []),
         ...VOISINS.map((v): Etiquette => {
           const [x, y] = placerSurLePays(v.ou);
           return { cle: v.nom, texte: v.nom, x: x * k, y: y * k, taille: 14, genre: v.eau ? 'eau' : 'repere' };
@@ -118,9 +125,12 @@ export function CartePays({ pays, niveau, mesure, choisi, onChoisir }: CartePays
         ...(k > kMin * 1.5 && niveau !== 'departements' ? pays.chefsLieux.map(({ nom: texte, p }): Etiquette => ({ cle: `v-${texte}`, texte, x: p[0] * k, y: p[1] * k + 13, taille: 13, genre: 'repere', sinon: [-26] })) : []),
       ],
       // Un nom ne couvre pas la basilique, et reste lisible à côté.
-      mesure ? [] : REPERES.map(({ ou }) => placerSurLePays(ou)).map(([x, y]) => ({ x1: x * k - 13 * echelle, x2: x * k + 13 * echelle, y1: y * k - 36 * echelle, y2: y * k + 2 })),
+      mesure || foyer ? [] : REPERES.map(({ ou }) => placerSurLePays(ou)).map(([x, y]) => ({ x1: x * k - 13 * echelle, x2: x * k + 13 * echelle, y1: y * k - 36 * echelle, y2: y * k + 2 })),
     );
-  }, [pays, lieux, niveau, mesure, choisi, k, kMin]);
+  }, [pays, lieux, niveau, mesure, choisi, foyer, k, kMin]);
+
+  /** Hors du foyer, on montre la région entière. */
+  const montrer = (l: Lieu | null) => (l && foyer && l.niveau === 'departements' && l.parent !== foyer ? l.parent : l);
 
   /** Le lieu dont le nom ou la terre est sous le doigt. */
   function dessous(px: number, py: number): Lieu | null {
@@ -130,7 +140,7 @@ export function CartePays({ pays, niveau, mesure, choisi, onChoisir }: CartePays
       return x > b.x1 && x < b.x2 && y > b.y1 && y < b.y2;
     });
     const p: Point = [x / k, y / k];
-    return lieux.find((l) => l.cle === nomme?.cle) ?? lieux.find((l) => dedansTout(p, l.contours)) ?? null;
+    return montrer([...lieux, ...pays.lieux.regions].find((l) => l.cle === nomme?.cle) ?? lieux.find((l) => dedansTout(p, l.contours)) ?? null);
   }
 
   const { gestes, attrape } = useGestes(zone, taille, poser, (x, y) => {
@@ -164,21 +174,24 @@ export function CartePays({ pays, niveau, mesure, choisi, onChoisir }: CartePays
         }}
         onPointerLeave={() => setSurvol(null)}
       >
-        <svg width={taille.l} height={taille.h} role="img" aria-label="Carte de la Côte d'Ivoire. La liste donne les mêmes informations.">
+        <svg width={taille.l} height={taille.h} role="img" aria-label={`Carte de la ${foyer ? `région ${foyer.nom}` : "Côte d'Ivoire"}. La liste donne les mêmes informations.`}>
           <g transform={`translate(${(taille.l / 2 - cx * k).toFixed(2)} ${(taille.h / 2 - cy * k).toFixed(2)})`}>
             <g transform={`scale(${k})`} className={mesure ? propres.mesuree : undefined}>
               <Terre pays={pays} niveau={niveau} mesure={mesure} />
+              {foyer && <path d={pays.lieux.regions.filter((r) => r !== foyer).map((r) => r.trace).join('')} className={styles.voile} />}
               {choisi && choisi.enfants.length > 1 && !mesure && <path d={choisi.enfants.map((e) => e.trace).join('')} className={propres.dedans} />}
               {survol && survol.lieu !== choisi && <path d={survol.lieu.trace} fillRule="evenodd" className={styles.survol} />}
-              {choisi && <path d={choisi.trace} className={styles.choisie} data-choisi={choisi.id} />}
+              {foyer && <path d={foyer.trace} className={styles.choisie} data-foyer={foyer.id} />}
+              {choisi && <path d={choisi.trace} className={foyer ? styles.quartierChoisi : styles.choisie} data-choisi={choisi.id} />}
             </g>
             <g aria-hidden="true">
-              {!mesure && PALMIERS.map((p) => (
+              {!mesure && !foyer && PALMIERS.map((p) => (
                 <g key={p[0]} transform={pose(p)}>
                   <Palmier />
                 </g>
               ))}
               {!mesure &&
+                !foyer &&
                 REPERES.map((r) => (
                   <g key={r.cle} transform={pose(r.ou)}>
                     <Dessin nom={r.dessin} />

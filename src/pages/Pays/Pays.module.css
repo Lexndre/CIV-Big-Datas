@@ -339,3 +339,65 @@
     display: none;
   }
 }
+
+.fiche h3 small {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--discret);
+}
+
+.courte {
+  max-height: none;
+  overflow: visible;
+}
+
+.etablissements {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.etablissements li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--trait);
+}
+
+.etablissements b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.etablissements small {
+  display: block;
+  font-size: 14px;
+  color: var(--discret);
+}
+
+.methode {
+  margin-top: 40px;
+}
+
+.methode h2 {
+  margin: 0;
+  font-size: clamp(27px, 2.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.trois.trois {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.methode p a {
+  display: inline-block;
+  min-width: 44px;
+  padding: 11px 0;
+  margin: -11px 0;
+}

@@ -200,6 +200,19 @@
   padding: 0;
 }
 
+.theme {
+  display: flex;
+  flex-direction: column;
+}
+
+.suite {
+  align-self: flex-start;
+  margin: auto 8px 0;
+  padding: 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
 .theme li {
   border-top: 1px solid var(--trait);
 }
@@ -265,6 +278,16 @@
   position: sticky;
   top: 16px;
   margin: 0;
+}
+
+/* 33 régions : des barres plus serrées. */
+.longue [role='img'] [data-info] {
+  padding: 1.5px 0;
+}
+
+.longue > article {
+  box-sizing: border-box;
+  min-height: 100%;
 }
 
 /* Un graphique d'exemple ne ressemble pas à un vrai. */

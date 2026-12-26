@@ -275,5 +275,6 @@ export function nomDeTranche(m: MesurePays, niveau: Niveau, i: number): string {
   return i === s.length ? `${m.ecrire(s[i - 1]!)} et plus` : `${m.ecrire(s[i - 1]!)} à ${m.ecrire(s[i]!)}`;
 }
 
-/** L'adresse d'un lieu sur la carte du pays. */
-export const cheminLieu = (l: { niveau: Niveau; id: string }): string => `${CHEMIN_PAYS}?niveau=${l.niveau}&lieu=${l.id}`;
+/** L'adresse d'un lieu : une région a sa page, un département s'ouvre dans la sienne, un district sur la carte. */
+export const cheminLieu = ({ niveau, id, parent }: Lieu): string =>
+  niveau === 'districts' ? `${CHEMIN_PAYS}?niveau=districts&lieu=${id}#carte` : niveau === 'regions' ? `${CHEMIN_PAYS}/${id}` : `${CHEMIN_PAYS}/${parent!.id}?departement=${id}`;
