@@ -47,3 +47,16 @@ test('la carte et le panneau ont la même hauteur, une ville inconnue mène à l
   await page.goto('/villes/paris');
   await expect(page).toHaveURL('/carte');
 });
+
+test('d’une ville à l’autre, chacune avec ses quartiers nommés dès la première vue', async ({ page }) => {
+  await page.goto('/villes/bouake');
+  await page.getByLabel('Change de ville').selectOption('Yamoussoukro');
+  await expect(page).toHaveURL('/villes/yamoussoukro');
+  const carte = page.getByRole('img', { name: /^Carte des quartiers de Yamoussoukro/ });
+  for (const nom of ['Habitat', 'Morofé', 'Dioulabougou']) await expect(carte.getByText(nom, { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Sinzibo', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Sinzibo' })).toBeInViewport();
+  await page.getByRole('link', { name: 'Tout le district' }).click();
+  await expect(page).toHaveURL('/carte/yamoussoukro');
+  await expect(page.getByRole('link', { name: 'Entre dans Yamoussoukro, quartier par quartier' })).toBeVisible();
+});

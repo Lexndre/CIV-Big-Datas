@@ -259,6 +259,7 @@ Chaque étape suit le même chemin : chercher la donnée, vérifier la source, l
 2. Fiches des régions. **Fait le 26 décembre 2026** : une page par région (`/carte/poro`), Abidjan et Yamoussoukro compris. Chacune a sa carte, ses départements, ses sous-préfectures, ses hôpitaux et supermarchés connus, et 30 chiffres comparés aux autres régions : population, école, examens, santé, entreprises et prix au marché. Manquent encore : les examens du Bélier, les lieux de santé privés de Yamoussoukro et le marché de neuf régions.
 3. Grandes villes, une par une : Bouaké, Yamoussoukro, San-Pédro, Korhogo, Daloa, Man.
    - Bouaké : **Fait le 26 décembre 2026**, page `/villes/bouake`. 121 quartiers, cités et villages, 181 lieux (santé, marchés, gares, police, écoles supérieures, pharmacies, banques, supermarchés) et 16 chiffres comparés à d'autres grandes villes. 7 des 38 quartiers cités par Wikipédia restent à placer. Rien n'est encore vérifié sur place.
+   - Yamoussoukro : **Fait le 26 décembre 2026**, page `/villes/yamoussoukro`. 60 quartiers, cités et villages, 107 lieux, les dix lacs, la basilique et 16 chiffres comparés. 3 des 20 quartiers cités par Wikipédia restent à placer : Cabinebo, Makora et Mofaitai. Manque le prix de l'oignon. Rien n'est encore vérifié sur place.
 4. Comparer deux lieux côte à côte.
 
 **Ton rôle** : autoriser le téléchargement des limites du pays, choisir l'ordre des villes, vérifier celles que tu connais.

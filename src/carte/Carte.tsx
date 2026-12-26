@@ -177,6 +177,9 @@ export function Carte({ carte, communes, cible, points, mesure, decor, ouverts, 
   const petites = usePetitesRues(carte.communes, k >= K_RUES ? { x: cx - taille.l / 2 / k, y: cy - taille.h / 2 / k, l: taille.l / k, h: taille.h / k } : null);
   const [survol, setSurvol] = useState<(Trouve & { x: number; y: number }) | null>(null);
 
+  /** On désigne un quartier plutôt que sa commune. */
+  const parQuartier = seule || k >= K_QUARTIERS;
+
   const cadreDeCommune = (nom: string) => (seule ? decor.ville : cadre(carte.communes.find((c) => c.nom === nom)!.trace));
 
   useEffect(() => {
@@ -201,7 +204,7 @@ export function Carte({ carte, communes, cible, points, mesure, decor, ouverts, 
     });
     const service = !e && services.findLast((s) => Math.abs(s.p[0] * k - x) < 15 * petit && y > s.p[1] * k - (estRond(s) ? 20 : 34) * petit && y < s.p[1] * k + 4);
     let trouve = service || undefined;
-    if (!e && !trouve && (choisie || k >= K_QUARTIERS)) {
+    if (!e && !trouve && (choisie || parQuartier)) {
       let pres = 13;
       for (const s of choisis) {
         const d = Math.hypot(s.p[0] * k - x, s.p[1] * k - (k >= K_RONDS ? 8 * petit : 0) - y);
@@ -233,7 +236,7 @@ export function Carte({ carte, communes, cible, points, mesure, decor, ouverts, 
     if (!d) return onChoisir(null);
     if (d.service) return onChoisir({ sorte: 'service', service: d.service });
     const deja = choisie === d.commune.nom;
-    onChoisir(d.quartier && (k >= K_QUARTIERS || deja) ? { sorte: 'quartier', quartier: d.quartier } : { sorte: 'commune', commune: d.commune });
+    onChoisir(d.quartier && (parQuartier || deja) ? { sorte: 'quartier', quartier: d.quartier } : { sorte: 'commune', commune: d.commune });
   });
 
   const survoler = (e: PointerEvent<HTMLDivElement>) => {
@@ -287,7 +290,8 @@ export function Carte({ carte, communes, cible, points, mesure, decor, ouverts, 
       return large ? { ...base, ...ici(projeter(...large)), vers: vrai } : { ...base, ...vrai };
     };
     const important = (q: Quartier) => (q.genre !== 'cite' && (q.decret || (q.trace && !q.parent)) ? 0 : q.genre === 'quartier' ? 1 : q.genre === 'village' ? 2 : 3);
-    const seuils = [3.6, K_LIEUX, K_LIEUX, K_POINTS];
+    // Une ville seule n'a pas de noms de communes à protéger : ses quartiers sont nommés d'emblée.
+    const seuils = [seule ? 0 : 3.6, seule ? 0 : K_LIEUX, K_LIEUX, K_POINTS];
     const nommer = (s: Service) => ({ cle: `s-${s.id}`, texte: s.nom.replace(' arrondissement', ''), x: s.p[0] * k, y: s.p[1] * k + 10, taille: 13, genre: 'repere' as const });
     const liste: Etiquette[] = [
       ...(service ? [{ ...nommer(service), toujours: true }] : []),
@@ -324,7 +328,7 @@ export function Carte({ carte, communes, cible, points, mesure, decor, ouverts, 
 
   const deplacement = `translate(${(taille.l / 2 - cx * k).toFixed(2)} ${(taille.h / 2 - cy * k).toFixed(2)})`;
   const quartier = cible?.sorte === 'quartier' ? cible.quartier : null;
-  const surligne = survol && (k >= K_QUARTIERS || survol.commune.nom === choisie) ? survol.quartier : null;
+  const surligne = survol && (parQuartier || survol.commune.nom === choisie) ? survol.quartier : null;
   /** Un îlot à cheval sur deux communes s'arrête à la limite. */
   const decoupe = (q: Quartier) => `url(#${clip}${communes.findIndex((c) => c.nom === q.commune)})`;
   const zoomer = (facteur: number) => aller({ ...vue, k: k * facteur });

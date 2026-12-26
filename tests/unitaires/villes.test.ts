@@ -62,3 +62,15 @@ test('la recherche trouve un quartier et un lieu de Bouaké, même avec l’autr
   expect(groupe('CHU Bouaké', 'Lieux de Bouaké')).toContainEqual(['CHU de Bouaké', '/villes/bouake#w315450061']);
   expect(groupe('bouaké', 'Sujets')).toContainEqual(['Bouaké', '/villes/bouake']);
 });
+
+test('les chiffres de Yamoussoukro viennent des données ; un prix absent reste « n.d. »', () => {
+  const { ville, faits, themes, croissance } = pages.find((p) => p.ville.carte.id === 'yamoussoukro')!;
+  expect(faits.map((f) => f.valeur.replace(/\s/g, ' '))).toEqual(['340 234', '212 670', '21', '60', '410 km²']);
+  const lignes = themes.flatMap((t) => t.lignes);
+  expect(lignes).toHaveLength(16);
+  expect(lignes.filter((l) => l.valeur === 'n.d.').map((l) => l.id)).toEqual(['oignon']);
+  expect(croissance!.forme).toMatchObject({ type: 'colonnes', points: [{ valeur: 37253 }, { valeur: 106786 }, { valeur: 155803 }, { valeur: 212670 }] });
+  expect(ville.commune.nonPlaces).toEqual(['Cabinebo', 'Makora', 'Mofaitai']);
+  expect(ville.carte.noms_eau.filter((n) => n.nom.startsWith('Lac n°'))).toHaveLength(10);
+  expect(JSON.stringify([faits, themes])).not.toMatch(/NaN|Infinity|undefined/);
+});

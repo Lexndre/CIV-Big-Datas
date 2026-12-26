@@ -18,11 +18,14 @@ import communs from '../pratique.module.css';
 import { Statistiques } from '../Statistiques';
 import styles from './Ville.module.css';
 
+const COURTE = 20;
+
 /** Les quartiers que cite une autre source : ceux qui manquent, et ceux qu'elle écrit autrement. */
 function Cites({ page }: { page: PageVille }) {
   const { source, noms } = page.ville.carte.cites;
   const manquants = noms.filter((c) => !c.carte);
   const ecrits = noms.filter((c) => c.carte && normaliser(c.carte) !== normaliser(c.nom));
+  const memes = noms.filter((c) => c.carte && !ecrits.includes(c));
   const quartier = (nom: string) => page.ville.quartiers.find((q) => q.nom === nom)!;
   return (
     <section id="a-placer" className={styles.cites}>
@@ -36,7 +39,7 @@ function Cites({ page }: { page: PageVille }) {
         ))}
       </ul>
       <h3>Le même quartier, écrit autrement</h3>
-      <p>Nous avons rapproché ces noms parce qu'ils se ressemblent. Dis-nous si l'un d'eux est faux.</p>
+      <p>Nous avons rapproché ces noms parce qu'ils se ressemblent, ou parce qu'OpenStreetMap donne les deux. Dis-nous si l'un d'eux est faux.</p>
       <ul className={styles.ecritures}>
         {ecrits.map((c) => (
           <li key={c.nom}>
@@ -45,6 +48,19 @@ function Cites({ page }: { page: PageVille }) {
           </li>
         ))}
       </ul>
+      {/* Une liste courte tient à côté du graphique ; une longue ferait doublon avec la carte. */}
+      {noms.length <= COURTE && (
+        <>
+          <h3>Déjà sur la carte</h3>
+          <ul className={styles.places}>
+            {memes.map((c) => (
+              <li key={c.nom}>
+                <Link to={`#${quartier(c.carte!).id}`}>{c.carte}</Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   );
 }
@@ -70,7 +86,7 @@ function Contenu({ page }: { page: PageVille }) {
           <div className={commune.tete}>
             <h1>{carte.nom}</h1>
             <div>
-              <Link to={`${CHEMIN_PAYS}/${carte.region}`}>Toute la région</Link>
+              <Link to={`${CHEMIN_PAYS}/${carte.region}`}>{carte.region === carte.id ? 'Tout le district' : 'Toute la région'}</Link>
               {VILLES.length > 1 && (
                 <select aria-label="Change de ville" value={carte.id} onChange={(e) => void aller(cheminVille(e.target.value))}>
                   {VILLES.map((v) => (
