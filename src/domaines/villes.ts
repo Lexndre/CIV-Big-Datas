@@ -6,7 +6,7 @@ import { lireVille, type Ville } from '../carte/ville';
 import { INSECABLE } from '../contenu/format';
 import { charger } from '../data/chargement';
 import type { PreuvePrix, Transport } from '../data/types';
-import { barres, type Ligne, type Theme } from './comparaison';
+import { barres, type Ligne, type Theme, type ThemeMesure } from './comparaison';
 import { semaine } from './marche';
 import { francs, nombre, rang } from './outils';
 import { lireRegions, type FaitRegion, type Matiere } from './regions';
@@ -47,7 +47,7 @@ const AVEC_VILLAGES = 'le recensement compte ensemble la ville et les villages d
 
 /** Les plus grandes villes hors du district d'Abidjan, qui écraserait les autres. */
 const NOMBRE = 12;
-const comparees = ({ population }: Chiffres, ville: string): string[] => [...new Set([...population.villes.liste.filter((v) => v.region !== 'abidjan').slice(0, NOMBRE).map((v) => v.nom), ville])];
+const comparees = (chiffres: Chiffres, ville: string): string[] => [...new Set([...villesComparees(chiffres).map((v) => v.nom), ville])];
 
 /** Les chiffres comparés, thème par thème. Pour en ajouter un : une entrée ici. */
 function mesurer({ population, pharmacies, 'prix-marche': marche, transport }: Chiffres): (Omit<Theme, 'lignes'> & { mesures: Mesure[] })[] {
@@ -113,6 +113,11 @@ function mesurer({ population, pharmacies, 'prix-marche': marche, transport }: C
     { id: 'marche-suite', nom: 'Au marché, la suite', dessin: 's-sac', mesures: prix.slice(moitie).map(kilo) },
   ];
 }
+
+/** Les mêmes chiffres, pour deux villes côte à côte, chacune désignée par son nom. */
+export const mesuresDesVilles = (chiffres: Chiffres): ThemeMesure<string>[] => mesurer(chiffres);
+/** Les villes que l'on compare, de la plus peuplée à la moins peuplée. */
+export const villesComparees = ({ population }: Chiffres) => population.villes.liste.filter((v) => v.region !== 'abidjan').slice(0, NOMBRE);
 
 function comparerVille(m: Mesure, ville: string, villes: readonly string[], dessin: Statistique['dessin']): Ligne {
   const connues = villes.flatMap((nom) => {
@@ -198,7 +203,7 @@ export function construirePageVille(ville: Ville, chiffres: Chiffres): PageVille
   };
 }
 
-const lireChiffres = async (): Promise<Chiffres> => ({ ...(await lireRegions()), transport: await charger('transport') });
+export const lireChiffres = async (): Promise<Chiffres> => ({ ...(await lireRegions()), transport: await charger('transport') });
 
 const pages = new Map<string, Promise<PageVille | null>>();
 /** La page d'une ville, d'après la fin de son adresse : « bouake ». null : elle n'existe pas. */

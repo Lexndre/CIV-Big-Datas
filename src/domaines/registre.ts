@@ -164,6 +164,9 @@ export const SUJETS: readonly (EntreeDomaine | PagePratique)[] = [...REGISTRE, .
 
 export const CHEMIN_PAYS = '/carte';
 export const CHEMIN_ABIDJAN = '/abidjan';
+/** Deux lieux côte à côte : « /comparer/regions?a=poro&b=gbeke ». */
+export const CHEMIN_COMPARER = '/comparer';
+export const cheminComparer = (sorte: 'villes' | 'regions' | 'communes', a?: string) => `${CHEMIN_COMPARER}/${sorte}${a ? `?a=${a}` : ''}`;
 export const CHEMIN_DONNEES = '/donnees';
 export const CHEMIN_A_PROPOS = '/a-propos';
 

@@ -176,6 +176,18 @@
   font-weight: 600;
 }
 
+/* Un long nom de lieu en tête de colonne se coupe plutôt que de pousser le tableau hors de sa caisse. */
+@media (max-width: 480px) {
+  .tableau table {
+    font-size: 15px;
+  }
+
+  .tableau th {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+}
+
 .intro {
   margin: 10px 0 0;
 }

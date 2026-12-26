@@ -21,6 +21,27 @@ export interface Theme {
   suite?: { texte: string; lien: string };
 }
 
+/** Un chiffre qu'on sait lire pour chaque lieu d'une même sorte. */
+export interface MesureDe<L> {
+  id: string;
+  nom: string;
+  unite: string;
+  valeur: (lieu: L) => number | null;
+  ecrire: (n: number) => string;
+  /** On compte des choses : on peut dire combien d'habitants il y a pour une. */
+  compte?: boolean;
+  limite?: string;
+  source: string;
+  date: string | null;
+}
+
+export interface ThemeMesure<L> {
+  id: string;
+  nom: string;
+  dessin: Statistique['dessin'];
+  mesures: MesureDe<L>[];
+}
+
 /** Une barre par lieu, celle de la page dans une autre couleur. */
 export const barres = (ici: string, autres: string, lignes: readonly { nom: string; valeur: number }[], ecrire: (n: number) => string = nombre): Statistique['forme'] => ({
   type: 'barres',

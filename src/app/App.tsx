@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
-import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_DONNEES, CHEMIN_PAYS, cheminVille, PRATIQUES, REGISTRE } from '../domaines/registre';
+import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_COMPARER, CHEMIN_DONNEES, CHEMIN_PAYS, cheminVille, PRATIQUES, REGISTRE } from '../domaines/registre';
 import { pageDomaine } from './prechargement';
 import { Accueil } from '../pages/Accueil/Accueil';
 import { Cadre } from './Cadre';
@@ -12,6 +12,7 @@ const Pays = lazy(() => import('../pages/Pays/Pays'));
 const Region = lazy(() => import('../pages/Pays/Region'));
 const Ville = lazy(() => import('../pages/Ville/Ville'));
 const Commune = lazy(() => import('../pages/Abidjan/Commune'));
+const Comparer = lazy(() => import('../pages/Comparer/Comparer'));
 const Donnees = lazy(() => import('../pages/Donnees/Donnees'));
 const APropos = lazy(() => import('../pages/APropos/APropos'));
 const Pratiques = PRATIQUES.map((p) => ({ ...p, Page: lazy(p.charger) }));
@@ -45,6 +46,7 @@ function Pages() {
           <Route path={cheminVille(':adresse')} element={<Ville />} />
           <Route path={CHEMIN_ABIDJAN} element={<Abidjan />} />
           <Route path={`${CHEMIN_ABIDJAN}/:adresse`} element={<Commune />} />
+          <Route path={`${CHEMIN_COMPARER}/:sorte?`} element={<Comparer />} />
           <Route path={CHEMIN_DONNEES} element={<Donnees />} />
           <Route path={CHEMIN_A_PROPOS} element={<APropos />} />
           <Route path="*" element={<Bientot />} />

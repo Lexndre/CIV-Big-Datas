@@ -7,7 +7,7 @@ import { decorAbidjan } from '../../carte/decor';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { jour, texteOu } from '../../domaines/outils';
-import { CHEMIN_ABIDJAN } from '../../domaines/registre';
+import { CHEMIN_ABIDJAN, cheminComparer } from '../../domaines/registre';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
 import styles from './Commune.module.css';
@@ -36,6 +36,7 @@ function Contenu({ page }: { page: PageCommune }) {
               {commune.nom}
             </h1>
             <div>
+              <Link to={cheminComparer('communes', commune.id.replace('commune-', ''))}>Compare</Link>
               <Link to={CHEMIN_ABIDJAN}>Toute la carte d'Abidjan</Link>
               <select aria-label="Change de commune" value={commune.id} onChange={(e) => void aller(cheminCommune(base.communes.find((c) => c.id === e.target.value)!.nom))}>
                 {base.communes.map((c) => (

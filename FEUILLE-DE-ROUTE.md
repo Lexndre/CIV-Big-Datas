@@ -19,7 +19,7 @@ Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, m�
 | Toutes les données | Chercher et filtrer dans tout le site | En place |
 | Carte | Situer les lieux et les quartiers | Abidjan en place |
 | Fiche d'un lieu | Tout savoir sur une commune ou une ville, tous sujets réunis | À faire |
-| Comparer | Mettre deux communes ou deux villes côte à côte | À faire |
+| Comparer | Mettre deux villes, deux régions ou deux communes côte à côte | En place : `/comparer` |
 | Télécharger | Récupérer chaque liste dans un tableur | À compléter pour les nouveaux sujets |
 | Contribuer | Corriger ou ajouter une donnée | Boutons présents, adresses à choisir |
 | À propos | Méthode, sources, fiabilité, licence | À faire |
@@ -260,7 +260,7 @@ Chaque étape suit le même chemin : chercher la donnée, vérifier la source, l
 3. Grandes villes, une par une : Bouaké, Yamoussoukro, San-Pédro, Korhogo, Daloa, Man.
    - Bouaké : **Fait le 26 décembre 2026**, page `/villes/bouake`. 121 quartiers, cités et villages, 181 lieux (santé, marchés, gares, police, écoles supérieures, pharmacies, banques, supermarchés) et 16 chiffres comparés à d'autres grandes villes. 7 des 38 quartiers cités par Wikipédia restent à placer. Rien n'est encore vérifié sur place.
    - Yamoussoukro : **Fait le 26 décembre 2026**, page `/villes/yamoussoukro`. 60 quartiers, cités et villages, 107 lieux, les dix lacs, la basilique et 16 chiffres comparés. 3 des 20 quartiers cités par Wikipédia restent à placer : Cabinebo, Makora et Mofaitai. Manque le prix de l'oignon. Rien n'est encore vérifié sur place.
-4. Comparer deux lieux côte à côte.
+4. Comparer deux lieux côte à côte. **Fait le 26 décembre 2026** : page `/comparer`, avec un lien dans le menu et sur chaque fiche. Deux des 12 plus grandes villes hors Abidjan (16 chiffres), deux des 33 régions et districts autonomes (30 chiffres) ou deux des 13 communes d'Abidjan (13 chiffres). Chaque ligne dit l'écart, et les lieux comptés sont ramenés aux habitants. Les valeurs d'exemple des communes n'y entrent pas.
 
 **Ton rôle** : autoriser le téléchargement des limites du pays, choisir l'ordre des villes, vérifier celles que tu connais.
 **Fini quand** : chaque région a sa fiche, et au moins deux grandes villes ont leurs quartiers.

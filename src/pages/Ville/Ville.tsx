@@ -5,7 +5,7 @@ import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { jour, nombre } from '../../domaines/outils';
 import { normaliser } from '../../domaines/recherche';
-import { CHEMIN_PAYS, cheminVille, VILLES } from '../../domaines/registre';
+import { CHEMIN_PAYS, cheminComparer, cheminVille, VILLES } from '../../domaines/registre';
 import { ouvrirVille, type PageVille } from '../../domaines/villes';
 import commune from '../Abidjan/Commune.module.css';
 import { Plan } from '../Abidjan/Plan';
@@ -86,6 +86,7 @@ function Contenu({ page }: { page: PageVille }) {
           <div className={commune.tete}>
             <h1>{carte.nom}</h1>
             <div>
+              <Link to={cheminComparer('villes', carte.id)}>Compare</Link>
               <Link to={`${CHEMIN_PAYS}/${carte.region}`}>{carte.region === carte.id ? 'Tout le district' : 'Toute la région'}</Link>
               {VILLES.length > 1 && (
                 <select aria-label="Change de ville" value={carte.id} onChange={(e) => void aller(cheminVille(e.target.value))}>

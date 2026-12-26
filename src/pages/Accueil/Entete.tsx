@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useId, useRef, useState, type ComponentType } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { NOM_SITE } from '../../contenu/accueil';
-import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_DONNEES, CHEMIN_PAYS, FAMILLES, SUJETS } from '../../domaines/registre';
+import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_COMPARER, CHEMIN_DONNEES, CHEMIN_PAYS, FAMILLES, SUJETS } from '../../domaines/registre';
 import { INSECABLE } from '../../contenu/format';
 import styles from './Entete.module.css';
 
@@ -144,6 +144,9 @@ export function Entete() {
           <Link to={CHEMIN_PAYS} aria-current={[CHEMIN_PAYS, CHEMIN_ABIDJAN, '/villes'].some((c) => pathname === c || pathname.startsWith(`${c}/`)) ? 'page' : undefined} onClick={() => quitter()}>
             Carte
           </Link>
+          <NavLink to={CHEMIN_COMPARER} onClick={() => quitter()}>
+            Compare
+          </NavLink>
           <NavLink to={CHEMIN_DONNEES} onClick={() => quitter()}>
             Toutes les données
           </NavLink>

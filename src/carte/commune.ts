@@ -1,7 +1,7 @@
 import { charger } from '../data/chargement';
 import type { IndicateurCommune, Reperes, ThemeCommune, TerritoirePharmacies, TerritoireSante } from '../data/types';
 import { INSECABLE } from '../contenu/format';
-import { barres, type Ligne, type Theme } from '../domaines/comparaison';
+import { barres, type Ligne, type MesureDe, type Theme, type ThemeMesure } from '../domaines/comparaison';
 import { decroissant, nombre, pourcent, somme } from '../domaines/outils';
 import type { Fait, Liste, Statistique } from '../domaines/types';
 import { cheminCommune, FAMILLES, listeLieux, listeQuartiers, ouvrirAbidjan, ouvrirPoints, type Abidjan, type Commune, type Service } from './abidjan';
@@ -266,6 +266,66 @@ export function ouvrirCommune(adresse: string): Promise<PageCommune | null> {
     fiches.set(adresse, page);
   }
   return page;
+}
+
+/** Les vrais chiffres des communes, pour en mettre deux côte à côte. Les valeurs d'exemple n'y entrent pas. */
+export async function mesuresDesCommunes(): Promise<{ donnees: Abidjan; themes: ThemeMesure<Commune>[] }> {
+  const [donnees, chiffres, points] = await Promise.all([ouvrirAbidjan(), lireChiffres(), ouvrirPoints()]);
+  const { carte, sourcePopulation } = donnees;
+  const recensement = { source: sourcePopulation, date: chiffres.reperes.population.date };
+  const osm = { source: carte.source, date: carte.date };
+  const surLaCarte = (id: string): MesureDe<Commune> => {
+    const { nom, types } = [...FAMILLES, ...FAMILLES_POINTS].find((f) => f.id === id)!;
+    return {
+      id,
+      nom,
+      unite: 'Lieux connus sur la carte',
+      // Rien de trouvé ne veut pas dire qu'il n'y a rien : ce n'est pas un zéro.
+      valeur: (c) => [...c.services, ...points.filter((s) => s.commune === c.nom)].filter((s) => types.includes(s.type)).length || null,
+      ecrire: nombre,
+      compte: true,
+      limite: "OpenStreetMap ne connaît pas tous les lieux : une commune bien relevée semble mieux servie qu'une autre.",
+      ...osm,
+    };
+  };
+  const manque = "Attécoubé n'a aucune ligne à son nom au registre. Certaines de ses pharmacies y sont classées à Yopougon.";
+  return {
+    donnees,
+    themes: [
+      {
+        id: 'population',
+        nom: 'Population et territoire',
+        dessin: 'p-gens',
+        mesures: [
+          { id: 'habitants', nom: 'Habitants', unite: 'Habitants en 2021', valeur: (c) => c.population, ecrire: nombre, ...recensement },
+          { id: 'densite', nom: 'Habitants par km² de terre', unite: 'La lagune ne compte pas dans la surface', valeur: (c) => c.densite, ecrire: nombre, source: `Calcul : ${sourcePopulation} ; ${carte.source}`, date: carte.date },
+          { id: 'superficie', nom: 'Superficie', unite: 'Lagune comprise', valeur: (c) => c.superficie, ecrire: (n) => `${nombre(n, 1)}${INSECABLE}km²`, limite: 'les limites ne sont pas officielles.', ...osm },
+        ],
+      },
+      {
+        id: 'sante',
+        nom: 'Santé et secours',
+        dessin: 'p-croix',
+        mesures: [
+          { id: 'pharmacies-registre', nom: 'Pharmacies au registre', unite: 'Pharmacies inscrites au registre officiel', valeur: (c) => inscrites(chiffres, c.nom), ecrire: nombre, limite: manque, ...REGISTRE },
+          { id: 'par-pharmacie', nom: 'Habitants par pharmacie', unite: 'Plus le nombre est petit, mieux la commune est servie', valeur: (c) => c.population / (inscrites(chiffres, c.nom) ?? NaN) || null, ecrire: nombre, limite: manque, source: `Calcul : ${sourcePopulation} ; ${REGISTRE.source}`, date: REGISTRE.date },
+          { ...surLaCarte('lieux-de-sante'), nom: 'Lieux de santé' },
+          surLaCarte('police-et-secours'),
+        ],
+      },
+      { id: 'courses', nom: 'Courses et argent', dessin: 's-panier', mesures: ['marches', 'supermarches', 'banques'].map(surLaCarte) },
+      {
+        id: 'quartiers',
+        nom: 'Quartiers, trajets et études',
+        dessin: 'h-maison',
+        mesures: [
+          { id: 'quartiers', nom: 'Quartiers sur la carte', unite: 'Quartiers, cités et villages connus', valeur: (c) => c.quartiers.length, ecrire: nombre, ...osm },
+          { ...surLaCarte('gares'), nom: 'Gares et compagnies de transport' },
+          surLaCarte('universites'),
+        ],
+      },
+    ],
+  };
 }
 
 /** Les chiffres propres à chaque commune, pour le catalogue. */

@@ -60,3 +60,17 @@ test('d’une ville à l’autre, chacune avec ses quartiers nommés dès la pre
   await expect(page).toHaveURL('/carte/yamoussoukro');
   await expect(page.getByRole('link', { name: 'Entre dans Yamoussoukro, quartier par quartier' })).toBeVisible();
 });
+
+test('à 360 px, les tableaux dépliés restent dans leur caisse', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const chemin of ['/villes/yamoussoukro', '/carte/poro']) {
+    await page.goto(chemin);
+    await page.locator('#statistiques summary').first().waitFor();
+    const depassent = await page.evaluate(() => {
+      for (const d of document.querySelectorAll('details')) d.open = true;
+      return [...document.querySelectorAll('main article table')].filter((t) => t.getBoundingClientRect().right > t.closest('article')!.getBoundingClientRect().right).length;
+    });
+    expect(depassent, chemin).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), chemin).toBeLessThanOrEqual(360);
+  }
+});

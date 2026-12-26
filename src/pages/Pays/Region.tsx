@@ -9,7 +9,7 @@ import { INSECABLE } from '../../contenu/format';
 import { jour, nombre } from '../../domaines/outils';
 import { districtDe } from '../../domaines/pays';
 import { enEntier, lireRegions, ouvrirRegion, type Etablissement, type PageRegion } from '../../domaines/regions';
-import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminVille, VILLES } from '../../domaines/registre';
+import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminComparer, cheminVille, VILLES } from '../../domaines/registre';
 import abidjan from '../Abidjan/Abidjan.module.css';
 import commune from '../Abidjan/Commune.module.css';
 import { Contribuer } from '../Accueil/Contribuer';
@@ -171,6 +171,7 @@ function Contenu({ page, pays }: { page: PageRegion; pays: Pays }) {
               {region.nom}
             </h1>
             <div>
+              <Link to={cheminComparer('regions', region.id)}>Compare</Link>
               <Link to={`${CHEMIN_PAYS}?lieu=${region.id}`}>Toute la carte du pays</Link>
               <select aria-label="Change de région" value={region.id} onChange={(e) => void aller(vers(e.target.value))}>
                 {pays.lieux.regions

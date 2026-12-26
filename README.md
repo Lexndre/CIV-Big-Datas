@@ -2,7 +2,7 @@
 
 Une plateforme nationale et open source de données publiques sur la Côte d'Ivoire : santé, pharmacies, banques et supermarchés.
 
-L'accueil, les pages des quatre domaines, la page « À propos » (`/a-propos`), la carte du pays (`/carte`), une page par région (`/carte/poro`), les cartes de Bouaké et de Yamoussoukro (`/villes/bouake`, `/villes/yamoussoukro`), la carte d'Abidjan (`/abidjan`), une page par commune (`/abidjan/cocody`) et le catalogue de toutes les données (`/donnees`) sont en place. L'adresse pour ajouter une donnée affiche encore « Bientôt ».
+L'accueil, les pages des quatre domaines, la page « À propos » (`/a-propos`), la carte du pays (`/carte`), une page par région (`/carte/poro`), les cartes de Bouaké et de Yamoussoukro (`/villes/bouake`, `/villes/yamoussoukro`), la carte d'Abidjan (`/abidjan`), une page par commune (`/abidjan/cocody`), la comparaison de deux lieux (`/comparer`) et le catalogue de toutes les données (`/donnees`) sont en place. L'adresse pour ajouter une donnée affiche encore « Bientôt ».
 
 Version de test en ligne : <https://statsci.vercel.app>
 
@@ -135,6 +135,7 @@ Relance ensuite `npm test` : il vérifie que les communes ne se chevauchent pas 
 - **Pages des communes.** `src/carte/commune.ts` rassemble les chiffres, les comparaisons et les listes d'une commune ; `src/pages/Abidjan/Commune.tsx` les affiche. Les 13 pages viennent du même modèle. Le panneau à côté de la carte (`Panneau.tsx`) ouvre une famille de lieux et montre ses points. Les chiffres de pharmacies y viennent du registre officiel, et les listes de lieux d'OpenStreetMap : les deux peuvent différer.
 - **Teintes au choix.** `src/carte/teintes.ts` décrit la population et la densité : cinq tranches, une seule teinte. Pour colorier selon une nouvelle mesure, ajoute une ligne à `MESURES`. La densité divise les habitants (recensement 2021) par la surface de terre mesurée sur OpenStreetMap, sans la lagune.
 - **Grandes villes.** `python3 outils/ville.py bouake --telecharger` télécharge un extrait d'OpenStreetMap (3 à 8 Mo selon la ville) et réécrit `donnees/villes/bouake.json`. Pour une ville de plus : une entrée dans `VILLES` de cet outil (commune, cadre, noms remis en forme, lieux choisis un à un ; avec `genres`, les ensembles de logements dessinés sans point à eux entrent aussi), puis une dans `VILLES` de `src/domaines/registre.ts`. La page, la recherche, le catalogue et les liens suivent. Elle partage la carte, le panneau et les fiches des communes d'Abidjan (`src/pages/Abidjan/Plan.tsx`) ; ce qui change d'une carte à l'autre est dans `src/carte/decor.ts` et `src/carte/ville.ts`.
+- **Deux lieux côte à côte.** `src/domaines/comparer.ts` reprend les chiffres des fiches : `mesurer` dans `regions.ts` et `villes.ts`, `mesuresDesCommunes` dans `src/carte/commune.ts`. Un chiffre ajouté là apparaît tout seul dans la comparaison. Avec `compte: true`, la page dit aussi « 1 pour tant d'habitants ».
 - **Quartiers placés par leurs lieux.** Quand OpenStreetMap ne nomme pas un quartier, `deduits` le place au milieu d'au moins deux lieux qui portent son nom, à 900 m au plus. Sa fiche le dit et cite ces lieux. Avec un seul lieu, il reste dans « à placer ».
 - **Lieux mis de côté.** `donnees/abidjan-lieux.json` garde la liste brute, avant ce tri. Le site ne s'en sert pas.
 

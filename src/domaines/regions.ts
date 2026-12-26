@@ -3,7 +3,7 @@ import { ouvrirPays, signe, type Lieu, type Pays } from '../carte/pays';
 import { INSECABLE } from '../contenu/format';
 import { charger } from '../data/chargement';
 import type { Donnees, PreuvePrix, Resultat } from '../data/types';
-import { barres, type Ligne, type Theme } from './comparaison';
+import { barres, type Ligne, type Theme, type ThemeMesure } from './comparaison';
 import { elevesParClasse } from './ecoles';
 import { EXAMENS, taux } from './education';
 import { semaine } from './marche';
@@ -80,6 +80,7 @@ interface Mesure {
   ecrire: (n: number) => string;
   /** Le même chiffre pour tout le pays. */
   pays: number | null;
+  compte?: boolean;
   /** Le chiffre du pays est un total, pas une moyenne. */
   total?: boolean;
   limite?: string;
@@ -139,7 +140,7 @@ function mesurer({ pays, population, ecoles, education, travail, pharmacies, san
         { id: 'classe-primaire', nom: 'Élèves par classe au primaire', titre: 'Les classes du primaire', unite: 'Élèves par classe, en moyenne', valeur: (r) => elevesParClasse(ecole.get(r.id)!, 'primaire'), ecrire: nombre, pays: groupes.primaire, ...classes },
         { id: 'classe-secondaire', nom: 'Élèves par classe au collège et au lycée', titre: 'Les classes du collège et du lycée', unite: 'Élèves par classe, en moyenne', valeur: (r) => elevesParClasse(ecole.get(r.id)!, 'secondaire'), ecrire: nombre, pays: somme(ecoles.regions.liste, (r) => r.secondaire.eleves) / groupes.secondaire, ...classes },
         { id: 'filles', nom: 'Filles au collège et au lycée', titre: 'La place des filles', unite: 'Part des filles parmi les élèves', valeur: (r) => (100 * ecole.get(r.id)!.secondaire.filles) / ecole.get(r.id)!.secondaire.eleves, ecrire: taux, pays: (100 * somme(ecoles.regions.liste, (r) => r.secondaire.filles)) / somme(ecoles.regions.liste, (r) => r.secondaire.eleves), ...classes },
-        { id: 'ecoles', nom: 'Écoles primaires', titre: "Combien d'écoles primaires", unite: 'Écoles primaires, à la rentrée 2024', valeur: (r) => ecole.get(r.id)!.primaire.ecoles, ecrire: nombre, pays: somme(ecoles.regions.liste, (r) => r.primaire.ecoles), total: true, ...classes },
+        { id: 'ecoles', nom: 'Écoles primaires', titre: "Combien d'écoles primaires", unite: 'Écoles primaires, à la rentrée 2024', valeur: (r) => ecole.get(r.id)!.primaire.ecoles, compte: true, ecrire: nombre, pays: somme(ecoles.regions.liste, (r) => r.primaire.ecoles), total: true, ...classes },
       ],
     },
     {
@@ -191,8 +192,8 @@ function mesurer({ pays, population, ecoles, education, travail, pharmacies, san
       mesures: [
         { id: 'entreprises', nom: 'Entreprises', titre: "Combien d'entreprises", unite: 'Entreprises, petits commerces compris', valeur: (r) => entreprise.get(r.id)!.formelles + entreprise.get(r.id)!.informelles, ecrire: nombre, pays: travail.entreprises.total, total: true, ...de(travail.entreprises) },
         { id: 'pour-mille', nom: `Pour 1${INSECABLE}000 habitants`, titre: "Où l'on entreprend le plus", unite: `Entreprises pour 1${INSECABLE}000 habitants`, valeur: (r) => entreprise.get(r.id)!.pour_mille, ecrire: nombre, pays: (1000 * travail.entreprises.total) / habitants, ...de(travail.entreprises) },
-        { id: 'informelles', nom: 'Entreprises informelles', titre: 'Les entreprises non déclarées', unite: 'Entreprises informelles', valeur: (r) => entreprise.get(r.id)!.informelles, ecrire: nombre, pays: travail.entreprises.total - travail.entreprises.formelles, total: true, ...de(travail.entreprises) },
-        { id: 'formelles', nom: 'Entreprises formelles', titre: 'Les entreprises déclarées', unite: 'Entreprises formelles', valeur: (r) => entreprise.get(r.id)!.formelles, ecrire: nombre, pays: travail.entreprises.formelles, total: true, ...de(travail.entreprises) },
+        { id: 'informelles', nom: 'Entreprises informelles', titre: 'Les entreprises non déclarées', unite: 'Entreprises informelles', valeur: (r) => entreprise.get(r.id)!.informelles, compte: true, ecrire: nombre, pays: travail.entreprises.total - travail.entreprises.formelles, total: true, ...de(travail.entreprises) },
+        { id: 'formelles', nom: 'Entreprises formelles', titre: 'Les entreprises déclarées', unite: 'Entreprises formelles', valeur: (r) => entreprise.get(r.id)!.formelles, compte: true, ecrire: nombre, pays: travail.entreprises.formelles, total: true, ...de(travail.entreprises) },
         { id: 'part-formelles', nom: 'Part des formelles', titre: 'Où déclare-t-on le plus', unite: 'Part des entreprises qui sont formelles', valeur: (r) => (100 * entreprise.get(r.id)!.formelles) / (entreprise.get(r.id)!.formelles + entreprise.get(r.id)!.informelles), ecrire: taux, pays: (100 * travail.entreprises.formelles) / travail.entreprises.total, ...de(travail.entreprises) },
       ],
     },
@@ -218,6 +219,9 @@ function mesurer({ pays, population, ecoles, education, travail, pharmacies, san
     },
   ];
 }
+
+/** Les mêmes chiffres, pour deux régions côte à côte. */
+export const mesuresDesRegions = (matiere: Matiere): ThemeMesure<Lieu>[] => mesurer(matiere);
 
 function comparerRegion(m: Mesure, region: Lieu, regions: readonly Lieu[], dessin: Statistique['dessin']): Ligne {
   const connues = regions.flatMap((r) => {
