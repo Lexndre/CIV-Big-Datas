@@ -54,6 +54,8 @@ export interface PagePratique {
   mots: string;
   /** Ce qu'on y trouve, pour la recherche. */
   detail: string;
+  /** Dans le menu et la recherche, mais pas dans les cartes de l'accueil. */
+  horsAccueil?: true;
   charger: () => Promise<{ default: ComponentType }>;
 }
 
@@ -84,6 +86,17 @@ export const PRATIQUES: readonly PagePratique[] = [
     mots: 'calcul calculer smig smic vivre budget du mois fin de mois reste dépenses salaire net prime de transport cnps cmu cotisation retraite temps de travail heures taux horaire 2013 journée du pays depuis minuit par minute ville par ville région panier moyenne par jour par personne par habitant pib richesse seconde chrono budget dette impôts partager',
     detail: 'Le SMIG face aux charges, et le pays par personne et par jour',
     charger: () => import('../pages/Calculs/Calculs'),
+  },
+  {
+    id: 'releves',
+    famille: 'argent-courses',
+    nom: 'Nos relevés',
+    chemin: '/releves',
+    mots: 'relevé relever relevés enquête questionnaire sondage réponses règles méthode médiane milieu moyenne marge échantillon vendeurs terrain vérifier participer donner un prix anonyme',
+    detail: 'Nos règles avant de publier un prix ou une réponse',
+    // À retirer avec nos premiers prix.
+    horsAccueil: true,
+    charger: () => import('../pages/Releves/Releves'),
   },
   {
     id: 'transport',

@@ -1,0 +1,58 @@
+{
+  "regles": {
+    "debut": "2026-12-28",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "REACH, guide mondial du suivi des marchés (JMMI), version 1",
+        "adresse": "https://repository.impact-initiatives.org/document/impact/52ab3bfe/REACH-Joint-Market-Monitoring-Initiative-JMMI-Guidance-Document-V1-2025.pdf",
+        "date": "2025"
+      },
+      {
+        "nom": "REACH, suivi des marchés au Soudan, termes de référence",
+        "adresse": "https://repository.impact-initiatives.org/document/impact/d7b914fb/REACH_SDN_ToR_JMMI_19.07.23.pdf",
+        "date": "2023-07"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "prix": {
+      "vendeurs": 5,
+      "endroits": 2,
+      "communes": 3,
+      "ecart": 2
+    },
+    "reponses": {
+      "mots": 30,
+      "pourcentage": 100,
+      "groupe": 10
+    },
+    "age": [
+      {
+        "id": "courses",
+        "nom": "Nourriture et petites dépenses",
+        "frais": 1,
+        "retrait": 3
+      },
+      {
+        "id": "services",
+        "nom": "Trajets et services",
+        "frais": 6,
+        "retrait": 12
+      },
+      {
+        "id": "annee",
+        "nom": "Loyers, école et soins",
+        "frais": 12,
+        "retrait": 24
+      },
+      {
+        "id": "reponses",
+        "nom": "Réponses aux questionnaires",
+        "frais": 12,
+        "retrait": 24
+      }
+    ]
+  }
+}

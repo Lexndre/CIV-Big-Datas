@@ -2,7 +2,7 @@ import { preuveDuPib, type Bases } from '../domaines/calculs';
 import type { BasesDuJour } from '../domaines/jour';
 import type { BasesDuTemps } from '../domaines/temps';
 import type { Matiere } from '../domaines/regions';
-import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Telephone, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
+import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Releves, Telephone, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -30,6 +30,12 @@ const NOMS_PRIX: Record<keyof PrixOfficiels, string> = { carburant: 'carburant',
 
 export const sourcesDesPrix = (prix: PrixOfficiels) =>
   regrouperSources((Object.keys(NOMS_PRIX) as (keyof PrixOfficiels)[]).map((k) => ({ quoi: NOMS_PRIX[k], sources: prix[k].sources })));
+
+export const sourcesDesReleves = (regles: Releves['regles'], bulletin: PrixMarche['bulletin']) =>
+  regrouperSources([
+    { quoi: 'le nombre de prix et le prix du milieu', sources: regles.sources },
+    { quoi: 'les prix montrés en exemple', sources: bulletin.sources },
+  ]);
 
 export const sourcesDuMarche = (m: PrixMarche) =>
   regrouperSources([

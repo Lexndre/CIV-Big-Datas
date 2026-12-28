@@ -11,7 +11,7 @@ export interface FamilleABord {
 }
 
 export const CHARGEMENT: readonly FamilleABord[] = FAMILLES.map(({ id, nom }) => {
-  const sujets = SUJETS.filter((d) => d.famille === id).map((d) => ({ nom: d.nom, chemin: d.chemin, nombre: ('nombre' in d && d.nombre?.valeur) || null }));
+  const sujets = SUJETS.filter((d) => d.famille === id && !('horsAccueil' in d)).map((d) => ({ nom: d.nom, chemin: d.chemin, nombre: ('nombre' in d && d.nombre?.valeur) || null }));
   return { id, nom, sujets, nombre: sujets.reduce((total, d) => total + (d.nombre ?? 0), 0) || null };
 });
 

@@ -949,6 +949,18 @@ export interface Aliment {
   prix: string;
 }
 
+/** Nos propres relevés. Pour l'instant, seulement leurs règles. */
+export interface Releves {
+  regles: PreuvePrix & {
+    /** `ecart` : au-delà de tant de fois le prix du milieu, ou en dessous de l'inverse, on redemande. */
+    prix: { vendeurs: number; endroits: number; communes: number; ecart: number };
+    /** À partir de combien de réponses on écrit des mots, puis un pourcentage. `groupe` : la taille du plus petit groupe détaillé. */
+    reponses: { mots: number; pourcentage: number; groupe: number };
+    /** En mois : jusqu'où un chiffre est à jour, puis quand il sort des calculs. */
+    age: { id: string; nom: string; frais: number; retrait: number }[];
+  };
+}
+
 export interface BudgetDuMois {
   /** `retraite` en % du salaire, `cmu` en F par personne couverte ; au-delà de `couverts` personnes, le salarié paie `cmu_entiere`. */
   paie: PreuvePrix & { retraite: number; cmu: number; cmu_entiere: number; couverts: number; /** Pas d'impôt jusqu'à ce salaire. */ sans_impot: number };
@@ -991,4 +1003,5 @@ export interface Donnees {
   logement: Logement;
   'vie-publique': ViePublique;
   'budget-du-mois': BudgetDuMois;
+  releves: Releves;
 }
