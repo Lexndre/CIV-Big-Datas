@@ -1,0 +1,1430 @@
+{
+ "operateurs": {
+  "debut": "2026-09-30",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "ARTCI, statistiques des télécommunications, 3e trimestre 2026",
+    "adresse": "https://artci.ci/wp-content/uploads/2026/11/RAPPORT-ARTCI-T3-2026_30.10.26.pdf",
+    "date": "2026-10-31"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "services": [
+   {
+    "id": "mobile",
+    "nom": "Le mobile",
+    "unite": "lignes mobiles",
+    "total": 60944466,
+    "avant": 60449222,
+    "operateurs": [
+     {
+      "id": "orange",
+      "nom": "Orange",
+      "nombre": 30391540,
+      "avant": 30309987
+     },
+     {
+      "id": "mtn",
+      "nom": "MTN",
+      "nombre": 17357967,
+      "avant": 17387848
+     },
+     {
+      "id": "moov",
+      "nom": "Moov",
+      "nombre": 13194959,
+      "avant": 12751387
+     }
+    ]
+   },
+   {
+    "id": "internet",
+    "nom": "Internet mobile",
+    "unite": "abonnements à internet mobile",
+    "total": 41434313,
+    "avant": 37269193,
+    "operateurs": [
+     {
+      "id": "orange",
+      "nom": "Orange",
+      "nombre": 16334551,
+      "avant": 14821351
+     },
+     {
+      "id": "mtn",
+      "nom": "MTN",
+      "nombre": 14479657,
+      "avant": 13123447
+     },
+     {
+      "id": "moov",
+      "nom": "Moov",
+      "nombre": 10620105,
+      "avant": 9324395
+     }
+    ]
+   },
+   {
+    "id": "maison",
+    "nom": "Internet à la maison",
+    "unite": "abonnements à la maison ou au bureau",
+    "total": 1090434,
+    "avant": 682038,
+    "operateurs": [
+     {
+      "id": "orange",
+      "nom": "Orange",
+      "nombre": 655720,
+      "avant": 522486
+     },
+     {
+      "id": "mtn",
+      "nom": "MTN",
+      "nombre": 230603,
+      "avant": 41629
+     },
+     {
+      "id": "canal",
+      "nom": "Canal+ (CanalBox)",
+      "nombre": 103588,
+      "avant": 65622
+     },
+     {
+      "id": "moov",
+      "nom": "Moov",
+      "nombre": 92379,
+      "avant": 49392
+     },
+     {
+      "id": "starlink",
+      "nom": "Starlink",
+      "nombre": 5194,
+      "avant": 0
+     },
+     {
+      "id": "autres",
+      "nom": "Les autres",
+      "nombre": 2950,
+      "avant": 2909
+     }
+    ]
+   },
+   {
+    "id": "argent",
+    "nom": "Argent mobile",
+    "unite": "comptes actifs",
+    "total": 32520833,
+    "avant": 28635877,
+    "operateurs": [
+     {
+      "id": "orange",
+      "nom": "Orange",
+      "nombre": 20413144,
+      "avant": 16785239
+     },
+     {
+      "id": "mtn",
+      "nom": "MTN",
+      "nombre": 7861077,
+      "avant": 7689854
+     },
+     {
+      "id": "moov",
+      "nom": "Moov",
+      "nombre": 4246612,
+      "avant": 4160784
+     }
+    ]
+   }
+  ]
+ },
+ "wave": {
+  "debut": "2025",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Digital Mag, bilan 2025 de Wave Côte d'Ivoire",
+    "adresse": "https://digitalmag.ci/wave-cote-divoire-60-de-parts-de-marche-21-millions-de-comptes/",
+    "date": "2026-04"
+   }
+  ],
+  "fiabilite": "D",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "comptes": 21000000
+ },
+ "lignes": {
+  "debut": "2025",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Banque mondiale et UIT, lignes mobiles",
+    "adresse": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2?locations=CI",
+    "date": "2026-12-16"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "debut_serie": 1996,
+  "valeurs": [
+   0.1,
+   0.2,
+   0.5,
+   1.5,
+   2.7,
+   4.0,
+   5.5,
+   6.7,
+   8.5,
+   11.7,
+   19.8,
+   35.5,
+   48.6,
+   59.9,
+   69.4,
+   75.5,
+   77.1,
+   81.0,
+   90.1,
+   100.6,
+   105.6,
+   118.8,
+   123.1,
+   132.6,
+   138.7,
+   150.3,
+   161.2,
+   172.0,
+   183.9,
+   185.7
+  ],
+  "monde": [
+   2.5,
+   3.7,
+   5.3,
+   8.1,
+   null,
+   null,
+   null,
+   null,
+   null,
+   33.9,
+   41.7,
+   50.6,
+   59.7,
+   68,
+   76.6,
+   84.2,
+   88.5,
+   93.1,
+   96.7,
+   96.1,
+   99.3,
+   101.4,
+   103.1,
+   105.9,
+   104.9,
+   106.7,
+   108,
+   109.9,
+   110.5,
+   112.6
+  ]
+ },
+ "en_ligne": {
+  "debut": "2024",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Banque mondiale et UIT, personnes en ligne",
+    "adresse": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=CI",
+    "date": "2026-12-16"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "debut_serie": 1995,
+  "valeurs": [
+   0.0,
+   0.0,
+   0.0,
+   0.1,
+   0.1,
+   0.2,
+   0.4,
+   0.5,
+   0.8,
+   0.8,
+   1.0,
+   1.5,
+   1.8,
+   1.9,
+   2,
+   2.7,
+   2.9,
+   4.4,
+   6.6,
+   10,
+   38.4,
+   41.2,
+   43.8,
+   37.5,
+   36.3,
+   36.0,
+   36.0,
+   38.4,
+   40.7,
+   41.4
+  ],
+  "monde": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   15.7,
+   17.4,
+   20.4,
+   22.9,
+   25.5,
+   28.6,
+   31,
+   33.5,
+   35.5,
+   37.6,
+   40,
+   43.8,
+   46.6,
+   49.7,
+   53.9,
+   60.3,
+   64,
+   67.5,
+   70.2,
+   72.3
+  ]
+ },
+ "maison": {
+  "debut": "2025",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Banque mondiale et UIT, internet fixe",
+    "adresse": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=CI",
+    "date": "2026-12-16"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "debut_serie": 2012,
+  "valeurs": [
+   0.2,
+   0.24,
+   0.52,
+   0.43,
+   0.52,
+   0.53,
+   0.64,
+   0.77,
+   0.9,
+   1.13,
+   1.25,
+   1.36,
+   1.61,
+   2.31
+  ],
+  "monde": [
+   9.2,
+   9.7,
+   10.1,
+   11.3,
+   12.2,
+   13.5,
+   14,
+   14.7,
+   15.6,
+   16.8,
+   17.8,
+   18.6,
+   19.4,
+   20.1
+  ]
+ },
+ "fixe": {
+  "debut": "2025",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Banque mondiale et UIT, téléphone fixe",
+    "adresse": "https://data.worldbank.org/indicator/IT.MLT.MAIN.P2?locations=CI",
+    "date": "2026-12-16"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "debut_serie": 1994,
+  "valeurs": [
+   0.7,
+   0.8,
+   0.8,
+   0.9,
+   1.0,
+   1.3,
+   1.5,
+   1.6,
+   1.7,
+   1.2,
+   1.3,
+   1.3,
+   1.3,
+   1.2,
+   1.7,
+   1.3,
+   1.3,
+   1.2,
+   1.2,
+   1.1,
+   1.0,
+   1.1,
+   1.1,
+   1.1,
+   1.1,
+   1.0,
+   0.9,
+   0.9,
+   0.9,
+   0.8,
+   0.8,
+   0.7
+  ],
+  "monde": [
+   11.4,
+   12.0,
+   12.7,
+   13.5,
+   14.0,
+   15.0,
+   15.9,
+   16.7,
+   17.2,
+   17.8,
+   18.7,
+   19.1,
+   19.2,
+   18.8,
+   18.5,
+   18.4,
+   17.8,
+   17.2,
+   16.7,
+   16,
+   15.1,
+   14.1,
+   13.4,
+   13,
+   12.4,
+   11.9,
+   11.5,
+   11.3,
+   10.9,
+   10.6,
+   10.2,
+   10
+  ]
+ },
+ "gens": {
+  "debut": "2021",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Enquête démographique et de santé 2021 (ANStat et DHS)",
+    "adresse": "https://api.dhsprogram.com/rest/dhs/data?countryIds=CI&indicatorIds=CO_MOBB_W_OSP,CO_MOBB_M_OSP&breakdown=all",
+    "date": "2021"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "lieux": [
+   {
+    "id": "pays",
+    "nom": "Tout le pays",
+    "telephone": [
+     78.2,
+     92
+    ],
+    "smartphone": [
+     36.5,
+     51.3
+    ],
+    "internet": [
+     29.9,
+     52.2
+    ],
+    "argent": [
+     43.9,
+     70.9
+    ]
+   },
+   {
+    "id": "ville",
+    "nom": "En ville",
+    "telephone": [
+     85.1,
+     94.5
+    ],
+    "smartphone": [
+     49.5,
+     64.4
+    ],
+    "internet": [
+     42.3,
+     66.8
+    ],
+    "argent": [
+     54.8,
+     79.4
+    ]
+   },
+   {
+    "id": "campagne",
+    "nom": "Au village",
+    "telephone": [
+     67.6,
+     88
+    ],
+    "smartphone": [
+     16.5,
+     31.6
+    ],
+    "internet": [
+     10.7,
+     30.1
+    ],
+    "argent": [
+     27,
+     58.1
+    ]
+   },
+   {
+    "id": "abidjan",
+    "nom": "Abidjan",
+    "telephone": [
+     87,
+     97.5
+    ],
+    "smartphone": [
+     58.4,
+     75.9
+    ],
+    "internet": [
+     50.9,
+     80
+    ],
+    "argent": [
+     56.6,
+     85.2
+    ]
+   },
+   {
+    "id": "yamoussoukro",
+    "nom": "Yamoussoukro",
+    "telephone": [
+     89.7,
+     90.5
+    ],
+    "smartphone": [
+     51.1,
+     62.7
+    ],
+    "internet": [
+     41.1,
+     70.7
+    ],
+    "argent": [
+     65.3,
+     78.4
+    ]
+   },
+   {
+    "id": "bas-sassandra",
+    "nom": "Bas-Sassandra",
+    "telephone": [
+     78.3,
+     93.1
+    ],
+    "smartphone": [
+     27.2,
+     43.9
+    ],
+    "internet": [
+     19.2,
+     40.7
+    ],
+    "argent": [
+     39.4,
+     61.1
+    ]
+   },
+   {
+    "id": "comoe",
+    "nom": "Comoé",
+    "telephone": [
+     85.4,
+     95.1
+    ],
+    "smartphone": [
+     43.1,
+     50.2
+    ],
+    "internet": [
+     36.5,
+     48.7
+    ],
+    "argent": [
+     50.5,
+     72.4
+    ]
+   },
+   {
+    "id": "denguele",
+    "nom": "Denguélé",
+    "telephone": [
+     63.4,
+     87.9
+    ],
+    "smartphone": [
+     20.6,
+     46.7
+    ],
+    "internet": [
+     12.4,
+     43.3
+    ],
+    "argent": [
+     26.6,
+     67.7
+    ]
+   },
+   {
+    "id": "goh-djiboua",
+    "nom": "Gôh-Djiboua",
+    "telephone": [
+     84.2,
+     88.7
+    ],
+    "smartphone": [
+     33.5,
+     38.3
+    ],
+    "internet": [
+     30.4,
+     38.1
+    ],
+    "argent": [
+     46.6,
+     66.8
+    ]
+   },
+   {
+    "id": "lacs",
+    "nom": "Lacs",
+    "telephone": [
+     76.2,
+     88.2
+    ],
+    "smartphone": [
+     29.9,
+     42
+    ],
+    "internet": [
+     23.3,
+     45.2
+    ],
+    "argent": [
+     49,
+     61.1
+    ]
+   },
+   {
+    "id": "lagunes",
+    "nom": "Lagunes",
+    "telephone": [
+     75.1,
+     91.6
+    ],
+    "smartphone": [
+     32.7,
+     48.7
+    ],
+    "internet": [
+     25.8,
+     49.1
+    ],
+    "argent": [
+     44.4,
+     68.5
+    ]
+   },
+   {
+    "id": "montagnes",
+    "nom": "Montagnes",
+    "telephone": [
+     70.5,
+     86.6
+    ],
+    "smartphone": [
+     20.2,
+     33.5
+    ],
+    "internet": [
+     12.8,
+     37.4
+    ],
+    "argent": [
+     36.1,
+     71
+    ]
+   },
+   {
+    "id": "sassandra-marahoue",
+    "nom": "Sassandra-Marahoué",
+    "telephone": [
+     74.1,
+     87.9
+    ],
+    "smartphone": [
+     21.3,
+     38.8
+    ],
+    "internet": [
+     17.6,
+     36.1
+    ],
+    "argent": [
+     36.8,
+     62.8
+    ]
+   },
+   {
+    "id": "savanes",
+    "nom": "Savanes",
+    "telephone": [
+     68,
+     91.1
+    ],
+    "smartphone": [
+     24.3,
+     38.4
+    ],
+    "internet": [
+     18.1,
+     40
+    ],
+    "argent": [
+     26.4,
+     63.1
+    ]
+   },
+   {
+    "id": "vallee-du-bandama",
+    "nom": "Vallée du Bandama",
+    "telephone": [
+     77,
+     90.4
+    ],
+    "smartphone": [
+     35.4,
+     45
+    ],
+    "internet": [
+     27.4,
+     46
+    ],
+    "argent": [
+     41,
+     72.9
+    ]
+   },
+   {
+    "id": "woroba",
+    "nom": "Woroba",
+    "telephone": [
+     66.7,
+     86.9
+    ],
+    "smartphone": [
+     18.5,
+     41.1
+    ],
+    "internet": [
+     11.3,
+     34.4
+    ],
+    "argent": [
+     23.6,
+     54.6
+    ]
+   },
+   {
+    "id": "zanzan",
+    "nom": "Zanzan",
+    "telephone": [
+     61.3,
+     88.2
+    ],
+    "smartphone": [
+     22.6,
+     34.9
+    ],
+    "internet": [
+     17.7,
+     31.9
+    ],
+    "argent": [
+     29.7,
+     52.9
+    ]
+   }
+  ]
+ },
+ "forfaits": [
+  {
+   "debut": "2026-12",
+   "fin": null,
+   "sources": [
+    {
+     "nom": "Orange, pass internet prépayés",
+     "adresse": "https://www.orange.ci/fr/les-pass-internet-new.html",
+     "date": "2026-12-28"
+    }
+   ],
+   "fiabilite": "C",
+   "collecte_le": "2026-12-28",
+   "verifie_le": null,
+   "id": "orange",
+   "nom": "Orange",
+   "liste": [
+    {
+     "prix": 200,
+     "go": 0.22,
+     "jours": 2,
+     "note": null
+    },
+    {
+     "prix": 300,
+     "go": 0.4,
+     "jours": 2,
+     "note": null
+    },
+    {
+     "prix": 300,
+     "go": 0.9,
+     "jours": 1,
+     "note": null
+    },
+    {
+     "prix": 500,
+     "go": 0.75,
+     "jours": 3,
+     "note": null
+    },
+    {
+     "prix": 500,
+     "go": 1.5,
+     "jours": 3,
+     "note": "dans l'application Max it"
+    },
+    {
+     "prix": 1000,
+     "go": 1.5,
+     "jours": 5,
+     "note": null
+    },
+    {
+     "prix": 1000,
+     "go": 4,
+     "jours": 7,
+     "note": "dans l'application Max it"
+    },
+    {
+     "prix": 1500,
+     "go": 2.5,
+     "jours": 7,
+     "note": null
+    },
+    {
+     "prix": 2500,
+     "go": 3.5,
+     "jours": 30,
+     "note": null
+    },
+    {
+     "prix": 5000,
+     "go": 7.2,
+     "jours": 30,
+     "note": null
+    },
+    {
+     "prix": 10000,
+     "go": 18,
+     "jours": 30,
+     "note": null
+    },
+    {
+     "prix": 20000,
+     "go": 40,
+     "jours": 30,
+     "note": null
+    }
+   ]
+  },
+  {
+   "debut": "2023",
+   "fin": null,
+   "sources": [
+    {
+     "nom": "MTN, services internet",
+     "adresse": "https://www.mtn.ci/deal-types/services-internet/",
+     "date": null
+    }
+   ],
+   "fiabilite": "D",
+   "collecte_le": "2026-12-28",
+   "verifie_le": null,
+   "id": "mtn",
+   "nom": "MTN",
+   "liste": [
+    {
+     "prix": 150,
+     "go": 0.15,
+     "jours": 1,
+     "note": null
+    },
+    {
+     "prix": 200,
+     "go": 0.22,
+     "jours": 2,
+     "note": null
+    },
+    {
+     "prix": 300,
+     "go": 0.34,
+     "jours": 3,
+     "note": null
+    },
+    {
+     "prix": 400,
+     "go": 0.45,
+     "jours": 3,
+     "note": null
+    },
+    {
+     "prix": 500,
+     "go": 0.75,
+     "jours": 3,
+     "note": null
+    },
+    {
+     "prix": 1000,
+     "go": 1.2,
+     "jours": 7,
+     "note": null
+    },
+    {
+     "prix": 1800,
+     "go": 2,
+     "jours": 30,
+     "note": null
+    },
+    {
+     "prix": 2500,
+     "go": 3.5,
+     "jours": 30,
+     "note": null
+    },
+    {
+     "prix": 5000,
+     "go": 7.2,
+     "jours": 30,
+     "note": null
+    },
+    {
+     "prix": 10000,
+     "go": 15,
+     "jours": 30,
+     "note": null
+    }
+   ]
+  },
+  {
+   "debut": "2024",
+   "fin": null,
+   "sources": [
+    {
+     "nom": "Moov Africa, forfaits internet",
+     "adresse": "https://www.moov-africa.ci/espace-particulier/forfaits-internet-classics/",
+     "date": null
+    }
+   ],
+   "fiabilite": "C",
+   "collecte_le": "2026-12-28",
+   "verifie_le": null,
+   "id": "moov",
+   "nom": "Moov",
+   "liste": [
+    {
+     "prix": 150,
+     "go": 0.15,
+     "jours": 2,
+     "note": null
+    },
+    {
+     "prix": 200,
+     "go": 0.22,
+     "jours": 2,
+     "note": null
+    },
+    {
+     "prix": 200,
+     "go": 0.65,
+     "jours": 2,
+     "note": "Data Folie, au *303*2#"
+    },
+    {
+     "prix": 300,
+     "go": 0.4,
+     "jours": 2,
+     "note": null
+    },
+    {
+     "prix": 500,
+     "go": 0.75,
+     "jours": 3,
+     "note": null
+    },
+    {
+     "prix": 500,
+     "go": 2,
+     "jours": 3,
+     "note": "Data Folie, au *303*2#"
+    },
+    {
+     "prix": 750,
+     "go": 1,
+     "jours": 7,
+     "note": null
+    },
+    {
+     "prix": 1000,
+     "go": 1.5,
+     "jours": 5,
+     "note": null
+    },
+    {
+     "prix": 1000,
+     "go": 4,
+     "jours": 7,
+     "note": "Data Folie, au *303*2#"
+    },
+    {
+     "prix": 1500,
+     "go": 2.5,
+     "jours": 10,
+     "note": null
+    },
+    {
+     "prix": 1500,
+     "go": 6,
+     "jours": 7,
+     "note": "Data Folie, au *303*2#"
+    },
+    {
+     "prix": 2000,
+     "go": 3,
+     "jours": 30,
+     "note": null
+    },
+    {
+     "prix": 4900,
+     "go": 7.4,
+     "jours": 30,
+     "note": null
+    },
+    {
+     "prix": 9900,
+     "go": 20,
+     "jours": 30,
+     "note": null
+    },
+    {
+     "prix": 14900,
+     "go": 30,
+     "jours": 30,
+     "note": null
+    },
+    {
+     "prix": 19900,
+     "go": 45,
+     "jours": 30,
+     "note": null
+    },
+    {
+     "prix": 24000,
+     "go": 150,
+     "jours": 30,
+     "note": null
+    },
+    {
+     "prix": 29000,
+     "go": 300,
+     "jours": 30,
+     "note": null
+    },
+    {
+     "prix": 39000,
+     "go": 400,
+     "jours": 30,
+     "note": null
+    }
+   ]
+  }
+ ],
+ "transferts": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Orange Money, tarifs",
+    "adresse": "https://www.orange.ci/fr/tarifs-orange-money.html",
+    "date": "2026-12-28"
+   },
+   {
+    "nom": "Moov Money, tarifs",
+    "adresse": "https://www.moov-africa.ci/moov-money/tarifs-moov-money/",
+    "date": "2026-12-28"
+   },
+   {
+    "nom": "Wave",
+    "adresse": "https://www.wave.com/fr/",
+    "date": "2026-12-28"
+   },
+   {
+    "nom": "MomoCalc, frais en Côte d'Ivoire",
+    "adresse": "https://momocalc.com/cote-divoire",
+    "date": "2026-06-26"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "maximum": 200000,
+  "liste": [
+   {
+    "id": "wave",
+    "nom": "Wave",
+    "envoi": 1,
+    "retrait": 0
+   },
+   {
+    "id": "orange",
+    "nom": "Orange Money",
+    "envoi": 0,
+    "retrait": 1
+   },
+   {
+    "id": "moov",
+    "nom": "Moov Money",
+    "envoi": 0,
+    "retrait": 1
+   },
+   {
+    "id": "mtn",
+    "nom": "MTN MoMo",
+    "envoi": null,
+    "retrait": null
+   }
+  ]
+ },
+ "comptes": {
+  "debut": "2024",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Banque mondiale, Global Findex",
+    "adresse": "https://data.worldbank.org/indicator/FX.OWN.TOTL.ZS?locations=CI",
+    "date": "2026-12-16"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "annees": [
+   {
+    "annee": 2014,
+    "part": 34.3,
+    "femmes": 29.2,
+    "hommes": 39.2
+   },
+   {
+    "annee": 2017,
+    "part": 41.3,
+    "femmes": 35.6,
+    "hommes": 46.6
+   },
+   {
+    "annee": 2021,
+    "part": 50.8,
+    "femmes": 37.4,
+    "hommes": 64.0
+   },
+   {
+    "annee": 2024,
+    "part": 57.6,
+    "femmes": 53.8,
+    "hommes": 61.2
+   }
+  ]
+ },
+ "couverture": {
+  "debut": "2024",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "OSIRIS et Agence Ecofin, chiffres de l'UIT",
+    "adresse": "https://osiris.sn/connectivite-rurale-la-cote-d-ivoire-cible-300-localites-en-2026.html",
+    "date": "2026-06-24"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "2g",
+    "nom": "2G, pour appeler",
+    "part": 98.9
+   },
+   {
+    "id": "3g",
+    "nom": "3G, pour WhatsApp",
+    "part": 98.3
+   },
+   {
+    "id": "4g",
+    "nom": "4G, pour les vidéos",
+    "part": 93.7
+   }
+  ],
+  "en_ligne": {
+   "ville": 57,
+   "campagne": 25.4
+  }
+ },
+ "cinq_g": {
+  "debut": "2026-12-11",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Agence Ivoirienne de Presse",
+    "adresse": "https://www.aip.ci/cote-divoire-aip-telecommunications-la-5g-officiellement-lancee-dans-19-villes-du-pays/",
+    "date": "2026-12-12"
+   },
+   {
+    "nom": "Ivorian.net",
+    "adresse": "https://ivorian.net/cote-divoire-mtn-ouvre-la-5g-dans-19-villes/",
+    "date": "2026-12-14"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "operateur": "MTN",
+  "lieux": [
+   "Abengourou",
+   "Abidjan",
+   "Assinie",
+   "Bondoukou",
+   "Bouaflé",
+   "Bouaké",
+   "Daloa",
+   "Divo",
+   "Duékoué",
+   "Ferkessédougou",
+   "Gagnoa",
+   "Grand-Bassam",
+   "Guiglo",
+   "Jacqueville",
+   "Korhogo",
+   "Man",
+   "San-Pédro",
+   "Soubré",
+   "Yamoussoukro"
+  ]
+ },
+ "cables": {
+  "debut": "2026-09-30",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "ARTCI, statistiques des télécommunications, 3e trimestre 2026",
+    "adresse": "https://artci.ci/wp-content/uploads/2026/11/RAPPORT-ARTCI-T3-2026_30.10.26.pdf",
+    "date": "2026-10-31"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "fibre_km": 38915,
+  "fibre_avant": 31556,
+  "mer_gbps": 6090,
+  "mer_utilise": 48,
+  "fibre_part": 59.8,
+  "satellite": 5707
+ },
+ "debit": {
+  "debut": "2026",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "DataReportal, Digital 2027 Côte d'Ivoire",
+    "adresse": "https://datareportal.com/reports/digital-2027-cote-divoire",
+    "date": null
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "mbps": 60.9
+ },
+ "usages": {
+  "debut": "2026-09-30",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "ARTCI, statistiques des télécommunications, 3e trimestre 2026",
+    "adresse": "https://artci.ci/wp-content/uploads/2026/11/RAPPORT-ARTCI-T3-2026_30.10.26.pdf",
+    "date": "2026-10-31"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "minutes": 16961054282,
+  "sms": 3682758892,
+  "go_mobile": 651784231,
+  "go_maison": 1110544874,
+  "recettes_mobile": 281515632223,
+  "secteur": 360100000000,
+  "emplois": 2949
+ },
+ "reseaux": {
+  "debut": "2026",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "DataReportal, Digital 2027 Côte d'Ivoire",
+    "adresse": "https://datareportal.com/reports/digital-2027-cote-divoire",
+    "date": null
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "facebook",
+    "nom": "Facebook",
+    "comptes": 8700000
+   },
+   {
+    "id": "linkedin",
+    "nom": "LinkedIn",
+    "comptes": 2200000
+   },
+   {
+    "id": "instagram",
+    "nom": "Instagram",
+    "comptes": 881000
+   },
+   {
+    "id": "x",
+    "nom": "X (Twitter)",
+    "comptes": 295000
+   },
+   {
+    "id": "threads",
+    "nom": "Threads",
+    "comptes": 163000
+   }
+  ]
+ },
+ "numeros": {
+  "debut": "2021-01-31",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Financial Afrik",
+    "adresse": "https://www.financialafrik.com/2021/01/31/cote-divoire-le-passage-des-numeros-telephoniques-de-8-a-10-chiffres-effectif-ce-31-janvier/",
+    "date": "2021-01-31"
+   },
+   {
+    "nom": "OSIRIS et CIO Mag",
+    "adresse": "https://www.osiris.sn/Cote-d-Ivoire-Telephonie-face-a-l.html",
+    "date": "2020-07-29"
+   },
+   {
+    "nom": "Financial Afrik, garder son numéro",
+    "adresse": "https://www.financialafrik.com/2018/08/17/cote-divoire-la-portabilite-des-numeros-mobiles-operationnelle-des-le-3-septembre/",
+    "date": "2018-08-17"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "liste": [
+   {
+    "debut": "07",
+    "operateur": "Orange",
+    "mobile": true
+   },
+   {
+    "debut": "05",
+    "operateur": "MTN",
+    "mobile": true
+   },
+   {
+    "debut": "01",
+    "operateur": "Moov",
+    "mobile": true
+   },
+   {
+    "debut": "27",
+    "operateur": "Orange",
+    "mobile": false
+   },
+   {
+    "debut": "25",
+    "operateur": "MTN",
+    "mobile": false
+   },
+   {
+    "debut": "21",
+    "operateur": "Moov",
+    "mobile": false
+   }
+  ]
+ }
+}

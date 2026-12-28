@@ -169,7 +169,7 @@
   }
 
   .legendes {
-    gap: 4px;
+    gap: 8px;
   }
 
   /* Deux sujets par ligne dès qu'ils tiennent. */
@@ -190,6 +190,22 @@
   .sansNombre:first-child:nth-last-child(4),
   .sansNombre:first-child:nth-last-child(4) ~ li:not(:last-child) {
     padding-right: 8px;
+  }
+
+  /* Trois sujets, dont deux avec un nombre : une seule ligne aussi. */
+  .sujets li:first-child:nth-last-child(3),
+  .sujets li:first-child:nth-last-child(3) ~ li {
+    font-size: 17px;
+  }
+
+  .sujets li:first-child:nth-last-child(3):not(:last-child),
+  .sujets li:first-child:nth-last-child(3) ~ li:not(:last-child) {
+    padding-right: 6px;
+  }
+
+  .sujets li:first-child:nth-last-child(3) a,
+  .sujets li:first-child:nth-last-child(3) ~ li a {
+    gap: 4px;
   }
 
   .legendes > section {

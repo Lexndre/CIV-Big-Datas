@@ -421,6 +421,52 @@ export interface Nature {
   orages: PreuvePrix & { seuil: number; liste: { id: string; nom: string; mm: number }[] };
 }
 
+/** Un service et ses opérateurs. `avant` : le même jour, un an plus tôt. */
+export interface ServiceTelecom {
+  id: string;
+  nom: string;
+  unite: string;
+  total: number;
+  avant: number;
+  operateurs: { id: string; nom: string; nombre: number; avant: number }[];
+}
+
+/** `go` : le volume en gigaoctets. `note` : comment l'acheter, si ce n'est pas par la voie habituelle. */
+export interface Forfait {
+  prix: number;
+  go: number;
+  jours: number;
+  note: string | null;
+}
+
+/** `monde` : la moyenne du monde, année par année. null : inconnue. */
+export type SerieEtMonde = SerieAnnuelle & { monde: (number | null)[] };
+
+export interface Telephone {
+  operateurs: PreuvePrix & { services: ServiceTelecom[] };
+  wave: PreuvePrix & { comptes: number };
+  lignes: SerieEtMonde;
+  en_ligne: SerieEtMonde;
+  maison: SerieEtMonde;
+  fixe: SerieEtMonde;
+  /** Sur 100 : d'abord les femmes, puis les hommes. */
+  gens: PreuvePrix & { lieux: ({ id: string; nom: string } & Record<'telephone' | 'smartphone' | 'internet' | 'argent', [number, number]>)[] };
+  forfaits: (PreuvePrix & { id: string; nom: string; liste: Forfait[] })[];
+  /** Les frais en % du montant. null : les sources se contredisent. `maximum` : au-delà, des plafonds jouent. */
+  transferts: PreuvePrix & { maximum: number; liste: { id: string; nom: string; envoi: number | null; retrait: number | null }[] };
+  comptes: PreuvePrix & { annees: { annee: number; part: number; femmes: number; hommes: number }[] };
+  /** `en_ligne` : sur 100 habitants, ceux qui utilisent internet. */
+  couverture: PreuvePrix & { liste: { id: string; nom: string; part: number }[]; en_ligne: { ville: number; campagne: number } };
+  cinq_g: PreuvePrix & { operateur: string; lieux: string[] };
+  /** `mer_utilise` et `fibre_part` en %. `satellite` : des abonnements. */
+  cables: PreuvePrix & { fibre_km: number; fibre_avant: number; mer_gbps: number; mer_utilise: number; fibre_part: number; satellite: number };
+  debit: PreuvePrix & { mbps: number };
+  /** Trois mois, pour tout le pays. L'argent est en F CFA, hors taxes. */
+  usages: PreuvePrix & { minutes: number; sms: number; go_mobile: number; go_maison: number; recettes_mobile: number; secteur: number; emplois: number };
+  reseaux: PreuvePrix & { liste: { id: string; nom: string; comptes: number }[] };
+  numeros: PreuvePrix & { liste: { debut: string; operateur: string; mobile: boolean }[] };
+}
+
 /** Un prix relevé dans une ville ou un marché. */
 export interface ReleveMarche {
   lieu: string;
@@ -800,4 +846,5 @@ export interface Donnees {
   'commerce-exterieur': CommerceExterieur;
   culture: VieCulturelle;
   nature: Nature;
+  telephone: Telephone;
 }

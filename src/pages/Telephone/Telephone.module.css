@@ -1,0 +1,224 @@
+.deux {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  flex: 1;
+  gap: 18px 44px;
+  margin-top: 14px;
+}
+
+.unite {
+  margin: 6px 0 0;
+}
+
+.courbe {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.courbe > p {
+  margin: 0;
+}
+
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.legende span::before {
+  display: inline-block;
+  width: 22px;
+  height: 4px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background: #f5b32a;
+  content: '';
+}
+
+.legende span + span::before {
+  background: #ffffff;
+}
+
+/* Une liste de lieux où l'on touche un nom, sur deux colonnes si la place le permet. */
+.lieux {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2 230px;
+  column-gap: 24px;
+}
+
+.lieux li {
+  break-inside: avoid;
+}
+
+.lieux button {
+  box-sizing: border-box;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 10px;
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.lieux span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lieux b {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.lieux button[aria-pressed='true'] {
+  color: #ffffff;
+  background: #2b1a2e;
+}
+
+.lieux button:focus-visible {
+  outline: 3px solid #2b1a2e;
+  outline-offset: 3px;
+}
+
+/* Femmes et hommes : deux barres sous chaque question. */
+.reponses {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 10px 0 0;
+}
+
+.reponses > div {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 4.6em minmax(0, 1fr) 1.8em;
+  gap: 4px 10px;
+  align-content: center;
+  align-items: center;
+  padding: 9px 0;
+  line-height: 1.2;
+  border-top: 1px solid rgb(43 26 46 / 35%);
+}
+
+.reponses dt {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+
+.reponses dd {
+  display: contents;
+}
+
+.reponses i {
+  display: block;
+  height: 12px;
+  background: #2b1a2e;
+  border-radius: 0 4px 4px 0;
+}
+
+.reponses dd:last-child i {
+  background: #8f2a4a;
+}
+
+.reponses b {
+  text-align: right;
+}
+
+/* Trois opérateurs côte à côte : le meilleur choix, puis tous les forfaits. */
+.operateurs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 36px;
+  margin-top: 16px;
+}
+
+.operateurs h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.operateurs ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.operateurs li {
+  display: grid;
+  grid-template-columns: 4.6em minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: baseline;
+  padding: 8px;
+  line-height: 1.2;
+  border-top: 1px solid rgb(255 255 255 / 35%);
+}
+
+.operateurs small {
+  font-size: 15px;
+}
+
+.operateurs small + small {
+  grid-column: 2 / -1;
+}
+
+.operateurs .choisi {
+  color: #2b1a2e;
+  background: #f5b32a;
+}
+
+.budget {
+  margin-top: 14px;
+}
+
+.budget.budget {
+  justify-content: start;
+}
+
+.villes {
+  flex: 1;
+  align-content: start;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  columns: 3 120px;
+  column-gap: 20px;
+}
+
+.villes li {
+  padding: 6px 0;
+  break-inside: avoid;
+  line-height: 1.25;
+  border-top: 1px solid rgb(43 26 46 / 35%);
+}
+
+.lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+}
+
+.sousTitre.sousTitre {
+  margin: 18px 0 -4px;
+  font-size: 20px;
+}
+
+@media (max-width: 860px) {
+  .deux,
+  .operateurs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

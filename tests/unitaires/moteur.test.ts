@@ -17,7 +17,8 @@ it('garde les mots utiles, au singulier', () => {
 it('trouve un sujet, même avec un autre mot, et annonce ceux qui arrivent', () => {
   expect(groupe('dentiste', 'Sujets')!.resultats[0]!.lien).toBe('/sante');
   expect(groupe('autoroute', 'Sujets')!.resultats[0]!.lien).toBe('/transport');
-  expect(groupe('Téléphone', 'Sujets')!.resultats.find((r) => r.nom === 'Téléphone et internet')).toMatchObject({ detail: 'À venir', lien: null });
+  expect(groupe('Téléphone', 'Sujets')!.resultats.find((r) => r.nom === 'Téléphone et internet')!.lien).toBe('/telephone');
+  expect(groupe('Logement', 'Sujets')!.resultats.find((r) => r.nom === 'Logement, eau et énergie')).toMatchObject({ detail: 'À venir', lien: null });
 });
 
 it('une commune passe devant ses quartiers et ne les donne pas tous', () => {

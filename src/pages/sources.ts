@@ -1,5 +1,5 @@
 import type { Matiere } from '../domaines/regions';
-import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Transport, Travail, VieCulturelle } from '../data/types';
+import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Telephone, Transport, Travail, VieCulturelle } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -129,3 +129,8 @@ export const sourcesDeLaCulture = (c: VieCulturelle) => regrouperSources((Object
 const NOMS_NATURE: Record<keyof Nature, string> = { climat: 'climat par ville', chaleur: 'chaleur', pluie: 'pluie', air: "qualité de l'air", co2: 'gaz carbonique', foret: 'surface de forêt', sol: 'usage du sol', parcs: 'parcs et réserves', animaux: 'animaux', arbres: 'arbres', fleuves: 'fleuves', reliefs: 'sommets, lacs et côte', orages: 'grosses pluies' };
 
 export const sourcesDeLaNature = (n: Nature) => regrouperSources((Object.keys(NOMS_NATURE) as (keyof Nature)[]).map((k) => ({ quoi: NOMS_NATURE[k], sources: n[k].sources })));
+
+const NOMS_TELEPHONE: Record<Exclude<keyof Telephone, 'forfaits'>, string> = { operateurs: 'abonnements par opérateur', wave: 'comptes Wave', lignes: 'lignes mobiles', en_ligne: 'personnes en ligne', maison: 'internet fixe', fixe: 'téléphone fixe', gens: 'équipement des femmes et des hommes', transferts: "frais de l'argent mobile", comptes: 'adultes avec un compte', couverture: 'couverture du réseau', cinq_g: '5G', cables: 'fibre et câbles', debit: 'vitesse', usages: 'appels, SMS et trafic', reseaux: 'réseaux sociaux', numeros: 'débuts de numéro' };
+
+export const sourcesDuTelephone = (t: Telephone) =>
+  regrouperSources([...(Object.keys(NOMS_TELEPHONE) as (keyof typeof NOMS_TELEPHONE)[]).map((k) => ({ quoi: NOMS_TELEPHONE[k], sources: t[k].sources })), ...t.forfaits.map((f) => ({ quoi: `forfaits ${f.nom}`, sources: f.sources }))]);

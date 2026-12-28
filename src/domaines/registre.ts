@@ -12,7 +12,7 @@ import type { Definition } from './types';
 export const FAMILLES = [
   { id: 'sante-ecole', nom: 'Santé et école', aVenir: [] },
   { id: 'argent-courses', nom: 'Argent et courses', aVenir: ['Marchés et sorties'] },
-  { id: 'maison-trajets', nom: 'Maison et trajets', aVenir: ['Logement, eau et énergie', 'Téléphone et internet'] },
+  { id: 'maison-trajets', nom: 'Maison et trajets', aVenir: ['Logement, eau et énergie'] },
   { id: 'travail-economie', nom: 'Travail et économie', aVenir: [] },
   { id: 'habitants-etat', nom: 'Habitants et État', aVenir: ['Administration', 'Sécurité et secours'] },
   { id: 'nature-culture', nom: 'Nature et culture', aVenir: ['Petites données'] },
@@ -93,6 +93,15 @@ export const PRATIQUES: readonly PagePratique[] = [
     mots: 'école examens résultats réussite cepe bepc bac baccalauréat brevet certificat élèves admis drena collège lycée primaire maternelle enseignants alphabétisation',
     detail: 'Examens, écoles, élèves et enseignants',
     charger: () => import('../pages/Education/Education'),
+  },
+  {
+    id: 'telephone',
+    famille: 'maison-trajets',
+    nom: 'Téléphone et internet',
+    chemin: '/telephone',
+    mots: 'portable mobile cellulaire smartphone puce sim réseau 4g 5g fibre wifi connexion data giga forfait pass orange mtn moov wave starlink mobile money transfert appel sms facebook réseaux sociaux numérique opérateur',
+    detail: 'Opérateurs, forfaits, argent mobile et réseau',
+    charger: () => import('../pages/Telephone/Telephone'),
   },
   {
     id: 'travail',

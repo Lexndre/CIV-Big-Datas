@@ -13,6 +13,7 @@ import { listeAgriculture } from './agriculture';
 import { listeCommerce } from './commerce';
 import { listeCulture } from './culture';
 import { listeNature } from './nature';
+import { listeTelephone } from './telephone';
 import { listeEconomie } from './economie';
 import { listeEducation } from './education';
 import { listePays } from './pays';
@@ -38,6 +39,7 @@ export const AGRICULTURE = 'Agriculture';
 export const COMMERCE = 'Commerce extérieur';
 export const CULTURE = 'Culture et sport';
 export const NATURE = 'Nature et climat';
+export const TELEPHONE = 'Téléphone et internet';
 
 /** Une donnée du catalogue, avec tout ce qu'il faut pour la citer seule. */
 export interface Donnee extends Origine {
@@ -66,7 +68,7 @@ export interface ChiffreDePage {
 
 /** Réunit toutes les données du site, de la plus grande à la plus insignifiante. */
 export async function rassembler(): Promise<Donnee[]> {
-  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, nature, pays, abidjan, communes, regions, villes, ...domaines] = await Promise.all([
+  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, nature, telephone, pays, abidjan, communes, regions, villes, ...domaines] = await Promise.all([
     charger('petites-donnees'),
     charger('numeros-utiles'),
     charger('demarches'),
@@ -82,6 +84,7 @@ export async function rassembler(): Promise<Donnee[]> {
     charger('commerce-exterieur'),
     charger('culture'),
     charger('nature'),
+    charger('telephone'),
     ouvrirPays(),
     ouvrirAbidjan(),
     chiffresDesCommunes(),
@@ -179,6 +182,7 @@ export async function rassembler(): Promise<Donnee[]> {
   const echanges = listeCommerce(commerce).map(dePage(COMMERCE, '/commerce-exterieur'));
   const fetesEtSport = listeCulture(culture).map(dePage(CULTURE, '/culture'));
   const milieu = listeNature(nature).map(dePage(NATURE, '/nature'));
+  const reseau = listeTelephone(telephone).map(dePage(TELEPHONE, '/telephone'));
   const deLaCarte = abidjan.faits.map((f): Donnee => ({
     id: `abidjan-${f.id}`,
     valeur: f.valeur,
@@ -252,7 +256,7 @@ export async function rassembler(): Promise<Donnee[]> {
     );
     return { petites: contenu.petites.map(fait('Petite donnée')), chiffres: contenu.chiffres.map(fait('Chiffre clé')), points };
   });
-  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...examens, ...argent, ...emplois, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)];
+  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...examens, ...argent, ...emplois, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...reseau, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)];
 }
 
 export const listeCatalogue = (donnees: readonly Donnee[]): Liste => ({

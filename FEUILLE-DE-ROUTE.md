@@ -81,7 +81,7 @@ Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, m�
 |---|---|---|
 | Banques et agences | Oui | En place |
 | Distributeurs, microfinance | Oui | En partie |
-| Points et tarifs de mobile money | Non | Terrain |
+| Points et tarifs de mobile money | Non | Tarifs en partie (MTN et Wave à confirmer), points : terrain |
 | Prix du riz, de l'huile, du pain et d'autres vivres | Non | En place, à relever chaque semaine |
 | Prix de l'attiéké | Non | Terrain |
 | Prix du carburant et du gaz | Non | En place, à relever chaque mois |
@@ -138,8 +138,10 @@ Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, m�
 
 | Information | Carte | État |
 |---|---|---|
-| Abonnés par opérateur, accès à internet | Non | À chercher (ARTCI) |
-| Prix des forfaits | Non | À chercher (opérateurs) |
+| Abonnés par opérateur, accès à internet | Non | En place, à refaire chaque trimestre (Wave manque) |
+| Femmes et hommes équipés, par district | Non | En place (enquête de 2021) |
+| Prix des forfaits | Non | En place, à relever souvent (page de MTN ancienne) |
+| Couverture, fibre, 5G | Non | En place pour le pays, par commune : à chercher |
 
 ### Sécurité et secours
 
@@ -271,7 +273,7 @@ Un sujet à la fois, dans l'ordre de ton choix :
 
 1. Culture, sport et histoire. **Fait le 26 décembre 2026** : page `/culture`, le prochain jour férié et le calendrier jusqu'en 2028, une année au choix depuis 1893, les Éléphants à la CAN et à la Coupe du monde, les champions de Côte d'Ivoire depuis 1960, les médailles, les 10 inscriptions de l'UNESCO, six fêtes, 16 plats, deux musiques, 16 dates et douze mots expliqués. Une grande part vient de Wikipédia : à comparer aux fédérations et au ministère. Restent à trouver : le cinéma, les livres, l'origine des noms de quartiers, les autres championnats et les fêtes de village.
 2. Nature et climat. **Fait le 26 décembre 2026** : page `/nature`, la pluie et la chaleur mois par mois dans neuf villes, la chaleur et la pluie depuis 1901, l'air et le gaz carbonique, la forêt depuis 1990, le pays en cent carrés, les 8 parcs et 10 réserves, les animaux et les arbres de l'inventaire de 2021, les fleuves, les grosses pluies d'Abidjan et douze mots expliqués. Restent à trouver : les relevés de la SODEXAM, l'air de chaque ville, l'érosion de la côte, les déchets, l'orpaillage et les plages.
-3. Téléphone et internet.
+3. Téléphone et internet. **Fait le 28 décembre 2026** : page `/telephone`, les clients de chaque opérateur, les téléphones et internet chez les femmes et les hommes de 14 districts, trente ans de lignes et d'internet face au monde, le meilleur forfait pour un budget, les frais de l'argent mobile, la couverture, la fibre, les 19 localités de la 5G, les débuts de numéro et douze mots expliqués. Restent à trouver : les chiffres officiels de Wave, les frais de MTN, le prix de la fibre et de la 5G, le réseau et la vitesse par commune, TikTok, WhatsApp et YouTube.
 4. Logement, eau et énergie.
 5. Vie publique et élections.
 
