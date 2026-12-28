@@ -1051,6 +1051,12 @@ export interface PaquetDeCouches {
   vendeur: string;
 }
 
+/** Le prix affiché par un salon. Son nom n'est pas gardé. */
+export interface PrixDeSalon {
+  commune: string;
+  prix: number;
+}
+
 /** Le vrai coût de la vie : ce qu'on paie tous les jours. */
 export interface CoutDeLaVie {
   /** Le garba dans la presse, du plus récent au plus ancien. */
@@ -1063,6 +1069,14 @@ export interface CoutDeLaVie {
   eau: PreuvePrix & { lieu: string; sachet: number; litres: number; pack: { sachets: number; prix: number }; avant: { annee: number; sachet: number } };
   menage: PreuvePrix & { lieu: string; savons: ArticleAuPoids[]; lessive: ArticleAuPoids };
   couches: PreuvePrix & { liste: PaquetDeCouches[] };
+  /** La coupe homme la moins chère de chaque salon. */
+  coupes: PreuvePrix & { salons: PrixDeSalon[] };
+  /** Les nattes simples, puis les tresses avec mèches (« braids »). */
+  tresses: PreuvePrix & { nattes: PrixDeSalon[]; meches: PrixDeSalon[] };
+  couturier: PreuvePrix & { lieu: string; chemise: [number, number]; tunique: number; tissu: [number, number] };
+  /** Le prix de départ de la pièce seule, puis l'aller-retour à domicile. */
+  reparation: PreuvePrix & { lieu: string; pieces: { id: string; nom: string; prix: number }[]; domicile: number };
+  plombier: PreuvePrix & { lieu: string; travaux: { id: string; nom: string; montant: [number, number] }[] };
 }
 
 export interface Donnees {

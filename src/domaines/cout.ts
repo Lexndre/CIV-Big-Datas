@@ -1,12 +1,13 @@
 /** Le coût de la vie de tous les jours. D'abord : manger dehors. */
 import { INSECABLE } from '../contenu/format';
-import type { ArticleAuPoids, BudgetDuMois, CoutDeLaVie, FicheDeReleve, PaquetDeCouches, PreuvePrix, PrixMarche, PrixOfficiels, PrixPublie, Telephone } from '../data/types';
+import type { ArticleAuPoids, BudgetDuMois, CoutDeLaVie, FicheDeReleve, PaquetDeCouches, PreuvePrix, PrixDeSalon, PrixMarche, PrixOfficiels, PrixPublie, Telephone } from '../data/types';
 import { preuveDuCalcul } from './calculs';
 import type { ChiffreDePage } from './catalogue';
 import { arrondir } from './economie';
 import type { PrixANous } from './nos-prix';
 import { aCommune, francs, nombre } from './outils';
 import { CHEMIN_FICHE } from './registre';
+import { milieu } from './releves';
 import { marmite } from './smig';
 import { parMois } from './telephone';
 import { duree, gainParHeure, heuresDuMois } from './temps';
@@ -43,6 +44,40 @@ export interface Plat {
 
 export const FAMILLE_DEHORS = 'Manger dehors';
 export const FAMILLE_PETITES = 'Petites dépenses';
+export const FAMILLE_SERVICES = 'Services';
+
+/** En dessous, on ne donne pas de prix du milieu : la même règle que pour nos relevés. */
+export const SALONS_MIN = 5;
+
+export interface PrixDuMilieu {
+  salons: number;
+  /** null : trop peu de salons. */
+  milieu: number | null;
+  bas: number;
+  haut: number;
+}
+export function auMilieu(salons: readonly PrixDeSalon[]): PrixDuMilieu {
+  const prix = salons.map((s) => s.prix);
+  return { salons: prix.length, milieu: prix.length < SALONS_MIN ? null : milieu(prix), bas: Math.min(...prix), haut: Math.max(...prix) };
+}
+export const coupesParCommune = ({ coupes }: CoutDeLaVie): (PrixDuMilieu & { commune: string })[] =>
+  [...new Set(coupes.salons.map((s) => s.commune))].map((commune) => ({ commune, ...auMilieu(coupes.salons.filter((s) => s.commune === commune)) }));
+
+/** « 3 500 à 4 000 F ». */
+export const entre = (montant: readonly [number, number]): string => montantPublie({ montant: [...montant], environ: false });
+
+/** Les prix des services, sous la même forme que ceux du garba. L'ourlet, la chemise et la charge n'en ont pas : la pièce seule n'est pas la réparation. */
+export function publiesDesServices({ coupes, tresses, plombier }: CoutDeLaVie): PrixPublie[] {
+  const salon = (preuve: PreuvePrix, produit: string, salons: readonly PrixDeSalon[], quoi: string): PrixPublie => {
+    const m = auMilieu(salons);
+    return { ...preuve, id: `${produit}-publie`, produit, lieu: 'Abidjan', montant: [m.milieu!, m.milieu!], environ: true, quoi: `${quoi}, ${m.salons} salons` };
+  };
+  return [
+    salon(coupes, 'coupe', coupes.salons, 'Prix du milieu'),
+    salon(tresses, 'tresses', tresses.nattes, 'Nattes simples'),
+    { ...plombier, id: 'robinet-publie', produit: 'robinet', montant: plombier.travaux.find((t) => t.id === 'robinet-change')!.montant, environ: false, quoi: 'Site de dépannage' },
+  ];
+}
 
 /** Au franc près. */
 export const auKilo = ({ prix, grammes }: Pick<ArticleAuPoids, 'prix' | 'grammes'>): number => Math.round((prix * 1000) / grammes);
@@ -73,7 +108,7 @@ export const plats = (cout: CoutDeLaVie, { produits }: Pick<FicheDeReleve, 'prod
       id: p.id,
       nom: p.nom,
       precision: p.precision,
-      publie: [...cout.publies, ...publiesDesCourses(cout)].filter((x) => x.produit === p.id).toSorted((a, b) => b.debut.localeCompare(a.debut))[0] ?? null,
+      publie: [...cout.publies, ...publiesDesCourses(cout), ...publiesDesServices(cout)].filter((x) => x.produit === p.id).toSorted((a, b) => b.debut.localeCompare(a.debut))[0] ?? null,
       anous: anous.filter((x) => x.produit.id === p.id),
       lien: `${CHEMIN_FICHE}?produit=${p.id}`,
     }));
@@ -128,6 +163,8 @@ export function robinetOuSachet({ cout: { eau }, prix }: Pick<BasesDuCout, 'cout
 
 export const preuveDesPetites = ({ cout, prix, telephone }: BasesDuCout) => preuveDuCalcul(cout.eau, cout.menage, cout.couches, telephone.usages, prix.smig);
 
+export const preuveDesServices = ({ cout, budget, prix }: BasesDuCout) => preuveDuCalcul(cout.coupes, prix.smig, budget.duree);
+
 export function listeCout(bases: BasesDuCout): ChiffreDePage[] {
   const { cout } = bases;
   const { poisson, universite: u } = cout;
@@ -135,6 +172,11 @@ export function listeCout(bases: BasesDuCout): ChiffreDePage[] {
   const mots = 'prix manger dehors repas plat';
   const r = robinetOuSachet(bases);
   const petit = 'prix petites dépenses tous les jours';
+  const services = 'prix services';
+  const salons = (id: string, nom: string, preuve: PreuvePrix, liste: readonly PrixDeSalon[], quels: string, lien: string): ChiffreDePage => {
+    const m = auMilieu(liste);
+    return { id, nom, valeur: `environ${INSECABLE}${francs(m.milieu!)}`, detail: `prix du milieu de ${m.salons} salons d'Abidjan, de ${entre([m.bas, m.haut])}`, mots: `${services} ${quels} salon coiffeur coiffeuse cheveux`, lien, sorte: 'Notre calcul', date: preuve.debut, preuve: preuveDuCalcul(preuve) };
+  };
   const thon = { mots: `${mots} thon poisson garba kilo`, lien: '#poisson', preuve: poisson } as const;
   return [
     ...cout.publies.map((p): ChiffreDePage => ({ id: p.id, nom: `Garba, ${moisEnClair(p.debut)}`, valeur: montantPublie(p), detail: `${p.quoi}, ${aCommune(p.lieu)}, selon la presse`, mots: `${mots} attiéké thon garbadrome presse`, lien: '#garba', sorte: 'Estimation', date: p.debut, preuve: p })),
@@ -146,6 +188,12 @@ export function listeCout(bases: BasesDuCout): ChiffreDePage[] {
     { id: 'eau-fois', nom: "L'eau en sachet face au robinet", valeur: `${nombre(Math.round(r.fois))} fois plus chère`, detail: 'au litre, première tranche du robinet', mots: `${petit} eau sachet robinet sodeci litre`, lien: '#sachet', sorte: 'Notre calcul', date: cout.eau.debut, preuve: preuveDuCalcul(cout.eau, bases.prix.eau) },
     ...[...cout.menage.savons, cout.menage.lessive].map((x): ChiffreDePage => ({ id: x.id, nom: x.nom, valeur: francs(x.prix), detail: `${x.grammes}${INSECABLE}g, au supermarché, hors promotion`, mots: `${petit} savon lessive poudre laver linge ménage`, lien: '#menage', sorte: 'Prix relevé', date: x.date, preuve: cout.menage })),
     ...cout.couches.liste.map((x): ChiffreDePage => ({ id: `couches-${x.id}`, nom: `Couches ${x.nom}`, valeur: `${francs(laCouche(x))} la couche`, detail: `paquet de ${x.nombre} à ${francs(x.prix)}, chez ${x.vendeur}, hors promotion`, mots: `${petit} bébé enfant couche pampers`, lien: '#bebe', sorte: 'Notre calcul', date: cout.couches.debut, preuve: preuveDuCalcul(cout.couches) })),
+    salons('coupe-homme', 'Une coupe homme', cout.coupes, cout.coupes.salons, 'tondeuse dégradé barbier', '#coupe-homme'),
+    salons('nattes-simples', 'Des nattes simples', cout.tresses, cout.tresses.nattes, 'tresses nattes sans mèches', '#nattes'),
+    salons('tresses-meches', 'Des tresses avec mèches', cout.tresses, cout.tresses.meches, 'tresses braids mèches rajout', '#nattes'),
+    { id: 'chemise-cousue', nom: 'Une chemise chez un couturier', valeur: entre(cout.couturier.chemise), detail: `tissu compris, ${aCommune(cout.couturier.lieu)}, selon la presse`, mots: `${services} couture couturier tailleur pagne tissu tunique`, lien: '#couturier', sorte: 'Estimation', date: cout.couturier.debut, preuve: cout.couturier },
+    ...cout.reparation.pieces.map((x): ChiffreDePage => ({ id: `piece-${x.id}`, nom: `${x.nom} de téléphone`, valeur: `dès ${francs(x.prix)}`, detail: `la pièce seule, sans la pose, chez un réparateur ${aCommune(cout.reparation.lieu)}`, mots: `${services} réparation réparateur téléphone portable cassé panne`, lien: '#reparation', sorte: 'Prix relevé', date: cout.reparation.debut, preuve: cout.reparation })),
+    ...cout.plombier.travaux.map((x): ChiffreDePage => ({ id: `plombier-${x.id}`, nom: `Plombier${INSECABLE}: ${x.nom[0]!.toLowerCase()}${x.nom.slice(1)}`, valeur: entre(x.montant), detail: `${aCommune(cout.plombier.lieu)}, selon un site de dépannage`, mots: `${services} plombier plomberie fuite eau robinet toilettes dépannage`, lien: '#plombier', sorte: 'Estimation', date: cout.plombier.debut, preuve: cout.plombier })),
     { id: 'jour-maison', nom: "Une journée de nourriture à la maison", valeur: francs(arrondir(jourALaMaison(bases))), detail: "par personne, aux prix du marché d'Abidjan, sans le gaz", mots: `${mots} cuisiner marmite`, lien: '#mois', sorte: 'Notre calcul', date: bases.marche.bulletin.debut, preuve: preuveDuCalcul(bases.budget.aliments, bases.marche.bulletin, bases.marche.pain, bases.marche.huile_raffinee) },
   ];
 }

@@ -314,7 +314,7 @@ Un sujet à la fois, dans l'ordre de ton choix :
 
 1. Manger dehors : garba, attiéké-poisson, placali, alloco, pain garni, café. *La page est prête : le garba a des prix de presse, les cinq autres plats attendent nos relevés.*
 2. Les petites dépenses : sachet d'eau, crédit de téléphone, savon, lessive, couches. *La section est prête, avec des prix de presse et de supermarché. Les prix de la boutique du quartier attendent nos relevés.*
-3. Les services : coiffure, tresses, couture, réparation d'un téléphone, plombier.
+3. Les services : coiffure, tresses, couture, réparation d'un téléphone, plombier. *La section est prête, avec des prix affichés en ligne et un reportage. La fiche a trois services de plus : la chemise, la charge du téléphone, le robinet.*
 4. Le budget d'une journée et d'un mois : élève, étudiant, famille, personne âgée. Il complète le SMIG du chantier 8.
 5. Notre indice du garba : le même plat suivi mois après mois, commune par commune.
 

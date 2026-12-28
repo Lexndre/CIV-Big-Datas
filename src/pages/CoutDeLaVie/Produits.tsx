@@ -18,7 +18,7 @@ interface ProduitsProps {
 export const Produits = ({ id, titre, liste, rang }: ProduitsProps) => (
   <Bloc3D id={id} fond="#2b1a2e" encre="#ffffff" flex="1 1 100%" rang={rang}>
     <h2>{titre}</h2>
-    <p className={styles.sous}>Tu en achètes{INSECABLE}? Note le prix sur la fiche. Il faut cinq vendeurs dans une commune pour publier.</p>
+    <p className={styles.sous}>Tu connais un prix{INSECABLE}? Note-le sur la fiche. Il faut cinq vendeurs dans une commune pour publier.</p>
     <ul className={`${styles.plats} ${liste.length === 4 ? styles.quatre : ''}`}>
       {liste.map((p) => (
         <li key={p.id} id={p.id}>

@@ -6,7 +6,7 @@ import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import { preuveDuCalcul } from '../../domaines/calculs';
-import { FAMILLE_PETITES, enTravail, jourALaMaison, moisEnClair, montantPublie, plats, preuveDuRepas, repas, type BasesDuCout, type Plat } from '../../domaines/cout';
+import { FAMILLE_PETITES, FAMILLE_SERVICES, enTravail, jourALaMaison, moisEnClair, montantPublie, plats, preuveDuRepas, repas, type BasesDuCout, type Plat } from '../../domaines/cout';
 import { arrondir } from '../../domaines/economie';
 import { nosPrix } from '../../domaines/nos-prix';
 import { aCommune, enPart, francs, nombre } from '../../domaines/outils';
@@ -27,12 +27,13 @@ import { sourcesDuCout } from '../sources';
 import styles from './CoutDeLaVie.module.css';
 import { Petites } from './Petites';
 import { Produits } from './Produits';
+import { Services } from './Services';
 
-let lecture: Promise<{ bases: BasesDuCout; dehors: Plat[]; petites: Plat[] }> | null = null;
+let lecture: Promise<{ bases: BasesDuCout; dehors: Plat[]; petites: Plat[]; services: Plat[] }> | null = null;
 const lire = () =>
   (lecture ??= Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('nos-releves'), charger('releves'), charger('telephone')]).then(([cout, budget, tarifs, marche, fiche, releves, { regles }, telephone]) => {
     const anous = nosPrix(releves, fiche, regles, new Date().toISOString().slice(0, 10));
-    return { bases: { cout, budget, prix: tarifs, marche, telephone }, dehors: plats(cout, fiche, anous), petites: plats(cout, fiche, anous, FAMILLE_PETITES) };
+    return { bases: { cout, budget, prix: tarifs, marche, telephone }, dehors: plats(cout, fiche, anous), petites: plats(cout, fiche, anous, FAMILLE_PETITES), services: plats(cout, fiche, anous, FAMILLE_SERVICES) };
   }));
 
 const majuscule = (t: string) => t[0]!.toUpperCase() + t.slice(1);
@@ -145,7 +146,7 @@ function Universite({ bases }: { bases: BasesDuCout }) {
 }
 
 export default function CoutDeLaVie() {
-  const { bases, dehors, petites } = use(lire());
+  const { bases, dehors, petites, services } = use(lire());
   useAncre();
   return (
     <Cadre pleinEcran>
@@ -159,6 +160,7 @@ export default function CoutDeLaVie() {
             <p className={population.sauts}>
               <a href="#dehors">Manger dehors</a>
               <a href="#petites">Les petites dépenses</a>
+              <a href="#services">Les services</a>
               <a href="#methode">Méthode</a>
             </p>
           </div>
@@ -177,6 +179,7 @@ export default function CoutDeLaVie() {
             </div>
           </section>
           <Petites bases={bases} liste={petites} />
+          <Services bases={bases} liste={services} />
         </div>
 
         <div className={communs.fond}>
@@ -209,6 +212,12 @@ export default function CoutDeLaVie() {
               </p>
               <p>
                 <b>Le téléphone</b>{INSECABLE}: une moyenne par ligne, pas par personne. Le pays compte plus de lignes que d'habitants.
+              </p>
+              <p>
+                <b>Coupe et tresses</b>{INSECABLE}: les prix affichés par des salons sur un annuaire en ligne, un seul prix par salon, le moins cher. Ce sont les salons mis en avant par l'annuaire, pas tous ceux de la ville. Le petit salon du quartier n'y est pas toujours. En dessous de cinq salons dans une commune, nous écrivons n.d.
+              </p>
+              <p>
+                <b>Couturier, réparateur, plombier</b>{INSECABLE}: une seule source pour chacun. Pour le plombier, c'est un site qui met en contact avec des plombiers. Ces prix donnent une idée, pas une moyenne.
               </p>
             </div>
             <ListeSources sources={sourcesDuCout(bases)} />

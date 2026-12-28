@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
-import { FAMILLE_PETITES, auKilo, enTravail, jourALaMaison, laCouche, listeCout, moisEnClair, montantPublie, petitesDepenses, plats, repas, robinetOuSachet, telephoneDuMois } from '../../src/domaines/cout';
+import { FAMILLE_PETITES, FAMILLE_SERVICES, auKilo, auMilieu, coupesParCommune, enTravail, jourALaMaison, laCouche, listeCout, moisEnClair, montantPublie, petitesDepenses, plats, repas, robinetOuSachet, telephoneDuMois } from '../../src/domaines/cout';
 import { nosPrix } from '../../src/domaines/nos-prix';
 import type { Releve } from '../../src/data/types';
 import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
@@ -73,6 +73,18 @@ it('les quatre petites dépenses de la fiche ont un prix publié', () => {
   expect(quatre.map((p) => [p.id, p.publie?.montant[0]])).toEqual([['eau', 50], ['savon', 650], ['lessive', 2050], ['couches', 111]]);
 });
 
+it('les prix du milieu des salons, et rien sous cinq salons', () => {
+  expect(auMilieu(cout.coupes.salons)).toEqual({ salons: 18, milieu: 2000, bas: 1000, haut: 10_000 });
+  expect(coupesParCommune(cout).map((c) => [c.commune, c.salons, c.milieu])).toEqual([['Cocody', 6, 2000], ['Koumassi', 8, 1500], ['Yopougon', 4, null]]);
+  expect(auMilieu(cout.tresses.nattes)).toMatchObject({ salons: 9, milieu: 2000 });
+  expect(auMilieu(cout.tresses.meches)).toMatchObject({ salons: 16, milieu: 15_000 });
+});
+
+it("les services de la fiche : un prix publié, ou n.d. quand il ne dit pas la même chose", () => {
+  const six = plats(cout, fiche, [], FAMILLE_SERVICES);
+  expect(six.map((p) => [p.id, p.publie?.montant ?? null])).toEqual([['coupe', [2000, 2000]], ['tresses', [2000, 2000]], ['couture', null], ['chemise', null], ['charge', null], ['robinet', [10_000, 20_000]]]);
+});
+
 it('la recherche trouve le garba, le thon et le repas des étudiants', async () => {
   expect(new Set(listeCout(bases).map((c) => c.id)).size).toBe(listeCout(bases).length);
   const matiere = await CHARGEMENTS[0]!();
@@ -80,6 +92,8 @@ it('la recherche trouve le garba, le thon et le repas des étudiants', async () 
   expect(net(trouver('garba')[0]!.nom)).toContain('environ 1 000 F');
   expect(trouver('thon plafond')[0]!.lien).toBe('/cout-de-la-vie#poisson');
   expect(trouver('couches bébé')[0]!.lien).toBe('/cout-de-la-vie#bebe');
+  expect(trouver('coupe homme')[0]!.lien).toBe('/cout-de-la-vie#coupe-homme');
+  expect(trouver('plombier')[0]!.lien).toMatch(/^\/cout-de-la-vie/);
   expect(trouver('sachet eau')[0]!.lien).toBe('/cout-de-la-vie#sachet');
   expect(trouver('repas étudiant')[0]!.lien).toBe('/cout-de-la-vie#universite');
 });

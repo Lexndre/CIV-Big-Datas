@@ -307,5 +307,5 @@ export default function Fiche() {
   );
 }
 
-const FEMININS = new Set(['portion', 'couche', 'coupe', 'coiffure']);
+const FEMININS = new Set(['portion', 'couche', 'coupe', 'coiffure', 'chemise']);
 const pluriel = (unite: string) => (unite.endsWith('eau') ? `${unite}x` : `${unite}s`);

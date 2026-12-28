@@ -30,3 +30,16 @@ test('les petites dépenses s\'ajoutent sur un mois', async ({ page }) => {
   await expect(bloc.locator('strong').first()).toHaveText(/^16\s650\sF$/);
   await expect(page.locator('#sachet')).toContainText(/400 fois/);
 });
+
+test('la coiffure se compte sur un an, et quatre salons ne suffisent pas', async ({ page }) => {
+  await page.goto('/cout-de-la-vie#services');
+  const total = page.locator('#coiffure strong').first();
+  await expect(total).toHaveText(/^48\s000\sF$/);
+  await page.locator('#coiffure').getByLabel('Personnes').fill('3');
+  await expect(total).toHaveText(/^144\s000\sF$/);
+  await page.locator('#coiffure').getByLabel('Prix de la coiffure').fill('');
+  await expect(total).toHaveText(/^0\sF$/);
+  await expect(page.locator('#coupe-homme')).toContainText(/Yopougon4 salons, il en faut 5n\.d\./);
+  await page.locator('#charge').getByRole('link', { name: /Noter un prix/ }).click();
+  await expect(page).toHaveURL(/produit=charge/);
+});

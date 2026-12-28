@@ -139,6 +139,27 @@
       "precision": "Raccourcir un pantalon",
       "unite": "pantalon",
       "famille": "Services"
+    },
+    {
+      "id": "chemise",
+      "nom": "Coudre une chemise",
+      "precision": "La main-d'œuvre, tu apportes le tissu",
+      "unite": "chemise",
+      "famille": "Services"
+    },
+    {
+      "id": "charge",
+      "nom": "Téléphone qui ne charge plus",
+      "precision": "Changer la prise de charge, pièce et pose",
+      "unite": "téléphone",
+      "famille": "Services"
+    },
+    {
+      "id": "robinet",
+      "nom": "Changer un robinet",
+      "precision": "Le travail du plombier, sans la pièce",
+      "unite": "robinet",
+      "famille": "Services"
     }
   ],
   "vendeurs": [

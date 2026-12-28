@@ -292,5 +292,362 @@
         "vendeur": "Jumia"
       }
     ]
+  },
+  "coupes": {
+    "debut": "2026-12",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Zuri, coupes de cheveux à Cocody",
+        "adresse": "https://zuri-asp.com/coupe-cheveux/cocody",
+        "date": null
+      },
+      {
+        "nom": "Zuri, coupes de cheveux à Koumassi",
+        "adresse": "https://zuri-asp.com/coupe-cheveux/koumassi",
+        "date": null
+      },
+      {
+        "nom": "Zuri, coupes de cheveux à Yopougon",
+        "adresse": "https://zuri-asp.com/coupe-cheveux/yopougon",
+        "date": null
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "salons": [
+      {
+        "commune": "Cocody",
+        "prix": 1000
+      },
+      {
+        "commune": "Cocody",
+        "prix": 1700
+      },
+      {
+        "commune": "Cocody",
+        "prix": 2000
+      },
+      {
+        "commune": "Cocody",
+        "prix": 2000
+      },
+      {
+        "commune": "Cocody",
+        "prix": 3000
+      },
+      {
+        "commune": "Cocody",
+        "prix": 5000
+      },
+      {
+        "commune": "Koumassi",
+        "prix": 1000
+      },
+      {
+        "commune": "Koumassi",
+        "prix": 1000
+      },
+      {
+        "commune": "Koumassi",
+        "prix": 1000
+      },
+      {
+        "commune": "Koumassi",
+        "prix": 1000
+      },
+      {
+        "commune": "Koumassi",
+        "prix": 2000
+      },
+      {
+        "commune": "Koumassi",
+        "prix": 2000
+      },
+      {
+        "commune": "Koumassi",
+        "prix": 3000
+      },
+      {
+        "commune": "Koumassi",
+        "prix": 10000
+      },
+      {
+        "commune": "Yopougon",
+        "prix": 1000
+      },
+      {
+        "commune": "Yopougon",
+        "prix": 1000
+      },
+      {
+        "commune": "Yopougon",
+        "prix": 2500
+      },
+      {
+        "commune": "Yopougon",
+        "prix": 3000
+      }
+    ]
+  },
+  "tresses": {
+    "debut": "2026-12",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Zuri, tresses à Abidjan",
+        "adresse": "https://zuri-asp.com/tresses/abidjan",
+        "date": null
+      },
+      {
+        "nom": "Zuri, tresses à Cocody",
+        "adresse": "https://zuri-asp.com/tresses/cocody",
+        "date": null
+      },
+      {
+        "nom": "Zuri, tresses à Koumassi",
+        "adresse": "https://zuri-asp.com/tresses/koumassi",
+        "date": null
+      },
+      {
+        "nom": "Zuri, tresses à Yopougon",
+        "adresse": "https://zuri-asp.com/tresses/yopougon",
+        "date": null
+      },
+      {
+        "nom": "Zuri, tresses à Abobo",
+        "adresse": "https://zuri-asp.com/tresses/abobo",
+        "date": null
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "nattes": [
+      {
+        "commune": "Bingerville",
+        "prix": 1000
+      },
+      {
+        "commune": "Cocody",
+        "prix": 2000
+      },
+      {
+        "commune": "Cocody",
+        "prix": 2200
+      },
+      {
+        "commune": "Cocody",
+        "prix": 7000
+      },
+      {
+        "commune": "Koumassi",
+        "prix": 2000
+      },
+      {
+        "commune": "Koumassi",
+        "prix": 3000
+      },
+      {
+        "commune": "Koumassi",
+        "prix": 8000
+      },
+      {
+        "commune": "Yopougon",
+        "prix": 1000
+      },
+      {
+        "commune": "Yopougon",
+        "prix": 2000
+      }
+    ],
+    "meches": [
+      {
+        "commune": "Abobo",
+        "prix": 12000
+      },
+      {
+        "commune": "Abobo",
+        "prix": 15000
+      },
+      {
+        "commune": "Abobo",
+        "prix": 15000
+      },
+      {
+        "commune": "Abobo",
+        "prix": 30000
+      },
+      {
+        "commune": "Bingerville",
+        "prix": 7000
+      },
+      {
+        "commune": "Bingerville",
+        "prix": 10000
+      },
+      {
+        "commune": "Cocody",
+        "prix": 10000
+      },
+      {
+        "commune": "Cocody",
+        "prix": 13000
+      },
+      {
+        "commune": "Cocody",
+        "prix": 15000
+      },
+      {
+        "commune": "Cocody",
+        "prix": 15000
+      },
+      {
+        "commune": "Cocody",
+        "prix": 16000
+      },
+      {
+        "commune": "Koumassi",
+        "prix": 15000
+      },
+      {
+        "commune": "Koumassi",
+        "prix": 25000
+      },
+      {
+        "commune": "Yopougon",
+        "prix": 15000
+      },
+      {
+        "commune": "Yopougon",
+        "prix": 18000
+      },
+      {
+        "commune": "Yopougon",
+        "prix": 20000
+      }
+    ]
+  },
+  "couturier": {
+    "debut": "2026-07",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Guineematin, un couturier au marché d'Adjamé, juillet 2026",
+        "adresse": "https://guineematin.com/2026/07/26/abidjan-cote-divoire-naitre-dans-une-famille-modeste-laisse-peu-de-marge-aux-projets-a-long-terme/",
+        "date": "2026-07-26"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "lieu": "Adjamé",
+    "chemise": [
+      3500,
+      4000
+    ],
+    "tunique": 6000,
+    "tissu": [
+      1200,
+      2000
+    ]
+  },
+  "reparation": {
+    "debut": "2026-12",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Repare-Moi CI, prix des réparations",
+        "adresse": "https://repare-moi.ci/reparation.php",
+        "date": null
+      },
+      {
+        "nom": "Repare-Moi CI, réparation à domicile",
+        "adresse": "https://repare-moi.ci/reparation-domicile.php",
+        "date": null
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "lieu": "Cocody",
+    "pieces": [
+      {
+        "id": "ecran",
+        "nom": "Un écran",
+        "prix": 6000
+      },
+      {
+        "id": "camera",
+        "nom": "Une caméra",
+        "prix": 5000
+      },
+      {
+        "id": "batterie",
+        "nom": "Une batterie",
+        "prix": 4000
+      },
+      {
+        "id": "prise-charge",
+        "nom": "Une prise de charge",
+        "prix": 3000
+      },
+      {
+        "id": "son",
+        "nom": "Un haut-parleur ou un micro",
+        "prix": 1500
+      }
+    ],
+    "domicile": 4000
+  },
+  "plombier": {
+    "debut": "2026-11",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Yemba, prix d'un plombier à Abidjan, novembre 2026",
+        "adresse": "https://yembaservices.com/plombier-a-abidjan/",
+        "date": "2026-11-05"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "lieu": "Abidjan",
+    "travaux": [
+      {
+        "id": "deplacement",
+        "nom": "Le déplacement",
+        "montant": [
+          5000,
+          15000
+        ]
+      },
+      {
+        "id": "fuite",
+        "nom": "Une fuite simple",
+        "montant": [
+          10000,
+          25000
+        ]
+      },
+      {
+        "id": "robinet-change",
+        "nom": "Un robinet, sans la pièce",
+        "montant": [
+          10000,
+          20000
+        ]
+      },
+      {
+        "id": "wc",
+        "nom": "Un WC bouché",
+        "montant": [
+          10000,
+          30000
+        ]
+      }
+    ]
   }
 }
