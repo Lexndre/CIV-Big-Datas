@@ -1,0 +1,128 @@
+/* Un foyer, question par question : le nom, la valeur, et la barre dessous. */
+.mesures {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 10px 0 0;
+}
+
+.mesures > div {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  align-content: center;
+  padding: 7px 0;
+  line-height: 1.2;
+  border-top: 1px solid rgb(43 26 46 / 35%);
+}
+
+.mesures dt {
+  font-weight: 500;
+}
+
+.mesures dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.mesures i {
+  display: block;
+  grid-column: 1 / -1;
+  height: 10px;
+  background: #2b1a2e;
+  border-radius: 0 4px 4px 0;
+}
+
+.mesures .choisie i {
+  background: #8f2a4a;
+}
+
+/* Les loyers : une bande du plus bas au plus haut prix, sur la même échelle pour toutes les communes. */
+.communes {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.communes li {
+  display: grid;
+  grid-template-columns: 7.4em minmax(0, 1fr) 13em;
+  gap: 4px 18px;
+  align-items: center;
+  padding: 8px 10px;
+  line-height: 1.2;
+  border-top: 1px solid rgb(255 255 255 / 35%);
+}
+
+.communes b {
+  text-align: right;
+}
+
+.communes .bande {
+  position: relative;
+  display: block;
+  height: 14px;
+  background: rgb(255 255 255 / 18%);
+  border-radius: 4px;
+}
+
+.communes .bande i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #ffffff;
+  border-radius: 4px;
+}
+
+.communes .bande u {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 3px;
+  background: #2b1a2e;
+}
+
+.communes .possible .bande i {
+  background: #f5b32a;
+}
+
+.bilan.bilan {
+  margin-top: 12px;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.champs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 14px;
+}
+
+.champs.champs input {
+  width: 112px;
+}
+
+@media (max-width: 640px) {
+  .communes li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 8px 0;
+  }
+
+  .communes .bande {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
+/* À côté des neuf mesures, les neuf lignes de lieux prennent la même hauteur. */
+@media (min-width: 1100px) {
+  .hauts button {
+    min-height: 54px;
+  }
+
+  .courbe {
+    --hauteur: 230px;
+  }
+}

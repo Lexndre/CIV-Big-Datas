@@ -12,6 +12,7 @@ import { listeCommerce } from '../../domaines/commerce';
 import { listeCulture } from '../../domaines/culture';
 import { listeNature } from '../../domaines/nature';
 import { listeTelephone } from '../../domaines/telephone';
+import { listeLogement } from '../../domaines/logement';
 import { listeEcoles } from '../../domaines/ecoles';
 import { listeEconomie } from '../../domaines/economie';
 import { listeEducation } from '../../domaines/education';
@@ -22,7 +23,7 @@ import { listeTransport } from '../../domaines/transport';
 import { listeTravail } from '../../domaines/travail';
 import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminVille, REGISTRE } from '../../domaines/registre';
 import { ouvrirVilles } from '../../domaines/villes';
-import { regrouperSources, sourcesDesNumeros, sourcesDeLAgriculture, sourcesDeLaCulture, sourcesDeLaNature, sourcesDeLEconomie, sourcesDeLEducation, sourcesDeLaPopulation, sourcesDesPrix, sourcesDuCommerce, sourcesDuMarche, sourcesDuPays, sourcesDuTelephone, sourcesDuTransport, sourcesDuTravail } from '../sources';
+import { regrouperSources, sourcesDesNumeros, sourcesDeLAgriculture, sourcesDeLaCulture, sourcesDeLaNature, sourcesDeLEconomie, sourcesDeLEducation, sourcesDeLaPopulation, sourcesDesPrix, sourcesDuCommerce, sourcesDuMarche, sourcesDuPays, sourcesDuLogement, sourcesDuTelephone, sourcesDuTransport, sourcesDuTravail } from '../sources';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
@@ -46,9 +47,10 @@ const preparer = async () => {
   const culture = await charger('culture');
   const nature = await charger('nature');
   const telephone = await charger('telephone');
+  const logement = await charger('logement');
   const pays = await charger('pays');
   const villes = await ouvrirVilles();
-  const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles), ...listeEconomie(economie), ...listeTravail(travail), ...listeAgriculture(agriculture), ...listeCommerce(commerce), ...listeCulture(culture), ...listeNature(nature), ...listeTelephone(telephone)].map((p) => p.preuve.fiabilite)].filter(Boolean);
+  const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles), ...listeEconomie(economie), ...listeTravail(travail), ...listeAgriculture(agriculture), ...listeCommerce(commerce), ...listeCulture(culture), ...listeNature(nature), ...listeTelephone(telephone), ...listeLogement(logement)].map((p) => p.preuve.fiabilite)].filter(Boolean);
   return {
     total: notes.length,
     niveaux: NIVEAUX.map((n) => ({ ...n, fiches: notes.filter((x) => x === n.lettre).length })),
@@ -63,6 +65,7 @@ const preparer = async () => {
       { nom: 'Agriculture', methode: '/agriculture#methode', sources: sourcesDeLAgriculture(agriculture) },
       { nom: 'Commerce extérieur', methode: '/commerce-exterieur#methode', sources: sourcesDuCommerce(commerce) },
       { nom: 'Culture et sport', methode: '/culture#methode', sources: sourcesDeLaCulture(culture) },
+      { nom: 'Logement, eau et énergie', methode: '/logement#methode', sources: sourcesDuLogement(logement) },
       { nom: 'Téléphone et internet', methode: '/telephone#methode', sources: sourcesDuTelephone(telephone) },
       { nom: 'Nature et climat', methode: '/nature#methode', sources: sourcesDeLaNature(nature) },
       { nom: 'Économie', methode: '/economie#methode', sources: sourcesDeLEconomie(economie) },

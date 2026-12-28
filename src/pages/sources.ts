@@ -1,5 +1,5 @@
 import type { Matiere } from '../domaines/regions';
-import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Telephone, Transport, Travail, VieCulturelle } from '../data/types';
+import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Telephone, Transport, Travail, VieCulturelle } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -134,3 +134,8 @@ const NOMS_TELEPHONE: Record<Exclude<keyof Telephone, 'forfaits'>, string> = { o
 
 export const sourcesDuTelephone = (t: Telephone) =>
   regrouperSources([...(Object.keys(NOMS_TELEPHONE) as (keyof typeof NOMS_TELEPHONE)[]).map((k) => ({ quoi: NOMS_TELEPHONE[k], sources: t[k].sources })), ...t.forfaits.map((f) => ({ quoi: `forfaits ${f.nom}`, sources: f.sources }))]);
+
+const NOMS_LOGEMENT: Record<Exclude<keyof Logement, 'evolution'>, string> = { foyers: 'équipement des foyers', statut: 'propriétaires et locataires', manque: 'logements qui manquent', loyers: 'loyers', bail: 'règles du bail', terrains: 'prix des terrains', courant: 'électricité', barrages: 'barrages', appareils: 'puissance des appareils', robinet: 'eau du robinet', branchement: "branchement à l'eau", corvee: "corvée d'eau" };
+
+export const sourcesDuLogement = (l: Logement) =>
+  regrouperSources([...(Object.keys(NOMS_LOGEMENT) as (keyof typeof NOMS_LOGEMENT)[]).map((k) => ({ quoi: NOMS_LOGEMENT[k], sources: l[k].sources })), ...Object.values(l.evolution).map((s) => ({ quoi: 'évolution', sources: s.sources }))]);

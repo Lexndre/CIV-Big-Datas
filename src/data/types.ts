@@ -467,6 +467,61 @@ export interface Telephone {
   numeros: PreuvePrix & { liste: { debut: string; operateur: string; mobile: boolean }[] };
 }
 
+/** Sur 100 foyers d'un lieu, combien ont chaque chose. */
+export type FoyersDunLieu = { id: string; nom: string } & Record<'courant' | 'eau' | 'toilettes' | 'gaz' | 'bois' | 'frigo' | 'tele' | 'carrelage' | 'terre', number>;
+
+/** Des loyers par mois : le bas et le haut de la fourchette. */
+export type CommuneALouer = { id: string; nom: string } & Record<'studio' | 'deux' | 'trois', [number, number]>;
+
+/** En F le mètre carré. `min` null : le bas n'est pas connu. `impots` : la valeur retenue par l'administration. */
+export interface TerrainsDunLieu {
+  id: string;
+  nom: string;
+  min: number | null;
+  max: number;
+  impots: number | null;
+}
+
+/** `ville` et `village` : tout à null quand la mesure ne les sépare pas. */
+export type SerieDeVie = SerieEtMonde & { ville: (number | null)[]; village: (number | null)[] };
+
+export interface Logement {
+  foyers: PreuvePrix & { lieux: FoyersDunLieu[] };
+  /** Sur 100 foyers. */
+  statut: PreuvePrix & { proprietaires: number; liste: { nom: string; ville: number; village: number }[] };
+  manque: PreuvePrix & { deficit: number; realises: number; urgence: number; objectif: number; horizon: number };
+  loyers: PreuvePrix & { communes: CommuneALouer[] };
+  /** `avance` et `caution` en mois, `amende` en F, `revision` en années, `restitution` en jours. */
+  bail: PreuvePrix & { avance: number; caution: number; amende: number; revision: number; restitution: number };
+  terrains: PreuvePrix & { lieux: TerrainsDunLieu[] };
+  /** Énergie en GWh, puissance en MW, coupures en heures par an, consommation par habitant en kWh. */
+  courant: PreuvePrix & {
+    production: { nom: string; gwh: number }[];
+    total: number;
+    exporte: number;
+    abonnes: number;
+    abonnes_2011: number;
+    localites: number;
+    part_localites: number;
+    part_localites_2011: number;
+    puissance: number;
+    puissance_2011: number;
+    coupures: number;
+    coupures_2010: number;
+    par_habitant: number;
+    par_habitant_monde: number;
+  };
+  barrages: PreuvePrix & { liste: { nom: string; fleuve: string; annee: number; mw: number }[] };
+  /** `heures` : un usage courant par jour, que l'on peut changer. */
+  appareils: PreuvePrix & { liste: { id: string; nom: string; watts: number; heures: number }[] };
+  /** Clients fin 2025, `avant` fin 2024. Eau de l'année, en m³. */
+  robinet: PreuvePrix & { zones: { id: string; nom: string; clients: number; avant: number; produit: number; facture: number }[] };
+  branchement: PreuvePrix & { normal: number; social: number; delai: number };
+  /** `loin` : foyers sur 100 à plus de 30 minutes aller-retour. */
+  corvee: PreuvePrix & { qui: { nom: string; part: number }[]; loin: number; loin_village: number; chez_soi: number };
+  evolution: Record<'courant' | 'eau' | 'toilettes' | 'cuisine' | 'barrages', SerieDeVie>;
+}
+
 /** Un prix relevé dans une ville ou un marché. */
 export interface ReleveMarche {
   lieu: string;
@@ -847,4 +902,5 @@ export interface Donnees {
   culture: VieCulturelle;
   nature: Nature;
   telephone: Telephone;
+  logement: Logement;
 }

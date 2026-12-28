@@ -1,0 +1,1608 @@
+{
+ "foyers": {
+  "debut": "2021",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Enquête démographique et de santé 2021 (ANStat et DHS)",
+    "adresse": "https://api.dhsprogram.com/rest/dhs/data?countryIds=CI&indicatorIds=HC_ELEC_H_ELC,WS_SRCE_H_IOP,HC_CKFL_H_LPG&breakdown=all",
+    "date": "2021"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "lieux": [
+   {
+    "id": "pays",
+    "nom": "Tout le pays",
+    "courant": 73.5,
+    "eau": 56.9,
+    "toilettes": 64.1,
+    "gaz": 41.4,
+    "bois": 46,
+    "frigo": 20,
+    "tele": 55.6,
+    "carrelage": 21.1,
+    "terre": 11
+   },
+   {
+    "id": "ville",
+    "nom": "En ville",
+    "courant": 89.5,
+    "eau": 76.3,
+    "toilettes": 80.3,
+    "gaz": 64.6,
+    "bois": 20.6,
+    "frigo": 30.8,
+    "tele": 73,
+    "carrelage": 33.5,
+    "terre": 3.8
+   },
+   {
+    "id": "campagne",
+    "nom": "Au village",
+    "courant": 51.8,
+    "eau": 30.4,
+    "toilettes": 42.1,
+    "gaz": 9.6,
+    "bois": 80.6,
+    "frigo": 5.2,
+    "tele": 31.8,
+    "carrelage": 4.2,
+    "terre": 20.8
+   },
+   {
+    "id": "abidjan",
+    "nom": "Abidjan",
+    "courant": 92.5,
+    "eau": 86.2,
+    "toilettes": 90.5,
+    "gaz": 89.7,
+    "bois": 2.6,
+    "frigo": 42.1,
+    "tele": 84.5,
+    "carrelage": 47.9,
+    "terre": 1.5
+   },
+   {
+    "id": "yamoussoukro",
+    "nom": "Yamoussoukro",
+    "courant": 89.5,
+    "eau": 87.3,
+    "toilettes": 74.1,
+    "gaz": 56.5,
+    "bois": 24.9,
+    "frigo": 29.6,
+    "tele": 70.7,
+    "carrelage": 27.5,
+    "terre": 2
+   },
+   {
+    "id": "bas-sassandra",
+    "nom": "Bas-Sassandra",
+    "courant": 62.2,
+    "eau": 39.2,
+    "toilettes": 54.5,
+    "gaz": 27.9,
+    "bois": 59.5,
+    "frigo": 7.4,
+    "tele": 44.9,
+    "carrelage": 9,
+    "terre": 14.3
+   },
+   {
+    "id": "comoe",
+    "nom": "Comoé",
+    "courant": 81.6,
+    "eau": 66.9,
+    "toilettes": 77.6,
+    "gaz": 47.4,
+    "bois": 38,
+    "frigo": 18.3,
+    "tele": 61.3,
+    "carrelage": 19.4,
+    "terre": 8.7
+   },
+   {
+    "id": "denguele",
+    "nom": "Denguélé",
+    "courant": 76.8,
+    "eau": 51.6,
+    "toilettes": 61.8,
+    "gaz": 13.5,
+    "bois": 72.2,
+    "frigo": 17.9,
+    "tele": 51.5,
+    "carrelage": 13.3,
+    "terre": 17.2
+   },
+   {
+    "id": "goh-djiboua",
+    "nom": "Gôh-Djiboua",
+    "courant": 81.2,
+    "eau": 50.1,
+    "toilettes": 72.5,
+    "gaz": 31.3,
+    "bois": 53.8,
+    "frigo": 12.2,
+    "tele": 52.5,
+    "carrelage": 10.1,
+    "terre": 6.6
+   },
+   {
+    "id": "lacs",
+    "nom": "Lacs",
+    "courant": 75.8,
+    "eau": 52.1,
+    "toilettes": 41.4,
+    "gaz": 22.6,
+    "bois": 60.2,
+    "frigo": 12.5,
+    "tele": 37,
+    "carrelage": 11.6,
+    "terre": 15.1
+   },
+   {
+    "id": "lagunes",
+    "nom": "Lagunes",
+    "courant": 72.6,
+    "eau": 53.9,
+    "toilettes": 59,
+    "gaz": 36.8,
+    "bois": 51.1,
+    "frigo": 15.4,
+    "tele": 53.3,
+    "carrelage": 13.5,
+    "terre": 11.1
+   },
+   {
+    "id": "montagnes",
+    "nom": "Montagnes",
+    "courant": 57.1,
+    "eau": 32.5,
+    "toilettes": 47.6,
+    "gaz": 9.7,
+    "bois": 75,
+    "frigo": 7.8,
+    "tele": 38.4,
+    "carrelage": 6.2,
+    "terre": 21.7
+   },
+   {
+    "id": "sassandra-marahoue",
+    "nom": "Sassandra-Marahoué",
+    "courant": 56.9,
+    "eau": 41.2,
+    "toilettes": 52.5,
+    "gaz": 19,
+    "bois": 70.5,
+    "frigo": 11.4,
+    "tele": 44.3,
+    "carrelage": 10.9,
+    "terre": 13
+   },
+   {
+    "id": "savanes",
+    "nom": "Savanes",
+    "courant": 60.8,
+    "eau": 45.7,
+    "toilettes": 40.9,
+    "gaz": 14.6,
+    "bois": 71.1,
+    "frigo": 12,
+    "tele": 36.3,
+    "carrelage": 11.9,
+    "terre": 20.9
+   },
+   {
+    "id": "vallee-du-bandama",
+    "nom": "Vallée du Bandama",
+    "courant": 76.3,
+    "eau": 61.8,
+    "toilettes": 54.1,
+    "gaz": 33,
+    "bois": 45.6,
+    "frigo": 21.1,
+    "tele": 52.3,
+    "carrelage": 21.8,
+    "terre": 14.4
+   },
+   {
+    "id": "woroba",
+    "nom": "Woroba",
+    "courant": 47.4,
+    "eau": 34.8,
+    "toilettes": 43.9,
+    "gaz": 6.7,
+    "bois": 83.6,
+    "frigo": 9.5,
+    "tele": 35,
+    "carrelage": 7.5,
+    "terre": 23.4
+   },
+   {
+    "id": "zanzan",
+    "nom": "Zanzan",
+    "courant": 60.6,
+    "eau": 33.6,
+    "toilettes": 52.8,
+    "gaz": 18.9,
+    "bois": 66.6,
+    "frigo": 8.9,
+    "tele": 36.9,
+    "carrelage": 10.2,
+    "terre": 12.2
+   }
+  ]
+ },
+ "statut": {
+  "debut": "2021",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Recensement de 2021, statut d'occupation (Koumoul)",
+    "adresse": "https://gouv-ci.koumoul.com/datasets/logements-ci-statut-doccupation",
+    "date": "2024-05-15"
+   },
+   {
+    "nom": "Sika Finance, recensement de 2021",
+    "adresse": "https://www.sikafinance.com/marches/cote-divoire-52-des-menages-sont-proprietaires-de-leur-logement_39353",
+    "date": "2023-02-19"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "proprietaires": 52,
+  "liste": [
+   {
+    "nom": "Propriétaire",
+    "ville": 31,
+    "village": 79
+   },
+   {
+    "nom": "Locataire",
+    "ville": 57,
+    "village": 7
+   },
+   {
+    "nom": "En train d'acheter",
+    "ville": 5,
+    "village": 2
+   },
+   {
+    "nom": "Logé gratuitement",
+    "ville": 6,
+    "village": 10
+   },
+   {
+    "nom": "Logé par son travail",
+    "ville": 1,
+    "village": 2
+   }
+  ]
+ },
+ "manque": {
+  "debut": "2024-12-03",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Gouvernement, logements réalisés",
+    "adresse": "https://www.gouv.ci/actualite/programme-presidentiel-de-construction-de-logements-sociaux-et-economiques-environ-37-000-logements-realises-a-ce-jour-2384",
+    "date": "2024-12-03"
+   },
+   {
+    "nom": "Babi Immo, le déficit de logements",
+    "adresse": "https://www.babi.immo/la-demande-de-logements-en-cote-divoire-depasse-loffre-quelles-opportunites-pour-investir/",
+    "date": "2026-09-03"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "deficit": 800000,
+  "realises": 37000,
+  "urgence": 25000,
+  "objectif": 150000,
+  "horizon": 2030
+ },
+ "loyers": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "GuidePratiques.ci, louer à Abidjan",
+    "adresse": "https://guidepratiques.ci/guides/louer-appartement-abidjan",
+    "date": "2026-12-22"
+   },
+   {
+    "nom": "Beezy, loyers par commune",
+    "adresse": "https://blog.iambeezy.app/fr/prix-loyers-abidjan-2026-par-commune-guide/",
+    "date": "2026-03"
+   },
+   {
+    "nom": "Babi Immo, trois-pièces comparés",
+    "adresse": "https://www.babi.immo/marche-locatif-comment-evoluent-les-loyers-a-abidjan/",
+    "date": "2026-09"
+   }
+  ],
+  "fiabilite": "D",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "communes": [
+   {
+    "id": "cocody",
+    "nom": "Cocody",
+    "studio": [
+     80000,
+     150000
+    ],
+    "deux": [
+     120000,
+     250000
+    ],
+    "trois": [
+     250000,
+     500000
+    ]
+   },
+   {
+    "id": "plateau",
+    "nom": "Plateau",
+    "studio": [
+     100000,
+     200000
+    ],
+    "deux": [
+     150000,
+     300000
+    ],
+    "trois": [
+     300000,
+     600000
+    ]
+   },
+   {
+    "id": "marcory",
+    "nom": "Marcory",
+    "studio": [
+     60000,
+     120000
+    ],
+    "deux": [
+     90000,
+     180000
+    ],
+    "trois": [
+     140000,
+     350000
+    ]
+   },
+   {
+    "id": "treichville",
+    "nom": "Treichville",
+    "studio": [
+     40000,
+     80000
+    ],
+    "deux": [
+     70000,
+     130000
+    ],
+    "trois": [
+     120000,
+     220000
+    ]
+   },
+   {
+    "id": "yopougon",
+    "nom": "Yopougon",
+    "studio": [
+     50000,
+     70000
+    ],
+    "deux": [
+     80000,
+     100000
+    ],
+    "trois": [
+     125000,
+     160000
+    ]
+   },
+   {
+    "id": "abobo",
+    "nom": "Abobo",
+    "studio": [
+     40000,
+     60000
+    ],
+    "deux": [
+     60000,
+     90000
+    ],
+    "trois": [
+     100000,
+     150000
+    ]
+   },
+   {
+    "id": "koumassi",
+    "nom": "Koumassi",
+    "studio": [
+     35000,
+     60000
+    ],
+    "deux": [
+     50000,
+     90000
+    ],
+    "trois": [
+     80000,
+     150000
+    ]
+   },
+   {
+    "id": "port-bouet",
+    "nom": "Port-Bouët",
+    "studio": [
+     35000,
+     65000
+    ],
+    "deux": [
+     55000,
+     100000
+    ],
+    "trois": [
+     85000,
+     160000
+    ]
+   },
+   {
+    "id": "adjame",
+    "nom": "Adjamé",
+    "studio": [
+     30000,
+     55000
+    ],
+    "deux": [
+     45000,
+     85000
+    ],
+    "trois": [
+     70000,
+     130000
+    ]
+   },
+   {
+    "id": "bingerville",
+    "nom": "Bingerville",
+    "studio": [
+     40000,
+     70000
+    ],
+    "deux": [
+     65000,
+     120000
+    ],
+    "trois": [
+     100000,
+     200000
+    ]
+   }
+  ]
+ },
+ "bail": {
+  "debut": "2019-06-26",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Service public, bail d'habitation",
+    "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/3/432/28",
+    "date": null
+   },
+   {
+    "nom": "GuidePratiques.ci, louer à Abidjan",
+    "adresse": "https://guidepratiques.ci/guides/louer-appartement-abidjan",
+    "date": "2026-12-22"
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "avance": 2,
+  "caution": 2,
+  "amende": 200000,
+  "revision": 3,
+  "restitution": 30
+ },
+ "terrains": {
+  "debut": "2026-09-30",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "ISIS Immobilier, terrains par commune",
+    "adresse": "https://isis-immobilier.com/conseils-guides/prix-terrains-abidjan-fourchettes-par-commune",
+    "date": "2026-11-02"
+   },
+   {
+    "nom": "Capital Foncier, barème des impôts 2024-2026",
+    "adresse": "https://www.capital-foncier.com/blog/bareme-dgi-observatoire-annonces-prix-terrain-abidjan",
+    "date": "2026-05-01"
+   }
+  ],
+  "fiabilite": "D",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "lieux": [
+   {
+    "id": "abobo",
+    "nom": "Abobo",
+    "min": null,
+    "max": 30000,
+    "impots": 17662
+   },
+   {
+    "id": "anyama",
+    "nom": "Anyama",
+    "min": null,
+    "max": 30000,
+    "impots": null
+   },
+   {
+    "id": "attecoube",
+    "nom": "Attécoubé",
+    "min": null,
+    "max": 30000,
+    "impots": null
+   },
+   {
+    "id": "bingerville",
+    "nom": "Bingerville",
+    "min": 20000,
+    "max": 170000,
+    "impots": 34647
+   },
+   {
+    "id": "bouake",
+    "nom": "Bouaké",
+    "min": 15000,
+    "max": 60000,
+    "impots": null
+   },
+   {
+    "id": "cocody",
+    "nom": "Cocody",
+    "min": 80000,
+    "max": 1500000,
+    "impots": 140000
+   },
+   {
+    "id": "grand-bassam",
+    "nom": "Grand-Bassam",
+    "min": 20000,
+    "max": 200000,
+    "impots": null
+   },
+   {
+    "id": "koumassi",
+    "nom": "Koumassi",
+    "min": 100000,
+    "max": 300000,
+    "impots": null
+   },
+   {
+    "id": "marcory",
+    "nom": "Marcory",
+    "min": 350000,
+    "max": 1500000,
+    "impots": 178334
+   },
+   {
+    "id": "plateau",
+    "nom": "Plateau",
+    "min": 500000,
+    "max": 1500000,
+    "impots": 1027692
+   },
+   {
+    "id": "port-bouet",
+    "nom": "Port-Bouët",
+    "min": 15000,
+    "max": 300000,
+    "impots": null
+   },
+   {
+    "id": "san-pedro",
+    "nom": "San-Pédro",
+    "min": 10000,
+    "max": 100000,
+    "impots": null
+   },
+   {
+    "id": "songon",
+    "nom": "Songon",
+    "min": 30000,
+    "max": 90000,
+    "impots": null
+   },
+   {
+    "id": "treichville",
+    "nom": "Treichville",
+    "min": 300000,
+    "max": 900000,
+    "impots": null
+   },
+   {
+    "id": "yamoussoukro",
+    "nom": "Yamoussoukro",
+    "min": 20000,
+    "max": 80000,
+    "impots": null
+   },
+   {
+    "id": "yopougon",
+    "nom": "Yopougon",
+    "min": 15000,
+    "max": 55000,
+    "impots": 28629
+   }
+  ]
+ },
+ "courant": {
+  "debut": "2025",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "CI-ENERGIES, chiffres clés 2025",
+    "adresse": "https://www.cinergies.ci/chiffres-cles/",
+    "date": null
+   },
+   {
+    "nom": "Bénin Web TV, bilan du 19 décembre",
+    "adresse": "https://beninwebtv.com/cote-divoire-le-nombre-dabonnes-a-lelectricite-depasse-57-millions/",
+    "date": "2026-12-20"
+   },
+   {
+    "nom": "KOACI, bilan du 19 décembre",
+    "adresse": "https://www.koaci.com/article/2026/12/20/cote-divoire/societe/cote-divoire-qualite-de-lelectricite-ci-energies-devoile-son-plan-de-bataille-pour-2030_203877.html",
+    "date": "2026-12-20"
+   },
+   {
+    "nom": "Banque mondiale, consommation par habitant",
+    "adresse": "https://data.worldbank.org/indicator/EG.USE.ELEC.KH.PC?locations=CI",
+    "date": "2026-12-16"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "production": [
+   {
+    "nom": "Le gaz et le fioul",
+    "gwh": 10777
+   },
+   {
+    "nom": "L'eau des barrages",
+    "gwh": 3840
+   },
+   {
+    "nom": "Le soleil",
+    "gwh": 103
+   }
+  ],
+  "total": 14720,
+  "exporte": 798,
+  "abonnes": 5768469,
+  "abonnes_2011": 1111533,
+  "localites": 8507,
+  "part_localites": 99.2,
+  "part_localites_2011": 34,
+  "puissance": 3360,
+  "puissance_2011": 1391,
+  "coupures": 18.6,
+  "coupures_2010": 56,
+  "par_habitant": 366,
+  "par_habitant_monde": 3708
+ },
+ "barrages": {
+  "debut": "2025",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, centrales électriques",
+    "adresse": "https://fr.wikipedia.org/wiki/Liste_des_centrales_%C3%A9lectriques_en_C%C3%B4te_d'Ivoire",
+    "date": null
+   },
+   {
+    "nom": "Agence Ecofin, Gribo-Popoli",
+    "adresse": "https://www.agenceecofin.com/actualites-infrastructures/0505-128100-cote-d-ivoire-le-barrage-hydroelectrique-de-gribo-popoli-de-112-mw-est-operationnel",
+    "date": "2025-05-05"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "liste": [
+   {
+    "nom": "Soubré",
+    "fleuve": "Sassandra",
+    "annee": 2017,
+    "mw": 275
+   },
+   {
+    "nom": "Taabo",
+    "fleuve": "Bandama",
+    "annee": 1979,
+    "mw": 210
+   },
+   {
+    "nom": "Kossou",
+    "fleuve": "Bandama",
+    "annee": 1973,
+    "mw": 176
+   },
+   {
+    "nom": "Buyo",
+    "fleuve": "Sassandra",
+    "annee": 1980,
+    "mw": 165
+   },
+   {
+    "nom": "Gribo-Popoli",
+    "fleuve": "Sassandra",
+    "annee": 2024,
+    "mw": 112
+   },
+   {
+    "nom": "Ayamé 2",
+    "fleuve": "Bia",
+    "annee": 1965,
+    "mw": 30
+   },
+   {
+    "nom": "Ayamé 1",
+    "fleuve": "Bia",
+    "annee": 1959,
+    "mw": 22
+   },
+   {
+    "nom": "Fayé",
+    "fleuve": "San-Pédro",
+    "annee": 1983,
+    "mw": 5
+   }
+  ]
+ },
+ "appareils": {
+  "debut": "2026",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Keur City, puissance des appareils (Sénégal)",
+    "adresse": "https://keurcity.com/guide-installation-solaire-senegal/",
+    "date": null
+   },
+   {
+    "nom": "Sunuker, le fer à repasser (Sénégal)",
+    "adresse": "https://sunuker.com/woyofal-pourquoi-votre-credit-fond-si-vite-et-quels-appareils-font-exploser-la-consommation-au-senegal/",
+    "date": null
+   }
+  ],
+  "fiabilite": "D",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "ampoule",
+    "nom": "Une ampoule LED",
+    "watts": 10,
+    "heures": 6
+   },
+   {
+    "id": "ventilateur",
+    "nom": "Un ventilateur",
+    "watts": 60,
+    "heures": 8
+   },
+   {
+    "id": "tele",
+    "nom": "Une télé",
+    "watts": 100,
+    "heures": 5
+   },
+   {
+    "id": "frigo",
+    "nom": "Un frigo",
+    "watts": 150,
+    "heures": 8
+   },
+   {
+    "id": "climatiseur",
+    "nom": "Un climatiseur",
+    "watts": 1200,
+    "heures": 6
+   },
+   {
+    "id": "fer",
+    "nom": "Un fer à repasser",
+    "watts": 2000,
+    "heures": 1
+   }
+  ]
+ },
+ "robinet": {
+  "debut": "2025-12-31",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "SODECI, données d'activité 2025",
+    "adresse": "https://sodeci.ci/qui-sommes-nous/donnees-d-activite",
+    "date": null
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "zones": [
+   {
+    "id": "pays",
+    "nom": "Tout le pays",
+    "clients": 2272032,
+    "avant": 2140548,
+    "produit": 388254000,
+    "facture": 331996000
+   },
+   {
+    "id": "abidjan",
+    "nom": "Abidjan",
+    "clients": 1099510,
+    "avant": 1064724,
+    "produit": 224950000,
+    "facture": 180920000
+   },
+   {
+    "id": "interieur",
+    "nom": "L'intérieur",
+    "clients": 1172522,
+    "avant": 1075824,
+    "produit": 163304000,
+    "facture": 151076000
+   }
+  ]
+ },
+ "branchement": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "SODECI, le branchement",
+    "adresse": "https://sodeci.ci/nos-services-eau-potable/le-branchement",
+    "date": null
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "normal": 166886,
+  "social": 19500,
+  "delai": 15
+ },
+ "corvee": {
+  "debut": "2021",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Enquête démographique et de santé 2021 (ANStat et DHS)",
+    "adresse": "https://api.dhsprogram.com/rest/dhs/data?countryIds=CI&indicatorIds=WS_PCDW_P_AFM,WS_PCDW_P_AML,WS_PCDW_P_CFM,WS_PCDW_P_CML&breakdown=all",
+    "date": "2021"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "qui": [
+   {
+    "nom": "Une femme",
+    "part": 79
+   },
+   {
+    "nom": "Un homme",
+    "part": 10.6
+   },
+   {
+    "nom": "Une fille",
+    "part": 5.2
+   },
+   {
+    "nom": "Un garçon",
+    "part": 1.4
+   }
+  ],
+  "loin": 4.3,
+  "loin_village": 7.7,
+  "chez_soi": 62.1
+ },
+ "evolution": {
+  "courant": {
+   "debut": "2024",
+   "fin": null,
+   "sources": [
+    {
+     "nom": "Banque mondiale, accès à l'électricité",
+     "adresse": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=CI",
+     "date": "2026-12-16"
+    }
+   ],
+   "fiabilite": "C",
+   "collecte_le": "2026-12-28",
+   "verifie_le": null,
+   "debut_serie": 1994,
+   "valeurs": [
+    36.5,
+    43.6,
+    44.6,
+    45.7,
+    46.7,
+    48.2,
+    48.7,
+    49.7,
+    51.4,
+    51.5,
+    52.4,
+    58.9,
+    60.2,
+    55.3,
+    60.3,
+    57.3,
+    58.4,
+    55.8,
+    55.8,
+    61.5,
+    61.9,
+    62.6,
+    64.3,
+    65.6,
+    67.1,
+    68.6,
+    69.9,
+    71.1,
+    70.4,
+    72.4,
+    72.9
+   ],
+   "monde": [
+    null,
+    null,
+    null,
+    null,
+    73.2,
+    74.5,
+    78.2,
+    78.7,
+    79.1,
+    80.0,
+    80.0,
+    80.7,
+    81.4,
+    82.0,
+    82.7,
+    82.9,
+    83.5,
+    84.5,
+    84.9,
+    85.7,
+    86.2,
+    86.9,
+    88.1,
+    88.9,
+    89.8,
+    90.1,
+    90.4,
+    91.3,
+    91.3,
+    91.6,
+    91.9
+   ],
+   "ville": [
+    69.7,
+    78.4,
+    79.0,
+    79.7,
+    80.3,
+    85.9,
+    81.6,
+    82.1,
+    82.7,
+    83.3,
+    83.9,
+    86.4,
+    91.2,
+    85.8,
+    88.8,
+    87.2,
+    87.9,
+    88.1,
+    88.1,
+    89.9,
+    90.6,
+    86.5,
+    92,
+    92.5,
+    93.1,
+    93.7,
+    94.3,
+    94.9,
+    95,
+    93.9,
+    94.3
+   ],
+   "village": [
+    13.6,
+    19.3,
+    20.2,
+    21.1,
+    22.0,
+    20.1,
+    23.8,
+    24.6,
+    26.8,
+    26.1,
+    26.9,
+    36.2,
+    34.1,
+    29.3,
+    35.6,
+    31,
+    31.9,
+    26.3,
+    25.8,
+    34.5,
+    34.3,
+    39.2,
+    36.7,
+    38.4,
+    40.4,
+    42.1,
+    43.7,
+    45.2,
+    45.3,
+    48,
+    47.7
+   ]
+  },
+  "eau": {
+   "debut": "2024",
+   "fin": null,
+   "sources": [
+    {
+     "nom": "Banque mondiale, accès à l'eau",
+     "adresse": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=CI",
+     "date": "2026-12-16"
+    }
+   ],
+   "fiabilite": "C",
+   "collecte_le": "2026-12-28",
+   "verifie_le": null,
+   "debut_serie": 2000,
+   "valeurs": [
+    68.8,
+    69.2,
+    69.6,
+    69.9,
+    70.3,
+    70.7,
+    71.1,
+    71.4,
+    71.8,
+    72.2,
+    72.5,
+    72.9,
+    73.2,
+    73.6,
+    73.9,
+    74.3,
+    74.6,
+    75.0,
+    75.3,
+    75.6,
+    76.0,
+    76.3,
+    76.7,
+    77.0,
+    77.2
+   ],
+   "monde": [
+    80.6,
+    80.9,
+    81.6,
+    82.1,
+    82.6,
+    83.9,
+    84.3,
+    84.8,
+    85.2,
+    85.7,
+    86.1,
+    86.5,
+    86.9,
+    87.3,
+    87.7,
+    88.1,
+    88.5,
+    88.9,
+    89.3,
+    89.6,
+    90.0,
+    90.4,
+    90.9,
+    91.2,
+    91.5
+   ],
+   "ville": [
+    89.6,
+    89.6,
+    89.5,
+    89.5,
+    89.4,
+    89.4,
+    89.4,
+    89.3,
+    89.3,
+    89.3,
+    89.2,
+    89.2,
+    89.1,
+    89.1,
+    89.1,
+    89.0,
+    89.0,
+    89.0,
+    88.9,
+    88.9,
+    88.8,
+    88.8,
+    88.8,
+    88.7,
+    88.7
+   ],
+   "village": [
+    53.0,
+    53.5,
+    53.9,
+    54.3,
+    54.8,
+    55.2,
+    55.7,
+    56.2,
+    56.6,
+    57.1,
+    57.5,
+    58.0,
+    58.4,
+    58.9,
+    59.4,
+    59.8,
+    60.3,
+    60.8,
+    61.3,
+    61.7,
+    62.2,
+    62.7,
+    63.2,
+    63.7,
+    63.9
+   ]
+  },
+  "toilettes": {
+   "debut": "2024",
+   "fin": null,
+   "sources": [
+    {
+     "nom": "Banque mondiale, accès aux toilettes",
+     "adresse": "https://data.worldbank.org/indicator/SH.STA.BASS.ZS?locations=CI",
+     "date": "2026-12-16"
+    }
+   ],
+   "fiabilite": "C",
+   "collecte_le": "2026-12-28",
+   "verifie_le": null,
+   "debut_serie": 2000,
+   "valeurs": [
+    20.0,
+    20.7,
+    21.4,
+    22.1,
+    22.7,
+    23.6,
+    24.4,
+    25.2,
+    26.0,
+    26.9,
+    27.7,
+    28.6,
+    29.5,
+    30.3,
+    31.2,
+    32.1,
+    33.0,
+    33.9,
+    34.9,
+    35.8,
+    36.8,
+    37.7,
+    38.7,
+    39.6,
+    40.4
+   ],
+   "monde": [
+    54.8,
+    55.6,
+    57.3,
+    58.4,
+    59.6,
+    60.7,
+    61.9,
+    63.1,
+    64.3,
+    65.5,
+    66.7,
+    67.8,
+    68.9,
+    70.2,
+    71.4,
+    72.6,
+    73.8,
+    74.9,
+    76.0,
+    77.2,
+    78.3,
+    79.4,
+    80.5,
+    81.5,
+    82.2
+   ],
+   "ville": [
+    37.2,
+    37.8,
+    38.3,
+    38.8,
+    39.3,
+    40.0,
+    40.8,
+    41.5,
+    42.2,
+    42.9,
+    43.7,
+    44.4,
+    45.2,
+    45.9,
+    46.7,
+    47.5,
+    48.2,
+    49.0,
+    49.8,
+    50.6,
+    51.4,
+    52.1,
+    52.9,
+    53.8,
+    54.3
+   ],
+   "village": [
+    7.0,
+    7.6,
+    8.1,
+    8.7,
+    9.3,
+    9.9,
+    10.6,
+    11.3,
+    12.0,
+    12.7,
+    13.4,
+    14.1,
+    14.9,
+    15.6,
+    16.4,
+    17.1,
+    17.9,
+    18.7,
+    19.5,
+    20.3,
+    21.1,
+    21.9,
+    22.8,
+    23.6,
+    24.3
+   ]
+  },
+  "cuisine": {
+   "debut": "2024",
+   "fin": null,
+   "sources": [
+    {
+     "nom": "Banque mondiale, cuisson propre",
+     "adresse": "https://data.worldbank.org/indicator/EG.CFT.ACCS.ZS?locations=CI",
+     "date": "2026-12-16"
+    }
+   ],
+   "fiabilite": "C",
+   "collecte_le": "2026-12-28",
+   "verifie_le": null,
+   "debut_serie": 2000,
+   "valeurs": [
+    20,
+    19,
+    18,
+    18,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    18,
+    18,
+    19,
+    21,
+    23,
+    26,
+    28,
+    31,
+    33,
+    36,
+    38,
+    41,
+    43,
+    46,
+    48
+   ],
+   "monde": [
+    47.8,
+    48.8,
+    49.6,
+    50.4,
+    51.2,
+    52.1,
+    52.8,
+    53.4,
+    54.3,
+    55.5,
+    56.7,
+    57.9,
+    59.4,
+    60.8,
+    62.4,
+    63.9,
+    65.6,
+    67.1,
+    68.7,
+    69.9,
+    71.3,
+    72.4,
+    73.7,
+    74.5,
+    75.4
+   ],
+   "ville": [
+    39,
+    38,
+    36,
+    35,
+    34,
+    34,
+    34,
+    34,
+    34,
+    34,
+    34,
+    36,
+    37,
+    40,
+    43,
+    47,
+    51,
+    56,
+    59,
+    63,
+    66,
+    69,
+    73,
+    76,
+    79
+   ],
+   "village": [
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    6,
+    6,
+    7,
+    9,
+    10,
+    11
+   ]
+  },
+  "barrages": {
+   "debut": "2024",
+   "fin": null,
+   "sources": [
+    {
+     "nom": "Banque mondiale, part de l'eau dans l'électricité",
+     "adresse": "https://data.worldbank.org/indicator/EG.ELC.HYRO.ZS?locations=CI",
+     "date": "2026-12-16"
+    }
+   ],
+   "fiabilite": "C",
+   "collecte_le": "2026-12-28",
+   "verifie_le": null,
+   "debut_serie": 1990,
+   "valeurs": [
+    66.7,
+    69.0,
+    56.6,
+    50.2,
+    49.7,
+    60.5,
+    54.7,
+    46.6,
+    34.2,
+    36.4,
+    36.8,
+    36.8,
+    32.7,
+    36.0,
+    31.7,
+    25.3,
+    26.7,
+    31.9,
+    32.7,
+    36.3,
+    27.1,
+    29.1,
+    25.5,
+    21.0,
+    23.1,
+    15.5,
+    16.0,
+    19.0,
+    29.4,
+    32.5,
+    29.8,
+    22.6,
+    23.1,
+    23.5,
+    24.4
+   ],
+   "monde": [
+    18.4,
+    18.6,
+    18.5,
+    19.1,
+    18.8,
+    19.2,
+    18.8,
+    18.7,
+    18.3,
+    17.8,
+    17.4,
+    16.9,
+    16.8,
+    16.2,
+    16.5,
+    16.5,
+    16.4,
+    15.9,
+    16.2,
+    16.6,
+    16.4,
+    16.1,
+    16.5,
+    16.6,
+    16.5,
+    16.4,
+    16.5,
+    16.2,
+    16.2,
+    16.1,
+    16.6,
+    15.4,
+    15.2,
+    14.5,
+    14.6
+   ],
+   "ville": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "village": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}

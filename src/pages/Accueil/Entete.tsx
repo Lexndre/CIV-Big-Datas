@@ -188,9 +188,11 @@ export function Entete() {
                         {d.nom}
                       </NavLink>
                     ))}
-                    <p>
-                      À venir{INSECABLE}: {f.aVenir.join(' ; ')}
-                    </p>
+                    {f.aVenir.length > 0 && (
+                      <p>
+                        À venir{INSECABLE}: {f.aVenir.join(' ; ')}
+                      </p>
+                    )}
                   </div>
                 </li>
               );

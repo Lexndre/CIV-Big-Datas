@@ -6,7 +6,7 @@
 
 .zone {
   position: relative;
-  height: 150px;
+  height: var(--hauteur, 150px);
   cursor: crosshair;
   touch-action: pan-y;
 }

@@ -12,7 +12,7 @@ import type { Definition } from './types';
 export const FAMILLES = [
   { id: 'sante-ecole', nom: 'Santé et école', aVenir: [] },
   { id: 'argent-courses', nom: 'Argent et courses', aVenir: ['Marchés et sorties'] },
-  { id: 'maison-trajets', nom: 'Maison et trajets', aVenir: ['Logement, eau et énergie'] },
+  { id: 'maison-trajets', nom: 'Maison et trajets', aVenir: [] },
   { id: 'travail-economie', nom: 'Travail et économie', aVenir: [] },
   { id: 'habitants-etat', nom: 'Habitants et État', aVenir: ['Administration', 'Sécurité et secours'] },
   { id: 'nature-culture', nom: 'Nature et culture', aVenir: ['Petites données'] },
@@ -102,6 +102,15 @@ export const PRATIQUES: readonly PagePratique[] = [
     mots: 'portable mobile cellulaire smartphone puce sim réseau 4g 5g fibre wifi connexion data giga forfait pass orange mtn moov wave starlink mobile money transfert appel sms facebook réseaux sociaux numérique opérateur',
     detail: 'Opérateurs, forfaits, argent mobile et réseau',
     charger: () => import('../pages/Telephone/Telephone'),
+  },
+  {
+    id: 'logement',
+    famille: 'maison-trajets',
+    nom: 'Logement',
+    chemin: '/logement',
+    mots: 'maison appartement studio chambre loyer louer location bail caution avance propriétaire locataire terrain parcelle foncier acd construire eau potable robinet sodeci puits toilettes assainissement énergie électricité courant cie coupure délestage barrage solaire gaz bois cuisine frigo',
+    detail: 'Loyers, terrains, courant et eau',
+    charger: () => import('../pages/Logement/Logement'),
   },
   {
     id: 'travail',

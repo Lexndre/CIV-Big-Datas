@@ -129,10 +129,10 @@ Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, m�
 
 | Information | Carte | État |
 |---|---|---|
-| Loyers et prix du terrain | Oui | Terrain |
+| Loyers et prix du terrain | Oui | En place dans 10 communes (loyers) et 16 lieux (terrains), d'après des annonces ; à vérifier sur le terrain |
 | Tarifs de l'eau et de l'électricité | Non | En place, sauf compteurs prépayés |
-| Accès à l'eau et à l'électricité | Oui | À chercher (recensement) |
-| Tarifs, production, coupures | Non | À chercher (CIE, SODECI, ANARE-CI) |
+| Accès à l'eau et à l'électricité | Oui | En place par district (enquête de 2021) ; par commune : à chercher (recensement) |
+| Tarifs, production, coupures | Non | En place pour tout le pays ; coupures par quartier : à chercher (CIE, SODECI) |
 
 ### Téléphone et internet
 
@@ -274,7 +274,7 @@ Un sujet à la fois, dans l'ordre de ton choix :
 1. Culture, sport et histoire. **Fait le 26 décembre 2026** : page `/culture`, le prochain jour férié et le calendrier jusqu'en 2028, une année au choix depuis 1893, les Éléphants à la CAN et à la Coupe du monde, les champions de Côte d'Ivoire depuis 1960, les médailles, les 10 inscriptions de l'UNESCO, six fêtes, 16 plats, deux musiques, 16 dates et douze mots expliqués. Une grande part vient de Wikipédia : à comparer aux fédérations et au ministère. Restent à trouver : le cinéma, les livres, l'origine des noms de quartiers, les autres championnats et les fêtes de village.
 2. Nature et climat. **Fait le 26 décembre 2026** : page `/nature`, la pluie et la chaleur mois par mois dans neuf villes, la chaleur et la pluie depuis 1901, l'air et le gaz carbonique, la forêt depuis 1990, le pays en cent carrés, les 8 parcs et 10 réserves, les animaux et les arbres de l'inventaire de 2021, les fleuves, les grosses pluies d'Abidjan et douze mots expliqués. Restent à trouver : les relevés de la SODEXAM, l'air de chaque ville, l'érosion de la côte, les déchets, l'orpaillage et les plages.
 3. Téléphone et internet. **Fait le 28 décembre 2026** : page `/telephone`, les clients de chaque opérateur, les téléphones et internet chez les femmes et les hommes de 14 districts, trente ans de lignes et d'internet face au monde, le meilleur forfait pour un budget, les frais de l'argent mobile, la couverture, la fibre, les 19 localités de la 5G, les débuts de numéro et douze mots expliqués. Restent à trouver : les chiffres officiels de Wave, les frais de MTN, le prix de la fibre et de la 5G, le réseau et la vitesse par commune, TikTok, WhatsApp et YouTube.
-4. Logement, eau et énergie.
+4. Logement, eau et énergie. **Fait le 28 décembre 2026** : page `/logement`, neuf questions sur l'équipement des foyers dans 14 districts, les propriétaires et les locataires, les logements qui manquent, où louer à Abidjan avec un budget, les règles du bail, le prix d'un terrain dans 16 lieux, d'où vient le courant, les huit barrages, le coût d'un appareil, les clients de la SODECI, la corvée d'eau, trente ans de courant face au monde et douze mots expliqués. Restent à trouver : les loyers hors d'Abidjan, les prix payés et pas seulement demandés, les coupures par quartier, les compteurs prépayés, le prix des matériaux et le ramassage des ordures.
 5. Vie publique et élections.
 
 **Ton rôle** : choisir l'ordre, abandonner un sujet si les sources sont trop faibles.

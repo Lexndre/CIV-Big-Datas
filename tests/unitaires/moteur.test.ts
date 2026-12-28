@@ -18,7 +18,8 @@ it('trouve un sujet, même avec un autre mot, et annonce ceux qui arrivent', () 
   expect(groupe('dentiste', 'Sujets')!.resultats[0]!.lien).toBe('/sante');
   expect(groupe('autoroute', 'Sujets')!.resultats[0]!.lien).toBe('/transport');
   expect(groupe('Téléphone', 'Sujets')!.resultats.find((r) => r.nom === 'Téléphone et internet')!.lien).toBe('/telephone');
-  expect(groupe('Logement', 'Sujets')!.resultats.find((r) => r.nom === 'Logement, eau et énergie')).toMatchObject({ detail: 'À venir', lien: null });
+  expect(groupe('loyer', 'Sujets')!.resultats[0]!.lien).toBe('/logement');
+  expect(groupe('Marchés et sorties', 'Sujets')!.resultats.find((r) => r.nom === 'Marchés et sorties')).toMatchObject({ detail: 'À venir', lien: null });
 });
 
 it('une commune passe devant ses quartiers et ne les donne pas tous', () => {
@@ -40,7 +41,10 @@ it('trouve les chiffres et les listes du pays', () => {
 });
 
 it('ne montre jamais une valeur inventée', () => {
-  for (const g of chercherPartout(tout, 'loyer')) for (const r of g.resultats) expect(r.detail).not.toContain('Loyer');
+  expect(JSON.stringify(chercherPartout(tout, "loyer d'un deux-pièces"))).not.toContain("Loyer d'un deux-pièces");
+  // Les vrais loyers sont dans le groupe du logement, et nulle part ailleurs.
+  expect(groupe('loyer', 'Logement, eau et énergie')!.total).toBeGreaterThan(0);
+  expect(groupe('loyer', 'Chiffres')).toBeUndefined();
   expect(groupe('réussite au bac', 'Chiffres')).toBeUndefined();
 });
 
