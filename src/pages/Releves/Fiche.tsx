@@ -1,4 +1,4 @@
-import { use, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { use, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Cadre } from '../../app/Cadre';
 import { NOM_SITE } from '../../contenu/accueil';
@@ -7,39 +7,20 @@ import { charger } from '../../data/chargement';
 import type { FicheDeReleve, Releves } from '../../data/types';
 import { avancement, enFichier, enReleve, relire, verifier, type Erreurs, type Releve, type Saisie } from '../../domaines/fiche';
 import { francs, grouper, jour, nombre } from '../../domaines/outils';
+import { CHEMIN_FICHE } from '../../domaines/registre';
 import { Bloc3D } from '../../ui/Bloc3D';
-import { telecharger } from '../../ui/telecharger';
 import { Entete } from '../Accueil/Entete';
 import prix from '../Prix/Prix.module.css';
 import communs from '../pratique.module.css';
 import styles from './Fiche.module.css';
-import { garderLaPage } from './horsReseau';
+import { usePageGardee } from './horsReseau';
+import { aujourdhui, enregistrerFichier, envoyer, garder, lireGardes } from './telephone';
 
 let lecture: Promise<{ fiche: FicheDeReleve; regles: Releves['regles'] }> | null = null;
 const lire = () => (lecture ??= Promise.all([charger('fiche'), charger('releves')]).then(([fiche, { regles }]) => ({ fiche, regles })));
 
 const CLE = 'releves';
-const TYPE = 'text/csv;charset=utf-8';
-/** Abidjan est à l'heure universelle. */
-const aujourdhui = () => new Date().toISOString().slice(0, 10);
-
-function gardes(): Releve[] {
-  try {
-    return relire(localStorage.getItem(CLE));
-  } catch {
-    return [];
-  }
-}
-
-/** Faux si le téléphone refuse : navigation privée, ou plus de place. */
-function garder(liste: readonly Releve[]): boolean {
-  try {
-    localStorage.setItem(CLE, JSON.stringify(liste));
-    return true;
-  } catch {
-    return false;
-  }
-}
+const gardes = () => lireGardes(CLE, relire);
 
 interface CaseProps {
   nom: string;
@@ -80,16 +61,8 @@ export default function Fiche() {
   const [message, setMessage] = useState('');
   const [supprime, setSupprime] = useState<{ releve: Releve; place: number } | null>(null);
   const [effacer, setEffacer] = useState(false);
-  const [prete, setPrete] = useState(false);
+  const prete = usePageGardee(CHEMIN_FICHE);
   const formulaire = useRef<HTMLFormElement>(null);
-
-  useEffect(() => {
-    let la = true;
-    void garderLaPage().then((oui) => la && setPrete(oui));
-    return () => {
-      la = false;
-    };
-  }, []);
 
   const produit = fiche.produits.find((p) => p.id === saisie.produit);
   const marches = fiche.communes.find((c) => c.nom === saisie.commune)?.marches ?? [];
@@ -99,7 +72,7 @@ export default function Fiche() {
     setErreurs({ ...erreurs, [champ]: undefined });
   };
   const ranger = (liste: Releve[], dit: string) => {
-    const garde = garder(liste);
+    const garde = garder(CLE, liste);
     setReleves(liste);
     setEffacer(false);
     setMessage(garde ? dit : 'Ton téléphone refuse de garder ce relevé. Envoie-le avant de fermer la page.');
@@ -137,14 +110,6 @@ export default function Fiche() {
   };
 
   const nomDuFichier = `releves-${aujourdhui()}.csv`;
-  const envoyer = async () => {
-    const contenu = enFichier(releves, fiche);
-    const fichier = new File([contenu], nomDuFichier, { type: 'text/csv' });
-    if (!navigator.canShare?.({ files: [fichier] })) return telecharger(nomDuFichier, contenu, TYPE);
-    // Un refus n'est pas une erreur : la personne a fermé la fenêtre.
-    await navigator.share({ files: [fichier], title: 'Mes relevés' }).catch(() => undefined);
-  };
-
   return (
     <Cadre pleinEcran>
       <title>{`Relever un prix · ${NOM_SITE}`}</title>
@@ -293,10 +258,10 @@ export default function Fiche() {
                     </ul>
                   </details>
                   <div className={styles.actions}>
-                    <button type="button" className={styles.principal} onClick={() => void envoyer()}>
+                    <button type="button" className={styles.principal} onClick={() => void envoyer(nomDuFichier, enFichier(releves, fiche), 'Mes relevés')}>
                       Envoyer mes relevés
                     </button>
-                    <button type="button" onClick={() => telecharger(nomDuFichier, enFichier(releves, fiche), TYPE)}>
+                    <button type="button" onClick={() => enregistrerFichier(nomDuFichier, enFichier(releves, fiche))}>
                       Télécharger
                     </button>
                     {effacer ? (

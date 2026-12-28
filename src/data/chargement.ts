@@ -29,6 +29,7 @@ const FICHIERS: { [D in keyof Donnees]: () => Promise<{ default: unknown }> } = 
   'vie-publique': () => import('../../donnees/vie-publique.json'),
   'budget-du-mois': () => import('../../donnees/budget-du-mois.json'),
   fiche: () => import('../../donnees/fiche.json'),
+  questionnaires: () => import('../../donnees/questionnaires.json'),
   releves: () => import('../../donnees/releves.json'),
   demarches: () => import('../../donnees/demarches.json'),
   'numeros-utiles': () => import('../../donnees/numeros-utiles.json'),

@@ -9,7 +9,7 @@ import type { PrixMarche, Releves as Donnees } from '../../data/types';
 import { classer, semaine } from '../../domaines/marche';
 import { francs, nombre } from '../../domaines/outils';
 import { MOTS, age, chance, juger, marge, milieu, moyenne, precision } from '../../domaines/releves';
-import { CHEMIN_FICHE } from '../../domaines/registre';
+import { CHEMIN_FICHE, CHEMIN_QUESTIONS } from '../../domaines/registre';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
@@ -231,9 +231,14 @@ export default function Releves() {
           <div className={communs.accroche}>
             <h1>Nos relevés</h1>
             <p>Bientôt nos propres prix. Voici d'abord les règles.</p>
-            <Link to={CHEMIN_FICHE} className={styles.relever}>
-              Relever un prix
-            </Link>
+            <p className={styles.actions}>
+              <Link to={CHEMIN_FICHE} className={styles.relever}>
+                Relever un prix
+              </Link>
+              <Link to={CHEMIN_QUESTIONS} className={styles.relever}>
+                Répondre à nos questions
+              </Link>
+            </p>
           </div>
           <div className={prix.caisses}>
             <Bloc3D id="regles" fond="#2b1a2e" encre="#ffffff" flex="1 1 100%" rang={0}>

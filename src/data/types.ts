@@ -969,6 +969,21 @@ export interface FicheDeReleve {
   villes: string[];
 }
 
+/** Une question fermée. Soit `choix`, soit `francs` : les tranches se calculent. */
+export interface Question {
+  id: string;
+  question: string;
+  aide?: string;
+  choix?: string[];
+  /** Le début de chaque tranche après la première. `zero` : la réponse « Rien ». */
+  francs?: { bornes: number[]; zero?: string; autre?: string };
+}
+
+export interface Questionnaires {
+  ages: string[];
+  questionnaires: { id: string; nom: string; detail: string; mots: string; questions: Question[] }[];
+}
+
 export interface BudgetDuMois {
   /** `retraite` en % du salaire, `cmu` en F par personne couverte ; au-delà de `couverts` personnes, le salarié paie `cmu_entiere`. */
   paie: PreuvePrix & { retraite: number; cmu: number; cmu_entiere: number; couverts: number; /** Pas d'impôt jusqu'à ce salaire. */ sans_impot: number };
@@ -1013,4 +1028,5 @@ export interface Donnees {
   'budget-du-mois': BudgetDuMois;
   releves: Releves;
   fiche: FicheDeReleve;
+  questionnaires: Questionnaires;
 }

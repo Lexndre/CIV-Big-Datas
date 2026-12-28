@@ -1,0 +1,280 @@
+{
+  "ages": [
+    "18 à 24 ans",
+    "25 à 34 ans",
+    "35 à 49 ans",
+    "50 ans ou plus"
+  ],
+  "questionnaires": [
+    {
+      "id": "trajet",
+      "nom": "Ton trajet",
+      "detail": "Le trajet que tu fais le plus souvent, à l'aller",
+      "mots": "transport gbaka bus taxi embouteillage temps attente",
+      "questions": [
+        {
+          "id": "but",
+          "question": "Tu vas où, le plus souvent ?",
+          "choix": [
+            "Au travail",
+            "À l'école ou aux études",
+            "Au marché ou aux courses",
+            "Ailleurs"
+          ]
+        },
+        {
+          "id": "moyen",
+          "question": "Tu y vas surtout comment ?",
+          "aide": "Celui où tu passes le plus de temps.",
+          "choix": [
+            "Gbaka",
+            "Wôrô-wôrô",
+            "Bus",
+            "Taxi compteur",
+            "Moto-taxi",
+            "Bateau",
+            "Voiture ou moto à moi",
+            "À pied"
+          ]
+        },
+        {
+          "id": "vehicules",
+          "question": "Combien de véhicules pour l'aller ?",
+          "choix": [
+            "Aucun",
+            "Un seul",
+            "Deux",
+            "Trois ou plus"
+          ]
+        },
+        {
+          "id": "depart",
+          "question": "Tu pars à quelle heure ?",
+          "choix": [
+            "Avant 6 h",
+            "Entre 6 h et 9 h",
+            "Entre 9 h et 15 h",
+            "Entre 15 h et 19 h",
+            "Après 19 h"
+          ]
+        },
+        {
+          "id": "attente",
+          "question": "Tu attends combien de temps en tout ?",
+          "aide": "À la gare, à l'arrêt et aux changements.",
+          "choix": [
+            "Je n'attends pas",
+            "Moins de 5 minutes",
+            "5 à 14 minutes",
+            "15 à 29 minutes",
+            "30 minutes ou plus"
+          ]
+        },
+        {
+          "id": "duree",
+          "question": "L'aller dure combien de temps, attente comprise ?",
+          "choix": [
+            "Moins de 15 minutes",
+            "15 à 29 minutes",
+            "30 à 59 minutes",
+            "1 h à 1 h 59",
+            "2 h ou plus"
+          ]
+        },
+        {
+          "id": "prix",
+          "question": "Tu paies combien pour l'aller ?",
+          "aide": "En tout, avec les changements.",
+          "francs": {
+            "bornes": [
+              300,
+              500,
+              1000,
+              2000
+            ],
+            "zero": "Rien"
+          }
+        }
+      ]
+    },
+    {
+      "id": "metier",
+      "nom": "Ton métier",
+      "detail": "Vendre, coiffer, coudre, conduire, réparer : ce qui reste à la fin de la journée",
+      "mots": "débrouille travail revenu gagner patron apprenti petit commerce",
+      "questions": [
+        {
+          "id": "metier",
+          "question": "Tu fais quoi ?",
+          "choix": [
+            "Vendre à manger",
+            "Vendre autre chose",
+            "Coiffure ou tresses",
+            "Couture",
+            "Transport ou livraison",
+            "Réparation ou mécanique",
+            "Bâtiment",
+            "Cabine ou argent mobile",
+            "Ménage ou gardiennage",
+            "Autre métier"
+          ]
+        },
+        {
+          "id": "statut",
+          "question": "Tu travailles pour qui ?",
+          "choix": [
+            "Pour moi",
+            "Pour un patron",
+            "Pour ma famille",
+            "Je suis apprenti ou apprentie"
+          ]
+        },
+        {
+          "id": "jours",
+          "question": "Combien de jours par semaine ?",
+          "choix": [
+            "1 ou 2 jours",
+            "3 ou 4 jours",
+            "5 jours",
+            "6 jours",
+            "7 jours"
+          ]
+        },
+        {
+          "id": "heures",
+          "question": "Combien d'heures par jour ?",
+          "aide": "Avec la préparation et le rangement.",
+          "choix": [
+            "Moins de 6 heures",
+            "6 à 8 heures",
+            "9 à 11 heures",
+            "12 heures ou plus"
+          ]
+        },
+        {
+          "id": "reste",
+          "question": "Un jour normal, il te reste combien ?",
+          "aide": "Une fois payés la marchandise, le transport, la place et l'aide.",
+          "francs": {
+            "bornes": [
+              3000,
+              5000,
+              10000,
+              20000
+            ],
+            "zero": "Rien, ou je perds"
+          }
+        },
+        {
+          "id": "depart",
+          "question": "Il t'a fallu combien pour te lancer ?",
+          "aide": "Le matériel et la première marchandise.",
+          "francs": {
+            "bornes": [
+              25000,
+              100000,
+              500000
+            ],
+            "zero": "Rien"
+          }
+        },
+        {
+          "id": "apprendre",
+          "question": "Tu as mis combien de temps à apprendre ?",
+          "choix": [
+            "Moins d'un mois",
+            "1 à 5 mois",
+            "6 à 11 mois",
+            "1 à 2 ans",
+            "3 ans ou plus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maison",
+      "nom": "Chez toi",
+      "detail": "Le courant, l'eau, les ordures et la pluie, ces sept derniers jours",
+      "mots": "coupure délestage électricité cie sodeci robinet ordures inondation quartier",
+      "questions": [
+        {
+          "id": "courant",
+          "question": "Tu as le courant comment ?",
+          "choix": [
+            "Mon propre compteur",
+            "Un compteur partagé",
+            "Autrement",
+            "Je n'ai pas le courant"
+          ]
+        },
+        {
+          "id": "coupures",
+          "question": "Combien de coupures de courant ?",
+          "aide": "Ces sept derniers jours.",
+          "choix": [
+            "Aucune",
+            "1 ou 2",
+            "3 à 5",
+            "6 ou plus",
+            "Je n'ai pas le courant"
+          ]
+        },
+        {
+          "id": "longue",
+          "question": "La plus longue a duré combien ?",
+          "choix": [
+            "Pas de coupure",
+            "Moins d'une heure",
+            "1 à 3 heures",
+            "4 à 11 heures",
+            "12 heures ou plus"
+          ]
+        },
+        {
+          "id": "eau",
+          "question": "Tu prends l'eau où ?",
+          "aide": "L'eau de tous les jours, pour la maison.",
+          "choix": [
+            "Robinet chez moi",
+            "Robinet de la cour ou du voisin",
+            "Borne ou vendeur",
+            "Puits ou forage",
+            "Ailleurs"
+          ]
+        },
+        {
+          "id": "sans-eau",
+          "question": "Combien de jours où l'eau a manqué ?",
+          "aide": "Ces sept derniers jours.",
+          "choix": [
+            "Aucun",
+            "1 ou 2 jours",
+            "3 à 5 jours",
+            "6 ou 7 jours"
+          ]
+        },
+        {
+          "id": "ordures",
+          "question": "On ramasse les ordures quand ?",
+          "choix": [
+            "Presque tous les jours",
+            "2 ou 3 fois par semaine",
+            "Une fois par semaine",
+            "Moins souvent",
+            "Jamais"
+          ]
+        },
+        {
+          "id": "pluie",
+          "question": "Quand il pleut fort, l'eau monte ?",
+          "choix": [
+            "Non",
+            "Dans la rue seulement",
+            "Jusque dans la cour",
+            "Jusque dans la maison"
+          ]
+        }
+      ]
+    }
+  ]
+}

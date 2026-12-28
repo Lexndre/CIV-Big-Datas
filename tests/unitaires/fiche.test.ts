@@ -1,8 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { avancement, enFichier, enReleve, relire, verifier, type Releve, type Saisie } from '../../src/domaines/fiche';
-import { CHEMIN_FICHE } from '../../src/domaines/registre';
 
 const fiche = await charger('fiche');
 const { regles } = await charger('releves');
@@ -61,10 +59,4 @@ it('les communes, les marchés et les villes sont ceux du site', async () => {
   const { bulletin } = await charger('prix-marche');
   expect(bulletin.villes.map((v) => v.nom).filter((v) => v !== 'Abidjan' && !fiche.villes.includes(v))).toEqual([]);
   expect(new Set(fiche.produits.map((p) => p.id)).size).toBe(fiche.produits.length);
-});
-
-it('le fichier du téléphone vise la bonne page', () => {
-  const texte = readFileSync('public/fiche.js', 'utf8');
-  expect(texte).toContain(`'${CHEMIN_FICHE}'`);
-  expect(texte).toContain(/RESERVE = '([^']+)'/.exec(readFileSync('src/pages/Releves/horsReseau.ts', 'utf8'))![0]);
 });

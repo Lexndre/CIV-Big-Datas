@@ -1,0 +1,246 @@
+.merci.merci {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffd98a;
+}
+
+.sujets,
+.choix,
+.comptes,
+.secret {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sujets {
+  display: grid;
+  flex: 1;
+  gap: 12px;
+}
+
+.sujets button,
+.choix button,
+.bas button {
+  color: #ffffff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 2px solid rgb(255 255 255 / 70%);
+  border-radius: var(--rayon);
+}
+
+.sujets button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 92px;
+  padding: 12px 18px;
+  line-height: 1.3;
+}
+
+.sujets b {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.sujets small {
+  grid-row: 1;
+  grid-column: 2;
+  align-self: center;
+  font-size: 16px;
+}
+
+.sujets span {
+  grid-column: 1 / -1;
+}
+
+/* Un survol doré ferait croire à une réponse déjà choisie. */
+:is(.sujets, .choix) button:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.choix button[aria-pressed='true'] {
+  color: #2b1a2e;
+  background: #f5b32a;
+  border-color: #f5b32a;
+}
+
+.depart {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.depart > div:first-of-type {
+  margin-top: 20px;
+}
+
+.accord {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 48px;
+  margin: 22px 0;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.accord input {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  accent-color: #f5b32a;
+}
+
+.numero.numero {
+  margin: 0;
+  font-weight: 600;
+}
+
+.barre,
+.comptes li > i {
+  display: block;
+  height: 10px;
+  overflow: hidden;
+  background: rgb(0 0 0 / 30%);
+  border-radius: 4px;
+}
+
+.barre {
+  margin-top: 8px;
+}
+
+.comptes li > i {
+  grid-column: 1 / -1;
+  background: rgb(255 255 255 / 20%);
+}
+
+:is(.barre, .comptes i) > i {
+  display: block;
+  height: 100%;
+  background: #f5b32a;
+  transform-origin: left;
+}
+
+.question.question {
+  margin-top: 18px;
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 700;
+}
+
+.aide.aide {
+  margin-top: 4px;
+}
+
+:is(.question, .depart h2):focus-visible {
+  outline-offset: 6px;
+}
+
+.choix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px;
+}
+
+.choix button {
+  width: 100%;
+  height: 100%;
+  min-height: 54px;
+  padding: 8px 16px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.bas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.bas button {
+  min-height: 48px;
+  padding: 6px 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  border-color: rgb(255 255 255 / 40%);
+}
+
+.bas .principal {
+  flex: 1 1 200px;
+  min-height: 56px;
+  color: #2b1a2e;
+  font-size: 21px;
+  font-weight: 700;
+  text-align: center;
+  background: #f5b32a;
+  border-color: #f5b32a;
+}
+
+.comptes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.comptes li {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  padding: 12px 0 14px;
+  line-height: 1.25;
+  border-top: 1px solid rgb(255 255 255 / 35%);
+}
+
+.comptes span {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.toutes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 12px;
+}
+
+.toutes details {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  border-top: 1px solid rgb(255 255 255 / 45%);
+}
+
+.toutes summary {
+  min-height: 48px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 48px;
+  cursor: pointer;
+}
+
+.toutes ol {
+  margin: 0;
+  padding: 0 0 14px 24px;
+}
+
+.toutes li {
+  padding: 4px 0;
+  line-height: 1.4;
+}
+
+.secret li {
+  padding: 10px 0;
+  line-height: 1.35;
+  border-top: 1px solid rgb(255 255 255 / 45%);
+}
