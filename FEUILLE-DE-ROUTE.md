@@ -186,11 +186,14 @@ Tout ce qui paraît insignifiant mais intéresse quelqu'un : le plus long pont, 
 
 - Aucun nom, téléphone ou adresse de particulier.
 - Aucun chiffre sans source. S'il manque, le site écrit « n.d. ».
+- Un chiffre que nous fabriquons porte la marque « Notre calcul » ou « Notre relevé » : il dit de quoi il part, combien de réponses il compte, où et quand. Un petit relevé ne parle jamais au nom de tout le pays.
 - Aucun détail sensible sur les lieux de sécurité.
 
 ## 4. L'ordre des chantiers
 
 Chaque étape suit le même chemin : chercher la donnée, vérifier la source, la ranger, l'afficher, la tester, te la montrer.
+
+Les chantiers 1 à 7 affichent ce qui existe déjà. Les chantiers 8 à 15, ajoutés le 28 décembre 2026, fabriquent des chiffres qui n'existent nulle part. Le 16 complète les pages en place, et le 17 ouvre le site.
 
 ### Chantier 1 : finir Abidjan
 
@@ -280,7 +283,113 @@ Un sujet à la fois, dans l'ordre de ton choix :
 **Ton rôle** : choisir l'ordre, abandonner un sujet si les sources sont trop faibles.
 **Fini quand** : chaque sujet retenu a sa page.
 
-### Chantier 8 : mise en ligne et contributions
+### Chantier 8 : refaire les calculs
+
+**Pourquoi d'abord** : tout est déjà dans nos fichiers. On rend parlants des chiffres trop grands, sans attendre un seul relevé.
+
+1. La richesse du pays, ramenée à une personne : le PIB par jour, par mois et par seconde, par habitant et par personne qui travaille, d'une année à l'autre, prix d'hier et prix d'aujourd'hui. Le budget de l'État et la dette par habitant.
+2. Le SMIG dans la vraie vie : loyer, courant, eau, gaz, transport, nourriture, puis ce qui reste. Chacun change la commune, la taille du logement, le nombre de personnes et les quantités.
+3. Le temps de travail : combien d'heures ou de jours au SMIG pour un sac de riz, une bouteille de gaz, un loyer, un plein, un mètre carré de terrain.
+4. Le pays en une journée : naissances, litres d'eau, courant, cacao vendu, appels, tout ramené à un jour ou à une minute.
+5. Le même calcul par région ou par ville, là où les prix sont connus.
+
+**Attention** : le PIB par habitant n'est pas un salaire, il compte aussi les bébés et ce que gagnent les entreprises. Les quantités mangées ou utilisées sont des exemples, à écrire comme tels et à laisser changer. Ce que le salarié cotise sur le SMIG reste à trouver.
+**Ton rôle** : dire si le panier et les quantités ressemblent à la vraie vie.
+**Fini quand** : une page montre ces calculs, chacun dit de quels chiffres il part, et ils se refont seuls quand un prix change.
+
+### Chantier 9 : préparer nos propres relevés
+
+**Pourquoi ici** : les six chantiers suivants en dépendent.
+
+1. Les règles : combien de relevés ou de réponses au minimum avant de publier, comment choisir le chiffre du milieu, quand un relevé est trop vieux.
+2. La fiche de relevé, utilisable sur un téléphone et sans réseau : quoi, combien, où, quand.
+3. Les questionnaires : courts, sans nom ni numéro, avec des tranches pour l'argent.
+4. La marque « Notre relevé » et « Notre calcul » à côté du chiffre, avec le nombre de réponses et le lieu.
+5. Un essai : dix prix, dans deux ou trois communes.
+
+**Ton rôle** : trouver quelques personnes pour relever, choisir les communes de départ.
+**Fini quand** : les dix prix de l'essai sont relevés, vérifiés et publiés.
+
+### Chantier 10 : le vrai coût de la vie
+
+1. Manger dehors : garba, attiéké-poisson, placali, alloco, pain garni, café.
+2. Les petites dépenses : sachet d'eau, crédit de téléphone, savon, lessive, couches.
+3. Les services : coiffure, tresses, couture, réparation d'un téléphone, plombier.
+4. Le budget d'une journée et d'un mois : élève, étudiant, famille, personne âgée. Il complète le SMIG du chantier 8.
+5. Notre indice du garba : le même plat suivi mois après mois, commune par commune.
+
+**Ton rôle** : relire la liste des produits et relever les premiers prix.
+**Fini quand** : trente prix sont relevés dans au moins trois communes, avec un deuxième passage le mois suivant.
+
+### Chantier 11 : se déplacer
+
+1. Le temps de trajet entre communes, selon l'heure et le jour.
+2. Les prix qui manquent : wôrô-wôrô, taxi compteur, gbakas, moto-taxis, vrais prix des cars.
+3. L'attente à la gare et à l'arrêt.
+4. La part du salaire et de la journée qui part dans les trajets.
+
+**Ton rôle** : chronométrer quelques trajets, choisir les lignes.
+**Fini quand** : dix trajets d'Abidjan ont un prix et un temps, aux heures pleines et aux heures creuses.
+
+### Chantier 12 : les métiers de la débrouille
+
+1. Une quinzaine de métiers : vendeuse de garba, coiffeuse, couturier, apprenti gbaka, gérant de cabine, mécanicien, maçon, livreur.
+2. Pour chacun : ce qui entre en un jour, ce qui sort, ce qui reste, les heures.
+3. L'argent pour se lancer et le temps pour apprendre.
+4. La comparaison avec le SMIG et avec les fonctionnaires.
+
+**Ton rôle** : aider à trouver des personnes prêtes à répondre, sans donner leur nom.
+**Fini quand** : dix métiers ont assez de réponses pour être publiés.
+
+### Chantier 13 : mon quartier au quotidien
+
+1. Un carnet des coupures : courant et eau, par quartier, avec la durée.
+2. Les ordures, l'éclairage, le bruit, l'eau qui monte quand il pleut.
+3. Le réseau et la vitesse d'internet, quartier par quartier.
+4. La distance à pied jusqu'à l'école, la pharmacie, le marché et l'arrêt, calculée avec nos cartes.
+5. Remplacer les valeurs d'exemple des pages de communes par de vrais chiffres, une par une.
+
+**Ton rôle** : choisir les quartiers de départ.
+**Fini quand** : trois communes ont des relevés sur un mois entier, et leurs valeurs d'exemple ont commencé à disparaître.
+
+### Chantier 14 : famille et solidarité
+
+1. La tontine : combien, à combien de personnes, pour quoi faire.
+2. L'aide envoyée ou reçue : aux parents, au village, de l'étranger.
+3. Le coût d'un mariage, d'un baptême, de funérailles.
+4. Le coût d'une rentrée : inscription, fournitures, tenue, transport.
+
+**Ton rôle** : relire les questions, certaines touchent à des choses intimes.
+**Fini quand** : la rentrée et la tontine ont leurs chiffres ; les autres suivent si les réponses suffisent.
+
+### Chantier 15 : se soigner et se sentir en sécurité
+
+1. Les prix : consultation, accouchement, palu soigné, analyses, dans le public et le privé.
+2. L'attente avant de voir quelqu'un, la distance jusqu'aux soins.
+3. Se soigner autrement : pharmacie sans consultation, plantes, médicaments de la rue.
+4. Les accidents de la route : le nombre officiel, puis ce que les gens disent de leurs trajets.
+5. Se sentir en sécurité : le jour, la nuit, dans la rue, dans les transports.
+
+**Ton rôle** : relire les questions et aider à relever les prix affichés.
+**Fini quand** : les prix de cinq soins sont connus dans au moins trois communes.
+
+### Chantier 16 : approfondir l'existant
+
+Une page à la fois, dans l'ordre de ton choix :
+
+1. Santé : paludisme, vaccination, couverture maladie, pharmacies de garde.
+2. Éducation : frais de scolarité, bourses, université, enseignement technique.
+3. Travail : salaires du privé, cotisations.
+4. Logement : loyers hors d'Abidjan, prix des matériaux, compteurs prépayés.
+5. Agriculture : récoltes par région, ce qui reste au planteur, élevage et pêche.
+6. Culture : musique, cinéma, nouchi, origine des noms de quartiers.
+7. Vie publique : résultats par région, nouveau code électoral.
+8. Grandes villes : San-Pédro, Korhogo, Daloa, Man.
+
+**Ton rôle** : choisir l'ordre, aider à obtenir les documents absents d'internet.
+**Fini quand** : chaque page choisie a gagné au moins une information nouvelle et sourcée.
+
+### Chantier 17 : mise en ligne et contributions
 
 **Version de test** : le site sort d'abord en test, avec les valeurs d'exemple des pages de communes (`donnees/stats-communes.json`), marquées « Exemple », et avant l'accord des sources. Les deux restent à régler avant la version définitive.
 
@@ -296,4 +405,4 @@ Un sujet à la fois, dans l'ordre de ton choix :
 
 ### Une première mise en ligne plus tôt
 
-Le site peut sortir après le chantier 3, avec Abidjan, les quatre sujets actuels et la vie quotidienne. Les points 1 à 3 du chantier 8 passeraient alors avant le chantier 4. Avantage : des visiteurs peuvent corriger et envoyer des prix pendant que la suite avance.
+Le site peut sortir après le chantier 3, avec Abidjan, les quatre sujets actuels et la vie quotidienne. Les points 1 à 3 du chantier 17 passeraient alors avant le chantier 4. Avantage : des visiteurs peuvent corriger et envoyer des prix pendant que la suite avance.
