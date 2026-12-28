@@ -1032,14 +1032,37 @@ export interface PrixPublie extends PreuvePrix {
   quoi: string;
 }
 
+/** Un savon ou une lessive au supermarché : le prix normal, puis celui de la promotion. */
+export interface ArticleAuPoids {
+  id: string;
+  nom: string;
+  grammes: number;
+  prix: number;
+  promo: number;
+  date: string;
+}
+
+export interface PaquetDeCouches {
+  id: string;
+  nom: string;
+  nombre: number;
+  prix: number;
+  promo: number;
+  vendeur: string;
+}
+
 /** Le vrai coût de la vie : ce qu'on paie tous les jours. */
 export interface CoutDeLaVie {
-  /** Du plus récent au plus ancien. */
+  /** Le garba dans la presse, du plus récent au plus ancien. */
   publies: PrixPublie[];
   /** Le thon du garba, au kilo : le plafond à Abidjan et à plus de 300 km, le prix vraiment payé, puis le rachat au port. */
   poisson: PreuvePrix & { plafond: number; plafond_loin: number; vendu: number; vendu_le: string; rachat: number; rachat_le: string };
   /** Un repas au restaurant universitaire. */
   universite: PreuvePrix & { repas: number; lieu: string; avant: { annee: number; lieu: string; repas: number } };
+  /** Le sachet vendu dans la rue, et le paquet payé par le vendeur. */
+  eau: PreuvePrix & { lieu: string; sachet: number; litres: number; pack: { sachets: number; prix: number }; avant: { annee: number; sachet: number } };
+  menage: PreuvePrix & { lieu: string; savons: ArticleAuPoids[]; lessive: ArticleAuPoids };
+  couches: PreuvePrix & { liste: PaquetDeCouches[] };
 }
 
 export interface Donnees {

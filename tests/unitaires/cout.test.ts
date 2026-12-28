@@ -1,12 +1,12 @@
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
-import { enTravail, jourALaMaison, listeCout, moisEnClair, montantPublie, plats, repas } from '../../src/domaines/cout';
+import { FAMILLE_PETITES, auKilo, enTravail, jourALaMaison, laCouche, listeCout, moisEnClair, montantPublie, petitesDepenses, plats, repas, robinetOuSachet, telephoneDuMois } from '../../src/domaines/cout';
 import { nosPrix } from '../../src/domaines/nos-prix';
 import type { Releve } from '../../src/data/types';
 import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
 
-const [cout, budget, prix, marche, fiche, { regles }] = await Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('releves')]);
-const bases = { cout, budget, prix, marche };
+const [cout, budget, prix, marche, fiche, { regles }, telephone] = await Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('releves'), charger('telephone')]);
+const bases = { cout, budget, prix, marche, telephone };
 const net = (t: string) => t.replace(/[\u00a0\u202f]/g, ' ');
 
 it('chaque prix publié a un produit de la fiche, un lieu, une date et une source', () => {
@@ -49,11 +49,37 @@ it('les six plats sont là, et un prix à nous remplace le n.d.', () => {
   expect(avec.find((p) => p.id === 'alloco')!.anous[0]).toMatchObject({ commune: 'Abobo', milieu: 600 });
 });
 
+it('les petites dépenses se refont à la main', () => {
+  const rien = { eau: 0, couches: 0, savon: 0, lessive: 0, telephone: 0 };
+  expect(petitesDepenses(bases, rien).total).toBe(0);
+  // 2 sachets × 30 × 50, 2 savons à 650, une lessive à 2 050, 1 000 F de crédit, 5 couches × 30 × 111
+  const m = petitesDepenses(bases, { eau: 2, couches: 5, savon: 2, lessive: 1, telephone: 1000 });
+  expect(m.lignes.map((l) => l.cout)).toEqual([3000, 1000, 1300, 2050, 16_650]);
+  expect(m.part).toBeCloseTo((24_000 / 75_000) * 100, 6);
+  expect(telephoneDuMois(bases)).toBe(1540);
+  expect(cout.menage.savons.map(auKilo)).toEqual([1081, 1250, 2000]);
+  expect(cout.couches.liste.map(laCouche)).toEqual([96, 111, 252]);
+  for (const x of [...cout.menage.savons, cout.menage.lessive, ...cout.couches.liste]) expect(x.promo, x.nom).toBeLessThan(x.prix);
+});
+
+it('mille litres au robinet valent cinq sachets', () => {
+  const r = robinetOuSachet(bases);
+  expect([r.sachets, r.milleLitres]).toEqual([5, 100_000]);
+  expect(r.fois).toBeCloseTo(100_000 / 250.3, 6);
+});
+
+it('les quatre petites dépenses de la fiche ont un prix publié', () => {
+  const quatre = plats(cout, fiche, [], FAMILLE_PETITES);
+  expect(quatre.map((p) => [p.id, p.publie?.montant[0]])).toEqual([['eau', 50], ['savon', 650], ['lessive', 2050], ['couches', 111]]);
+});
+
 it('la recherche trouve le garba, le thon et le repas des étudiants', async () => {
   expect(new Set(listeCout(bases).map((c) => c.id)).size).toBe(listeCout(bases).length);
   const matiere = await CHARGEMENTS[0]!();
   const trouver = (demande: string) => chercherPartout(matiere, demande).find((g) => g.nom === 'Coût de la vie')?.resultats ?? [];
   expect(net(trouver('garba')[0]!.nom)).toContain('environ 1 000 F');
   expect(trouver('thon plafond')[0]!.lien).toBe('/cout-de-la-vie#poisson');
+  expect(trouver('couches bébé')[0]!.lien).toBe('/cout-de-la-vie#bebe');
+  expect(trouver('sachet eau')[0]!.lien).toBe('/cout-de-la-vie#sachet');
   expect(trouver('repas étudiant')[0]!.lien).toBe('/cout-de-la-vie#universite');
 });

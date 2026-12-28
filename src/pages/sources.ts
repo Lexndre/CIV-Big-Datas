@@ -38,11 +38,16 @@ export const sourcesDesReleves = (regles: Releves['regles'], bulletin: PrixMarch
     { quoi: 'les prix montrés en exemple', sources: bulletin.sources },
   ]);
 
-export const sourcesDuCout = ({ cout, budget, prix, marche }: BasesDuCout) =>
+export const sourcesDuCout = ({ cout, budget, prix, marche, telephone }: BasesDuCout) =>
   regrouperSources([
     { quoi: 'le garba', sources: cout.publies.flatMap((p) => p.sources) },
     { quoi: 'le thon', sources: cout.poisson.sources },
     { quoi: "le repas à l'université", sources: cout.universite.sources },
+    { quoi: "l'eau en sachet", sources: cout.eau.sources },
+    { quoi: "l'eau du robinet", sources: prix.eau.sources },
+    { quoi: 'le savon et la lessive', sources: cout.menage.sources },
+    { quoi: 'les couches', sources: cout.couches.sources },
+    { quoi: 'le téléphone', sources: telephone.usages.sources },
     { quoi: 'le SMIG', sources: prix.smig.sources },
     { quoi: 'les heures de travail', sources: budget.duree.sources },
     { quoi: 'les quantités mangées', sources: budget.aliments.sources },

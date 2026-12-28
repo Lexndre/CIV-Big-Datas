@@ -21,3 +21,12 @@ test('un plat sans prix écrit n.d. et mène à la fiche, déjà réglée', asyn
   await expect(page).toHaveURL(/\/releves\/fiche\?produit=placali/);
   await expect(page.getByText('Avec sa sauce, sans viande ni poisson en plus').first()).toBeVisible();
 });
+
+test('les petites dépenses s\'ajoutent sur un mois', async ({ page }) => {
+  await page.goto('/cout-de-la-vie#petites');
+  const bloc = page.locator('#petit-a-petit');
+  await expect(bloc.locator('strong').first()).toHaveText(/^7\s890\sF$/);
+  for (const [nom, n] of [["Sachets d'eau", '0'], ['Savons', '0'], ['Lessive', '0'], ['Téléphone', '0'], ['Couches', '5']] as const) await bloc.getByLabel(nom).fill(n);
+  await expect(bloc.locator('strong').first()).toHaveText(/^16\s650\sF$/);
+  await expect(page.locator('#sachet')).toContainText(/400 fois/);
+});

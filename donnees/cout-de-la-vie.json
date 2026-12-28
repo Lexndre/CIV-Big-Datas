@@ -148,5 +148,149 @@
       "lieu": "Cocody",
       "repas": 200
     }
+  },
+  "eau": {
+    "debut": "2026-03",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Le Banco, vendeurs ambulants à Abidjan, mars 2026",
+        "adresse": "https://lebanco.net/news/51111-abidjan-vendeurs-ambulants-dans-la-circulation-2-2-une-activite-illegale-mais-rentable-reportage.html",
+        "date": "2026-03-03"
+      },
+      {
+        "nom": "Koaci, vendeurs d'eau en sachet, mai 2019",
+        "adresse": "https://www.koaci.com/article/2019/05/13/cote-divoire/societe/cote-divoire-a-abidjan-ces-vendeurs-deau-en-sachet-qui-font-fortune-dans-les-rues-lors-des-embouteillages_130814.html",
+        "date": "2019-05-13"
+      },
+      {
+        "nom": "Regardsuds, étude sur l'eau en sachet à Abidjan",
+        "adresse": "https://regardsuds.org/production-de-leau-de-boisson-conditionnee-en-sachet-avantages-et-inconvenients-cas-de-la-ville-dabidjan-cote-divoire-le-rechauffement-climatique-a-travers-les-indices/",
+        "date": null
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "lieu": "Abidjan",
+    "sachet": 50,
+    "litres": 0.5,
+    "pack": {
+      "sachets": 30,
+      "prix": 500
+    },
+    "avant": {
+      "annee": 2019,
+      "sachet": 50
+    }
+  },
+  "menage": {
+    "debut": "2026-11",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Carrefour Côte d'Ivoire, savon Mifa, novembre 2026",
+        "adresse": "https://carrefour.ci/promotions/savon-de-marseille-370g-mifa/",
+        "date": "2026-11-05"
+      },
+      {
+        "nom": "Carrefour Côte d'Ivoire, savon BF, octobre 2026",
+        "adresse": "https://carrefour.ci/promotions/savon-de-marseille-520g-bf/",
+        "date": "2026-10-28"
+      },
+      {
+        "nom": "Carrefour Côte d'Ivoire, savon Maximousse, mai 2026",
+        "adresse": "https://carrefour.ci/promotions/savon-de-marseille-300g-maximousse/",
+        "date": "2026-05-07"
+      },
+      {
+        "nom": "Carrefour Côte d'Ivoire, lessive Omo, novembre 2026",
+        "adresse": "https://carrefour.ci/promotions/lessive-poudre-900g-omo-2/",
+        "date": "2026-11-05"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "lieu": "Supermarché",
+    "savons": [
+      {
+        "id": "mifa",
+        "nom": "Savon Mifa",
+        "grammes": 370,
+        "prix": 400,
+        "promo": 375,
+        "date": "2026-11"
+      },
+      {
+        "id": "bf",
+        "nom": "Savon BF",
+        "grammes": 520,
+        "prix": 650,
+        "promo": 590,
+        "date": "2026-10"
+      },
+      {
+        "id": "maximousse",
+        "nom": "Savon Maximousse",
+        "grammes": 300,
+        "prix": 600,
+        "promo": 500,
+        "date": "2026-05"
+      }
+    ],
+    "lessive": {
+      "id": "omo",
+      "nom": "Lessive Omo",
+      "grammes": 900,
+      "prix": 2050,
+      "promo": 1790,
+      "date": "2026-11"
+    }
+  },
+  "couches": {
+    "debut": "2026-12",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Jumia, couches jetables",
+        "adresse": "https://www.jumia.ci/couches-jetables/",
+        "date": "2026-12-28"
+      },
+      {
+        "nom": "Carrefour Côte d'Ivoire, couches Custodio, octobre 2026",
+        "adresse": "https://carrefour.ci/promotions/couches-x81-custodio/",
+        "date": "2026-10-28"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "liste": [
+      {
+        "id": "joya",
+        "nom": "Joya, taille 3",
+        "nombre": 12,
+        "prix": 1150,
+        "promo": 1025,
+        "vendeur": "Jumia"
+      },
+      {
+        "id": "custodio",
+        "nom": "Custodio",
+        "nombre": 81,
+        "prix": 8990,
+        "promo": 7990,
+        "vendeur": "Carrefour"
+      },
+      {
+        "id": "pampers",
+        "nom": "Pampers culottes, taille 4",
+        "nombre": 26,
+        "prix": 6550,
+        "promo": 5805,
+        "vendeur": "Jumia"
+      }
+    ]
   }
 }

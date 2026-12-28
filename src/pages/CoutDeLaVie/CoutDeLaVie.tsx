@@ -6,32 +6,34 @@ import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import { preuveDuCalcul } from '../../domaines/calculs';
-import { enTravail, jourALaMaison, moisEnClair, montantPublie, plats, preuveDuRepas, repas, type BasesDuCout, type Plat } from '../../domaines/cout';
+import { FAMILLE_PETITES, enTravail, jourALaMaison, moisEnClair, montantPublie, plats, preuveDuRepas, repas, type BasesDuCout, type Plat } from '../../domaines/cout';
 import { arrondir } from '../../domaines/economie';
 import { nosPrix } from '../../domaines/nos-prix';
 import { aCommune, enPart, francs, nombre } from '../../domaines/outils';
 import { CHEMIN_FICHE } from '../../domaines/registre';
 import { Bloc3D } from '../../ui/Bloc3D';
-import { Marque } from '../../ui/Marque';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
 import smig from '../Calculs/Smig.module.css';
 import { Faits } from '../Culture/Faits';
 import { ListeSources } from '../ListeSources';
 import { NotreCalcul } from '../NotreCalcul';
+import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { lireNombre } from '../Quantite';
 import communs from '../pratique.module.css';
 import { sourcesDuCout } from '../sources';
 import styles from './CoutDeLaVie.module.css';
+import { Petites } from './Petites';
+import { Produits } from './Produits';
 
-let lecture: Promise<{ bases: BasesDuCout; liste: Plat[] }> | null = null;
+let lecture: Promise<{ bases: BasesDuCout; dehors: Plat[]; petites: Plat[] }> | null = null;
 const lire = () =>
-  (lecture ??= Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('nos-releves'), charger('releves')]).then(([cout, budget, tarifs, marche, fiche, releves, { regles }]) => ({
-    bases: { cout, budget, prix: tarifs, marche },
-    liste: plats(cout, fiche, nosPrix(releves, fiche, regles, new Date().toISOString().slice(0, 10))),
-  })));
+  (lecture ??= Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('nos-releves'), charger('releves'), charger('telephone')]).then(([cout, budget, tarifs, marche, fiche, releves, { regles }, telephone]) => {
+    const anous = nosPrix(releves, fiche, regles, new Date().toISOString().slice(0, 10));
+    return { bases: { cout, budget, prix: tarifs, marche, telephone }, dehors: plats(cout, fiche, anous), petites: plats(cout, fiche, anous, FAMILLE_PETITES) };
+  }));
 
 const majuscule = (t: string) => t[0]!.toUpperCase() + t.slice(1);
 const PRIX_MAX = 100_000;
@@ -102,34 +104,6 @@ function Garba({ bases }: { bases: BasesDuCout }) {
   );
 }
 
-function Plats({ liste }: { liste: Plat[] }) {
-  return (
-    <Bloc3D id="plats" fond="#2b1a2e" encre="#ffffff" flex="1 1 100%" rang={2}>
-      <h2>Six plats, combien{INSECABLE}?</h2>
-      <p className={styles.sous}>Tu en achètes un{INSECABLE}? Note son prix sur la fiche. Il faut cinq vendeurs dans une commune pour publier.</p>
-      <ul className={styles.plats}>
-        {liste.map((p) => (
-          <li key={p.id} id={p.id}>
-            <h3>{p.nom}</h3>
-            <p>{p.precision}</p>
-            <Faits
-              lignes={[
-                ['Dans la presse', p.publie ? montantPublie(p.publie) : 'n.d.'],
-                ...(p.anous.length
-                  ? p.anous.map((a) => [<span key={a.cle}><Marque sorte="releve" /> {a.commune}</span>, <Link key={a.cle} to="/releves#nos-prix">{francs(a.milieu)}</Link>] as const)
-                  : [['Notre relevé', 'n.d.'] as const]),
-              ]}
-            />
-            <Link to={p.lien} className={styles.noter}>
-              Noter un prix<span className={styles.cache}>{INSECABLE}: {p.nom}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Bloc3D>
-  );
-}
-
 function Poisson({ bases }: { bases: BasesDuCout }) {
   const { poisson: t } = bases.cout;
   return (
@@ -171,9 +145,8 @@ function Universite({ bases }: { bases: BasesDuCout }) {
 }
 
 export default function CoutDeLaVie() {
-  const { bases, liste } = use(lire());
+  const { bases, dehors, petites } = use(lire());
   useAncre();
-  const sans = liste.filter((p) => !p.publie && !p.anous.length).length;
   return (
     <Cadre pleinEcran>
       <title>{`Coût de la vie · ${NOM_SITE}`}</title>
@@ -181,22 +154,29 @@ export default function CoutDeLaVie() {
       <main>
         <div className={communs.ouverture}>
           <div className={communs.accroche}>
-            <h1>Combien pour manger dehors{INSECABLE}?</h1>
-            <p>
-              Six plats de tous les jours, dont {sans} sans aucun prix fiable.
+            <h1>Combien coûte la vie{INSECABLE}?</h1>
+            <p>Ce qu'on paie tous les jours, une petite somme après l'autre.</p>
+            <p className={population.sauts}>
+              <a href="#dehors">Manger dehors</a>
+              <a href="#petites">Les petites dépenses</a>
+              <a href="#methode">Méthode</a>
             </p>
           </div>
-          <div className={prix.caisses}>
-            <Mois bases={bases} />
-            <Garba bases={bases} />
-          </div>
-          <div className={prix.caisses}>
-            <Plats liste={liste} />
-          </div>
-          <div className={prix.caisses}>
-            <Poisson bases={bases} />
-            <Universite bases={bases} />
-          </div>
+          <section id="dehors" className={population.evolution}>
+            <h2>Manger dehors</h2>
+            <div className={prix.caisses}>
+              <Mois bases={bases} />
+              <Garba bases={bases} />
+            </div>
+            <div className={prix.caisses}>
+              <Produits id="plats" titre={`Six plats, combien${INSECABLE}?`} liste={dehors} rang={2} />
+            </div>
+            <div className={prix.caisses}>
+              <Poisson bases={bases} />
+              <Universite bases={bases} />
+            </div>
+          </section>
+          <Petites bases={bases} liste={petites} />
         </div>
 
         <div className={communs.fond}>
@@ -220,6 +200,15 @@ export default function CoutDeLaVie() {
               </p>
               <p>
                 <b>À l'université</b>{INSECABLE}: le prix de Daloa est sur le site de son centre d'œuvres, sans date. Il peut être différent dans une autre ville.
+              </p>
+              <p>
+                <b>L'eau en sachet</b>{INSECABLE}: le prix vient d'un reportage de mars 2026, la taille d'une étude sur Abidjan. L'eau du robinet est comptée à la première tranche, avec l'assainissement, sans la prime de la facture. La vente en sachet plastique est interdite, mais elle continue.
+              </p>
+              <p>
+                <b>Savon, lessive, couches</b>{INSECABLE}: ce sont des prix de supermarché et de vente en ligne. À la boutique du quartier, on achète souvent à l'unité, et c'est un autre prix. Nous le cherchons avec la fiche.
+              </p>
+              <p>
+                <b>Le téléphone</b>{INSECABLE}: une moyenne par ligne, pas par personne. Le pays compte plus de lignes que d'habitants.
               </p>
             </div>
             <ListeSources sources={sourcesDuCout(bases)} />
