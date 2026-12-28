@@ -1,0 +1,151 @@
+.champs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 24px;
+  margin-top: 16px;
+}
+
+.compte {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.total.total {
+  flex: 1 0 auto;
+  margin: 0;
+  padding: 0;
+}
+
+.compte dl {
+  flex: 2 1 330px;
+}
+
+.total strong,
+.grand strong {
+  display: block;
+  font-size: clamp(44px, 4.6vw, 62px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.sous.sous {
+  margin-top: 4px;
+}
+
+.grand.grand {
+  margin-top: 8px;
+}
+
+/* La date et le lieu, le prix, puis ce qu'on a dans l'assiette. */
+.presse {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.presse li {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 14px;
+  align-content: center;
+  align-items: baseline;
+  padding: 8px 0;
+  line-height: 1.3;
+  border-top: 1px solid rgb(43 26 46 / 35%);
+}
+
+.presse span {
+  font-weight: 600;
+}
+
+.presse b {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.presse small {
+  grid-column: 1 / -1;
+  font-size: 16px;
+}
+
+.plats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 36px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plats li {
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 45%);
+}
+
+.plats h3 {
+  margin: 0;
+  color: #f5b32a;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.plats.plats p {
+  flex: 1;
+  margin: 2px 0 0;
+  padding: 0;
+}
+
+.plats a:not(.noter) {
+  color: inherit;
+}
+
+.noter {
+  align-self: start;
+  margin-top: 12px;
+  padding: 0 18px;
+  color: #2b1a2e;
+  font-weight: 700;
+  line-height: 46px;
+  text-decoration: none;
+  background: #f5b32a;
+  border-radius: var(--rayon);
+}
+
+.cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Dans une phrase : la zone à toucher grandit, pas la ligne. */
+.vers {
+  padding-block: 12px;
+}
+
+@media (max-width: 900px) {
+  .plats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .champs,
+  .plats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

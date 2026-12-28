@@ -18,6 +18,7 @@ import { listeLogement } from './logement';
 import { listeViePublique } from './vie-publique';
 import { listeCalculs } from './calculs';
 import { listeSmig } from './smig';
+import { listeCout } from './cout';
 import { listeTemps } from './temps';
 import { listeJour } from './jour';
 import { listeNosPrix, nosPrix } from './nos-prix';
@@ -53,6 +54,7 @@ export const LOGEMENT = 'Logement, eau et énergie';
 export const VIE_PUBLIQUE = 'Vie publique et élections';
 export const CALCULS = 'Nos calculs';
 export const RELEVES = 'Nos relevés';
+export const COUT = 'Coût de la vie';
 
 /** Une donnée du catalogue, avec tout ce qu'il faut pour la citer seule. */
 export interface Donnee extends Origine {
@@ -87,7 +89,7 @@ function marquer(d: Donnee): Donnee {
 
 /** Réunit toutes les données du site, de la plus grande à la plus insignifiante. */
 export async function rassembler(): Promise<Donnee[]> {
-  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, anous, fiche, { regles }, pays, abidjan, communes, regions, villes, ...domaines] = await Promise.all([
+  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, cout, anous, fiche, { regles }, pays, abidjan, communes, regions, villes, ...domaines] = await Promise.all([
     charger('petites-donnees'),
     charger('numeros-utiles'),
     charger('demarches'),
@@ -107,6 +109,7 @@ export async function rassembler(): Promise<Donnee[]> {
     charger('logement'),
     charger('vie-publique'),
     charger('budget-du-mois'),
+    charger('cout-de-la-vie'),
     charger('nos-releves'),
     charger('fiche'),
     charger('releves'),
@@ -211,6 +214,7 @@ export async function rassembler(): Promise<Donnee[]> {
   const maison = listeLogement(logement).map(dePage(LOGEMENT, '/logement'));
   const votes = listeViePublique(viePublique).map(dePage(VIE_PUBLIQUE, '/vie-publique'));
   const calculs = [...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map(dePage(CALCULS, '/calculs'));
+  const quotidien = listeCout({ cout, budget, prix, marche }).map(dePage(COUT, '/cout-de-la-vie'));
   const preleves = listeNosPrix(nosPrix(anous, fiche, regles, new Date().toISOString().slice(0, 10))).map(dePage(RELEVES, '/releves'));
   const deLaCarte = abidjan.faits.map((f): Donnee => ({
     id: `abidjan-${f.id}`,
@@ -285,7 +289,7 @@ export async function rassembler(): Promise<Donnee[]> {
     );
     return { petites: contenu.petites.map(fait('Petite donnée')), chiffres: contenu.chiffres.map(fait('Chiffre clé')), points };
   });
-  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...examens, ...argent, ...emplois, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...reseau, ...maison, ...votes, ...calculs, ...preleves, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)].map(marquer);
+  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...examens, ...argent, ...emplois, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...reseau, ...maison, ...votes, ...calculs, ...quotidien, ...preleves, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)].map(marquer);
 }
 
 export const listeCatalogue = (donnees: readonly Donnee[]): Liste => ({

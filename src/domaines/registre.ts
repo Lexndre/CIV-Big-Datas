@@ -88,6 +88,17 @@ export const PRATIQUES: readonly PagePratique[] = [
     charger: () => import('../pages/Calculs/Calculs'),
   },
   {
+    id: 'cout-de-la-vie',
+    famille: 'argent-courses',
+    nom: 'Coût de la vie',
+    chemin: '/cout-de-la-vie',
+    mots: 'manger dehors plat repas garba attiéké poisson placali alloco pain garni café kiosque maquis garbadrome cantine resto universitaire crou vie chère',
+    detail: 'Garba, alloco, placali : manger dehors',
+    // L'accueil garde ses liens tant que nos premiers prix ne sont pas là.
+    horsAccueil: true,
+    charger: () => import('../pages/CoutDeLaVie/CoutDeLaVie'),
+  },
+  {
     id: 'releves',
     famille: 'argent-courses',
     nom: 'Nos relevés',

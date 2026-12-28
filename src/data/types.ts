@@ -1019,6 +1019,29 @@ export interface BudgetDuMois {
   en_2013: PreuvePrix & { smig: number; smig_avant: number; prix: { id: string; montant: number }[] };
 }
 
+/** Un prix lu dans la presse ou sur un site officiel. Jamais le nom du client ni du vendeur. */
+export interface PrixPublie extends PreuvePrix {
+  id: string;
+  /** L'`id` d'un produit de `fiche.json`. */
+  produit: string;
+  lieu: string;
+  /** En F, du plus bas au plus haut. */
+  montant: [bas: number, haut: number];
+  /** La source dit « environ ». */
+  environ: boolean;
+  quoi: string;
+}
+
+/** Le vrai coût de la vie : ce qu'on paie tous les jours. */
+export interface CoutDeLaVie {
+  /** Du plus récent au plus ancien. */
+  publies: PrixPublie[];
+  /** Le thon du garba, au kilo : le plafond à Abidjan et à plus de 300 km, le prix vraiment payé, puis le rachat au port. */
+  poisson: PreuvePrix & { plafond: number; plafond_loin: number; vendu: number; vendu_le: string; rachat: number; rachat_le: string };
+  /** Un repas au restaurant universitaire. */
+  universite: PreuvePrix & { repas: number; lieu: string; avant: { annee: number; lieu: string; repas: number } };
+}
+
 export interface Donnees {
   banques: { agences: Agence[]; banques: Banque[] };
   pharmacies: { pharmacies: Pharmacie[]; territoires: TerritoirePharmacies[]; villes: { nom: string; pharmacies: number }[] };
@@ -1049,6 +1072,7 @@ export interface Donnees {
   logement: Logement;
   'vie-publique': ViePublique;
   'budget-du-mois': BudgetDuMois;
+  'cout-de-la-vie': CoutDeLaVie;
   releves: Releves;
   fiche: FicheDeReleve;
   questionnaires: Questionnaires;

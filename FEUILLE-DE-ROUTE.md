@@ -312,7 +312,7 @@ Un sujet à la fois, dans l'ordre de ton choix :
 
 ### Chantier 10 : le vrai coût de la vie
 
-1. Manger dehors : garba, attiéké-poisson, placali, alloco, pain garni, café.
+1. Manger dehors : garba, attiéké-poisson, placali, alloco, pain garni, café. *La page est prête : le garba a des prix de presse, les cinq autres plats attendent nos relevés.*
 2. Les petites dépenses : sachet d'eau, crédit de téléphone, savon, lessive, couches.
 3. Les services : coiffure, tresses, couture, réparation d'un téléphone, plombier.
 4. Le budget d'une journée et d'un mois : élève, étudiant, famille, personne âgée. Il complète le SMIG du chantier 8.

@@ -1,0 +1,152 @@
+{
+  "publies": [
+    {
+      "debut": "2026-07",
+      "fin": null,
+      "sources": [
+        {
+          "nom": "RFI, « À midi, on mange quoi », le garba, juillet 2026",
+          "adresse": "https://www.rfi.fr/fr/podcasts/reportage-afrique/20260728-%C3%A0-midi-on-mange-quoi-bon-et-pas-cher-le-garba-est-devenu-le-plat-national-ivoirien-3-5",
+          "date": "2026-07-29"
+        }
+      ],
+      "fiabilite": "C",
+      "collecte_le": "2026-12-28",
+      "verifie_le": null,
+      "id": "garba-2026",
+      "produit": "garba",
+      "lieu": "Abidjan",
+      "montant": [
+        1000,
+        1000
+      ],
+      "environ": true,
+      "quoi": "Un repas"
+    },
+    {
+      "debut": "2022-01",
+      "fin": null,
+      "sources": [
+        {
+          "nom": "Connectionivoirienne, reportage sur le garbadrome, janvier 2022",
+          "adresse": "https://connectionivoirienne.net/2022/01/19/cote-divoire-de-la-baraque-a-lechoppe-plus-attirante-le-garbadrome-fait-vivre-tenanciers-et-clients-reportage/",
+          "date": "2022-01-19"
+        }
+      ],
+      "fiabilite": "D",
+      "collecte_le": "2026-12-28",
+      "verifie_le": null,
+      "id": "garba-2022",
+      "produit": "garba",
+      "lieu": "Yopougon",
+      "montant": [
+        500,
+        500
+      ],
+      "environ": false,
+      "quoi": "Le plat d'un élève, avant les cours"
+    },
+    {
+      "debut": "2022-01",
+      "fin": null,
+      "sources": [
+        {
+          "nom": "Connectionivoirienne, reportage sur le garbadrome, janvier 2022",
+          "adresse": "https://connectionivoirienne.net/2022/01/19/cote-divoire-de-la-baraque-a-lechoppe-plus-attirante-le-garbadrome-fait-vivre-tenanciers-et-clients-reportage/",
+          "date": "2022-01-19"
+        }
+      ],
+      "fiabilite": "D",
+      "collecte_le": "2026-12-28",
+      "verifie_le": null,
+      "id": "garba-2022-petit",
+      "produit": "garba",
+      "lieu": "Abidjan",
+      "montant": [
+        200,
+        200
+      ],
+      "environ": false,
+      "quoi": "Attiéké 50 F, poisson 150 F"
+    },
+    {
+      "debut": "2016-08",
+      "fin": null,
+      "sources": [
+        {
+          "nom": "Le360 Afrique, le garba à Abidjan, août 2016",
+          "adresse": "https://afrique.le360.ma/cote-divoire/societe/2016/08/29/5218-cote-divoire-le-garba-le-plat-dattieke-qui-fait-fureur-abidjan-5218/",
+          "date": "2016-08-29"
+        }
+      ],
+      "fiabilite": "D",
+      "collecte_le": "2026-12-28",
+      "verifie_le": null,
+      "id": "garba-2016",
+      "produit": "garba",
+      "lieu": "Abidjan",
+      "montant": [
+        300,
+        350
+      ],
+      "environ": false,
+      "quoi": "Attiéké 100 F, poisson 200 ou 250 F"
+    }
+  ],
+  "poisson": {
+    "debut": "2021-12-22",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Le Nouveau Réveil, le prix du thon, septembre 2022",
+        "adresse": "https://news.abidjan.net/articles/712180/hausse-du-prix-du-poisson-thon-samba-david-denonce-la-mainmise-dun-cartel",
+        "date": "2022-09-14"
+      },
+      {
+        "nom": "Le360 Afrique, le prix du thon, septembre 2022",
+        "adresse": "https://afrique.le360.ma/cote-divoire/culture/2022/09/11/39262-cote-divoire-la-flambee-du-prix-du-thon-inquiete-les-vendeurs-et-consommateurs-de-garba/",
+        "date": "2022-09-11"
+      },
+      {
+        "nom": "RFI, « À midi, on mange quoi », le garba, juillet 2026",
+        "adresse": "https://www.rfi.fr/fr/podcasts/reportage-afrique/20260728-%C3%A0-midi-on-mange-quoi-bon-et-pas-cher-le-garba-est-devenu-le-plat-national-ivoirien-3-5",
+        "date": "2026-07-29"
+      }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "plafond": 850,
+    "plafond_loin": 900,
+    "vendu": 1200,
+    "vendu_le": "2022-09",
+    "rachat": 600,
+    "rachat_le": "2026-07"
+  },
+  "universite": {
+    "debut": "2026-12",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "CROU de Daloa, service restauration",
+        "adresse": "https://www.croudaloa.ci/service-restauration",
+        "date": null
+      },
+      {
+        "nom": "Le Nouveau Réveil, ouverture des restaurants universitaires, décembre 2012",
+        "adresse": "https://news.abidjan.net/articles/447141/index",
+        "date": "2012-12-19"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "repas": 200,
+    "lieu": "Daloa",
+    "avant": {
+      "annee": 2012,
+      "lieu": "Cocody",
+      "repas": 200
+    }
+  }
+}

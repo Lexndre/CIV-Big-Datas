@@ -29,7 +29,7 @@ import { listeTransport } from '../../domaines/transport';
 import { listeTravail } from '../../domaines/travail';
 import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminVille, REGISTRE } from '../../domaines/registre';
 import { ouvrirVilles } from '../../domaines/villes';
-import { regrouperSources, sourcesDesNumeros, sourcesDeLAgriculture, sourcesDeLaCulture, sourcesDeLaNature, sourcesDeLEconomie, sourcesDeLEducation, sourcesDeLaPopulation, sourcesDeLaViePublique, sourcesDesCalculs, sourcesDesReleves, sourcesDesPrix, sourcesDuCommerce, sourcesDuMarche, sourcesDuPays, sourcesDuLogement, sourcesDuTelephone, sourcesDuTransport, sourcesDuTravail } from '../sources';
+import { regrouperSources, sourcesDesNumeros, sourcesDuCout, sourcesDeLAgriculture, sourcesDeLaCulture, sourcesDeLaNature, sourcesDeLEconomie, sourcesDeLEducation, sourcesDeLaPopulation, sourcesDeLaViePublique, sourcesDesCalculs, sourcesDesReleves, sourcesDesPrix, sourcesDuCommerce, sourcesDuMarche, sourcesDuPays, sourcesDuLogement, sourcesDuTelephone, sourcesDuTransport, sourcesDuTravail } from '../sources';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
@@ -56,6 +56,7 @@ const preparer = async () => {
   const logement = await charger('logement');
   const viePublique = await charger('vie-publique');
   const budget = await charger('budget-du-mois');
+  const cout = await charger('cout-de-la-vie');
   const releves = await charger('releves');
   const pays = await charger('pays');
   const villes = await ouvrirVilles();
@@ -76,6 +77,7 @@ const preparer = async () => {
       { nom: 'Culture et sport', methode: '/culture#methode', sources: sourcesDeLaCulture(culture) },
       { nom: 'Logement, eau et énergie', methode: '/logement#methode', sources: sourcesDuLogement(logement) },
       { nom: 'Nos calculs', methode: '/calculs#methode', sources: sourcesDesCalculs({ economie, travail, smig: prix.smig, budget, prix, marche, transport, logement, demarches, population, telephone, agriculture, commerce, nature, pays: { decoupage: pays } }) },
+      { nom: 'Coût de la vie', methode: '/cout-de-la-vie#methode', sources: sourcesDuCout({ cout, budget, prix, marche }) },
       { nom: 'Nos relevés', methode: '/releves#methode', sources: sourcesDesReleves(releves.regles, marche.bulletin) },
       { nom: 'Vie publique et élections', methode: '/vie-publique#methode', sources: sourcesDeLaViePublique(viePublique) },
       { nom: 'Téléphone et internet', methode: '/telephone#methode', sources: sourcesDuTelephone(telephone) },

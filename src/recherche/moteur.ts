@@ -4,8 +4,8 @@ import { lireVille, type Ville } from '../carte/ville';
 import { cheminLieu, NIVEAUX, ouvrirPays, type Pays } from '../carte/pays';
 import { INSECABLE } from '../contenu/format';
 import { charger } from '../data/chargement';
-import type { Demarche, NumeroUtile, PrixMarche, PrixOfficiels, Ecoles, Economie, Education, Population, Transport, Travail, Agriculture, CommerceExterieur, Nature, Logement, Telephone, VieCulturelle, ViePublique, BudgetDuMois } from '../data/types';
-import { AGRICULTURE, COMMERCE, CULTURE, DEMARCHES, ECONOMIE, EDUCATION, LOGEMENT, MARCHE, NATURE, NUMEROS, POPULATION, PRIX, TELEPHONE, TRANSPORT, TRAVAIL, VIE_PUBLIQUE, CALCULS, listeCatalogue, rassembler, type Donnee } from '../domaines/catalogue';
+import type { Demarche, NumeroUtile, PrixMarche, PrixOfficiels, Ecoles, Economie, Education, Population, Transport, Travail, Agriculture, CommerceExterieur, Nature, Logement, Telephone, VieCulturelle, ViePublique, BudgetDuMois, CoutDeLaVie } from '../data/types';
+import { AGRICULTURE, COMMERCE, CULTURE, DEMARCHES, ECONOMIE, EDUCATION, LOGEMENT, MARCHE, NATURE, NUMEROS, POPULATION, PRIX, TELEPHONE, TRANSPORT, TRAVAIL, VIE_PUBLIQUE, CALCULS, COUT, listeCatalogue, rassembler, type Donnee } from '../domaines/catalogue';
 import { ouvrirDomaine } from '../domaines/contenus';
 import { MOTS as MOTS_AGRICULTURE, listeAgriculture } from '../domaines/agriculture';
 import { MOTS as MOTS_COMMERCE, listeCommerce } from '../domaines/commerce';
@@ -15,6 +15,7 @@ import { MOTS as MOTS_TELEPHONE, listeTelephone } from '../domaines/telephone';
 import { MOTS as MOTS_LOGEMENT, listeLogement } from '../domaines/logement';
 import { MOTS as MOTS_VIE_PUBLIQUE, listeViePublique } from '../domaines/vie-publique';
 import { MOTS as MOTS_CALCULS, listeCalculs } from '../domaines/calculs';
+import { listeCout } from '../domaines/cout';
 import { MOTS as MOTS_RELEVES } from '../domaines/releves';
 import { listeSmig } from '../domaines/smig';
 import { listeTemps } from '../domaines/temps';
@@ -76,6 +77,7 @@ export interface Matiere {
   logement?: Logement;
   viePublique?: ViePublique;
   budget?: BudgetDuMois;
+  cout?: CoutDeLaVie;
   pays?: Pays;
   carte?: Abidjan;
   villes?: Ville[];
@@ -88,7 +90,7 @@ const fouillable = (liste: Liste): Fouillable => ({ liste, index: indexer(liste)
 
 /** Les chargements, du plus léger au plus lourd. Chacun complète la matière. */
 export const CHARGEMENTS: readonly (() => Promise<Matiere>)[] = [
-  async () => ({ numeros: await charger('numeros-utiles'), demarches: await charger('demarches'), prix: await charger('prix-officiels'), marche: await charger('prix-marche'), transport: await charger('transport'), population: await charger('population'), education: await charger('education'), ecoles: await charger('ecoles'), economie: await charger('economie'), travail: await charger('travail'), agriculture: await charger('agriculture'), commerce: await charger('commerce-exterieur'), culture: await charger('culture'), nature: await charger('nature'), telephone: await charger('telephone'), logement: await charger('logement'), viePublique: await charger('vie-publique'), budget: await charger('budget-du-mois') }),
+  async () => ({ numeros: await charger('numeros-utiles'), demarches: await charger('demarches'), prix: await charger('prix-officiels'), marche: await charger('prix-marche'), transport: await charger('transport'), population: await charger('population'), education: await charger('education'), ecoles: await charger('ecoles'), economie: await charger('economie'), travail: await charger('travail'), agriculture: await charger('agriculture'), commerce: await charger('commerce-exterieur'), culture: await charger('culture'), nature: await charger('nature'), telephone: await charger('telephone'), logement: await charger('logement'), viePublique: await charger('vie-publique'), budget: await charger('budget-du-mois'), cout: await charger('cout-de-la-vie') }),
   async () => {
     const domaines = await Promise.all(REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })));
     return { listes: domaines.flatMap(({ entree, contenu }) => contenu.listes.map((l) => ({ ...fouillable(l), sujet: entree.nom, chemin: entree.chemin }))) };
@@ -165,9 +167,9 @@ const versResultat = (chemin: (commune: string) => string) => (r: Reponse): Resu
 };
 
 /** Ces sujets ont leur propre groupe de résultats : leurs chiffres ne sortent pas une deuxième fois. */
-const DOMAINES_A_PART = new Set<string>([NUMEROS, DEMARCHES, PRIX, MARCHE, TRANSPORT, EDUCATION, ECONOMIE, TRAVAIL, AGRICULTURE, COMMERCE, CULTURE, NATURE, TELEPHONE, LOGEMENT, VIE_PUBLIQUE, CALCULS]);
+const DOMAINES_A_PART = new Set<string>([NUMEROS, DEMARCHES, PRIX, MARCHE, TRANSPORT, EDUCATION, ECONOMIE, TRAVAIL, AGRICULTURE, COMMERCE, CULTURE, NATURE, TELEPHONE, LOGEMENT, VIE_PUBLIQUE, CALCULS, COUT]);
 
-export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, pays, carte, villes = [], points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
+export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, cout, pays, carte, villes = [], points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
   const mots = motsDe(demande);
   if (!mots.length) return [];
   const texte = mots.join(' ');
@@ -240,6 +242,7 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
   const maison = logement ? listeLogement(logement).filter((e) => tousDans(`${e.nom} ${e.valeur} ${e.mots}`)) : [];
   const votes = viePublique ? listeViePublique(viePublique).filter((e) => tousDans(`${e.nom} ${e.valeur} ${e.mots}`)) : [];
   const calculs = economie && travail && prix && budget && marche && transport && logement && demarches.length && population && telephone && agriculture && commerce && nature ? [...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail }), ...listeCalculs({ economie, travail, smig: prix.smig })].filter((e) => tousDans(`${e.nom} ${e.valeur} ${e.mots}`)) : [];
+  const dehors = cout && prix && budget && marche ? listeCout({ cout, prix, budget, marche }).filter((e) => tousDans(`${e.nom} ${e.valeur} ${e.mots}`)) : [];
   const expliques = [...MOTS_RELEVES.map((m) => ({ ...m, page: '/releves' })), ...(economie ? MOTS_ECONOMIE.map((m) => ({ ...m, page: '/economie' })) : []), ...(travail ? MOTS_TRAVAIL.map((m) => ({ ...m, page: '/travail' })) : []), ...(agriculture ? MOTS_AGRICULTURE.map((m) => ({ ...m, page: '/agriculture' })) : []), ...(commerce ? MOTS_COMMERCE.map((m) => ({ ...m, page: '/commerce-exterieur' })) : []), ...(culture ? MOTS_CULTURE.map((m) => ({ ...m, page: '/culture' })) : []), ...(nature ? MOTS_NATURE.map((m) => ({ ...m, page: '/nature' })) : []), ...(telephone ? MOTS_TELEPHONE.map((m) => ({ ...m, page: '/telephone' })) : []), ...(logement ? MOTS_LOGEMENT.map((m) => ({ ...m, page: '/logement' })) : []), ...(viePublique ? MOTS_VIE_PUBLIQUE.map((m) => ({ ...m, page: '/vie-publique' })) : []), ...(economie ? MOTS_CALCULS.map((m) => ({ ...m, page: '/calculs' })) : [])].filter((m) => tousDans(`mot définition ${m.nom}`));
   return [
     // En premier : on le cherche souvent dans l'urgence.
@@ -247,6 +250,7 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
     grouper('Papiers et démarches', papiers, '/demarches'),
     grouper('Prix officiels', fixes.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${francs(p.montant)}`, detail: p.unite, lien: `/prix-officiels#${p.groupe}` })), '/prix-officiels'),
     grouper('Prix du marché', releves.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${francs(p.montant)}`, detail: p.unite, lien: `/prix-du-marche#${p.ancre}` })), '/prix-du-marche'),
+    grouper('Coût de la vie', dehors.map((e) => ({ cle: `cout-${e.id}`, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/cout-de-la-vie${e.lien}` })), '/cout-de-la-vie'),
     grouper('Prix des trajets', trajets.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${p.valeur}`, detail: p.unite, lien: `/transport#${p.ancre}` })), '/transport'),
     grouper('Sujets', pages),
     grouper('Carte du pays', pays ? dansLePays(pays, mots) : [], CHEMIN_PAYS),

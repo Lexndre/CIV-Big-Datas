@@ -1,4 +1,5 @@
 import { preuveDuPib, type Bases } from '../domaines/calculs';
+import type { BasesDuCout } from '../domaines/cout';
 import type { BasesDuJour } from '../domaines/jour';
 import type { BasesDuTemps } from '../domaines/temps';
 import type { Matiere } from '../domaines/regions';
@@ -35,6 +36,17 @@ export const sourcesDesReleves = (regles: Releves['regles'], bulletin: PrixMarch
   regrouperSources([
     { quoi: 'le nombre de prix et le prix du milieu', sources: regles.sources },
     { quoi: 'les prix montrés en exemple', sources: bulletin.sources },
+  ]);
+
+export const sourcesDuCout = ({ cout, budget, prix, marche }: BasesDuCout) =>
+  regrouperSources([
+    { quoi: 'le garba', sources: cout.publies.flatMap((p) => p.sources) },
+    { quoi: 'le thon', sources: cout.poisson.sources },
+    { quoi: "le repas à l'université", sources: cout.universite.sources },
+    { quoi: 'le SMIG', sources: prix.smig.sources },
+    { quoi: 'les heures de travail', sources: budget.duree.sources },
+    { quoi: 'les quantités mangées', sources: budget.aliments.sources },
+    { quoi: 'les prix du marché', sources: [...marche.bulletin.sources, ...marche.pain.sources, ...marche.huile_raffinee.sources] },
   ]);
 
 export const sourcesDuMarche = (m: PrixMarche) =>

@@ -64,5 +64,5 @@ it('la recherche mène au prix de la bonne ville', async () => {
   expect(groupe('pain')!.resultats[0]!.lien).toBe('/prix-du-marche#pain');
   // Pas encore de prix : la page reste trouvable.
   expect(groupe('attiéké')).toBeUndefined();
-  expect(chercherPartout(matiere, 'attiéké').find((g) => g.nom === 'Sujets')!.resultats.map((r) => r.lien)).toEqual(['/prix-du-marche']);
+  expect(chercherPartout(matiere, 'attiéké').find((g) => g.nom === 'Sujets')!.resultats.map((r) => r.lien)).toEqual(['/prix-du-marche', '/cout-de-la-vie']);
 });
