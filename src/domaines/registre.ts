@@ -77,6 +77,15 @@ export const PRATIQUES: readonly PagePratique[] = [
     charger: () => import('../pages/Marche/Marche'),
   },
   {
+    id: 'calculs',
+    famille: 'argent-courses',
+    nom: 'Nos calculs',
+    chemin: '/calculs',
+    mots: 'calcul calculer moyenne par jour par personne par habitant pib richesse seconde chrono budget dette impôts partager',
+    detail: "La richesse et l'argent de l'État, par personne et par jour",
+    charger: () => import('../pages/Calculs/Calculs'),
+  },
+  {
     id: 'transport',
     famille: 'maison-trajets',
     nom: 'Transport',

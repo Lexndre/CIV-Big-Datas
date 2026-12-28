@@ -192,6 +192,15 @@
     padding-right: 8px;
   }
 
+  /* Deux sujets avec un nombre, puis trois sans : les trois derniers partagent une ligne. */
+  .sujets li:first-child:nth-last-child(5) ~ .sansNombre {
+    font-size: 16px;
+  }
+
+  .sujets li:first-child:nth-last-child(5) ~ .sansNombre:not(:last-child) {
+    padding-right: 6px;
+  }
+
   /* Trois sujets, dont deux avec un nombre : une seule ligne aussi. */
   .sujets li:first-child:nth-last-child(3),
   .sujets li:first-child:nth-last-child(3) ~ li {

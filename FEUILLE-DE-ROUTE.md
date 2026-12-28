@@ -287,7 +287,7 @@ Un sujet à la fois, dans l'ordre de ton choix :
 
 **Pourquoi d'abord** : tout est déjà dans nos fichiers. On rend parlants des chiffres trop grands, sans attendre un seul relevé.
 
-1. La richesse du pays, ramenée à une personne : le PIB par jour, par mois et par seconde, par habitant et par personne qui travaille, d'une année à l'autre, prix d'hier et prix d'aujourd'hui. Le budget de l'État et la dette par habitant.
+1. La richesse du pays, ramenée à une personne : le PIB par jour, par mois et par seconde, par habitant et par personne qui travaille, d'une année à l'autre, prix d'hier et prix d'aujourd'hui. Le budget de l'État et la dette par habitant. **Fait le 28 décembre 2026** : page `/calculs`, la part de chacun par jour depuis 1960, l'écart d'une année à l'autre, ce que le pays produit en une seconde avec un chrono, le record de 1978 et l'année où il pourrait revenir, ce qu'on produit face à deux salaires, le budget, les impôts et la dette par personne depuis 2007, et la part de chacun dans le budget de 2027. Tout part de nos fichiers, avec la marque « Notre calcul ». Reste à trouver : le revenu des familles, plus juste que le PIB.
 2. Le SMIG dans la vraie vie : loyer, courant, eau, gaz, transport, nourriture, puis ce qui reste. Chacun change la commune, la taille du logement, le nombre de personnes et les quantités.
 3. Le temps de travail : combien d'heures ou de jours au SMIG pour un sac de riz, une bouteille de gaz, un loyer, un plein, un mètre carré de terrain.
 4. Le pays en une journée : naissances, litres d'eau, courant, cacao vendu, appels, tout ramené à un jour ou à une minute.

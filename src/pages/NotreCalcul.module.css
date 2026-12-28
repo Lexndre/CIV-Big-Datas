@@ -1,0 +1,28 @@
+.calcul {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+/* Le nom doublé passe devant les marges des caisses, quel que soit l'ordre de chargement. */
+.calcul.calcul.calcul > p {
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.calcul.calcul.calcul > p + p {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.calcul > p:first-child > b {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 8px;
+  font-size: 15px;
+  line-height: 22px;
+  white-space: nowrap;
+  border: 2px dashed currentColor;
+  border-radius: 6px;
+}

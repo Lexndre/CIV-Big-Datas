@@ -1,0 +1,57 @@
+import { expect, test } from '@playwright/test';
+
+test('je remonte à 1978, et le calcul est écrit', async ({ page }) => {
+  await page.goto('/calculs');
+  const journee = page.locator('#journee');
+  await expect(journee).toContainText(/Par habitant\s*4\s863\sF/);
+  await expect(journee).toContainText(/58\s061 milliards de PIB ÷ 32,7\smillions d'habitants ÷ 365 jours = 4\s863\sF\./);
+  await journee.getByLabel('Année', { exact: true }).fill('1978');
+  await expect(journee).toContainText(/Par habitant\s*5\s966\sF/);
+  await expect(journee).toContainText(/= 642\sF, puis remis aux prix de 2025/);
+  await journee.getByLabel('Année', { exact: true }).fill('1960');
+  await expect(journee).toContainText(/En un an\s*n\.d\./);
+  await journee.getByLabel('Année', { exact: true }).fill('12');
+  await expect(journee).toContainText('Écris une année entre 1960 et 2025');
+});
+
+test('le chrono part, compte et s\'arrête', async ({ page }) => {
+  await page.goto('/calculs');
+  const chrono = page.locator('#chrono');
+  await expect(chrono).toContainText('En 1 seconde, le pays produit');
+  await chrono.getByRole('button', { name: 'Lance le chrono' }).click();
+  await expect(chrono).toContainText('En 3 secondes, le pays produit');
+  await chrono.getByRole('button', { name: 'Arrête le chrono' }).click();
+  const arrete = await chrono.innerText();
+  await page.waitForTimeout(1200);
+  expect(await chrono.innerText()).toBe(arrete);
+});
+
+test("l'argent de l'État par personne, et un lien vers une année", async ({ page }) => {
+  await page.goto('/calculs?etat=2012#etat');
+  const etat = page.locator('#etat');
+  await expect(etat).toContainText(/Voici 2012/);
+  // Les impôts reçus ne sont connus que depuis 2015.
+  await expect(etat).toContainText(/Impôts reçus\s*n\.d\./);
+  await etat.getByLabel('Année du budget').fill('2025');
+  await expect(etat).toContainText(/Impôts reçus\s*715\sF/);
+  await expect(page.locator('#budget')).toContainText(/Rembourser la dette\s*404\sF/);
+});
+
+for (const largeur of [360, 768])
+  test(`à ${largeur} px, rien ne déborde des caisses`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: 900 });
+    for (const choix of ['', '?annee=1980&etat=2012']) {
+      await page.goto(`/calculs${choix}`);
+      await expect(page.locator('#mots dt')).toHaveCount(6);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(largeur);
+      const { vus, trop } = await page.locator('main article').evaluateAll((caisses) => {
+        const morceaux = caisses.flatMap((c) => {
+          const face = c.lastElementChild!.getBoundingClientRect();
+          return [...c.lastElementChild!.querySelectorAll('h2, h3, strong, dt, dd, li, li span, li b, h3 b, button, input, p')].map((e) => ({ texte: e.textContent, droite: e.getBoundingClientRect().right - face.right + 18 }));
+        });
+        return { vus: morceaux.length, trop: morceaux.filter((m) => m.droite > 0) };
+      });
+      expect(vus).toBeGreaterThan(80);
+      expect(trop, choix).toEqual([]);
+    }
+  });

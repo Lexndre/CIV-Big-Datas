@@ -1,3 +1,4 @@
+import { preuveDuPib, type Bases } from '../domaines/calculs';
 import type { Matiere } from '../domaines/regions';
 import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Telephone, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
 
@@ -49,6 +50,16 @@ export const sourcesDeLEducation = ({ anciennes, sessions, directions }: Educati
     { quoi: 'les écoles et les élèves', sources: annees.sources },
     { quoi: 'lire et écrire', sources: lire.sources },
     { quoi: 'les examens de 1960 à 2012', sources: anciennes.sources },
+  ]);
+
+export const sourcesDesCalculs = ({ economie, travail, smig }: Bases) =>
+  regrouperSources([
+    { quoi: 'la richesse et les habitants', sources: preuveDuPib(economie).sources },
+    { quoi: "l'argent de l'État", sources: economie.etat.sources },
+    { quoi: `le budget de ${economie.budget.annee}`, sources: economie.budget.sources },
+    { quoi: 'les personnes qui travaillent', sources: travail.emploi.sources },
+    { quoi: "les salaires des agents de l'État", sources: travail.salaires.sources },
+    { quoi: 'le SMIG', sources: smig.sources },
   ]);
 
 export const sourcesDeLEconomie = ({ annees, etat, budget }: Economie) =>
