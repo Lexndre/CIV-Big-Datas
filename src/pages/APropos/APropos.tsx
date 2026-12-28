@@ -25,6 +25,7 @@ import { listeEducation } from '../../domaines/education';
 import { listeMarche } from '../../domaines/marche';
 import { listePopulation } from '../../domaines/population';
 import { listePrix } from '../../domaines/prix';
+import { listeTrajets } from '../../domaines/trajets';
 import { listeTransport } from '../../domaines/transport';
 import { listeTravail } from '../../domaines/travail';
 import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminVille, REGISTRE } from '../../domaines/registre';
@@ -43,6 +44,7 @@ const preparer = async () => {
   const prix = await charger('prix-officiels');
   const marche = await charger('prix-marche');
   const transport = await charger('transport');
+  const trajets = await charger('temps-de-trajet');
   const population = await charger('population');
   const education = await charger('education');
   const ecoles = await charger('ecoles');
@@ -60,7 +62,7 @@ const preparer = async () => {
   const releves = await charger('releves');
   const pays = await charger('pays');
   const villes = await ouvrirVilles();
-  const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles), ...listeEconomie(economie), ...listeTravail(travail), ...listeAgriculture(agriculture), ...listeCommerce(commerce), ...listeCulture(culture), ...listeNature(nature), ...listeTelephone(telephone), ...listeLogement(logement), ...listeViePublique(viePublique), ...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map((p) => p.preuve.fiabilite)].filter(Boolean);
+  const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listeTrajets(trajets, { moyens: [], heures: [], cherches: [], trajets: [] }, []), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles), ...listeEconomie(economie), ...listeTravail(travail), ...listeAgriculture(agriculture), ...listeCommerce(commerce), ...listeCulture(culture), ...listeNature(nature), ...listeTelephone(telephone), ...listeLogement(logement), ...listeViePublique(viePublique), ...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map((p) => p.preuve.fiabilite)].filter(Boolean);
   return {
     total: notes.length,
     niveaux: NIVEAUX.map((n) => ({ ...n, fiches: notes.filter((x) => x === n.lettre).length })),
@@ -69,7 +71,7 @@ const preparer = async () => {
       { nom: 'Numéros utiles', methode: '/numeros-utiles#methode', sources: sourcesDesNumeros(numeros) },
       { nom: 'Prix officiels', methode: '/prix-officiels#methode', sources: sourcesDesPrix(prix) },
       { nom: 'Prix du marché', methode: '/prix-du-marche#methode', sources: sourcesDuMarche(marche) },
-      { nom: 'Transport', methode: '/transport#methode', sources: sourcesDuTransport(transport) },
+      { nom: 'Transport', methode: '/transport#methode', sources: sourcesDuTransport(transport, trajets) },
       { nom: 'Éducation', methode: '/education#methode', sources: sourcesDeLEducation(education, ecoles) },
       { nom: 'Travail', methode: '/travail#methode', sources: sourcesDuTravail(travail, prix.smig) },
       { nom: 'Agriculture', methode: '/agriculture#methode', sources: sourcesDeLAgriculture(agriculture) },

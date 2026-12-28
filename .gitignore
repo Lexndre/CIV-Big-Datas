@@ -10,3 +10,4 @@ outils/brut/
 
 # Fichiers envoyés par la fiche de relevé, avant vérification
 outils/recu/
+__pycache__

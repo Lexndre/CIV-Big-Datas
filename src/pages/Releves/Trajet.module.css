@@ -1,0 +1,77 @@
+.chrono {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  color: #ffffff;
+  background: #2b1a2e;
+  border-radius: var(--rayon);
+}
+
+.chrono p {
+  flex: 1 1 180px;
+  margin: 0;
+  padding: 0;
+  line-height: 1.25;
+}
+
+.chrono strong {
+  display: block;
+  font-size: 40px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.chrono button {
+  min-height: 60px;
+  padding: 0 24px;
+  color: #2b1a2e;
+  font: inherit;
+  font-size: 21px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #f5b32a;
+  border: 0;
+  border-radius: var(--rayon);
+}
+
+.chrono .petit {
+  min-height: 44px;
+  padding: 0 4px;
+  color: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+}
+
+.chrono button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.inverser {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 14px;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: none;
+  border: 2px solid currentColor;
+  border-radius: var(--rayon);
+}
+
+@media (max-width: 480px) {
+  .chrono button:not(.petit) {
+    flex: 1 1 100%;
+  }
+}

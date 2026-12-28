@@ -954,6 +954,8 @@ export interface Releves {
   regles: PreuvePrix & {
     /** `ecart` : au-delà de tant de fois le prix du milieu, ou en dessous de l'inverse, on redemande. */
     prix: { vendeurs: number; endroits: number; communes: number; ecart: number };
+    /** Pour un temps de trajet : combien de fois le chronométrer, et sur combien de jours différents. */
+    trajets: { nombre: number; jours: number };
     /** À partir de combien de réponses on écrit des mots, puis un pourcentage. `groupe` : la taille du plus petit groupe détaillé. */
     reponses: { mots: number; pourcentage: number; groupe: number };
     /** En mois : jusqu'où un chiffre est à jour, puis quand il sort des calculs. */
@@ -990,6 +992,47 @@ export interface NosReleves {
   releves: Releve[];
   /** « produit/commune » : les prix étonnants ont été redemandés sur place. */
   confirmes: string[];
+}
+
+/** Des temps de trajet publiés par d'autres, en minutes. */
+export interface TempsDeTrajet {
+  /** Un trajet en moyenne, un trajet depuis les quartiers éloignés, et les trajets d'un ménage par jour. */
+  menages: PreuvePrix & { trajet: number; loin: number; par_jour: number };
+  /** Chronométrés en voiture jusqu'à la sortie vers Adjamé. `libre` : calculé à la vitesse autorisée. */
+  yopougon: PreuvePrix & { axes: { id: string; nom: string; metres: number; libre: number; pointe: number }[] };
+  /** Cent travailleurs par ville. `vers` : combien par durée, dans l'ordre de `durees`. */
+  autour: PreuvePrix & { durees: string[]; villes: { id: string; nom: string; vers: Record<string, number[]> }[] };
+  /** Le 4e pont : ce qui est annoncé, et ce que racontent des usagers. */
+  pont: PreuvePrix & { annonce: { plateau: number; adjame: number }; taxi: number; habitant: { avant: number; apres: number } };
+}
+
+/** Un trajet chronométré par nous. L'heure exacte reste dans le téléphone : on ne publie que le moment de la journée. */
+export interface TrajetReleve {
+  id: string;
+  de: string;
+  /** L'arrêt ou la gare, jamais une adresse. */
+  depart: string;
+  vers: string;
+  arrivee: string;
+  moyen: string;
+  vehicules: number;
+  /** En minutes. */
+  attente: number;
+  /** En minutes, changements compris. */
+  route: number;
+  /** En francs, pour tout le trajet. */
+  prix: number;
+  /** AAAA-MM-JJ */
+  date: string;
+  moment: string;
+}
+
+export interface NosTrajets {
+  moyens: string[];
+  heures: { id: string; nom: string; detail: string; debut: number; fin: number }[];
+  /** Les trajets à chronométrer en premier. */
+  cherches: { de: string; vers: string }[];
+  trajets: TrajetReleve[];
 }
 
 /** Une question fermée. Soit `choix`, soit `francs` : les tranches se calculent. */
@@ -1123,4 +1166,6 @@ export interface Donnees {
   fiche: FicheDeReleve;
   questionnaires: Questionnaires;
   'nos-releves': NosReleves;
+  'nos-trajets': NosTrajets;
+  'temps-de-trajet': TempsDeTrajet;
 }

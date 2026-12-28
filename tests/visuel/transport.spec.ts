@@ -11,7 +11,7 @@ test('je calcule mon mois et je vois si l’abonnement est moins cher', async ({
   await expect(mois).toContainText(/22\s000\sF/);
   // Rien ne dit que chaque formule couvre l'Express : la condition reste au-dessus des gains.
   await expect(mois.getByText('si la formule couvre ta ligne')).toBeVisible();
-  await page.getByLabel('Trajets par jour').fill('');
+  await page.locator('#mois').getByLabel('Trajets par jour').fill('');
   await expect(mois).toContainText('Écris tes trajets pour voir le prix.');
   await expect(eleve).toContainText(/Dès 7\strajets/);
 });
@@ -19,7 +19,7 @@ test('je calcule mon mois et je vois si l’abonnement est moins cher', async ({
 test('sur un petit téléphone, rien ne déborde des caisses', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/transport');
-  await page.getByLabel('Trajets par jour').fill('20');
+  await page.locator('#mois').getByLabel('Trajets par jour').fill('20');
   const { vus, trop } = await page.locator('main article').evaluateAll((caisses) => {
     const cellules = caisses.flatMap((c) => {
       const face = c.lastElementChild!.getBoundingClientRect();

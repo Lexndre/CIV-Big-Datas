@@ -323,7 +323,7 @@ Un sujet à la fois, dans l'ordre de ton choix :
 
 ### Chantier 11 : se déplacer
 
-1. Le temps de trajet entre communes, selon l'heure et le jour.
+1. Le temps de trajet entre communes, selon l'heure et le jour. *La section est prête sur `/transport#temps`, avec des temps publiés par des études. La page `/releves/trajet` chronomètre un trajet, son attente et son prix, même sans réseau. Dix trajets attendent nos relevés. À relire : cette liste de dix.*
 2. Les prix qui manquent : wôrô-wôrô, taxi compteur, gbakas, moto-taxis, vrais prix des cars.
 3. L'attente à la gare et à l'arrêt.
 4. La part du salaire et de la journée qui part dans les trajets.

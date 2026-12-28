@@ -31,6 +31,8 @@ const FICHIERS: { [D in keyof Donnees]: () => Promise<{ default: unknown }> } = 
   'cout-de-la-vie': () => import('../../donnees/cout-de-la-vie.json'),
   fiche: () => import('../../donnees/fiche.json'),
   'nos-releves': () => import('../../donnees/nos-releves.json'),
+  'nos-trajets': () => import('../../donnees/nos-trajets.json'),
+  'temps-de-trajet': () => import('../../donnees/temps-de-trajet.json'),
   questionnaires: () => import('../../donnees/questionnaires.json'),
   releves: () => import('../../donnees/releves.json'),
   demarches: () => import('../../donnees/demarches.json'),

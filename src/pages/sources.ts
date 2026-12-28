@@ -3,7 +3,7 @@ import type { BasesDesVies } from '../domaines/vies';
 import type { BasesDuJour } from '../domaines/jour';
 import type { BasesDuTemps } from '../domaines/temps';
 import type { Matiere } from '../domaines/regions';
-import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Releves, Telephone, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
+import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Releves, Telephone, TempsDeTrajet, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -78,8 +78,14 @@ export const sourcesDuMarche = (m: PrixMarche) =>
 
 const NOMS_TRANSPORT: Record<keyof Transport, string> = { tickets: 'tickets de bus', abonnements: 'abonnements', gbaka: 'gbaka', woro_woro: 'wôrô-wôrô', cars: 'cars', peages: 'péages' };
 
-export const sourcesDuTransport = (t: Transport) =>
-  regrouperSources((Object.keys(NOMS_TRANSPORT) as (keyof Transport)[]).map((k) => ({ quoi: NOMS_TRANSPORT[k], sources: t[k]?.sources ?? [] })));
+export const sourcesDuTransport = (t: Transport, { menages, yopougon, autour, pont }: TempsDeTrajet) =>
+  regrouperSources([
+    ...(Object.keys(NOMS_TRANSPORT) as (keyof Transport)[]).map((k) => ({ quoi: NOMS_TRANSPORT[k], sources: t[k]?.sources ?? [] })),
+    { quoi: 'temps moyen', sources: menages.sources },
+    { quoi: 'temps à Yopougon', sources: yopougon.sources },
+    { quoi: 'temps depuis Bassam, Bingerville et Dabou', sources: autour.sources },
+    { quoi: '4e pont', sources: pont.sources },
+  ]);
 
 export const sourcesDeLEducation = ({ anciennes, sessions, directions }: Education, { annees, lire }: Ecoles) =>
   regrouperSources([

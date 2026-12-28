@@ -1,0 +1,306 @@
+{
+  "menages": {
+    "debut": "2019-01",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Banque mondiale, « Que la route soit bonne », extraits publiés par WATHI",
+        "adresse": "https://www.wathi.org/que-la-route-soit-bonne-ameliorer-la-mobilite-urbaine-a-abidjan-groupe-de-la-banque-mondiale-2019/",
+        "date": "2019-01"
+      },
+      {
+        "nom": "Banque mondiale, projet de mobilité urbaine d'Abidjan, rapport d'évaluation",
+        "adresse": "https://documents1.worldbank.org/curated/en/532181561946508500/pdf/Cote-dIvoire-Abidjan-Urban-Mobility-Project.pdf",
+        "date": "2019-06"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "trajet": 33,
+    "loin": 78,
+    "par_jour": 6.09
+  },
+  "yopougon": {
+    "debut": "2019",
+    "fin": "2019",
+    "sources": [
+      {
+        "nom": "K. M. Traoré, mobilité et congestion à Yopougon, revue de géographie de l'université de Daloa",
+        "adresse": "http://www.revuegeo-univdaloa.net/fr/publication/mobilite-congestion-et-vulnerabilite-territoriale-dans-la-commune-de-yopougon-abidjan",
+        "date": "2019"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "axes": [
+      {
+        "id": "autoroute",
+        "nom": "Autoroute du Nord",
+        "metres": 7439.39,
+        "libre": 4.46,
+        "pointe": 32
+      },
+      {
+        "id": "est",
+        "nom": "Zone industrielle, sortie est",
+        "metres": 7620.77,
+        "libre": 7.62,
+        "pointe": 36
+      },
+      {
+        "id": "ouest",
+        "nom": "Adiopodoumé, sortie ouest",
+        "metres": 12282.06,
+        "libre": 12.28,
+        "pointe": 51
+      },
+      {
+        "id": "maroc",
+        "nom": "Niangon Lokoa, voie Maroc",
+        "metres": 9927.23,
+        "libre": 9.93,
+        "pointe": 49
+      },
+      {
+        "id": "pont-1",
+        "nom": "Yopougon Santé, voie du 1er pont",
+        "metres": 7747.61,
+        "libre": 7.75,
+        "pointe": 41
+      },
+      {
+        "id": "pont-2",
+        "nom": "Azito, voie du 2e pont",
+        "metres": 11015.58,
+        "libre": 11.02,
+        "pointe": 54
+      },
+      {
+        "id": "pont-3",
+        "nom": "Niangon Sud, voie du 3e pont",
+        "metres": 9488.16,
+        "libre": 9.49,
+        "pointe": 52
+      }
+    ]
+  },
+  "autour": {
+    "debut": "2009",
+    "fin": "2011",
+    "sources": [
+      {
+        "nom": "L. F. E. Koffi, thèse sur les travailleurs de la périphérie d'Abidjan, université Félix Houphouët-Boigny",
+        "adresse": "https://dicames.online/jspui/bitstream/20.500.12177/12922/1/N%C2%B0_99_Th%C3%A8se_KOFFI_Lath%20Franck%20Eric.pdf",
+        "date": "2013"
+      }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "durees": [
+      "45 minutes",
+      "1 heure",
+      "1 h 15",
+      "Plus de 1 h 15"
+    ],
+    "villes": [
+      {
+        "id": "bassam",
+        "nom": "Grand-Bassam",
+        "vers": {
+          "Adjamé": [
+            0,
+            1,
+            5,
+            4
+          ],
+          "Cocody": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "Koumassi": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "Marcory": [
+            12,
+            9,
+            0,
+            0
+          ],
+          "Plateau": [
+            0,
+            8,
+            16,
+            6
+          ],
+          "Port-Bouët": [
+            5,
+            2,
+            1,
+            0
+          ],
+          "Treichville": [
+            2,
+            10,
+            9,
+            0
+          ]
+        }
+      },
+      {
+        "id": "bingerville",
+        "nom": "Bingerville",
+        "vers": {
+          "Abobo": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "Adjamé": [
+            7,
+            7,
+            0,
+            0
+          ],
+          "Cocody": [
+            12,
+            10,
+            5,
+            4
+          ],
+          "Koumassi": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "Marcory": [
+            0,
+            0,
+            3,
+            0
+          ],
+          "Plateau": [
+            2,
+            4,
+            16,
+            5
+          ],
+          "Port-Bouët": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "Treichville": [
+            0,
+            0,
+            9,
+            4
+          ]
+        }
+      },
+      {
+        "id": "dabou",
+        "nom": "Dabou",
+        "vers": {
+          "Abobo": [
+            0,
+            0,
+            0,
+            15
+          ],
+          "Adjamé": [
+            1,
+            4,
+            0,
+            7
+          ],
+          "Cocody": [
+            0,
+            0,
+            0,
+            10
+          ],
+          "Koumassi": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "Marcory": [
+            0,
+            0,
+            0,
+            6
+          ],
+          "Plateau": [
+            0,
+            7,
+            0,
+            10
+          ],
+          "Port-Bouët": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "Treichville": [
+            0,
+            1,
+            0,
+            11
+          ],
+          "Yopougon": [
+            16,
+            5,
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "pont": {
+    "debut": "2024-05-29",
+    "fin": "2024-07-18",
+    "sources": [
+      {
+        "nom": "KOACI, visite du 4e pont par le Premier ministre",
+        "adresse": "https://www.koaci.com/article/2024/05/30/cote-divoire/societe/cote-divoire-4e-pont-yopougonplateau-en-dix-minutes-et-yopougon-adjame-en-moins-de-sept-selon-beugre-mambe_178316.html",
+        "date": "2024-05-30"
+      },
+      {
+        "nom": "Lebanco.net, reportage sur le 4e pont",
+        "adresse": "https://lebanco.net/news/48762-cote-divoire-abidjan-ca-roule-bien-sur-le-4e-pont-malgre-le-peage.html",
+        "date": "2024-07"
+      },
+      {
+        "nom": "Le360 Afrique, reportage sur le 4e pont",
+        "adresse": "https://afrique.le360.ma/economie/cote-divoire-un-autre-pont-qui-vient-ameliorer-la-mobilite-des-abidjanais_FEJSMOX4JBCF7ORUS6NMSIHN3Q/",
+        "date": "2024-07-03"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "annonce": {
+      "plateau": 10,
+      "adjame": 7
+    },
+    "taxi": 30,
+    "habitant": {
+      "avant": 120,
+      "apres": 25
+    }
+  }
+}

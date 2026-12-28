@@ -1,0 +1,77 @@
+{
+  "moyens": [
+    "Gbaka",
+    "Wôrô-wôrô",
+    "Bus",
+    "Taxi compteur",
+    "Moto-taxi",
+    "Bateau",
+    "Voiture ou moto à moi"
+  ],
+  "heures": [
+    {
+      "id": "matin",
+      "nom": "Le matin",
+      "detail": "en semaine, de 6 h à 9 h",
+      "debut": 6,
+      "fin": 9
+    },
+    {
+      "id": "journee",
+      "nom": "En journée",
+      "detail": "en semaine, de 9 h à 17 h",
+      "debut": 9,
+      "fin": 17
+    },
+    {
+      "id": "soir",
+      "nom": "Le soir",
+      "detail": "en semaine, de 17 h à 20 h",
+      "debut": 17,
+      "fin": 20
+    }
+  ],
+  "cherches": [
+    {
+      "de": "Yopougon",
+      "vers": "Plateau"
+    },
+    {
+      "de": "Abobo",
+      "vers": "Plateau"
+    },
+    {
+      "de": "Yopougon",
+      "vers": "Adjamé"
+    },
+    {
+      "de": "Abobo",
+      "vers": "Adjamé"
+    },
+    {
+      "de": "Bingerville",
+      "vers": "Cocody"
+    },
+    {
+      "de": "Cocody",
+      "vers": "Plateau"
+    },
+    {
+      "de": "Koumassi",
+      "vers": "Plateau"
+    },
+    {
+      "de": "Port-Bouët",
+      "vers": "Treichville"
+    },
+    {
+      "de": "Anyama",
+      "vers": "Abobo"
+    },
+    {
+      "de": "Yopougon",
+      "vers": "Cocody"
+    }
+  ],
+  "trajets": []
+}

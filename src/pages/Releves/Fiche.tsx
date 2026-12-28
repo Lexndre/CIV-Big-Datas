@@ -1,4 +1,4 @@
-import { use, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { use, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Cadre } from '../../app/Cadre';
 import { NOM_SITE } from '../../contenu/accueil';
@@ -12,6 +12,7 @@ import { Bloc3D } from '../../ui/Bloc3D';
 import { Entete } from '../Accueil/Entete';
 import prix from '../Prix/Prix.module.css';
 import communs from '../pratique.module.css';
+import { Case } from './Case';
 import styles from './Fiche.module.css';
 import { usePageGardee } from './horsReseau';
 import { aujourdhui, enregistrerFichier, envoyer, garder, lireGardes } from './telephone';
@@ -21,27 +22,6 @@ const lire = () => (lecture ??= Promise.all([charger('fiche'), charger('releves'
 
 const CLE = 'releves';
 const gardes = () => lireGardes(CLE, relire);
-
-interface CaseProps {
-  nom: string;
-  aide?: ReactNode;
-  erreur?: string;
-  large?: boolean;
-  children: (attributs: { id: string; 'aria-invalid': boolean; 'aria-describedby': string }) => ReactNode;
-}
-
-function Case({ nom, aide, erreur, large, children }: CaseProps) {
-  const id = useId();
-  return (
-    <div className={large ? `${styles.case} ${styles.large}` : styles.case}>
-      <label htmlFor={id}>{nom}</label>
-      {children({ id, 'aria-invalid': Boolean(erreur), 'aria-describedby': `${id}-aide` })}
-      <small id={`${id}-aide`} className={erreur ? styles.erreur : undefined}>
-        {erreur ?? aide}
-      </small>
-    </div>
-  );
-}
 
 const CONSEILS = [
   ['Prépare-la chez toi', "Avec du réseau, ajoute cette page à l'écran d'accueil, puis ouvre-la une fois depuis l'icône."],

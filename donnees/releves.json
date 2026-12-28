@@ -23,6 +23,10 @@
       "communes": 3,
       "ecart": 2
     },
+    "trajets": {
+      "nombre": 5,
+      "jours": 2
+    },
     "reponses": {
       "mots": 30,
       "pourcentage": 100,

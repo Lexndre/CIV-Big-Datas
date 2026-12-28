@@ -15,16 +15,18 @@ import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
 import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
+import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { Quantite, lireNombre } from '../Quantite';
 import { Tableau } from '../Tableau';
 import communs from '../pratique.module.css';
 import { sourcesDuTransport } from '../sources';
+import { Temps, type BasesDuTrajet } from './Temps';
 import styles from './Transport.module.css';
 
-let lecture: Promise<Donnees> | null = null;
-const lire = () => (lecture ??= charger('transport'));
+let lecture: Promise<{ transport: Donnees } & BasesDuTrajet> | null = null;
+const lire = () => (lecture ??= Promise.all([charger('transport'), charger('temps-de-trajet'), charger('nos-trajets'), charger('releves')]).then(([transport, temps, nos, { regles }]) => ({ transport, temps, nos, regles })));
 
 const MAX_PAR_JOUR = 20;
 const JOURS = 31;
@@ -109,7 +111,7 @@ const Fixes = ({ liste }: { liste: PreuvePrix & TrajetsFixes }) => (
 );
 
 export default function Transport() {
-  const transport = use(lire());
+  const { transport, temps, nos, regles } = use(lire());
   useAncre();
   const { tickets, abonnements, gbaka, woro_woro: woro, cars, peages } = transport;
   const nord = peages.routes[0]!;
@@ -121,7 +123,12 @@ export default function Transport() {
         <div className={communs.ouverture}>
           <div className={communs.accroche}>
             <h1>Combien le trajet{INSECABLE}?</h1>
-            <p>Bus, gbakas, cars et péages.</p>
+            <p className={population.sauts}>
+              <a href="#bus">Les prix</a>
+              <a href="#temps">Le temps de trajet</a>
+              <a href="#dix-trajets">Les trajets à chronométrer</a>
+              <a href="#methode">Méthode</a>
+            </p>
           </div>
           <div className={`${prix.caisses} ${marche.caisses}`}>
             <Bus tickets={tickets} abonnements={abonnements} />
@@ -181,6 +188,7 @@ export default function Transport() {
               <Preuve p={peages} />
             </Bloc3D>
           </div>
+          <Temps temps={temps} nos={nos} regles={regles} />
         </div>
 
         <div className={communs.fond}>
@@ -203,10 +211,22 @@ export default function Transport() {
                 <b>Péages</b>{INSECABLE}: les prix viennent des annonces du ministère, reprises par la presse. Celui du 3e pont date de son ouverture. Les camions et les cars paient plus cher.
               </p>
               <p>
+                <b>Temps moyen</b>{INSECABLE}: les 33 et 78 minutes viennent de la Banque mondiale, en 2019. Le temps d'une famille est notre calcul{INSECABLE}: 33 minutes pour chacun des 6 trajets environ qu'elle fait en un jour.
+              </p>
+              <p>
+                <b>Yopougon</b>{INSECABLE}: un chercheur a roulé sur sept voies avec un chronomètre, de 6 h à 9 h et de 17 h à 20 h, du lundi au vendredi. L'étude ne dit pas combien de fois. Le 4e pont n'existait pas encore.
+              </p>
+              <p>
+                <b>Bassam, Bingerville, Dabou</b>{INSECABLE}: une thèse a interrogé 300 travailleurs. C'est ancien, et 100 personnes ne parlent pas pour toute une ville.
+              </p>
+              <p>
+                <b>Nos trajets</b>{INSECABLE}: le temps du milieu, attente comprise, pour le même trajet, au même moment et avec le même moyen. Nous choisissons {regles.trajets.nombre} trajets sur {regles.trajets.jours} jours au moins. Avec si peu de trajets, un jour de pluie ou un accident peut peser. Un temps de plus de {regles.age.find((a) => a.id === 'services')!.frais} mois est marqué ancien.
+              </p>
+              <p>
                 <b>Nous n'avons vérifié aucun prix sur place.</b> Le calcul du mois compte tous les trajets au même prix. Projet indépendant, sans lien avec les services cités.
               </p>
             </div>
-            <ListeSources sources={sourcesDuTransport(transport)} />
+            <ListeSources sources={sourcesDuTransport(transport, temps)} />
           </section>
         </div>
         <Contribuer />

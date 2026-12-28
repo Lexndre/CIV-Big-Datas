@@ -10,7 +10,7 @@ import { classer, semaine } from '../../domaines/marche';
 import { dOu, enCours, nosPrix, type PrixANous } from '../../domaines/nos-prix';
 import { aCommune, francs, nombre } from '../../domaines/outils';
 import { MOTS, age, chance, juger, marge, milieu, moyenne, precision } from '../../domaines/releves';
-import { CHEMIN_FICHE, CHEMIN_QUESTIONS } from '../../domaines/registre';
+import { CHEMIN_FICHE, CHEMIN_QUESTIONS, CHEMIN_TRAJET } from '../../domaines/registre';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Marque } from '../../ui/Marque';
 import { Contribuer } from '../Accueil/Contribuer';
@@ -326,6 +326,9 @@ export default function Releves() {
               <Link to={CHEMIN_FICHE} className={styles.relever}>
                 Relever un prix
               </Link>
+              <Link to={CHEMIN_TRAJET} className={styles.relever}>
+                Chronométrer un trajet
+              </Link>
               <Link to={CHEMIN_QUESTIONS} className={styles.relever}>
                 Répondre à nos questions
               </Link>
@@ -405,6 +408,9 @@ export default function Releves() {
               </p>
               <p>
                 <b>Un prix étonnant</b>{INSECABLE}: au-delà de {ecart} fois le prix du milieu, ou en dessous de la moitié, nous le redemandons sur place. S'il est confirmé, il reste. Nous n'effaçons jamais un prix parce qu'il nous dérange.
+              </p>
+              <p>
+                <b>Un temps de trajet</b>{INSECABLE}: {regles.trajets.nombre} trajets à la même heure et avec le même moyen, sur {regles.trajets.jours} jours au moins, puis le temps du milieu. L'heure exacte n'est jamais publiée.
               </p>
               <p>
                 <b>Les réponses</b>{INSECABLE}: la marge vaut 95 fois sur 100, si les personnes sont prises au hasard. Nos premiers questionnaires ne le seront pas tout à fait{INSECABLE}: la vraie marge sera plus grande.

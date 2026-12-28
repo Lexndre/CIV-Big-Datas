@@ -30,6 +30,7 @@ import { listeEconomie } from './economie';
 import { listeEducation } from './education';
 import { listePays } from './pays';
 import { listePopulation } from './population';
+import { listeTrajets, nosTemps } from './trajets';
 import { listeTransport } from './transport';
 import { listeTravail } from './travail';
 import { chiffresDesRegions, enEntier } from './regions';
@@ -91,7 +92,7 @@ function marquer(d: Donnee): Donnee {
 
 /** Réunit toutes les données du site, de la plus grande à la plus insignifiante. */
 export async function rassembler(): Promise<Donnee[]> {
-  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, cout, anous, fiche, { regles }, pays, abidjan, communes, regions, villes, ...domaines] = await Promise.all([
+  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, cout, anous, fiche, { regles }, pays, abidjan, communes, regions, villes, temps, nosTrajets, ...domaines] = await Promise.all([
     charger('petites-donnees'),
     charger('numeros-utiles'),
     charger('demarches'),
@@ -120,6 +121,8 @@ export async function rassembler(): Promise<Donnee[]> {
     chiffresDesCommunes(),
     chiffresDesRegions(),
     chiffresDesVilles(),
+    charger('temps-de-trajet'),
+    charger('nos-trajets'),
     ...REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })),
   ]);
   const seules: Donnee[] = isolees.map((d) => ({
@@ -204,6 +207,7 @@ export async function rassembler(): Promise<Donnee[]> {
     date: e.date,
     lien: `${chemin}${e.lien}`,
   });
+  const durees = listeTrajets(temps, nosTrajets, nosTemps(nosTrajets, regles, new Date().toISOString().slice(0, 10))).map(dePage(TRANSPORT, '/transport'));
   const parDepartement = listePays(pays).map(dePage(POPULATION, CHEMIN_PAYS));
   const examens = [...listeEducation(education), ...listeEcoles(ecoles)].map(dePage(EDUCATION, '/education'));
   const argent = listeEconomie(economie).map(dePage(ECONOMIE, '/economie'));
@@ -291,7 +295,7 @@ export async function rassembler(): Promise<Donnee[]> {
     );
     return { petites: contenu.petites.map(fait('Petite donnée')), chiffres: contenu.chiffres.map(fait('Chiffre clé')), points };
   });
-  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...examens, ...argent, ...emplois, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...reseau, ...maison, ...votes, ...calculs, ...quotidien, ...preleves, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)].map(marquer);
+  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...durees, ...examens, ...argent, ...emplois, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...reseau, ...maison, ...votes, ...calculs, ...quotidien, ...preleves, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)].map(marquer);
 }
 
 export const listeCatalogue = (donnees: readonly Donnee[]): Liste => ({
