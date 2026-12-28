@@ -27,6 +27,7 @@ const FICHIERS: { [D in keyof Donnees]: () => Promise<{ default: unknown }> } = 
   telephone: () => import('../../donnees/telephone.json'),
   logement: () => import('../../donnees/logement.json'),
   'vie-publique': () => import('../../donnees/vie-publique.json'),
+  'budget-du-mois': () => import('../../donnees/budget-du-mois.json'),
   demarches: () => import('../../donnees/demarches.json'),
   'numeros-utiles': () => import('../../donnees/numeros-utiles.json'),
   'petites-donnees': () => import('../../donnees/petites-donnees.json'),

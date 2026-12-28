@@ -1,4 +1,5 @@
 import { preuveDuPib, type Bases } from '../domaines/calculs';
+import type { BasesDuMois } from '../domaines/smig';
 import type { Matiere } from '../domaines/regions';
 import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Telephone, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
 
@@ -52,7 +53,7 @@ export const sourcesDeLEducation = ({ anciennes, sessions, directions }: Educati
     { quoi: 'les examens de 1960 à 2012', sources: anciennes.sources },
   ]);
 
-export const sourcesDesCalculs = ({ economie, travail, smig }: Bases) =>
+export const sourcesDesCalculs = ({ economie, travail, smig, budget, prix, marche, transport, logement }: Bases & BasesDuMois) =>
   regrouperSources([
     { quoi: 'la richesse et les habitants', sources: preuveDuPib(economie).sources },
     { quoi: "l'argent de l'État", sources: economie.etat.sources },
@@ -60,6 +61,15 @@ export const sourcesDesCalculs = ({ economie, travail, smig }: Bases) =>
     { quoi: 'les personnes qui travaillent', sources: travail.emploi.sources },
     { quoi: "les salaires des agents de l'État", sources: travail.salaires.sources },
     { quoi: 'le SMIG', sources: smig.sources },
+    { quoi: 'la paie', sources: budget.paie.sources },
+    { quoi: 'la prime de transport', sources: budget.prime.sources },
+    { quoi: 'les quantités mangées', sources: budget.aliments.sources },
+    { quoi: 'les prix du marché', sources: [...marche.bulletin.sources, ...marche.pain.sources, ...marche.huile_raffinee.sources] },
+    { quoi: 'les loyers', sources: logement.loyers.sources },
+    { quoi: 'le bus', sources: [...transport.tickets.sources, ...transport.abonnements.sources] },
+    { quoi: 'le courant', sources: prix.electricite.sources },
+    { quoi: "l'eau", sources: prix.eau.sources },
+    { quoi: 'le gaz', sources: prix.gaz.sources },
   ]);
 
 export const sourcesDeLEconomie = ({ annees, etat, budget }: Economie) =>

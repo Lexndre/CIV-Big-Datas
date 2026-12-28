@@ -37,6 +37,30 @@ test("l'argent de l'État par personne, et un lien vers une année", async ({ pa
   await expect(page.locator('#budget')).toContainText(/Rembourser la dette\s*404\sF/);
 });
 
+test('je change de foyer, de commune et de quantités, et le reste se refait', async ({ page }) => {
+  await page.goto('/calculs#smig');
+  const mois = page.locator('#mois');
+  await expect(mois).toContainText(/Il reste\s*31\s000\sF/);
+  await expect(page.locator('#paie')).toContainText(/Reçu\s*99\s775\sF/);
+  await mois.getByRole('button', { name: 'Une famille de 5' }).click();
+  await expect(mois).toContainText(/Il manque\s*90\s900\sF/);
+  await expect(mois).toContainText('Il faudrait 2 SMIG pour ce foyer.');
+  await expect(mois.getByLabel('Logement')).toHaveValue('deux');
+  await mois.getByRole('button', { name: 'Une personne seule' }).click();
+  await mois.getByLabel('Commune').selectOption({ label: 'Cocody' });
+  await expect(mois.getByLabel('Loyer')).toHaveValue('80000');
+  await expect(mois).toContainText(/Il manque\s*19\s000\sF/);
+  await mois.getByLabel('Loyer').fill('30000');
+  await expect(mois).toContainText(/Il reste\s*31\s000\sF/);
+  // Sans contrat : ni retenue, ni prime.
+  await mois.getByRole('button', { name: 'Non déclaré' }).click();
+  await expect(page.locator('#paie')).toContainText(/Reçu\s*75\s000\sF/);
+  await page.locator('#marmite').getByLabel('Riz importé, en kg').fill('0');
+  await expect(page.locator('#marmite')).toContainText(/Par personne\s*20\s800\sF/);
+  // Ce qu'on écrit ici ne part pas dans l'adresse.
+  expect(new URL(page.url()).search).toBe('');
+});
+
 for (const largeur of [360, 768])
   test(`à ${largeur} px, rien ne déborde des caisses`, async ({ page }) => {
     await page.setViewportSize({ width: largeur, height: 900 });

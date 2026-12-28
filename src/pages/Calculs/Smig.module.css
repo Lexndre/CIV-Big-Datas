@@ -1,0 +1,189 @@
+.deux {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px 48px;
+  margin-top: 16px;
+}
+
+.reglages h3 {
+  margin: 18px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.champs {
+  display: grid;
+  margin-top: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px 24px;
+}
+
+.champ {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 4px 10px;
+  align-items: center;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.champ > span {
+  grid-column: 1 / -1;
+}
+
+.champ :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  color: var(--encre);
+  font: inherit;
+  font-size: 19px;
+  font-weight: 400;
+  background: var(--blanc);
+  border: 0;
+  border-radius: var(--rayon);
+}
+
+.champ select {
+  grid-column: 1 / -1;
+}
+
+.champ small {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.champ :is(input, select):focus-visible {
+  outline: 3px solid #f5b32a;
+  outline-offset: 3px;
+}
+
+.resultat {
+  display: flex;
+  flex-direction: column;
+}
+
+.resultat.resultat > p {
+  margin: 0;
+  padding: 0;
+}
+
+.resultat > strong {
+  font-size: clamp(46px, 5.6vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.resultat > strong + p {
+  margin-top: 8px;
+}
+
+.resultat.resultat > p:last-child {
+  margin-top: 10px;
+}
+
+.net {
+  font-size: 26px;
+  line-height: 1;
+}
+
+/* Un aliment par ligne : son nom, sa quantité, son prix. */
+.plats {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plats li {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 5em;
+  gap: 8px;
+  align-items: center;
+  padding: 3px 0;
+  border-top: 1px solid rgb(43 26 46 / 35%);
+}
+
+.plats .champ {
+  grid-template-columns: minmax(0, 1fr) 62px 5.2em;
+  font-weight: 500;
+}
+
+.plats .champ > span {
+  grid-column: auto;
+}
+
+.plats input {
+  height: 44px;
+  padding: 0 8px;
+  text-align: right;
+}
+
+.plats .champ input:focus-visible {
+  outline-color: #2b1a2e;
+}
+
+.plats b,
+.somme b {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.somme.somme {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 0;
+  padding-top: 10px;
+  font-weight: 600;
+  border-top: 3px solid #2b1a2e;
+}
+
+.somme b {
+  font-size: 26px;
+}
+
+@media (max-width: 860px) {
+  .deux {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .champs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .champs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Quand la place manque, l'unité passe sous le nom. */
+@media (max-width: 1100px) {
+  .plats .champ {
+    grid-template-columns: minmax(0, 1fr) 62px;
+    gap: 0 10px;
+  }
+
+  .plats .champ > span {
+    align-self: end;
+  }
+
+  .plats .champ > small {
+    grid-row: 2;
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .plats .champ > input {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+}

@@ -17,6 +17,7 @@ import { listeTelephone } from './telephone';
 import { listeLogement } from './logement';
 import { listeViePublique } from './vie-publique';
 import { listeCalculs } from './calculs';
+import { listeSmig } from './smig';
 import { listeEconomie } from './economie';
 import { listeEducation } from './education';
 import { listePays } from './pays';
@@ -74,7 +75,7 @@ export interface ChiffreDePage {
 
 /** Réunit toutes les données du site, de la plus grande à la plus insignifiante. */
 export async function rassembler(): Promise<Donnee[]> {
-  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, nature, telephone, logement, viePublique, pays, abidjan, communes, regions, villes, ...domaines] = await Promise.all([
+  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, pays, abidjan, communes, regions, villes, ...domaines] = await Promise.all([
     charger('petites-donnees'),
     charger('numeros-utiles'),
     charger('demarches'),
@@ -93,6 +94,7 @@ export async function rassembler(): Promise<Donnee[]> {
     charger('telephone'),
     charger('logement'),
     charger('vie-publique'),
+    charger('budget-du-mois'),
     ouvrirPays(),
     ouvrirAbidjan(),
     chiffresDesCommunes(),
@@ -193,7 +195,7 @@ export async function rassembler(): Promise<Donnee[]> {
   const reseau = listeTelephone(telephone).map(dePage(TELEPHONE, '/telephone'));
   const maison = listeLogement(logement).map(dePage(LOGEMENT, '/logement'));
   const votes = listeViePublique(viePublique).map(dePage(VIE_PUBLIQUE, '/vie-publique'));
-  const calculs = listeCalculs({ economie, travail, smig: prix.smig }).map(dePage(CALCULS, '/calculs'));
+  const calculs = [...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement })].map(dePage(CALCULS, '/calculs'));
   const deLaCarte = abidjan.faits.map((f): Donnee => ({
     id: `abidjan-${f.id}`,
     valeur: f.valeur,

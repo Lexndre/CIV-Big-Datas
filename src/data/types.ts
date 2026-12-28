@@ -936,6 +936,27 @@ export interface Transport {
   peages: PreuvePrix & { routes: { id: string; nom: string; postes: string[]; montant: number }[] };
 }
 
+/** Un aliment du mois, pour une personne. */
+export interface Aliment {
+  id: string;
+  nom: string;
+  unite: string;
+  /** En kg par habitant et par an, d'après la FAO. null : la quantité du mois est notre exemple. */
+  par_an: number | null;
+  /** La quantité du mois, arrondie. */
+  quantite: number;
+  /** L'aliment dont on prend le prix : un produit du bulletin du marché, « pain » ou « huile ». */
+  prix: string;
+}
+
+export interface BudgetDuMois {
+  /** `retraite` en % du salaire, `cmu` en F par personne couverte ; au-delà de `couverts` personnes, le salarié paie `cmu_entiere`. */
+  paie: PreuvePrix & { retraite: number; cmu: number; cmu_entiere: number; couverts: number; /** Pas d'impôt jusqu'à ce salaire. */ sans_impot: number };
+  /** Prime de transport d'un salarié du privé, en F par mois. */
+  prime: PreuvePrix & { abidjan: number };
+  aliments: PreuvePrix & { annee: number; liste: Aliment[] };
+}
+
 export interface Donnees {
   banques: { agences: Agence[]; banques: Banque[] };
   pharmacies: { pharmacies: Pharmacie[]; territoires: TerritoirePharmacies[]; villes: { nom: string; pharmacies: number }[] };
@@ -965,4 +986,5 @@ export interface Donnees {
   telephone: Telephone;
   logement: Logement;
   'vie-publique': ViePublique;
+  'budget-du-mois': BudgetDuMois;
 }

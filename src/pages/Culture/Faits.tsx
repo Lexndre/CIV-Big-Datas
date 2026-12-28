@@ -24,10 +24,10 @@ export const Choix = <T extends string>({ nom, options, choisi, choisir, clair }
 );
 
 /** Un nom à gauche, une valeur à droite. */
-export const Faits = ({ lignes }: { lignes: readonly (readonly [nom: string, valeur: ReactNode])[] }) => (
+export const Faits = ({ lignes }: { lignes: readonly (readonly [nom: ReactNode, valeur: ReactNode])[] }) => (
   <dl className={styles.faits}>
     {lignes.map(([nom, valeur], i) => (
-      <div key={`${nom}-${i}`}>
+      <div key={typeof nom === 'string' ? `${nom}-${i}` : i}>
         <dt>{nom}</dt>
         <dd>{valeur}</dd>
       </div>

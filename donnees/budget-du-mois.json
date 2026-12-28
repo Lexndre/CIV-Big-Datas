@@ -1,0 +1,145 @@
+{
+  "paie": {
+    "debut": "2026-10",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Cleiss, cotisations en Côte d'Ivoire",
+        "adresse": "https://www.cleiss.fr/docs/cotisations/cotedivoire.html",
+        "date": "2025-01-01"
+      },
+      {
+        "nom": "Africa Paie RH, barèmes de paie 2026",
+        "adresse": "https://africapaierh.com/baremes-paie-cote-divoire/",
+        "date": "2026-10"
+      },
+      {
+        "nom": "Africa Paie RH, le SMIG en 2026",
+        "adresse": "https://africapaierh.com/blog/smig-cote-divoire-2026/",
+        "date": "2026-09-29"
+      }
+    ],
+    "fiabilite": "B",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "retraite": 6.3,
+    "cmu": 500,
+    "cmu_entiere": 1000,
+    "couverts": 8,
+    "sans_impot": 75000
+  },
+  "prime": {
+    "debut": "2019-11",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Koaci, prime de transport, novembre 2019",
+        "adresse": "https://www.koaci.com/article/2019/11/04/cote-divoire/societe/cote-divoire-la-prime-de-transport-des-travailleurs-augmente-de-5000-fcfa-syndicat_136396.html",
+        "date": "2019-11-04"
+      },
+      {
+        "nom": "Koaci, salaire dans la sécurité privée, novembre 2023",
+        "adresse": "https://www.koaci.com/article/2023/11/29/cote-divoire/societe/cote-divoire-le-salaire-net-dun-agent-de-la-securite-privee-oscillerait-entre-90000-fcfa-et-100000-fcfa_174020.html",
+        "date": "2023-11-29"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "abidjan": 30000
+  },
+  "aliments": {
+    "debut": "2024",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "FAO, bilans alimentaires",
+        "adresse": "https://www.fao.org/faostat/en/#data/FBS",
+        "date": "2026-11-23"
+      },
+      {
+        "nom": "Our World in Data, aliments par pays",
+        "adresse": "https://ourworldindata.org/explorers/global-food?country=~CIV",
+        "date": "2026-11-23"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "annee": 2024,
+    "liste": [
+      {
+        "id": "riz",
+        "nom": "Riz importé",
+        "unite": "kg",
+        "par_an": 79.5,
+        "quantite": 6.5,
+        "prix": "riz-importe"
+      },
+      {
+        "id": "manioc",
+        "nom": "Manioc et attiéké",
+        "unite": "kg",
+        "par_an": 170.1,
+        "quantite": 14,
+        "prix": "manioc"
+      },
+      {
+        "id": "banane",
+        "nom": "Banane et igname",
+        "unite": "kg",
+        "par_an": 234,
+        "quantite": 19.5,
+        "prix": "banane-plantain"
+      },
+      {
+        "id": "poisson",
+        "nom": "Poisson",
+        "unite": "kg",
+        "par_an": 23.1,
+        "quantite": 2,
+        "prix": "chinchard"
+      },
+      {
+        "id": "viande",
+        "nom": "Viande",
+        "unite": "kg",
+        "par_an": 14,
+        "quantite": 1,
+        "prix": "boeuf"
+      },
+      {
+        "id": "pain",
+        "nom": "Pain",
+        "unite": "baguettes",
+        "par_an": null,
+        "quantite": 8,
+        "prix": "pain"
+      },
+      {
+        "id": "huile",
+        "nom": "Huile",
+        "unite": "litre",
+        "par_an": null,
+        "quantite": 1,
+        "prix": "huile"
+      },
+      {
+        "id": "oignon",
+        "nom": "Oignon",
+        "unite": "kg",
+        "par_an": null,
+        "quantite": 1,
+        "prix": "oignon"
+      },
+      {
+        "id": "tomate",
+        "nom": "Tomate",
+        "unite": "kg",
+        "par_an": 4.5,
+        "quantite": 0.5,
+        "prix": "tomate"
+      }
+    ]
+  }
+}

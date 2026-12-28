@@ -7,6 +7,7 @@ import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import { MOTS, budgetParJour, etatParPersonne, grandeSomme, habitants, journees, parcours, partages, preuveDuCalcul, preuveDuPib, type Bases } from '../../domaines/calculs';
 import { arrondir } from '../../domaines/economie';
+import type { BasesDuMois } from '../../domaines/smig';
 import { enPart, francs, nombre } from '../../domaines/outils';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Courbe } from '../../ui/Courbe';
@@ -26,9 +27,12 @@ import { Lignes, anneesRondes, useAnnee } from '../annees';
 import communs from '../pratique.module.css';
 import { sourcesDesCalculs } from '../sources';
 import styles from './Calculs.module.css';
+import { Smig } from './Smig';
 
-let lecture: Promise<Bases> | null = null;
-const lire = () => (lecture ??= Promise.all([charger('economie'), charger('travail'), charger('prix-officiels')]).then(([e, travail, { smig }]) => ({ economie: e, travail, smig })));
+type Tout = Bases & BasesDuMois;
+
+let lecture: Promise<Tout> | null = null;
+const lire = () => (lecture ??= Promise.all([charger('economie'), charger('travail'), charger('prix-officiels'), charger('budget-du-mois'), charger('prix-marche'), charger('transport'), charger('logement')]).then(([e, travail, tarifs, budget, m, transport, logement]) => ({ economie: e, travail, smig: tarifs.smig, prix: tarifs, budget, marche: m, transport, logement })));
 
 const COLONNES = `${population.courbes} ${education.trois} ${education.rentree}`;
 const auFranc = (n: number) => francs(Math.round(n));
@@ -301,8 +305,9 @@ export default function Calculs() {
         <div className={communs.ouverture}>
           <div className={communs.accroche}>
             <h1>Le pays, ramené à toi</h1>
-            <p>Les très grands chiffres, par personne et par jour.</p>
+            <p>Les grands chiffres du pays, et ceux de ta fin de mois.</p>
             <p className={population.sauts}>
+              <a href="#smig">Vivre avec le SMIG</a>
               <a href="#argent-etat">L'argent de l'État</a>
               <a href="#methode">Comment on calcule</a>
             </p>
@@ -315,6 +320,7 @@ export default function Calculs() {
             <Parcours {...bases} />
             <Partage {...bases} />
           </div>
+          <Smig {...bases} />
           <section id="argent-etat" className={population.evolution}>
             <h2>L'argent de l'État, par personne</h2>
             <div className={prix.caisses}>
@@ -347,6 +353,15 @@ export default function Calculs() {
                 <b>Les personnes qui travaillent</b>{INSECABLE}: celles de {bases.travail.emploi.periode}, de 16 ans ou plus, divisent le PIB de {fin}. Les deux dates ne sont pas les mêmes, donc le résultat est arrondi.
               </p>
               <p>
+                <b>La paie au SMIG</b>{INSECABLE}: la retraite et la CMU sont retenues, l'impôt ne commence qu'au-dessus de {francs(bases.budget.paie.sans_impot)}. La prime de transport d'Abidjan vient de la presse, qui cite un syndicat et des employeurs{INSECABLE}: nous n'avons pas trouvé le texte officiel. Ailleurs, elle est plus basse.
+              </p>
+              <p>
+                <b>La marmite</b>{INSECABLE}: les quantités viennent des bilans de la FAO, bébés et villages compris, arrondies pour un mois. Le riz y est compté avec son enveloppe{INSECABLE}: nous gardons les deux tiers. L'igname n'a pas de prix dans notre bulletin, donc elle prend celui de la banane plantain, et la viande celui du bœuf. Pain, huile et oignon sont nos exemples.
+              </p>
+              <p>
+                <b>Les charges</b>{INSECABLE}: le tarif social du courant jusqu'à 100{INSECABLE}kWh par mois, le prix de l'eau sans assainissement, la bouteille de gaz de 6{INSECABLE}kg et le ticket de bus ordinaire. Les loyers viennent d'annonces, pas de relevés. Le premier mois coûte bien plus, avec l'avance et la caution.
+              </p>
+              <p>
                 <b>Les salaires</b>{INSECABLE}: le SMIG, et le salaire du milieu des agents de l'État{INSECABLE}: la moitié gagne plus, l'autre moins. Nous comptons 12 mois étalés sur 365 jours, avant ce qui est retenu sur la paie.
               </p>
               <p>
@@ -361,6 +376,9 @@ export default function Calculs() {
               <Link to="/economie">Économie</Link>
               <Link to="/travail">Travail</Link>
               <Link to="/prix-officiels">Prix officiels</Link>
+              <Link to="/prix-du-marche">Prix du marché</Link>
+              <Link to="/logement">Logement</Link>
+              <Link to="/transport">Transport</Link>
             </p>
             <ListeSources sources={sourcesDesCalculs(bases)} />
           </section>

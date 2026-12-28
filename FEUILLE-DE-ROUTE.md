@@ -288,12 +288,12 @@ Un sujet à la fois, dans l'ordre de ton choix :
 **Pourquoi d'abord** : tout est déjà dans nos fichiers. On rend parlants des chiffres trop grands, sans attendre un seul relevé.
 
 1. La richesse du pays, ramenée à une personne : le PIB par jour, par mois et par seconde, par habitant et par personne qui travaille, d'une année à l'autre, prix d'hier et prix d'aujourd'hui. Le budget de l'État et la dette par habitant. **Fait le 28 décembre 2026** : page `/calculs`, la part de chacun par jour depuis 1960, l'écart d'une année à l'autre, ce que le pays produit en une seconde avec un chrono, le record de 1978 et l'année où il pourrait revenir, ce qu'on produit face à deux salaires, le budget, les impôts et la dette par personne depuis 2007, et la part de chacun dans le budget de 2027. Tout part de nos fichiers, avec la marque « Notre calcul ». Reste à trouver : le revenu des familles, plus juste que le PIB.
-2. Le SMIG dans la vraie vie : loyer, courant, eau, gaz, transport, nourriture, puis ce qui reste. Chacun change la commune, la taille du logement, le nombre de personnes et les quantités.
+2. Le SMIG dans la vraie vie : loyer, courant, eau, gaz, transport, nourriture, puis ce qui reste. Chacun change la commune, la taille du logement, le nombre de personnes et les quantités. **Fait le 28 décembre 2026** : partie « Vivre avec le SMIG » de `/calculs`, trois foyers tout prêts, dix communes d'Abidjan, trois sortes de contrat, trois façons d'aller au travail, neuf aliments, ce qui est retenu sur la paie, ce qui reste ou ce qui manque, et le même foyer dans chaque commune. Restent à trouver : le texte officiel de la prime de transport, les loyers et la prime hors d'Abidjan, le prix de l'attiéké et de l'igname, et ce qu'un foyer dépense pour la santé, l'école et la famille.
 3. Le temps de travail : combien d'heures ou de jours au SMIG pour un sac de riz, une bouteille de gaz, un loyer, un plein, un mètre carré de terrain.
 4. Le pays en une journée : naissances, litres d'eau, courant, cacao vendu, appels, tout ramené à un jour ou à une minute.
 5. Le même calcul par région ou par ville, là où les prix sont connus.
 
-**Attention** : le PIB par habitant n'est pas un salaire, il compte aussi les bébés et ce que gagnent les entreprises. Les quantités mangées ou utilisées sont des exemples, à écrire comme tels et à laisser changer. Ce que le salarié cotise sur le SMIG reste à trouver.
+**Attention** : le PIB par habitant n'est pas un salaire, il compte aussi les bébés et ce que gagnent les entreprises. Les quantités mangées ou utilisées sont des exemples, à écrire comme tels et à laisser changer.
 **Ton rôle** : dire si le panier et les quantités ressemblent à la vraie vie.
 **Fini quand** : une page montre ces calculs, chacun dit de quels chiffres il part, et ils se refont seuls quand un prix change.
 
