@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
-import { comparer, listeTransport } from '../../src/domaines/transport';
+import { billets, comparer, listeTransport, prixDesCars } from '../../src/domaines/transport';
 import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
 
 it('chaque prix a une source, une date et une caisse où le voir', async () => {
@@ -10,11 +10,14 @@ it('chaque prix a une source, une date et une caisse où le voir', async () => {
   for (const p of liste) {
     expect(p.valeur, p.id).toMatch(/\d\sF$/);
     expect(p.preuve.debut <= p.preuve.collecte_le, p.id).toBe(true);
-    expect(p.preuve.sources.length, p.id).toBeGreaterThan(1);
+    // Le vendeur qui publie ses propres prix suffit. Tout le reste a deux sources.
+    if (p.ancre !== 'cars' || p.estime) expect(p.preuve.sources.length, p.id).toBeGreaterThan(1);
   }
-  for (const t of transport.cars.trajets) expect(t.mini, t.arrivee).toBeLessThan(t.maxi);
-  // Les cars ne viennent d'aucune source officielle : ils restent des estimations.
-  expect(new Set(liste.filter((p) => p.estime).map((p) => p.ancre))).toEqual(new Set(['cars']));
+  for (const t of [...transport.cars_estimes.trajets, ...transport.taxi.aeroport, ...transport.moto_taxi.lieux]) expect(t.mini).toBeLessThan(t.maxi);
+  for (const t of transport.pointe.trajets) expect(t.normal, t.id).toBeLessThan(t.plus);
+  // Ce qui ne vient ni d'un texte ni d'un vendeur reste une estimation.
+  expect(new Set(liste.filter((p) => p.estime).map((p) => p.ancre))).toEqual(new Set(['pointe', 'taxi', 'moto-taxi', 'cars']));
+  expect(liste.filter((p) => p.ancre === 'cars' && p.estime).map((p) => p.nom)).toEqual(['Car d\'Abidjan à San-Pédro', 'Car d\'Abidjan à Man']);
 });
 
 it('compare le ticket et l’abonnement', () => {
@@ -25,21 +28,37 @@ it('compare le ticket et l’abonnement', () => {
   expect(comparer(15000, 200, 0)).toBe('Dès 76\u00a0trajets');
 });
 
-it('un trajet en wôrô-wôrô relevé un jour prendra sa place tout seul', async () => {
+it('les wôrô-wôrô de Cocody coûtent de 200 à 700 F, comme le dit la presse', async () => {
+  const { woro_woro, ...reste } = await charger('transport');
+  expect(woro_woro.lignes).toHaveLength(12);
+  const montants = woro_woro.lignes.flatMap((l) => l.arrets.flatMap((a) => a.montant ?? []));
+  expect([Math.min(...montants), Math.max(...montants)]).toEqual([200, 700]);
+  // L'article coupe la dernière ligne avant la fin : on le dit, on ne devine pas.
+  expect(woro_woro.lignes.filter((l) => l.arrets.some((a) => a.montant === null)).map((l) => l.id)).toEqual(['riviera-2-angre']);
+  expect(listeTransport({ woro_woro, ...reste }).find((p) => p.id === 'woro-riviera-2-angre')!.unite).toContain('n.d.');
+});
+
+it('le prix d’un car vient des billets ordinaires, le VIP est à part', async () => {
   const transport = await charger('transport');
-  const woro_woro = { ...transport.gbaka, depart: 'Cocody', trajets: [{ arrivee: 'Plateau', montant: 1 }] };
-  expect(listeTransport({ ...transport, woro_woro }).find((p) => p.ancre === 'woro-woro')).toMatchObject({ nom: 'Wôrô-wôrô de Cocody à Plateau' });
-  expect(listeTransport(transport).some((p) => p.ancre === 'woro-woro')).toBe(false);
+  const { cars, cars_estimes, cars_bouake } = transport;
+  expect(billets(cars.trajets.find((t) => t.arrivee === 'Bouaké')!)).toEqual({ mini: 6100, maxi: 7100, vip: null });
+  expect(billets(cars.trajets.find((t) => t.arrivee === 'Yamoussoukro')!)).toEqual({ mini: 4000, maxi: 4000, vip: 9100 });
+  // La page dit que le VIP a le même prix pour toutes les villes.
+  expect(new Set(cars.trajets.flatMap((t) => billets(t).vip ?? []))).toEqual(new Set([9100]));
+  expect(prixDesCars(transport).size).toBe(cars.trajets.length + cars_estimes.trajets.length);
+  // La gare de Bouaké et les billets vendus à Abidjan donnent le même prix, dans les deux sens.
+  expect(cars_bouake.trajets.find((t) => t.arrivee === 'Abidjan')!.montant).toBe(7100);
 });
 
 it('la recherche mène au bon prix', async () => {
   const matiere = await CHARGEMENTS[0]!();
   const liens = (q: string) => chercherPartout(matiere, q).find((g) => g.nom === 'Prix des trajets')?.resultats.map((r) => r.lien);
   expect(liens('prix du ticket express')).toEqual(['/transport#bus']);
-  expect(liens('car korhogo')).toEqual(['/transport#cars']);
-  expect(liens('gbaka adjamé')).toEqual(['/transport#gbaka']);
+  expect(new Set(liens('car korhogo'))).toEqual(new Set(['/transport#cars']));
+  expect(liens('moto-taxi anyama')).toEqual(['/transport#moto-taxi']);
+  expect(new Set(liens('wôrô-wôrô angré'))).toEqual(new Set(['/transport#woro-woro', '/transport#pointe']));
+  expect(liens('taxi aéroport yopougon')).toEqual(['/transport#taxi']);
+  expect(liens('taxi communal')).toContain('/transport#communal');
+  expect(new Set(liens('gbaka adjamé'))).toEqual(new Set(['/transport#gbaka', '/transport#pointe']));
   expect(liens('péage singrobo')).toEqual(['/transport#peages']);
-  // Pas encore de prix : la page reste trouvable.
-  expect(liens('wôrô-wôrô')).toBeUndefined();
-  expect(chercherPartout(matiere, 'wôrô-wôrô').flatMap((g) => g.resultats).map((r) => r.lien)).toContain('/transport');
 });

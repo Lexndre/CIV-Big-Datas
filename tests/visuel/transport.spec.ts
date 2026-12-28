@@ -30,3 +30,19 @@ test('sur un petit téléphone, rien ne déborde des caisses', async ({ page }) 
   expect(vus).toBeGreaterThan(40);
   expect(trop).toEqual([]);
 });
+
+test('je choisis ma ligne de wôrô-wôrô, puis ma ville de départ en car', async ({ page }) => {
+  await page.goto('/transport');
+  const woro = page.locator('#woro-woro');
+  await expect(woro.getByRole('row')).toHaveCount(8);
+  await expect(woro).toContainText(/30\s800\sF par mois/);
+  await woro.getByLabel('Ligne').selectOption({ label: 'Riviera 2 – Angré' });
+  await expect(woro.getByRole('row', { name: 'Fin de la ligne' })).toContainText('n.d.');
+  await expect(woro).toContainText(/13\s200\sF par mois/);
+  const cars = page.locator('#cars');
+  await expect(cars.getByRole('listitem').filter({ hasText: 'Yamoussoukro' })).toContainText(/4\s000\sFVIP 9\s100\sF/);
+  await expect(cars.getByRole('listitem').filter({ hasText: 'estimation' })).toHaveCount(2);
+  await cars.getByRole('button', { name: 'Depuis Bouaké' }).click();
+  await expect(cars.getByRole('listitem')).toHaveCount(22);
+  await expect(cars.getByRole('listitem').filter({ hasText: 'Korhogo' })).toContainText(/5\s000\sF/);
+});

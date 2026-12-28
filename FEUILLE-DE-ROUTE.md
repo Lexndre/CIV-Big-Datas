@@ -121,7 +121,7 @@ Rassembler au même endroit les informations publiques sur la Côte d'Ivoire, m�
 |---|---|---|
 | Gares, arrêts, gares lagunaires | Oui | En partie (Abidjan placé) |
 | Lignes de bus, de gbaka, de wôrô-wôrô, métro | Oui | À chercher (SOTRA), terrain |
-| Tarifs des trajets, des cars, des péages | Non | En partie (bus, gbakas de Bingerville, cars estimés, péages) ; wôrô-wôrô et taxis : terrain |
+| Tarifs des trajets, des cars, des péages | Non | En partie (bus, gbakas de Bingerville, wôrô-wôrô de Cocody, cars, péages) ; taxi compteur et autres lignes : terrain |
 | Trafic du port, des aéroports, du train | Non | À chercher (exploitants) |
 | Accidents de la route, véhicules, permis | Non | À chercher (ministère des Transports) |
 
@@ -324,7 +324,7 @@ Un sujet à la fois, dans l'ordre de ton choix :
 ### Chantier 11 : se déplacer
 
 1. Le temps de trajet entre communes, selon l'heure et le jour. *La section est prête sur `/transport#temps`, avec des temps publiés par des études. La page `/releves/trajet` chronomètre un trajet, son attente et son prix, même sans réseau. Dix trajets attendent nos relevés. À relire : cette liste de dix.*
-2. Les prix qui manquent : wôrô-wôrô, taxi compteur, gbakas, moto-taxis, vrais prix des cars.
+2. Les prix qui manquent : wôrô-wôrô, taxi compteur, gbakas, moto-taxis, vrais prix des cars. *Fait le 28 décembre 2026 avec ce qui est publié : douze lignes de Cocody, le taxi communal à 250 F, trois trajets plus chers à certaines heures, les taxis de l'aéroport, les moto-taxis de deux quartiers, les billets de car vers onze villes et les tarifs de la gare SBTA de Bouaké. Restent à relever : le prix du compteur, les gbakas et les wôrô-wôrô hors de Cocody et de Bingerville, les cars de San-Pédro et de Man.*
 3. L'attente à la gare et à l'arrêt.
 4. La part du salaire et de la journée qui part dans les trajets.
 

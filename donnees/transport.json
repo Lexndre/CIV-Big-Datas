@@ -12,11 +12,7 @@
     "debut": "2024-07-31",
     "fin": null,
     "sources": [
-      {
-        "nom": "Afrik Soir, liste publiée par la SOTRA",
-        "adresse": "https://afriksoir.net/cote-ivoire-sotra-publie-ses-tarifs-nos-lignes-evoluent-mais-les-couts-restent-inchanges-sercom/",
-        "date": "2024-07-31"
-      },
+      { "nom": "Afrik Soir, liste publiée par la SOTRA", "adresse": "https://afriksoir.net/cote-ivoire-sotra-publie-ses-tarifs-nos-lignes-evoluent-mais-les-couts-restent-inchanges-sercom/", "date": "2024-07-31" },
       {
         "nom": "Koaci, juillet 2024",
         "adresse": "https://www.koaci.com/article/2024/07/28/cote-divoire/societe/cote-divoire-dementi-de-la-sotra-sur-la-hausse-des-prix-du-ticket-des-lignes-monbus-le-tarif-reste-inchange-a-200frs_179780.html",
@@ -40,21 +36,9 @@
     "debut": "2026-11-20",
     "fin": null,
     "sources": [
-      {
-        "nom": "Linfodrome, novembre 2026",
-        "adresse": "https://www.linfodrome.com/societe/127870-transport-a-abidjan-trois-moyens-de-payer-son-trajet-a-la-sotra-sans-especes-ni-ticket-papier",
-        "date": "2026-11-20"
-      },
-      {
-        "nom": "SOTRA, inscription en ligne",
-        "adresse": "https://enrolement.sotra.ci/",
-        "date": null
-      },
-      {
-        "nom": "Abidjan.net, bus de Bouaké",
-        "adresse": "https://news.abidjan.net/articles/727385/mobilite-urbaine-la-sotra-ameliore-ses-services-a-bouake",
-        "date": null
-      }
+      { "nom": "Linfodrome, novembre 2026", "adresse": "https://www.linfodrome.com/societe/127870-transport-a-abidjan-trois-moyens-de-payer-son-trajet-a-la-sotra-sans-especes-ni-ticket-papier", "date": "2026-11-20" },
+      { "nom": "SOTRA, inscription en ligne", "adresse": "https://enrolement.sotra.ci/", "date": null },
+      { "nom": "Abidjan.net, bus de Bouaké", "adresse": "https://news.abidjan.net/articles/727385/mobilite-urbaine-la-sotra-ameliore-ses-services-a-bouake", "date": null }
     ],
     "fiabilite": "C",
     "collecte_le": "2026-12-25",
@@ -62,52 +46,247 @@
   },
   "gbaka": {
     "depart": "Bingerville",
-    "trajets": [
-      { "arrivee": "Fêkessé", "montant": 200 },
-      { "arrivee": "Nouveau Goudron", "montant": 300 },
-      { "arrivee": "Adjamé", "montant": 500 }
-    ],
+    "trajets": [{ "arrivee": "Fêkessé", "montant": 200 }, { "arrivee": "Nouveau Goudron", "montant": 300 }, { "arrivee": "Adjamé", "montant": 500 }],
     "debut": "2026-10-19",
     "fin": null,
     "sources": [
-      {
-        "nom": "Linfodrome, novembre 2026",
-        "adresse": "https://www.linfodrome.com/societe/127929-gbaka-de-bingerville-la-mairie-fixe-les-tarifs-par-zone-les-fraudeurs-sanctionnes",
-        "date": "2026-11-23"
-      },
-      {
-        "nom": "Linfodrome, octobre 2026",
-        "adresse": "https://www.linfodrome.com/societe/126930-gbakas-pour-bingerville-les-nouveaux-tarifs-de-transport-sous-surveillance",
-        "date": "2026-10-27"
-      }
+      { "nom": "Linfodrome, novembre 2026", "adresse": "https://www.linfodrome.com/societe/127929-gbaka-de-bingerville-la-mairie-fixe-les-tarifs-par-zone-les-fraudeurs-sanctionnes", "date": "2026-11-23" },
+      { "nom": "Linfodrome, octobre 2026", "adresse": "https://www.linfodrome.com/societe/126930-gbakas-pour-bingerville-les-nouveaux-tarifs-de-transport-sous-surveillance", "date": "2026-10-27" }
     ],
     "fiabilite": "C",
     "collecte_le": "2026-12-25",
     "verifie_le": null
   },
-  "woro_woro": null,
-  "cars": {
-    "depart": "Abidjan",
-    "trajets": [
-      { "arrivee": "Yamoussoukro", "mini": 3000, "maxi": 5000 },
-      { "arrivee": "Bouaké", "mini": 5000, "maxi": 8000 },
-      { "arrivee": "San-Pédro", "mini": 6000, "maxi": 10000 },
-      { "arrivee": "Man", "mini": 8000, "maxi": 12000 },
-      { "arrivee": "Korhogo", "mini": 8000, "maxi": 13000 }
+  "woro_woro": {
+    "commune": "Cocody",
+    "lignes": [
+      {
+        "id": "cocody-angre",
+        "nom": "Cocody – Angré",
+        "depart": "Pharmacie Saint-Jean",
+        "arrets": [
+          { "nom": "Carrefour Vie", "montant": 200 },
+          { "nom": "Carrefour Mobile", "montant": 400 },
+          { "nom": "Carrefour Opéra", "montant": 500 },
+          { "nom": "Carrefour du 22e arrondissement", "montant": 700 },
+          { "nom": "Carrefour Petro Ivoire", "montant": 500 },
+          { "nom": "Carrefour Château", "montant": 700 },
+          { "nom": "Fin goudron", "montant": 700 }
+        ]
+      },
+      { "id": "riviera-2-cocody", "nom": "Riviera 2 – Cocody", "depart": "Feu de la Riviera 2", "arrets": [{ "nom": "Carrefour du marché d'Anono", "montant": 200 }, { "nom": "Feu de la paroisse Saint-Jean", "montant": 300 }] },
+      {
+        "id": "zoo-attoban",
+        "nom": "Zoo – Attoban",
+        "depart": "Feu du Zoo",
+        "arrets": [{ "nom": "Carrefour Sainte-Cécile", "montant": 200 }, { "nom": "Feu du 30e arrondissement", "montant": 300 }, { "nom": "Pharmacie Saint-Bernard", "montant": 300 }]
+      },
+      { "id": "agban-vallon", "nom": "Agban – Vallon", "depart": "Carrefour II Plateaux Agban", "arrets": [{ "nom": "Station Ola", "montant": 200 }, { "nom": "Ancienne banque NSIA, rue des Jardins", "montant": 300 }] },
+      { "id": "9-kilos-riviera-3", "nom": "9 Kilos – Riviera 3", "depart": "Carrefour 9 Kilos", "arrets": [{ "nom": "Carrefour de la Mosquée", "montant": 200 }, { "nom": "Gare STL", "montant": 300 }] },
+      {
+        "id": "palmeraie-angre-chu",
+        "nom": "Palmeraie – Angré par le CHU",
+        "depart": "Rond-point Sodeci",
+        "arrets": [{ "nom": "Carrefour Saint-Viateur", "montant": 300 }, { "nom": "Carrefour du CHU d'Angré", "montant": 400 }, { "nom": "Fin goudron", "montant": 600 }]
+      },
+      {
+        "id": "palmeraie-angre",
+        "nom": "Palmeraie – Angré",
+        "depart": "Carrefour du 18e arrondissement",
+        "arrets": [
+          { "nom": "Feu de l'immeuble CGK", "montant": 400 },
+          { "nom": "Carrefour Prière", "montant": 400 },
+          { "nom": "Carrefour Terminus 81-82", "montant": 500 },
+          { "nom": "Carrefour Petro Ivoire", "montant": 500 },
+          { "nom": "Carrefour Angré", "montant": 600 }
+        ]
+      },
+      { "id": "bonoumin", "nom": "Bonoumin", "depart": "Carrefour 9 Kilos", "arrets": [{ "nom": "Carrefour Réveil", "montant": 200 }, { "nom": "Boulangerie Marise", "montant": 300 }] },
+      { "id": "las-palmas", "nom": "Las Palmas", "depart": "Carrefour Las Palmas", "arrets": [{ "nom": "Pharmacie du Vallon", "montant": 200 }, { "nom": "Carrefour Saint-Jean", "montant": 300 }] },
+      { "id": "blockhaus", "nom": "Blockhaus", "depart": "Centre de santé", "arrets": [{ "nom": "Carrefour Inades", "montant": 200 }, { "nom": "CHU de Cocody", "montant": 300 }] },
+      { "id": "riviera-2-riviera-3", "nom": "Riviera 2 – Riviera 3", "depart": "Station First Petroleum", "arrets": [{ "nom": "Carrefour de la Mosquée", "montant": 200 }, { "nom": "Au Bateau, STL", "montant": 300 }] },
+      {
+        "id": "riviera-2-angre",
+        "nom": "Riviera 2 – Angré",
+        "depart": "Rond-point de la 2",
+        "arrets": [{ "nom": "Pharmacie Saint-Bernard", "montant": 200 }, { "nom": "Carrefour du 30e arrondissement", "montant": 300 }, { "nom": "Fin de la ligne", "montant": null }]
+      }
     ],
-    "debut": "2026-01-10",
+    "debut": "2025-08-06",
+    "fin": null,
+    "sources": [
+      { "nom": "Pulse Côte d'Ivoire, août 2025", "adresse": "https://www.pulse.ci/article/transport-voici-les-nouvelles-reglementations-tarifaires-de-la-mairie-de-cocody-2025080609565381626", "date": "2025-08-06" },
+      { "nom": "Le Front Libéral, août 2025", "adresse": "https://lefrontliberal.com/2025/08/13/transport-communal-cocody-dresse-les-woro-woro-efface-les-lignes-sauvages-fixe-des-tarifs/", "date": "2025-08-13" },
+      {
+        "nom": "KOACI, décembre 2025",
+        "adresse": "https://www.koaci.com/article/2025/12/26/cote-divoire/societe/cote-divoire-transport-a-cocody-larrete-municipal-pour-lutter-contre-la-concurrence-deloyale-et-le-desordre-dans-le-secteur-contraignant_193175.html",
+        "date": "2025-12-26"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null
+  },
+  "communal": {
+    "montant": 250,
+    "debut": "2022-07-12",
     "fin": null,
     "sources": [
       {
-        "nom": "ErooambaHub, décembre 2026",
-        "adresse": "https://erooamba.com/simulateurs/voyage-compagnies-transport-cote-divoire",
-        "date": "2026-12-22"
+        "nom": "Agence ivoirienne de presse, novembre 2026",
+        "adresse": "https://www.aip.ci/cote-divoire-aip-la-mairie-de-bondoukou-renforce-les-mesures-pour-faire-respecter-le-nouveau-tarif-des-taxis-communaux/",
+        "date": "2026-11-04"
+      },
+      { "nom": "Le Banco, juillet 2022", "adresse": "https://lebanco.net/news/45104-cote-divoire-transport-urbain-a-abidjan-aucune-augmentation-de-tarif-autorisee.html", "date": "2022-07-12" }
+    ],
+    "fiabilite": "B",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null
+  },
+  "pointe": {
+    "trajets": [
+      { "id": "gbaka-abobo-adjame", "moyen": "Gbaka", "nom": "De la mairie d'Abobo à Adjamé Liberté", "normal": 200, "plus": 300, "quand": "aux heures de pointe" },
+      { "id": "woro-angre-plateaux", "moyen": "Wôrô-wôrô", "nom": "D'Angré aux II Plateaux", "normal": 300, "plus": 400, "quand": "aux heures de pointe" },
+      { "id": "woro-adjame-plateau", "moyen": "Wôrô-wôrô", "nom": "D'Adjamé au Plateau", "normal": 300, "plus": 400, "quand": "au retour" }
+    ],
+    "debut": "2023-05-08",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "KOACI, mai 2023",
+        "adresse": "https://www.koaci.com/article/2023/05/08/cote-divoire/societe/cote-divoire-abobo-les-nouveaux-gbaka-en-circulation-pas-soumis-au-diktat-des-gnambro-et-des-syndicats-des-transporteurs_169181.html",
+        "date": "2023-05-08"
+      },
+      { "nom": "Fraternité Matin, repris par Le Banco, mai 2023", "adresse": "https://lebanco.net/news/46786-leditorial-dadama-kone-transport-et-vie-chere.html", "date": "2023-05-16" }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null
+  },
+  "taxi": {
+    "course": { "mini": 1000, "maxi": 3000 },
+    "aeroport": [
+      { "nom": "Port-Bouët, Zone 4, Marcory", "mini": 1000, "maxi": 3000 },
+      { "nom": "Plateau, Treichville", "mini": 3000, "maxi": 5000 },
+      { "nom": "Cocody, Riviera", "mini": 4500, "maxi": 6500 },
+      { "nom": "Yopougon, Adjamé", "mini": 6000, "maxi": 9000 },
+      { "nom": "Songon, Bingerville, Anyama", "mini": 10500, "maxi": 15500 }
+    ],
+    "debut": "2026-04-04",
+    "fin": null,
+    "sources": [
+      { "nom": "Le Ciel africain, avril 2026", "adresse": "https://le-ciel-africain.com/transport-depuis-laeroport-dabidjan/", "date": "2026-04-04" },
+      { "nom": "Guide du Routard", "adresse": "https://www.routard.com/fr/guide/a/transports/afrique/cote-d-ivoire", "date": null }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null
+  },
+  "moto_taxi": {
+    "lieux": [{ "nom": "Anyama", "mini": 100, "maxi": 200, "detail": "pour rejoindre la grande voie" }, { "nom": "N'Dotré", "mini": 100, "maxi": 2000, "detail": "raconté par un conducteur" }],
+    "debut": "2026-03-05",
+    "fin": null,
+    "sources": [
+      { "nom": "Connectionivoirienne, août 2026", "adresse": "https://connectionivoirienne.net/2026/08/25/cote-divoire-transport-urbain-letat-des-routes-penalise-les-taxis-communaux/", "date": "2026-08-25" },
+      { "nom": "Le360 Afrique, mars 2026", "adresse": "https://afrique.le360.ma/societe/abidjan-proliferation-des-taxis-motos-quand-la-solution-devient-probleme_SISCPNPBZFFTJEP6ZSE23SWBVM/", "date": "2026-03-05" }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null
+  },
+  "cars": {
+    "depart": "Abidjan",
+    "trajets": [
+      {
+        "arrivee": "Yamoussoukro",
+        "minutes": 210,
+        "departs": 20,
+        "billets": [{ "compagnie": "AVS", "vip": false, "montant": 4000 }, { "compagnie": "STB", "vip": false, "montant": 4000 }, { "compagnie": "STB", "vip": true, "montant": 9100 }]
       },
       {
-        "nom": "AbidjanExpress, janvier 2026",
-        "adresse": "http://www.abidjanexpress.com/2026/01/10/rapport-danalyse-strategique-le-marche-du-transport-interurbain-en-cote-divoire-2024-2026/",
-        "date": "2026-01-10"
-      }
+        "arrivee": "Bouaké",
+        "minutes": 330,
+        "departs": 10,
+        "billets": [{ "compagnie": "ETV", "vip": false, "montant": 6100 }, { "compagnie": "STB", "vip": false, "montant": 6100 }, { "compagnie": "AVS", "vip": false, "montant": 7100 }]
+      },
+      { "arrivee": "Gagnoa", "minutes": 360, "departs": 2, "billets": [{ "compagnie": "AVS", "vip": false, "montant": 3500 }] },
+      {
+        "arrivee": "Katiola",
+        "minutes": 375,
+        "departs": 8,
+        "billets": [{ "compagnie": "ETV", "vip": false, "montant": 7100 }, { "compagnie": "STB", "vip": false, "montant": 7100 }, { "compagnie": "STB", "vip": true, "montant": 9100 }]
+      },
+      {
+        "arrivee": "Niakara",
+        "minutes": 435,
+        "departs": 10,
+        "billets": [{ "compagnie": "STB", "vip": false, "montant": 7100 }, { "compagnie": "SIDO", "vip": false, "montant": 8000 }, { "compagnie": "ETV", "vip": false, "montant": 8100 }, { "compagnie": "STB", "vip": true, "montant": 9100 }]
+      },
+      { "arrivee": "Guiglo", "minutes": 450, "departs": 2, "billets": [{ "compagnie": "AVS", "vip": false, "montant": 7600 }] },
+      {
+        "arrivee": "Kanawolo",
+        "minutes": 480,
+        "departs": 10,
+        "billets": [{ "compagnie": "STB", "vip": false, "montant": 7100 }, { "compagnie": "SIDO", "vip": false, "montant": 8000 }, { "compagnie": "ETV", "vip": false, "montant": 8100 }, { "compagnie": "STB", "vip": true, "montant": 9100 }]
+      },
+      {
+        "arrivee": "Korhogo",
+        "minutes": 540,
+        "departs": 5,
+        "billets": [{ "compagnie": "SIDO", "vip": false, "montant": 8000 }, { "compagnie": "STB", "vip": false, "montant": 8100 }, { "compagnie": "STB", "vip": true, "montant": 9100 }]
+      },
+      { "arrivee": "Tafiré", "minutes": 540, "departs": 5, "billets": [{ "compagnie": "ETV", "vip": false, "montant": 8100 }] },
+      { "arrivee": "Ferkessédougou", "minutes": 600, "departs": 5, "billets": [{ "compagnie": "ETV", "vip": false, "montant": 8100 }] },
+      { "arrivee": "Ouangolodougou", "minutes": 660, "departs": 5, "billets": [{ "compagnie": "ETV", "vip": false, "montant": 9100 }] }
+    ],
+    "debut": "2026-12-28",
+    "fin": null,
+    "sources": [{ "nom": "Yango Bus, billets en vente", "adresse": "https://bus.yango.com/fr-ci/bus/abidjan-bouake/", "date": "2026-12-28" }],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null
+  },
+  "cars_bouake": {
+    "depart": "Bouaké",
+    "trajets": [
+      { "arrivee": "M'Bahiakro", "montant": 2000 },
+      { "arrivee": "Yamoussoukro", "montant": 2500 },
+      { "arrivee": "Daoukro", "montant": 3500 },
+      { "arrivee": "Diégonéfla", "montant": 3500 },
+      { "arrivee": "Oumé", "montant": 4000 },
+      { "arrivee": "Korhogo", "montant": 5000 },
+      { "arrivee": "Abengourou", "montant": 6100 },
+      { "arrivee": "Divo", "montant": 6100 },
+      { "arrivee": "Gagnoa", "montant": 6100 },
+      { "arrivee": "Kotobi", "montant": 6100 },
+      { "arrivee": "Boundiali", "montant": 7000 },
+      { "arrivee": "Ouangolodougou", "montant": 7000 },
+      { "arrivee": "Abidjan", "montant": 7100 },
+      { "arrivee": "Agnibilékrou", "montant": 7100 },
+      { "arrivee": "Soubré", "montant": 7600 },
+      { "arrivee": "Méagui", "montant": 8100 },
+      { "arrivee": "Tanda", "montant": 8100 },
+      { "arrivee": "Madinani", "montant": 9000 },
+      { "arrivee": "Odienné", "montant": 9000 },
+      { "arrivee": "Tiémé", "montant": 9000 },
+      { "arrivee": "Bondoukou", "montant": 9100 },
+      { "arrivee": "San-Pédro", "montant": 9100 }
+    ],
+    "debut": "2026-12-28",
+    "fin": null,
+    "sources": [{ "nom": "Gare SBTA de Bouaké", "adresse": "https://gare-sbta-bouake.com/", "date": "2026-12-28" }],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null
+  },
+  "cars_estimes": {
+    "depart": "Abidjan",
+    "trajets": [{ "arrivee": "San-Pédro", "mini": 6000, "maxi": 10000 }, { "arrivee": "Man", "mini": 8000, "maxi": 12000 }],
+    "debut": "2026-01-10",
+    "fin": null,
+    "sources": [
+      { "nom": "ErooambaHub, décembre 2026", "adresse": "https://erooamba.com/simulateurs/voyage-compagnies-transport-cote-divoire", "date": "2026-12-22" },
+      { "nom": "AbidjanExpress, janvier 2026", "adresse": "http://www.abidjanexpress.com/2026/01/10/rapport-danalyse-strategique-le-marche-du-transport-interurbain-en-cote-divoire-2024-2026/", "date": "2026-01-10" }
     ],
     "fiabilite": "D",
     "collecte_le": "2026-12-25",
@@ -127,16 +306,8 @@
     "debut": "2025-02-10",
     "fin": null,
     "sources": [
-      {
-        "nom": "Afrique sur 7, février 2025",
-        "adresse": "https://www.afrique-sur7.fr/cote-divoire-baisse-des-tarifs-de-peage",
-        "date": "2025-02-08"
-      },
-      {
-        "nom": "Le360 Afrique, février 2025",
-        "adresse": "https://afrique.le360.ma/economie/cote-divoire-les-tarifs-de-peage-autoroutiers-baissent-pas-les-reclamations_OS3V4YTHVRGMHMHNLRO4D3OSSU/",
-        "date": "2025-02-16"
-      },
+      { "nom": "Afrique sur 7, février 2025", "adresse": "https://www.afrique-sur7.fr/cote-divoire-baisse-des-tarifs-de-peage", "date": "2025-02-08" },
+      { "nom": "Le360 Afrique, février 2025", "adresse": "https://afrique.le360.ma/economie/cote-divoire-les-tarifs-de-peage-autoroutiers-baissent-pas-les-reclamations_OS3V4YTHVRGMHMHNLRO4D3OSSU/", "date": "2025-02-16" },
       {
         "nom": "Koaci, Mondoukou et Grand-Bassam",
         "adresse": "https://www.koaci.com/index.php/article/2026/04/01/cote-divoire/societe/cote-divoire-mise-en-service-officielle-mardi-du-poste-de-peage-de-mondoukou-voici-les-tarifs_195503.html",
@@ -157,11 +328,7 @@
         "adresse": "https://www.koaci.com/index.php/article/2024/06/27/cote-divoire/societe/cote-divoire-ouverture-officielle-du-peage-du-4e-pont-dabidjan-le-lundi-1er-juillet-voici-les-tarifs-appliques_179007.html",
         "date": "2024-06-27"
       },
-      {
-        "nom": "Abidjan.net, 3e pont",
-        "adresse": "https://news.abidjan.net/articles/519606/cote-divoire-le-peage-effectif-sur-le-pont-hkb-vendredi",
-        "date": null
-      }
+      { "nom": "Abidjan.net, 3e pont", "adresse": "https://news.abidjan.net/articles/519606/cote-divoire-le-peage-effectif-sur-le-pont-hkb-vendredi", "date": null }
     ],
     "fiabilite": "C",
     "collecte_le": "2026-12-25",

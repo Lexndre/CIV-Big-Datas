@@ -42,6 +42,8 @@ for (const largeur of [360, 768])
     for (const culture of ['cacao', 'cafe', 'anacarde', 'hevea', 'coton']) {
       await page.goto(`/agriculture?culture=${culture}`);
       await expect(page.locator('#mots dt')).toHaveCount(12);
+      // Avant Jost, la police de secours est plus large.
+      await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(largeur);
       const { vus, trop } = await page.locator('main article').evaluateAll((caisses) => {
         const morceaux = caisses.flatMap((c) => {

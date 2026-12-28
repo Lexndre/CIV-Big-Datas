@@ -924,14 +924,38 @@ export interface CommerceExterieur {
   pays: PreuvePrix & { annee: number; liste: PaysEchange[]; zones: ({ nom: string } & Record<Sens, number>)[]; voisins: Record<Sens, number> };
 }
 
+export interface LigneWoro {
+  id: string;
+  nom: string;
+  depart: string;
+  arrets: { nom: string; montant: number | null }[];
+}
+
+export interface TrajetEnCar {
+  arrivee: string;
+  minutes: number;
+  departs: number;
+  billets: { compagnie: string; vip: boolean; montant: number }[];
+}
+
 export interface Transport {
   tickets: PreuvePrix & { lignes: { id: string; nom: string; detail: string | null; mots: string; montant: number }[] };
   /** Par mois. */
   abonnements: PreuvePrix & { formules: { id: string; nom: string; montant: number }[] };
   gbaka: PreuvePrix & TrajetsFixes;
-  /** null : pas encore relevé. Même forme que le gbaka ensuite. */
-  woro_woro: (PreuvePrix & TrajetsFixes) | null;
-  cars: PreuvePrix & { depart: string; trajets: { arrivee: string; mini: number; maxi: number }[] };
+  /** Les lignes d'une commune et le prix à chaque arrêt, dans l'ordre publié. null : prix non publié. */
+  woro_woro: PreuvePrix & { commune: string; lignes: LigneWoro[] };
+  /** La course dans sa commune, prix national. */
+  communal: PreuvePrix & { montant: number };
+  /** Le même trajet, un moment ordinaire puis un moment chargé. */
+  pointe: PreuvePrix & { trajets: { id: string; moyen: string; nom: string; normal: number; plus: number; quand: string }[] };
+  taxi: PreuvePrix & { course: { mini: number; maxi: number }; aeroport: { nom: string; mini: number; maxi: number }[] };
+  moto_taxi: PreuvePrix & { lieux: { nom: string; mini: number; maxi: number; detail: string }[] };
+  /** Des billets en vente. `minutes` : la durée annoncée ; `departs` : par jour. */
+  cars: PreuvePrix & { depart: string; trajets: TrajetEnCar[] };
+  cars_bouake: PreuvePrix & TrajetsFixes;
+  /** Les villes sans billet en vente sur internet. */
+  cars_estimes: PreuvePrix & { depart: string; trajets: { arrivee: string; mini: number; maxi: number }[] };
   /** Pour une voiture, à chaque poste. */
   peages: PreuvePrix & { routes: { id: string; nom: string; postes: string[]; montant: number }[] };
 }

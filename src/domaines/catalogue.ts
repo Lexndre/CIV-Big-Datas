@@ -182,7 +182,7 @@ export async function rassembler(): Promise<Donnee[]> {
     valeur: p.valeur,
     texte: `${p.nom}, ${p.unite}.`,
     domaine: TRANSPORT,
-    sorte: p.estime ? 'Estimation' : 'Tarif officiel',
+    sorte: p.estime ? 'Estimation' : p.ancre === 'cars' ? 'Prix relevé' : 'Tarif officiel',
     source: p.preuve.sources.map((s) => s.nom).join(' ; '),
     date: p.preuve.debut,
     lien: `/transport#${p.ancre}`,

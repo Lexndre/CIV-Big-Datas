@@ -11,6 +11,7 @@ import { semaine } from './marche';
 import { francs, nombre, rang } from './outils';
 import { lireRegions, type FaitRegion, type Matiere } from './regions';
 import { cheminVille, VILLES } from './registre';
+import { prixDesCars } from './transport';
 import type { Fait, Liste, Statistique } from './types';
 
 export interface PageVille {
@@ -55,7 +56,7 @@ function mesurer({ population, pharmacies, 'prix-marche': marche, transport }: C
   const recensees = new Map(population.villes.liste.filter((v) => v.region !== 'abidjan').map((v) => [v.nom, v]));
   const seules = new Map(population.villes_seules.liste.map((v) => [v.nom, v]));
   const officines = new Map(pharmacies.villes.map((v) => [v.nom, v.pharmacies]));
-  const trajets = new Map(transport.cars?.trajets.map((t) => [t.arrivee, t]));
+  const trajets = prixDesCars(transport);
   const { bulletin } = marche;
   const releve = new Map(bulletin.villes.map((v) => [v.nom, v.id]));
   const kilo = (id: string): Mesure => {
@@ -72,7 +73,7 @@ function mesurer({ population, pharmacies, 'prix-marche': marche, transport }: C
       date: bulletin.fin,
     };
   };
-  const cars = { ecrire: francs, limite: "prix trouvés sur des sites de voyage, à vérifier à la gare. Les autres villes n'en ont pas.", source: transport.cars ? noms(transport.cars) : 'n.d.', date: transport.cars?.debut ?? null };
+  const cars = { ecrire: francs, limite: "billets ordinaires en vente sur internet ; pour San-Pédro et Man, prix trouvés sur des sites de voyage. Les autres villes n'en ont pas.", source: `${noms(transport.cars)} ; ${noms(transport.cars_estimes)}`, date: transport.cars.debut };
   const prix = bulletin.produits.map((p) => p.id);
   const moitie = Math.ceil(prix.length / 2);
   return [
@@ -192,7 +193,7 @@ export function construirePageVille(ville: Ville, chiffres: Chiffres): PageVille
     { quoi: 'les habitants', de: population.villes.sources },
     { quoi: 'la ville sans ses villages', de: population.villes_seules.sources },
     { quoi: 'les prix du marché', de: marche.bulletin.sources },
-    { quoi: 'les cars', de: transport.cars?.sources ?? [] },
+    { quoi: 'les cars', de: [...transport.cars.sources, ...transport.cars_estimes.sources] },
   ];
   return {
     ville,

@@ -1,16 +1,13 @@
 import { use, useState } from 'react';
 import { Cadre } from '../../app/Cadre';
 import { useAncre } from '../../app/useAncre';
-import { LIENS } from '../../config';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
-import type { PreuvePrix, TrajetsFixes, Transport as Donnees } from '../../data/types';
-import { fourchette } from '../../domaines/marche';
+import type { Transport as Donnees } from '../../data/types';
 import { francs, jour, nombre } from '../../domaines/outils';
 import { comparer } from '../../domaines/transport';
 import { Bloc3D } from '../../ui/Bloc3D';
-import { Lien } from '../../ui/Lien';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
 import { ListeSources } from '../ListeSources';
@@ -19,9 +16,9 @@ import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { Quantite, lireNombre } from '../Quantite';
-import { Tableau } from '../Tableau';
 import communs from '../pratique.module.css';
 import { sourcesDuTransport } from '../sources';
+import { Cars, DansLaCommune, PointeEtMoto, Taxi } from './Collectifs';
 import { Temps, type BasesDuTrajet } from './Temps';
 import styles from './Transport.module.css';
 
@@ -103,17 +100,10 @@ function Bus({ tickets, abonnements }: Pick<Donnees, 'tickets' | 'abonnements'>)
   );
 }
 
-const Fixes = ({ liste }: { liste: PreuvePrix & TrajetsFixes }) => (
-  <>
-    <p className={prix.periode}>Depuis le {jour(liste.debut)}</p>
-    <Tableau titre={`De ${liste.depart} à`} colonne="Trajet" lignes={liste.trajets.map((t) => ({ nom: t.arrivee, montant: t.montant }))} />
-  </>
-);
-
 export default function Transport() {
   const { transport, temps, nos, regles } = use(lire());
   useAncre();
-  const { tickets, abonnements, gbaka, woro_woro: woro, cars, peages } = transport;
+  const { tickets, abonnements, peages } = transport;
   const nord = peages.routes[0]!;
   return (
     <Cadre pleinEcran>
@@ -124,7 +114,10 @@ export default function Transport() {
           <div className={communs.accroche}>
             <h1>Combien le trajet{INSECABLE}?</h1>
             <p className={population.sauts}>
-              <a href="#bus">Les prix</a>
+              <a href="#bus">Bus et bateau</a>
+              <a href="#woro-woro">Wôrô-wôrô et gbaka</a>
+              <a href="#cars">Les cars</a>
+              <a href="#taxi">Taxi et péages</a>
               <a href="#temps">Le temps de trajet</a>
               <a href="#dix-trajets">Les trajets à chronométrer</a>
               <a href="#methode">Méthode</a>
@@ -134,42 +127,17 @@ export default function Transport() {
             <Bus tickets={tickets} abonnements={abonnements} />
           </div>
           <div className={`${prix.caisses} ${marche.caisses}`}>
-            <Bloc3D id="gbaka" fond="#0f7a4c" encre="#ffffff" flex="1 1 230px" rang={2}>
-              <h2>Gbaka</h2>
-              <Fixes liste={gbaka} />
-              <p>Prix fixés par la mairie, même aux heures de pointe. Ailleurs, aucun tarif officiel trouvé.</p>
-              <Preuve p={gbaka} />
-            </Bloc3D>
-            <Bloc3D id="woro-woro" fond="#6d3a83" encre="#ffffff" flex="1 1 230px" rang={3}>
-              <h2>Wôrô-wôrô</h2>
-              {woro ? (
-                <>
-                  <Fixes liste={woro} />
-                  <Preuve p={woro} />
-                </>
-              ) : (
-                <>
-                  <p className={marche.inconnu}>
-                    <strong>n.d.</strong>
-                  </p>
-                  <p>Aucun tarif officiel publié, pour le taxi compteur non plus. Tu en prends{INSECABLE}? Dis-nous le départ, l'arrivée, le prix et l'heure.</p>
-                  <p>
-                    <Lien vers={LIENS.ajouterDonnee} className={marche.envoyer}>
-                      Donner un prix
-                    </Lien>
-                  </p>
-                </>
-              )}
-            </Bloc3D>
-            <Bloc3D id="cars" fond="#1f57a4" encre="#ffffff" flex="1.35 1 290px" rang={4}>
-              <h2>Car</h2>
-              <p className={prix.periode}>Estimations, à confirmer à la gare</p>
-              <Tableau titre={`D'${cars.depart} à`} colonne="Aller simple" lignes={cars.trajets.map((t) => ({ nom: t.arrivee, montant: fourchette(t.mini, t.maxi).replace(/^de\s/, '') }))} />
-              <Preuve p={cars} />
-            </Bloc3D>
+            <DansLaCommune woro_woro={transport.woro_woro} communal={transport.communal} gbaka={transport.gbaka} />
           </div>
           <div className={`${prix.caisses} ${marche.caisses}`}>
-            <Bloc3D id="peages" fond="#8f2a4a" encre="#ffffff" flex="1 1 100%" rang={5}>
+            <PointeEtMoto pointe={transport.pointe} moto_taxi={transport.moto_taxi} />
+          </div>
+          <div className={`${prix.caisses} ${marche.caisses}`}>
+            <Cars cars={transport.cars} cars_bouake={transport.cars_bouake} cars_estimes={transport.cars_estimes} />
+          </div>
+          <div className={`${prix.caisses} ${marche.caisses}`}>
+            <Taxi taxi={transport.taxi} />
+            <Bloc3D id="peages" fond="#8a4f00" encre="#ffffff" flex="1.2 1 380px" rang={9}>
               <h2>Péages</h2>
               <p className={prix.periode}>
                 Pour une voiture, à chaque poste. Sur l'autoroute du Nord, tu passes {nord.postes.length} postes jusqu'à Bouaké{INSECABLE}: {francs(nord.postes.length * nord.montant)} l'aller.
@@ -202,10 +170,22 @@ export default function Transport() {
                 <b>Abonnements</b>{INSECABLE}: les montants viennent de la presse de novembre 2026. La SOTRA confirme celui des élèves et des étudiants. La carte s'achète en plus.
               </p>
               <p>
+                <b>Wôrô-wôrô</b>{INSECABLE}: la mairie de Cocody a fixé les lignes et les prix par un arrêté. Nous les recopions de la presse. À la ligne Cocody – Angré, un arrêt plus loin coûte moins cher que celui d'avant{INSECABLE}: c'est publié comme ça. En décembre 2025, KOACI écrivait que des conducteurs ne respectaient pas l'arrêté.
+              </p>
+              <p>
+                <b>Taxi communal</b>{INSECABLE}: les transporteurs l'ont confirmé en 2022 pour Abidjan. En novembre 2026, le maire de Bondoukou parlait encore de 250{INSECABLE}F comme du tarif national.
+              </p>
+              <p>
                 <b>Gbaka</b>{INSECABLE}: à Bingerville, la mairie et les transporteurs ont fixé les prix en octobre 2026. Un article cite Djambé à la place d'Adjamé, au même prix.
               </p>
               <p>
-                <b>Cars</b>{INSECABLE}: les compagnies ne publient pas leurs prix. Nous donnons le plus bas et le plus haut trouvés sur deux sites, qui ne sont pas toujours d'accord.
+                <b>Quand le prix monte</b>{INSECABLE}: trois exemples cités dans deux articles de mai 2023. Ces prix ont pu changer.
+              </p>
+              <p>
+                <b>Taxi compteur et moto-taxi</b>{INSECABLE}: nous n'avons trouvé aucun texte officiel. Les prix depuis l'aéroport viennent d'un seul site, qui les dit affichés à l'arrivée. Ceux des motos viennent de deux reportages.
+              </p>
+              <p>
+                <b>Cars</b>{INSECABLE}: nous lisons les billets en vente sur Yango Bus et les tarifs de la gare SBTA de Bouaké. D'autres compagnies existent. Pour San-Pédro et Man, nous donnons le plus bas et le plus haut trouvés sur deux sites de voyage. La durée est celle annoncée, souvent plus longue en vrai.
               </p>
               <p>
                 <b>Péages</b>{INSECABLE}: les prix viennent des annonces du ministère, reprises par la presse. Celui du 3e pont date de son ouverture. Les camions et les cars paient plus cher.

@@ -30,7 +30,7 @@ test('une fiche mène à la comparaison, qui ramène à la fiche', async ({ page
 test('une sorte de lieu inconnue mène aux villes ; un tableau sans chiffre disparaît', async ({ page }) => {
   await page.goto('/comparer/planetes');
   await expect(page).toHaveURL('/comparer/villes');
-  await page.goto('/comparer/villes?a=duekoue&b=guiglo');
+  await page.goto('/comparer/villes?a=duekoue&b=sinfra');
   await expect(page.getByRole('heading', { name: 'Population' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Pharmacies et cars' })).toHaveCount(0);
   await expect(page.locator('main p').filter({ hasText: 'Pas de chiffre pour ces deux lieux' })).toContainText('Pharmacies au registre');

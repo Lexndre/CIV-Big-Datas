@@ -31,7 +31,7 @@ test('un résultat de liste ouvre la bonne liste, déjà filtrée', async ({ pag
 test('tous les chiffres trouvés s’ouvrent dans le catalogue', async ({ page }) => {
   await ouvrir(page, '/donnees');
   await champ(page).fill('cocody');
-  await page.getByRole('link', { name: /^Vois les \d+ résultats/ }).click();
+  await page.getByRole('link', { name: /^Vois les \d+ résultats/ }).and(page.locator('[href*="cherche=cocody"]')).click();
   await expect(page).toHaveURL('/donnees?cherche=cocody#catalogue');
   await expect(page.locator('#catalogue').getByRole('searchbox')).toHaveValue('cocody');
 });
