@@ -7,16 +7,18 @@ import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { Agriculture as Donnees, Culture, IdCulture } from '../../data/types';
-import { MOTS, PORTRAITS, anneeDe, parMois, prixDuKilo, record } from '../../domaines/agriculture';
+import { LU_DANS_LA_PRESSE, MOTS, PORTRAITS, anneeDe, parMois, prixDuKilo, record } from '../../domaines/agriculture';
 import { echelle, enPart, francs, nombre, rang } from '../../domaines/outils';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
 import { Courbe } from '../../ui/Courbe';
+import { Marque } from '../../ui/Marque';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
 import economie from '../Economie/Economie.module.css';
 import education from '../Education/Education.module.css';
 import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
+import { NotreCalcul } from '../NotreCalcul';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
@@ -165,7 +167,13 @@ function Fiche({ cultures, culture, choisir, filieres }: Donnees & Choix) {
           ))}
         </dl>
       </div>
-      <Preuve p={filieres} />
+      {LU_DANS_LA_PRESSE.includes(culture.id) ? (
+        <Preuve p={filieres} />
+      ) : (
+        <NotreCalcul p={filieres}>
+          La place dans le monde{INSECABLE}: la récolte d'ici ÷ celle de tous les pays.
+        </NotreCalcul>
+      )}
     </Bloc3D>
   );
 }
@@ -271,6 +279,10 @@ function Filieres({ cultures, filieres }: Donnees) {
         <div>
           <h3>Dans le monde</h3>
           <p>Sur 100 kilos récoltés sur la planète</p>
+          <p>
+            <Marque />
+            sauf pour l'hévéa
+          </p>
           <Parts titre="Dans le monde" lignes={cultures.map((c) => ({ nom: c.nom, part: c.monde.part }))} max={100} ecrire={(n) => nombre(n, 1)} />
         </div>
         <div>

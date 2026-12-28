@@ -94,7 +94,7 @@ export function listeViePublique(v: ViePublique): ChiffreDePage[] {
   const derniere = derniereAnnee(femmes);
   return [
     ...presidentielles.votes.flatMap((x) => [
-      donnee(`presidentielle-${x.id}`, `Participation, présidentielle de ${x.nom}`, enPart(venus(x)), `${nombre(x.votants)} votants sur ${nombre(x.inscrits)} inscrits`, 'élection président vote votants abstention', `?vote=${x.id}#presidentielles`, String(x.annee), presidentielles, x === presidentielles.votes[0] ? 'Chiffre clé' : 'Petite donnée'),
+      donnee(`presidentielle-${x.id}`, `Participation, présidentielle de ${x.nom}`, enPart(venus(x)), `${nombre(x.votants)} votants sur ${nombre(x.inscrits)} inscrits`, 'élection président vote votants abstention', `?vote=${x.id}#presidentielles`, String(x.annee), presidentielles, 'Notre calcul'),
       ...x.resultats.map((r) => donnee(`presidentielle-${x.id}-${r.nom}`, `${r.nom}, présidentielle de ${x.nom}`, `${nombre(r.part, 2)}${INSECABLE}%`, 'des suffrages exprimés', 'élection président vote résultat voix parti score', `?vote=${x.id}#presidentielles`, String(x.annee), presidentielles)),
     ]),
     ...assemblee.annees.flatMap((a) => a.sieges.filter((s) => s.parti !== 'vide').map((s) => donnee(`assemblee-${a.annee}-${s.parti}`, `${partiDe(s.parti)}, sièges à l'Assemblée en ${a.annee}`, `${s.sieges} siège${s.sieges > 1 ? 's' : ''}`, `sur ${a.total}`, 'députés législatives élection assemblée nationale parti', `?assemblee=${a.annee}#assemblee`, String(a.annee), assemblee))),

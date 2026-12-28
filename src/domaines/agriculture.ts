@@ -55,6 +55,9 @@ export function prixDuKilo(culture: Culture): { prix: number; nom: string; avant
   return { prix, nom, avant: parMois(culture) ? null : (liste.at(-2)?.prix ?? null) };
 }
 
+/** Le rang et la part de l'hévéa sont publiés tels quels ; les autres, nous les calculons avec les récoltes de la FAO. */
+export const LU_DANS_LA_PRESSE: readonly string[] = ['hevea'];
+
 export function listeAgriculture({ cultures, filieres }: Agriculture): ChiffreDePage[] {
   const parCulture = cultures.map((culture) => {
     const { id, production, prix, monde, planteurs, transforme } = culture;
@@ -67,7 +70,7 @@ export function listeAgriculture({ cultures, filieres }: Agriculture): ChiffreDe
     const cles: ChiffreDePage[] = [
       { id: `prix-${id}`, nom: `Prix ${de}`, valeur: `${francs(actuel.prix)} le kilo`, detail: `au planteur, ${actuel.nom.toLowerCase()}, ${kilo}`, mots, lien: `${vers}#prix`, sorte: 'Chiffre clé', date: prix.debut, preuve: prix },
       { id: `recolte-${id}`, nom: `Récolte ${de} en ${anneeDe(culture, dernier)}`, valeur: `${nombre(production.tonnes[dernier]!)}${INSECABLE}tonnes`, detail: 'dans tout le pays', mots: `${mots} production`, lien: `${vers}#recoltes`, sorte: 'Chiffre clé', date: String(anneeDe(culture, dernier)), preuve: production },
-      { ...enGros, id: `monde-${id}`, nom: `Part ${de} mondial qui vient d'ici`, valeur: enPart(monde.part), detail: `${rang(monde.rang)} place dans le monde`, date: String(monde.annee), mots: `${mots} rang premier producteur` },
+      { ...enGros, id: `monde-${id}`, nom: `Part ${de} mondial qui vient d'ici`, valeur: enPart(monde.part), detail: `${rang(monde.rang)} place dans le monde`, ...(LU_DANS_LA_PRESSE.includes(id) ? {} : { sorte: 'Notre calcul' as const }), date: String(monde.annee), mots: `${mots} rang premier producteur` },
       { ...enGros, id: `planteurs-${id}`, nom: `Planteurs ${de}`, valeur: nombre(planteurs.nombre), detail: planteurs.note ?? 'recensés dans le pays', date: planteurs.date },
       ...(transforme ? [{ ...enGros, id: `transforme-${id}`, nom: `Part ${de} transformée sur place`, valeur: enPart(transforme.part), detail: 'de la récolte, environ', date: transforme.date, mots: `${mots} usine` }] : []),
     ];

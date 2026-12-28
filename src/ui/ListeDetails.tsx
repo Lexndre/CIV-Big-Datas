@@ -5,13 +5,15 @@ import { chercher, choix, csv, indexer } from '../domaines/recherche';
 import type { Cellule, Enregistrement, Liste } from '../domaines/types';
 import { Lien } from './Lien';
 import styles from './ListeDetails.module.css';
+import { Marque } from './Marque';
 import { telecharger } from './telecharger';
 
 const PAR_PAGE = 15;
 
-function Contenu({ texte, sous, telephone, fiabilite, lien }: Cellule) {
+function Contenu({ texte, sous, telephone, fiabilite, lien, marque }: Cellule) {
   return (
     <>
+      {marque && <Marque sorte={marque} />}
       {telephone ? (
         <a className={styles.tel} href={`tel:+225${texte.replace(/\D/g, '')}`}>
           {texte}

@@ -6,6 +6,7 @@ import { bebes, dixieme, fois } from '../../domaines/population';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Courbe } from '../../ui/Courbe';
 import marche from '../Marche/Marche.module.css';
+import { NotreCalcul } from '../NotreCalcul';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { Quantite, lireNombre } from '../Quantite';
@@ -88,7 +89,9 @@ function AnneeDeNaissance({ annees }: Population) {
           </div>
         </div>
       </div>
-      <Preuve p={annees} />
+      <NotreCalcul p={annees}>
+        Les bébés{INSECABLE}: les habitants × le taux de natalité.
+      </NotreCalcul>
     </Bloc3D>
   );
 }

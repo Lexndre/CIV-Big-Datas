@@ -6,6 +6,7 @@ import { cadre, chemin, type Cadre } from '../carte/projection';
 import { INSECABLE } from '../contenu/format';
 import type { Point } from '../data/types';
 import type { MesureDe, ThemeMesure } from './comparaison';
+import { estUnCalcul, sansMarque } from './marques';
 import { decroissant, jour, nombre } from './outils';
 import { normaliser } from './recherche';
 import { lireRegions, mesuresDesRegions, situerVille } from './regions';
@@ -179,9 +180,9 @@ export function mettreCoteACote(mesures: readonly Mesure[], lieux: readonly [Com
 /** Les sources d'un tableau, chacune une fois. Un calcul reprend celles de ses deux chiffres. */
 export function citer(mesures: readonly Mesure[]): string {
   const dates = new Map<string, string | null>();
-  const calcul = (m: Mesure) => m.source.startsWith('Calcul');
+  const calcul = (m: Mesure) => estUnCalcul(m.source);
   for (const m of [...mesures].sort((a, b) => Number(calcul(a)) - Number(calcul(b))))
-    for (const nom of m.source.replace(/^Calcul\s?: /, '').split(' ; ')) if (!dates.has(nom)) dates.set(nom, calcul(m) ? null : m.date);
+    for (const nom of sansMarque(m.source).split(' ; ')) if (!dates.has(nom)) dates.set(nom, calcul(m) ? null : m.date);
   return [...dates].map(([nom, date]) => (date ? `${nom}, ${jour(date)}` : nom)).join(`${INSECABLE}; `);
 }
 

@@ -19,6 +19,7 @@ import { Choix, Faits } from '../Culture/Faits';
 import economie from '../Economie/Economie.module.css';
 import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
+import { NotreCalcul } from '../NotreCalcul';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
@@ -59,7 +60,9 @@ function Presidentielles({ presidentielles }: Donnees) {
         </div>
       </div>
       <p>Ici, tu lis le parti du candidat, jamais son nom.</p>
-      <Preuve p={presidentielles} />
+      <NotreCalcul p={presidentielles}>
+        La participation{INSECABLE}: les votants ÷ les inscrits.
+      </NotreCalcul>
     </Bloc3D>
   );
 }
@@ -134,7 +137,7 @@ function Participation(vie: Donnees) {
           Le oui a gagné les deux fois{INSECABLE}: {oui.map((o) => `${enPart(o.oui)} en ${o.annee}`).join(', ')}.
         </p>
       )}
-      <Preuve p={vie.participation} />
+      {sorte.id === 'presidentielles' ? <NotreCalcul p={vie.participation}>Les votants ÷ les inscrits.</NotreCalcul> : <Preuve p={vie.participation} />}
     </Bloc3D>
   );
 }

@@ -8,6 +8,7 @@ import { nombre } from '../../domaines/outils';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
 import { Courbe } from '../../ui/Courbe';
 import marche from '../Marche/Marche.module.css';
+import { NotreCalcul } from '../NotreCalcul';
 import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
@@ -131,7 +132,9 @@ function Regions(ecoles: Donnees) {
             })}
           </tbody>
         </table>
-        <Preuve p={regions} />
+        <NotreCalcul p={regions}>
+          Par classe, au collège et au lycée{INSECABLE}: les élèves ÷ les classes.
+        </NotreCalcul>
       </Bloc3D>
       <Bloc3D id="remplies" fond="#f5b32a" encre="#2b1a2e" flex="1.9 1 640px" rang={2}>
         <div className={styles.titre}>
@@ -164,6 +167,7 @@ function Regions(ecoles: Donnees) {
             );
           })}
         </ol>
+        {niveau === 'primaire' ? <Preuve p={regions} /> : <NotreCalcul p={regions}>Les élèves ÷ les classes.</NotreCalcul>}
       </Bloc3D>
     </>
   );

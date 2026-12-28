@@ -1,0 +1,28 @@
+/* Le nom doublé passe devant les styles des caisses et des listes. */
+.marque.marque {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 8px;
+  color: inherit;
+  font-size: var(--taille-marque, 15px);
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  border: 2px dashed currentColor;
+  border-radius: 6px;
+}
+
+.marque.releve {
+  border-style: solid;
+}
+
+.releve::before {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  background: currentColor;
+  border-radius: 50%;
+  content: '';
+}

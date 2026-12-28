@@ -41,6 +41,7 @@ interface Mesure {
 
 const noms = (p: PreuvePrix) => p.sources.map((s) => s.nom).join(' ; ');
 const de = (p: PreuvePrix) => ({ source: noms(p), date: p.debut });
+const calcule = (p: PreuvePrix) => ({ source: `Calcul : ${noms(p)}`, date: p.debut });
 const REGISTRE = { source: 'AIRP, registre des officines privées', date: '2026-12-23' };
 const ANNEES = [1975, 1988, 1998, 2014] as const;
 const AVEC_VILLAGES = 'le recensement compte ensemble la ville et les villages de sa sous-préfecture.';
@@ -82,9 +83,9 @@ function mesurer({ population, pharmacies, 'prix-marche': marche, transport }: C
       suite: { texte: 'Toutes les villes', lien: '/population#villes' },
       mesures: [
         { id: 'habitants', nom: 'Habitants, avec les villages autour', titre: 'Les plus grandes villes', unite: 'Habitants fin 2021', valeur: (v) => recensees.get(v)?.habitants ?? null, ecrire: nombre, limite: AVEC_VILLAGES, ...de(population.villes) },
-        { id: 'evolution', nom: 'Depuis 2014', titre: 'Où la population grandit', unite: 'Habitants en plus de 2014 à 2021', valeur: (v) => (recensees.has(v) ? (recensees.get(v)!.habitants / recensees.get(v)!.en_2014 - 1) * 100 : null), ecrire: (n) => signe(Math.round(n)), limite: AVEC_VILLAGES, ...de(population.villes) },
+        { id: 'evolution', nom: 'Depuis 2014', titre: 'Où la population grandit', unite: 'Habitants en plus de 2014 à 2021', valeur: (v) => (recensees.has(v) ? (recensees.get(v)!.habitants / recensees.get(v)!.en_2014 - 1) * 100 : null), ecrire: (n) => signe(Math.round(n)), limite: AVEC_VILLAGES, ...calcule(population.villes) },
         { id: 'ville-seule', nom: 'La ville seule en 2014', titre: 'La ville sans ses villages', unite: 'Habitants en 2014', valeur: (v) => seules.get(v)?.en_2014 ?? null, ecrire: nombre, limite: "le recensement de 2021 n'a pas encore publié ce chiffre.", ...de(population.villes_seules) },
-        { id: 'fois-1975', nom: 'Grandie depuis 1975', titre: 'Combien de fois plus grande', unite: 'Habitants de la ville seule en 2014, divisés par ceux de 1975', valeur: (v) => (seules.get(v)?.en_1975 ? seules.get(v)!.en_2014 / seules.get(v)!.en_1975! : null), ecrire: (n) => `${nombre(n, 1)} fois`, ...de(population.villes_seules) },
+        { id: 'fois-1975', nom: 'Grandie depuis 1975', titre: 'Combien de fois plus grande', unite: 'Habitants de la ville seule en 2014, divisés par ceux de 1975', valeur: (v) => (seules.get(v)?.en_1975 ? seules.get(v)!.en_2014 / seules.get(v)!.en_1975! : null), ecrire: (n) => `${nombre(n, 1)} fois`, ...calcule(population.villes_seules) },
       ],
     },
     {

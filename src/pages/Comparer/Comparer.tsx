@@ -5,12 +5,14 @@ import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { choisirDeux, citer, dire, mettreCoteACote, ouvrirComparaison, SORTES, type Comparable, type Comparaison, type Cote } from '../../domaines/comparer';
 import { DESSINS } from '../../domaines/dessins';
+import { estUnCalcul } from '../../domaines/marques';
 import { nombre } from '../../domaines/outils';
 import { cheminComparer } from '../../domaines/registre';
 import commune from '../Abidjan/Commune.module.css';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
 import communs from '../pratique.module.css';
+import { Marque } from '../../ui/Marque';
 import styles from './Comparer.module.css';
 
 type Deux = readonly [Comparable, Comparable];
@@ -88,6 +90,11 @@ function Theme({ theme, lieux }: { theme: Comparaison['themes'][number]; lieux: 
               <Case c={cotes[0]} i={0} />
               <th scope="row">
                 {mesure.nom}
+                {estUnCalcul(mesure.source) && (
+                  <div className={styles.marque}>
+                    <Marque />
+                  </div>
+                )}
                 <small>{ecart && (ecart.cote === null ? ecart.texte : `${lieux[ecart.cote].nom}${INSECABLE}: ${ecart.texte}`)}</small>
               </th>
               <Case c={cotes[1]} i={1} />

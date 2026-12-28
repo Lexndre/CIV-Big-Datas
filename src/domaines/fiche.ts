@@ -1,23 +1,11 @@
 /** La fiche de relevé : vérifier une saisie, compter où on en est, préparer le fichier à envoyer. */
 import { INSECABLE } from '../contenu/format';
-import type { FicheDeReleve, Releves } from '../data/types';
+import type { FicheDeReleve, Releve, Releves } from '../data/types';
 import { francs, grouper } from './outils';
 import { csv } from './recherche';
 import { juger, type Verdict } from './releves';
 
-export interface Releve {
-  id: string;
-  produit: string;
-  /** En francs, pour toute la quantité. */
-  prix: number;
-  quantite: number;
-  /** Ou la ville, hors du District d'Abidjan. */
-  commune: string;
-  endroit: string;
-  vendeur: string;
-  /** AAAA-MM-JJ */
-  date: string;
-}
+export type { Releve };
 
 /** Ce qui est écrit dans les cases, avant vérification. */
 export type Saisie = Record<Exclude<keyof Releve, 'id'>, string>;

@@ -6,6 +6,7 @@ import { CartePays } from '../../carte/CartePays';
 import { cheminLieu, ouvrirPays, signe, type Lieu, type Pays } from '../../carte/pays';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
+import { enMots, estUnCalcul } from '../../domaines/marques';
 import { jour, nombre } from '../../domaines/outils';
 import { districtDe } from '../../domaines/pays';
 import { enEntier, lireRegions, ouvrirRegion, type Etablissement, type PageRegion } from '../../domaines/regions';
@@ -18,6 +19,7 @@ import { ListeSources } from '../ListeSources';
 import communs from '../pratique.module.css';
 import { sourcesDesRegions } from '../sources';
 import { Statistiques } from '../Statistiques';
+import { Marque } from '../../ui/Marque';
 import styles from './Pays.module.css';
 
 const Etablissements = ({ titre, liste }: { titre: string; liste: readonly Etablissement[] }) =>
@@ -190,10 +192,11 @@ function Contenu({ page, pays }: { page: PageRegion; pays: Pays }) {
                 <strong>{f.valeur}</strong>
                 <span>{f.nom}</span>
                 <small>{f.detail}</small>
+                {estUnCalcul(f.source) && <Marque />}
               </li>
             ))}
           </ul>
-          <p className={commune.sources}>Sources. {faits.map((f) => `${f.sujet}${INSECABLE}: ${f.source}${f.date ? `, ${jour(f.date)}` : ''}`).join('. ')}.</p>
+          <p className={commune.sources}>Sources. {faits.map((f) => `${f.sujet}${INSECABLE}: ${enMots(f.source)}${f.date ? `, ${jour(f.date)}` : ''}`).join('. ')}.</p>
         </div>
         <div className={commune.fond}>
           <div className={commune.corps}>

@@ -7,10 +7,12 @@ import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { PrixMarche, Releves as Donnees } from '../../data/types';
 import { classer, semaine } from '../../domaines/marche';
+import { dOu, nosPrix, type PrixANous } from '../../domaines/nos-prix';
 import { francs, nombre } from '../../domaines/outils';
 import { MOTS, age, chance, juger, marge, milieu, moyenne, precision } from '../../domaines/releves';
 import { CHEMIN_FICHE, CHEMIN_QUESTIONS } from '../../domaines/registre';
 import { Bloc3D } from '../../ui/Bloc3D';
+import { Marque } from '../../ui/Marque';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
 import economie from '../Economie/Economie.module.css';
@@ -24,8 +26,13 @@ import styles from './Releves.module.css';
 type Regles = Donnees['regles'];
 type Bulletin = PrixMarche['bulletin'];
 
-let lecture: Promise<{ regles: Regles; bulletin: Bulletin }> | null = null;
-const lire = () => (lecture ??= Promise.all([charger('releves'), charger('prix-marche')]).then(([{ regles }, { bulletin }]) => ({ regles, bulletin })));
+let lecture: Promise<{ regles: Regles; bulletin: Bulletin; publies: PrixANous[] }> | null = null;
+const lire = () =>
+  (lecture ??= Promise.all([charger('releves'), charger('prix-marche'), charger('nos-releves'), charger('fiche')]).then(([{ regles }, { bulletin }, releves, fiche]) => ({
+    regles,
+    bulletin,
+    publies: nosPrix(releves, fiche, regles, new Date().toISOString().slice(0, 10)),
+  })));
 
 const CASES = 8;
 const rond = (n: number) => francs(Math.round(n));
@@ -89,7 +96,8 @@ function Essai({ regles, bulletin }: { regles: Regles; bulletin: Bulletin }) {
           <>
             <strong>Oui{INSECABLE}: {rond(v.milieu!)}</strong>
             <p>
-              Avec la fourchette, de {nombre(Math.min(...montants))} à {francs(Math.max(...montants))}, et la mention «{INSECABLE}{montants.length} relevés{INSECABLE}».
+              <Marque sorte="releve" />
+              {montants.length} vendeurs, de {nombre(Math.min(...montants))} à {francs(Math.max(...montants))}, avec le lieu et la date.
             </p>
           </>
         )}
@@ -104,6 +112,66 @@ function Essai({ regles, bulletin }: { regles: Regles; bulletin: Bulletin }) {
     </Bloc3D>
   );
 }
+
+/** Le même kilo de tomate, trois fois : lu dans une source, calculé par nous, relevé par nous. */
+function Marques({ bulletin, publies }: { bulletin: Bulletin; publies: readonly PrixANous[] }) {
+  const villes = classer(bulletin.villes, bulletin.produits.find((p) => p.id === 'tomate')!);
+  const premiere = villes[0]!;
+  const tomate = publies.find((p) => p.produit.id === 'tomate');
+  return (
+    <Bloc3D id="marques" fond="#0f7a4c" encre="#ffffff" flex="1 1 100%" rang={1}>
+      <h2>Qui a fait ce chiffre{INSECABLE}?</h2>
+      <p className={styles.sous}>Le kilo de tomate, trois fois. Regarde ce qui est écrit à côté.</p>
+      <ul className={styles.marques}>
+        <li>
+          <h3>Une source l'a publié</h3>
+          <strong>{francs(premiere.moyen)}</strong>
+          <p>
+            À {premiere.nom}, prix de l'OCPV, {semaine(bulletin.debut, bulletin.fin)}. Pas de marque{INSECABLE}: nous recopions.
+          </p>
+        </li>
+        <li>
+          <h3>Nous l'avons calculé</h3>
+          <strong>{rond(milieu(villes.map((v) => v.moyen)))}</strong>
+          <p>
+            <Marque />
+            Le prix du milieu de {villes.length} villes, avec les chiffres de l'OCPV. Nous disons toujours d'où il part.
+          </p>
+        </li>
+        <li>
+          <h3>Nous l'avons demandé sur place</h3>
+          <strong>{tomate ? francs(tomate.milieu) : 'n.d.'}</strong>
+          <p>
+            <Marque sorte="releve" />
+            {tomate ? `${dOu(tomate)}.` : 'Combien de vendeurs ou de réponses, où, et quand. Aucun prix publié pour le moment.'}
+          </p>
+        </li>
+      </ul>
+    </Bloc3D>
+  );
+}
+
+/** Ce que nos relevés permettent déjà de publier. Absent tant qu'il n'y a rien. */
+const NosPrix = ({ publies }: { publies: readonly PrixANous[] }) => (
+  <Bloc3D id="nos-prix" fond="#6d3a83" encre="#ffffff" flex="1 1 100%" rang={0}>
+    <h2>Nos prix</h2>
+    <ul className={styles.marques}>
+      {publies.map((p) => (
+        <li key={p.cle}>
+          <h3>
+            {p.produit.nom}, {p.commune}
+          </h3>
+          <strong>{francs(p.milieu)}</strong>
+          <p>
+            <Marque sorte="releve" />
+            {dOu(p)}. {p.produit.unite[0]!.toUpperCase()}
+            {p.produit.unite.slice(1)}, de {nombre(p.mini)} à {francs(p.maxi)}.{p.ancien && ' Prix ancien.'}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </Bloc3D>
+);
 
 /** Un seul prix monte : la moyenne le suit, le milieu ne bouge pas. */
 function Milieu({ bulletin }: { bulletin: Bulletin }) {
@@ -211,7 +279,7 @@ const Reponses = ({ regles }: { regles: Regles }) => (
 );
 
 export default function Releves() {
-  const { regles, bulletin } = use(lire());
+  const { regles, bulletin, publies } = use(lire());
   useAncre();
   const { vendeurs, endroits, communes, ecart } = regles.prix;
   const courses = regles.age[0]!;
@@ -230,7 +298,7 @@ export default function Releves() {
         <div className={communs.ouverture}>
           <div className={communs.accroche}>
             <h1>Nos relevés</h1>
-            <p>Bientôt nos propres prix. Voici d'abord les règles.</p>
+            <p>{publies.length ? 'Des prix demandés sur place, avec nos règles.' : "Bientôt nos propres prix. Voici d'abord les règles."}</p>
             <p className={styles.actions}>
               <Link to={CHEMIN_FICHE} className={styles.relever}>
                 Relever un prix
@@ -240,6 +308,11 @@ export default function Releves() {
               </Link>
             </p>
           </div>
+          {publies.length > 0 && (
+            <div className={prix.caisses}>
+              <NosPrix publies={publies} />
+            </div>
+          )}
           <div className={prix.caisses}>
             <Bloc3D id="regles" fond="#2b1a2e" encre="#ffffff" flex="1 1 100%" rang={0}>
               <h2>Pas de chiffre sans ces cinq règles</h2>
@@ -255,6 +328,9 @@ export default function Releves() {
                 ))}
               </ul>
             </Bloc3D>
+          </div>
+          <div className={prix.caisses}>
+            <Marques bulletin={bulletin} publies={publies} />
           </div>
           <div className={prix.caisses}>
             <Essai regles={regles} bulletin={bulletin} />

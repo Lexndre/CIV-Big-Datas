@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { PreuvePrix } from '../data/types';
+import { Marque } from '../ui/Marque';
 import styles from './NotreCalcul.module.css';
 import { Preuve } from './Preuve';
 
@@ -7,7 +8,8 @@ import { Preuve } from './Preuve';
 export const NotreCalcul = ({ p, children }: { p: PreuvePrix; children: ReactNode }) => (
   <div className={styles.calcul}>
     <p>
-      <b>Notre calcul</b> {children}
+      <Marque />
+      {children}
     </p>
     <Preuve p={p} />
   </div>

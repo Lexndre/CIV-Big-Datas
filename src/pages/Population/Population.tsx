@@ -13,6 +13,7 @@ import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
 import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
+import { NotreCalcul } from '../NotreCalcul';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { Quantite, lireNombre } from '../Quantite';
@@ -158,7 +159,9 @@ function Regions({ pays, regions }: Donnees) {
             { nom: 'Habitants au km²', montant: nombre(auKilometre(region)) },
           ]}
         />
-        <Preuve p={regions} />
+        <NotreCalcul p={regions}>
+          Au km²{INSECABLE}: les habitants ÷ la superficie.
+        </NotreCalcul>
       </Bloc3D>
       <Bloc3D id="regions" fond="#f5b32a" encre="#2b1a2e" flex="1.9 1 480px" rang={3}>
         <h2 id={`${id}-t`}>Régions et districts, du plus peuplé au moins peuplé</h2>

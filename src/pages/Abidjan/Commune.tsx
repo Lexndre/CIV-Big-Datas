@@ -6,6 +6,7 @@ import { ouvrirCommune, type PageCommune } from '../../carte/commune';
 import { decorAbidjan } from '../../carte/decor';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
+import { estUnCalcul } from '../../domaines/marques';
 import { jour, texteOu } from '../../domaines/outils';
 import { CHEMIN_ABIDJAN, cheminComparer } from '../../domaines/registre';
 import { Contribuer } from '../Accueil/Contribuer';
@@ -13,6 +14,7 @@ import { Entete } from '../Accueil/Entete';
 import styles from './Commune.module.css';
 import { Pastille } from './Fiches';
 import { Plan } from './Plan';
+import { Marque } from '../../ui/Marque';
 import { Statistiques } from '../Statistiques';
 
 function Contenu({ page }: { page: PageCommune }) {
@@ -53,6 +55,7 @@ function Contenu({ page }: { page: PageCommune }) {
                 <strong>{f.valeur}</strong>
                 <span>{f.nom}</span>
                 <small>{f.detail}</small>
+                {estUnCalcul(f.source) && <Marque />}
               </li>
             ))}
           </ul>

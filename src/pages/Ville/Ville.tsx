@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import { Cadre } from '../../app/Cadre';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
+import { enMots, estUnCalcul } from '../../domaines/marques';
 import { jour, nombre } from '../../domaines/outils';
 import { normaliser } from '../../domaines/recherche';
 import { CHEMIN_PAYS, cheminComparer, cheminVille, VILLES } from '../../domaines/registre';
@@ -16,6 +17,7 @@ import { ListeSources } from '../ListeSources';
 import pays from '../Pays/Pays.module.css';
 import communs from '../pratique.module.css';
 import { Statistiques } from '../Statistiques';
+import { Marque } from '../../ui/Marque';
 import styles from './Ville.module.css';
 
 const COURTE = 20;
@@ -105,10 +107,11 @@ function Contenu({ page }: { page: PageVille }) {
                 <strong>{f.valeur}</strong>
                 <span>{f.nom}</span>
                 <small>{f.detail}</small>
+                {estUnCalcul(f.source) && <Marque />}
               </li>
             ))}
           </ul>
-          <p className={commune.sources}>Sources. {faits.map((f) => `${f.sujet}${INSECABLE}: ${f.source}, ${jour(f.date)}`).join('. ')}.</p>
+          <p className={commune.sources}>Sources. {faits.map((f) => `${f.sujet}${INSECABLE}: ${enMots(f.source)}, ${jour(f.date)}`).join('. ')}.</p>
         </div>
         <div className={commune.fond}>
           <div className={commune.corps}>

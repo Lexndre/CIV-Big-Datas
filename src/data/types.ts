@@ -969,6 +969,27 @@ export interface FicheDeReleve {
   villes: string[];
 }
 
+/** Un prix demandé sur place. Jamais le nom du vendeur. */
+export interface Releve {
+  id: string;
+  produit: string;
+  /** En francs, pour toute la quantité. */
+  prix: number;
+  quantite: number;
+  /** Ou la ville, hors du District d'Abidjan. */
+  commune: string;
+  endroit: string;
+  vendeur: string;
+  /** AAAA-MM-JJ */
+  date: string;
+}
+
+export interface NosReleves {
+  releves: Releve[];
+  /** « produit/commune » : les prix étonnants ont été redemandés sur place. */
+  confirmes: string[];
+}
+
 /** Une question fermée. Soit `choix`, soit `francs` : les tranches se calculent. */
 export interface Question {
   id: string;
@@ -1029,4 +1050,5 @@ export interface Donnees {
   releves: Releves;
   fiche: FicheDeReleve;
   questionnaires: Questionnaires;
+  'nos-releves': NosReleves;
 }

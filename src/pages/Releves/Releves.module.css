@@ -44,6 +44,42 @@
   margin-top: 4px;
 }
 
+.marques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 18px 32px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marques li {
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 45%);
+}
+
+.marques h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.marques strong {
+  display: block;
+  margin: 4px 0 6px;
+  font-size: clamp(38px, 4vw, 54px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.marques.marques p {
+  margin: 0;
+  padding: 0;
+  line-height: 1.45;
+}
+
 .cases {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

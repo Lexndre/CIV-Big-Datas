@@ -92,6 +92,7 @@ const noms = (p: PreuvePrix) => p.sources.map((s) => s.nom).join(' ; ');
 const de = (p: PreuvePrix) => ({ source: noms(p), date: p.debut });
 
 const PAR_DIRECTION = "les résultats sont publiés par direction régionale de l'éducation. Nous les donnons à la région où se trouve le bureau de la direction. Le Bélier n'en a pas.";
+const calcule = (p: PreuvePrix) => ({ source: `Calcul : ${noms(p)}`, date: p.debut });
 const REGISTRE = { source: 'AIRP, registre des officines privées', date: '2026-12-23' };
 const PRODUITS = ['riz-importe', 'riz-local', 'banane-plantain', 'boeuf', 'chinchard'];
 
@@ -125,8 +126,8 @@ function mesurer({ pays, population, ecoles, education, travail, pharmacies, san
       dessin: 'p-gens',
       mesures: [
         { id: 'habitants', nom: 'Habitants', titre: 'Combien de gens y vivent', unite: 'Habitants fin 2021', valeur: (r) => r.habitants, ecrire: nombre, pays: habitants, total: true, ...recensement },
-        { id: 'densite', nom: 'Habitants au km²', titre: "Où l'on vit le plus serré", unite: 'Habitants au km² fin 2021', valeur: (r) => r.habitants / r.superficie, ecrire: nombre, pays: population.pays.densite, ...recensement },
-        { id: 'evolution', nom: 'Depuis 2014', titre: 'Où la population grandit', unite: 'Habitants en plus de 2014 à 2021', valeur: (r) => (r.habitants / r.en_2014 - 1) * 100, ecrire: (n) => signe(Math.round(n)), pays: (habitants / somme(regions, (r) => r.en_2014) - 1) * 100, ...recensement },
+        { id: 'densite', nom: 'Habitants au km²', titre: "Où l'on vit le plus serré", unite: 'Habitants au km² fin 2021', valeur: (r) => r.habitants / r.superficie, ecrire: nombre, pays: population.pays.densite, ...calcule(population.regions) },
+        { id: 'evolution', nom: 'Depuis 2014', titre: 'Où la population grandit', unite: 'Habitants en plus de 2014 à 2021', valeur: (r) => (r.habitants / r.en_2014 - 1) * 100, ecrire: (n) => signe(Math.round(n)), pays: (habitants / somme(regions, (r) => r.en_2014) - 1) * 100, ...calcule(population.regions) },
         { id: 'jeunes', nom: 'Moins de 15 ans', titre: "Où l'on trouve le plus d'enfants", unite: 'Part des moins de 15 ans', valeur: (r) => (100 * peuplee.get(r.id)!.moins_15) / r.habitants, ecrire: taux, pays: (100 * somme(regions, (r) => r.moins_15)) / habitants, ...recensement },
         { id: 'menage', nom: 'Personnes par ménage', titre: 'Combien on est à la maison', unite: 'Personnes par ménage, en moyenne', valeur: (r) => peuplee.get(r.id)!.taille, ecrire: (n) => nombre(n, 1), pays: population.pays.taille, ...recensement },
       ],
@@ -138,7 +139,7 @@ function mesurer({ pays, population, ecoles, education, travail, pharmacies, san
       mesures: [
         { id: 'cm2', nom: "Enfants qui vont jusqu'au CM2", titre: 'Où finit-on le primaire', unite: 'Sur 100 enfants, à la rentrée 2024', valeur: (r) => ecole.get(r.id)!.fin_primaire, ecrire: nombre, pays: groupes.fin_primaire, ...classes },
         { id: 'classe-primaire', nom: 'Élèves par classe au primaire', titre: 'Les classes du primaire', unite: 'Élèves par classe, en moyenne', valeur: (r) => elevesParClasse(ecole.get(r.id)!, 'primaire'), ecrire: nombre, pays: groupes.primaire, ...classes },
-        { id: 'classe-secondaire', nom: 'Élèves par classe au collège et au lycée', titre: 'Les classes du collège et du lycée', unite: 'Élèves par classe, en moyenne', valeur: (r) => elevesParClasse(ecole.get(r.id)!, 'secondaire'), ecrire: nombre, pays: somme(ecoles.regions.liste, (r) => r.secondaire.eleves) / groupes.secondaire, ...classes },
+        { id: 'classe-secondaire', nom: 'Élèves par classe au collège et au lycée', titre: 'Les classes du collège et du lycée', unite: 'Élèves par classe, en moyenne', valeur: (r) => elevesParClasse(ecole.get(r.id)!, 'secondaire'), ecrire: nombre, pays: somme(ecoles.regions.liste, (r) => r.secondaire.eleves) / groupes.secondaire, ...calcule(ecoles.regions) },
         { id: 'filles', nom: 'Filles au collège et au lycée', titre: 'La place des filles', unite: 'Part des filles parmi les élèves', valeur: (r) => (100 * ecole.get(r.id)!.secondaire.filles) / ecole.get(r.id)!.secondaire.eleves, ecrire: taux, pays: (100 * somme(ecoles.regions.liste, (r) => r.secondaire.filles)) / somme(ecoles.regions.liste, (r) => r.secondaire.eleves), ...classes },
         { id: 'ecoles', nom: 'Écoles primaires', titre: "Combien d'écoles primaires", unite: 'Écoles primaires, à la rentrée 2024', valeur: (r) => ecole.get(r.id)!.primaire.ecoles, compte: true, ecrire: nombre, pays: somme(ecoles.regions.liste, (r) => r.primaire.ecoles), total: true, ...classes },
       ],

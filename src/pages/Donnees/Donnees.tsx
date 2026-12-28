@@ -16,7 +16,7 @@ const preparer = () =>
   rassembler().then((donnees) => ({
     donnees,
     liste: listeCatalogue(donnees),
-    petites: donnees.filter((d) => d.sorte === 'Petite donnée'),
+    petites: donnees.filter((d) => d.sorte === 'Petite donnée' || d.sorte === 'Notre calcul'),
   }));
 
 let catalogue: ReturnType<typeof preparer> | null = null;

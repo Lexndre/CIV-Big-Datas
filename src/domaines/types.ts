@@ -59,6 +59,8 @@ export interface Cellule {
   fiabilite?: boolean;
   /** Adresse à ouvrir. */
   lien?: string;
+  /** Un chiffre fabriqué par nous. */
+  marque?: 'calcul' | 'releve';
 }
 
 export type Enregistrement = Record<string, unknown>;

@@ -347,3 +347,9 @@
     transition: none;
   }
 }
+
+/* La colonne du milieu est étroite sur un téléphone. */
+.marque {
+  --taille-marque: 13px;
+  margin: 2px -6px 2px 0;
+}

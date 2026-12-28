@@ -1,7 +1,9 @@
 import type { Commune } from '../../carte/abidjan';
 import { MESURES, nomTranche, TEINTES, tranche, type Mesure } from '../../carte/teintes';
 import { INSECABLE } from '../../contenu/format';
+import { estUnCalcul, sansMarque } from '../../domaines/marques';
 import { nombre } from '../../domaines/outils';
+import { Marque } from '../../ui/Marque';
 import styles from './Choix.module.css';
 
 interface TeinteProps {
@@ -49,7 +51,8 @@ export function Teinte({ mesure, communes, source, onChoisir }: TeinteProps) {
               ))}
             </ul>
             <p className={styles.source}>
-              {mesure.note} Source{INSECABLE}: {source}.
+              {mesure.note} {estUnCalcul(source) ? <Marque /> : `Source${INSECABLE}: `}
+              {sansMarque(source)}.
             </p>
           </>
         )}

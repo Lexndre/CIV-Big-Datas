@@ -65,7 +65,7 @@ export function listePopulation({ pays, ages, regions, villes, croissance, reper
     return [
       { id: `vie-${a.annee}`, nom: `Espérance de vie en ${a.annee}`, valeur: `${nombre(a.vie, 1)}${INSECABLE}ans`, detail: "à la naissance, en Côte d'Ivoire", mots: 'mourir vivre âge', ...commun },
       { id: `enfants-par-femme-${a.annee}`, nom: `Enfants par femme en ${a.annee}`, valeur: nombre(a.enfants, 1), detail: 'en moyenne', mots: 'fécondité bébé naissance natalité', ...commun },
-      { id: `naissances-${a.annee}`, nom: `Naissances en ${a.annee}`, valeur: `environ ${nombre(bebes(a))}`, detail: 'calcul à partir du taux de natalité', mots: 'bébé natalité né', ...commun },
+      { id: `naissances-${a.annee}`, nom: `Naissances en ${a.annee}`, valeur: `environ ${nombre(bebes(a))}`, detail: 'habitants × taux de natalité', mots: 'bébé natalité né', ...commun, sorte: 'Notre calcul' },
       { id: `avant-5-ans-${a.annee}`, nom: `Enfants morts avant 5 ans en ${a.annee}`, valeur: nombre(a.avant_5_ans), detail: `pour 1${INSECABLE}000 naissances`, mots: 'mortalité infantile décès bébé', ...commun },
     ];
   };

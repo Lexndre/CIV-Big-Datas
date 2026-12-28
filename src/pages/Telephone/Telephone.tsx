@@ -19,6 +19,7 @@ import { Choix, Faits } from '../Culture/Faits';
 import economie from '../Economie/Economie.module.css';
 import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
+import { NotreCalcul } from '../NotreCalcul';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
@@ -365,7 +366,7 @@ function Usages(t: Donnees) {
   return (
     <Bloc3D id="usages" fond="#0f7a4c" encre="#ffffff" flex="1.2 1 400px" rang={0}>
       <h2>En un mois, en moyenne</h2>
-      <p className={marche.resume}>Calculé sur juillet, août et septembre 2026</p>
+      <p className={marche.resume}>Juillet, août et septembre 2026</p>
       <Faits
         lignes={[
           ['Appels, par ligne', heures(mois.minutes)],
@@ -384,7 +385,7 @@ function Usages(t: Donnees) {
       <p>
         En trois mois, tout le secteur a encaissé {gros(t.usages.secteur)} de F CFA. Il emploie directement {nombre(t.usages.emplois)} personnes.
       </p>
-      <Preuve p={t.usages} />
+      <NotreCalcul p={t.usages}>Les totaux des trois mois ÷ 3, puis ÷ le nombre de lignes ou d'abonnements.</NotreCalcul>
     </Bloc3D>
   );
 }

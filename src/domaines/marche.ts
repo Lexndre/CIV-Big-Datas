@@ -58,6 +58,7 @@ const dire = (date: string, options: Intl.DateTimeFormatOptions) => new Date(dat
 
 /** « du 14 au 20 décembre 2026 » */
 export function semaine(debut: string, fin: string): string {
+  if (debut === fin) return `le ${dire(fin, { day: 'numeric', month: 'long', year: 'numeric' })}`;
   const memeMois = debut.slice(0, 7) === fin.slice(0, 7);
   return `du ${dire(debut, memeMois ? { day: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' })} au ${dire(fin, { day: 'numeric', month: 'long', year: 'numeric' })}`;
 }
