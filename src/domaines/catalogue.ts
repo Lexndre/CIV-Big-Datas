@@ -30,7 +30,7 @@ import { listeEconomie } from './economie';
 import { listeEducation } from './education';
 import { listePays } from './pays';
 import { listePopulation } from './population';
-import { listeTrajets, nosTemps } from './trajets';
+import { listeTrajets, nosAttentes, nosTemps } from './trajets';
 import { listeTransport } from './transport';
 import { listeTravail } from './travail';
 import { chiffresDesRegions, enEntier } from './regions';
@@ -207,7 +207,8 @@ export async function rassembler(): Promise<Donnee[]> {
     date: e.date,
     lien: `${chemin}${e.lien}`,
   });
-  const durees = listeTrajets(temps, nosTrajets, nosTemps(nosTrajets, regles, new Date().toISOString().slice(0, 10))).map(dePage(TRANSPORT, '/transport'));
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  const durees = listeTrajets(temps, nosTrajets, nosTemps(nosTrajets, regles, aujourdhui), nosAttentes(nosTrajets, regles, aujourdhui)).map(dePage(TRANSPORT, '/transport'));
   const parDepartement = listePays(pays).map(dePage(POPULATION, CHEMIN_PAYS));
   const examens = [...listeEducation(education), ...listeEcoles(ecoles)].map(dePage(EDUCATION, '/education'));
   const argent = listeEconomie(economie).map(dePage(ECONOMIE, '/economie'));

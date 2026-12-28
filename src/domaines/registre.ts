@@ -114,8 +114,8 @@ export const PRATIQUES: readonly PagePratique[] = [
     famille: 'maison-trajets',
     nom: 'Transport',
     chemin: '/transport',
-    mots: 'bus sotra ticket abonnement monpass gbaka wôrô woro taxi compteur communal moto aéroport car billet voyage péage autoroute pont bateau trajet tarif temps durée minutes embouteillage bouchon heure de pointe chronomètre',
-    detail: 'Prix et temps des trajets',
+    mots: 'bus sotra ticket abonnement monpass gbaka wôrô woro taxi compteur communal moto aéroport car billet voyage péage autoroute pont bateau trajet tarif temps durée minutes attente attendre arrêt gare embouteillage bouchon heure de pointe chronomètre',
+    detail: 'Prix, temps et attente des trajets',
     charger: () => import('../pages/Transport/Transport'),
   },
   {

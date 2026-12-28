@@ -61,6 +61,11 @@ test('la page Transport montre les temps publiés et les dix trajets à chronom�
   await expect(page.locator('#ta-route')).toContainText('Écris tes trajets pour voir le temps.');
   await page.getByRole('button', { name: 'Dabou' }).click();
   await expect(page.locator('#autour')).toContainText('66 sur 100');
+  await expect(page.locator('#attente')).toContainText(/22\sh par mois/);
+  await page.getByLabel("Minutes d'attente").fill('0');
+  await expect(page.locator('#attente')).toContainText('Écris ton attente pour voir le total.');
+  await expect(page.locator('#attentes-vues dt')).toHaveCount(6);
+  await expect(page.locator('#attente dt')).toHaveCount(5);
   await expect(page.locator('#dix-trajets li')).toHaveCount(10);
   await page.getByRole('link', { name: 'Abobo, Adjamé' }).click();
   await expect(page.getByLabel(/^Tu vas/)).toHaveValue('Adjamé');

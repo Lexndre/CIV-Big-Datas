@@ -1028,6 +1028,23 @@ export interface TempsDeTrajet {
   autour: PreuvePrix & { durees: string[]; villes: { id: string; nom: string; vers: Record<string, number[]> }[] };
   /** Le 4e pont : ce qui est annoncé, et ce que racontent des usagers. */
   pont: PreuvePrix & { annonce: { plateau: number; adjame: number }; taxi: number; habitant: { avant: number; apres: number } };
+  /** L'attente d'un bus de la SOTRA, en moyenne. */
+  attente_bus: PreuvePrix & { minutes: number };
+  /** Des attentes racontées par la presse, pas des moyennes. `source` : la place dans `sources`. */
+  attentes_vues: PreuvePrix & { cas: AttenteVue[]; pinasse: { minutes: number; source: number } };
+}
+
+/** « plus de », 60, « ou plus ». */
+export interface AttenteVue {
+  id: string;
+  nom: string;
+  lieu: string;
+  avant: string | null;
+  minutes: number;
+  apres: string | null;
+  /** AAAA-MM */
+  quand: string;
+  source: number;
 }
 
 /** Un trajet chronométré par nous. L'heure exacte reste dans le téléphone : on ne publie que le moment de la journée. */
@@ -1054,6 +1071,8 @@ export interface TrajetReleve {
 export interface NosTrajets {
   moyens: string[];
   heures: { id: string; nom: string; detail: string; debut: number; fin: number }[];
+  /** Les moyens qu'on attend à un arrêt ou dans une gare. */
+  attendre: string[];
   /** Les trajets à chronométrer en premier. */
   cherches: { de: string; vers: string }[];
   trajets: TrajetReleve[];

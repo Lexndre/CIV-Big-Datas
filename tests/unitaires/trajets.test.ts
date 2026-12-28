@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { afterAll, expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import type { NosTrajets } from '../../src/data/types';
-import { aChronometrer, avancementDesTrajets, deCommune, duree, enTrajet, enUneHeure, fichierDesTrajets, listeTrajets, minutes, momentDe, nosTemps, parDuree, relireChrono, relireTrajets, surLaRoute, verifierTrajet, vitesse, type SaisieTrajet, type Trajet } from '../../src/domaines/trajets';
+import { aChronometrer, attenteVue, avancementDesTrajets, deCommune, duree, enAttente, enTrajet, enUneHeure, fichierDesTrajets, listeTrajets, minutes, momentDe, nosAttentes, nosTemps, parDuree, relireChrono, relireTrajets, surLaRoute, verifierTrajet, vitesse, type SaisieTrajet, type Trajet } from '../../src/domaines/trajets';
 
 const [temps, nos, { regles }, fiche] = await Promise.all([charger('temps-de-trajet'), charger('nos-trajets'), charger('releves'), charger('fiche')]);
 const communes = fiche.communes.map((c) => c.nom);
@@ -68,6 +68,26 @@ it('publie le temps du milieu, attente comprise, avec cinq trajets sur deux jour
   expect(nosTemps(publiables(cinq()), regles, '2028-03-01')).toEqual([]);
   expect(avancementDesTrajets(cinq().slice(0, 1), nos, regles)[0]).toMatchObject({ nom: 'De Yopougon au Plateau', moment: 'Le matin', suite: 'Encore 4 fois, dont un autre jour', fini: false });
   expect(net(avancementDesTrajets(cinq(), nos, regles)[0]!.suite)).toBe('Complet : 1 h 05 au milieu');
+});
+
+it("l'attente du milieu, par moyen et par moment, tous arrêts mélangés", () => {
+  expect(enAttente(30, 2, 22)).toEqual({ mois: 1320, journees: 2.75 });
+  // Trois attentes à Siporex, deux à Abobo : aucun trajet n'est complet, mais l'attente du gbaka l'est.
+  const liste = cinq().map((t, i) => ({ ...t, attente: [5, 8, 12, 20, 45][i]!, ...(i > 2 && { de: 'Abobo', depart: 'Gare' }) }));
+  const avec = { ...nos, ...publiables(liste) };
+  expect(nosTemps(avec, regles, '2027-01-10')).toEqual([]);
+  expect(nosAttentes(avec, regles, '2027-01-10')).toMatchObject([{ moyen: 'Gbaka', moment: 'matin', milieu: 12, mini: 5, maxi: 45, combien: 5, jours: 2, arrets: 2, ancien: false }]);
+  expect(listeTrajets(temps, avec, [], nosAttentes(avec, regles, '2027-01-10')).at(-1)).toMatchObject({ nom: "L'attente, gbaka, le matin", sorte: 'Notre relevé', lien: '#attente' });
+  expect(nosAttentes({ ...nos, ...publiables(cinq({ moyen: 'Voiture ou moto à moi' })) }, regles, '2027-01-10')).toEqual([]);
+  expect(nosAttentes({ ...nos, ...publiables(liste.slice(1)) }, regles, '2027-01-10')).toEqual([]);
+  for (const m of nos.attendre) expect(nos.moyens).toContain(m);
+});
+
+it('chaque attente racontée garde son article', () => {
+  const { cas, pinasse, sources } = temps.attentes_vues;
+  expect(cas.map((c) => net(attenteVue(c)))).toEqual(["jusqu'à 5 h", 'plus de 1 h', 'plus de 1 h', '1 h ou plus', 'plus de 45 min', 'au moins 30 min']);
+  expect([...cas.map((c) => c.source), pinasse.source].sort()).toEqual(sources.map((_, i) => i));
+  for (const c of cas) expect(sources[c.source]!.date!.slice(0, 4)).toBe(c.quand.slice(0, 4));
 });
 
 it('le soir, le trajet cherché est le retour', () => {

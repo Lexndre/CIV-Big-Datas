@@ -13,6 +13,7 @@ import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { Quantite, lireNombre } from '../Quantite';
+import { Attente } from './Attente';
 import styles from './Transport.module.css';
 
 export interface BasesDuTrajet {
@@ -147,7 +148,7 @@ const Pont = ({ pont }: Pick<TempsDeTrajet, 'pont'>) => (
 function DixTrajets({ nos, regles }: Pick<BasesDuTrajet, 'nos' | 'regles'>) {
   const liste = aChronometrer(nos, nosTemps(nos, regles, new Date().toISOString().slice(0, 10)));
   return (
-    <Bloc3D id="dix-trajets" fond="#6d3a83" encre="#ffffff" flex="1 1 100%" rang={4}>
+    <Bloc3D id="dix-trajets" fond="#6d3a83" encre="#ffffff" flex="1 1 100%" rang={6}>
       <h2>Dix trajets à chronométrer</h2>
       <p className={prix.periode}>
         Tu en fais un{INSECABLE}? Lance le chronomètre à l'arrêt. Il faut {regles.trajets.nombre} trajets à la même heure, sur {regles.trajets.jours} jours au moins.
@@ -199,6 +200,9 @@ export const Temps = ({ temps, nos, regles }: BasesDuTrajet) => (
     <div className={prix.caisses}>
       <Autour autour={temps.autour} assez={regles.reponses.groupe} />
       <Pont pont={temps.pont} />
+    </div>
+    <div className={prix.caisses}>
+      <Attente temps={temps} nos={nos} regles={regles} />
     </div>
     <div className={prix.caisses}>
       <DixTrajets nos={nos} regles={regles} />

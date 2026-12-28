@@ -1,6 +1,6 @@
 /** Le temps de trajet : ce que d'autres ont mesuré, et nos trajets chronométrés. */
 import { INSECABLE } from '../contenu/format';
-import type { NosTrajets, PreuvePrix, Releves, TempsDeTrajet, TrajetReleve } from '../data/types';
+import type { AttenteVue, NosTrajets, PreuvePrix, Releves, TempsDeTrajet, TrajetReleve } from '../data/types';
 import type { ChiffreDePage } from './catalogue';
 import { semaine } from './marche';
 import { aCommune, francs, grouper, nombre } from './outils';
@@ -31,6 +31,14 @@ export function surLaRoute(minutes: number, parJour: number, jours: number): { m
   const mois = minutes * parJour * jours;
   return { mois, an: (mois * 12) / 60 / 24 };
 }
+
+/** L'attente seule : en minutes par mois, et en journées de travail de 8 heures. */
+export function enAttente(minutes: number, parJour: number, jours: number): { mois: number; journees: number } {
+  const mois = minutes * parJour * jours;
+  return { mois, journees: mois / 60 / 8 };
+}
+/** « plus de 1 h », « 1 h ou plus ». */
+export const attenteVue = ({ avant, minutes, apres }: Pick<AttenteVue, 'avant' | 'minutes' | 'apres'>): string => [avant, duree(minutes), apres].filter(Boolean).join(' ');
 
 type Ville = TempsDeTrajet['autour']['villes'][number];
 export const parDuree = ({ vers }: Pick<Ville, 'vers'>): number[] => Object.values(vers).reduce<number[]>((t, l) => l.map((n, i) => n + (t[i] ?? 0)), []);
@@ -157,22 +165,40 @@ export interface TempsANous {
 
 const enMois = (date: string) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) + Number(date.slice(8, 10)) / 31;
 
-/** Seulement ce qui respecte nos règles. Le reste est n.d. */
-export function nosTemps({ trajets }: Pick<NosTrajets, 'trajets'>, regles: Regles, aujourdhui: string): TempsANous[] {
+/** Seulement les groupes qui respectent nos règles, avec les trajets récents d'abord. Le reste est n.d. */
+function publiables<T extends TrajetReleve>(trajets: readonly T[], cleDuGroupe: (t: T) => string, regles: Regles, aujourdhui: string) {
   const regleDAge = regles.age.find((a) => a.id === 'services')!;
   const etat = (date: string) => age(enMois(aujourdhui) - enMois(date), regleDAge);
-  return [...grouper(trajets, cleDe)].flatMap(([cle, tous]) => {
+  return [...grouper(trajets, cleDuGroupe)].flatMap(([cle, tous]) => {
     for (const ancien of [false, true]) {
       const liste = tous.filter((t) => etat(t.date) === 'frais' || (ancien && etat(t.date) === 'ancien'));
       if (resteAFaire(liste, regles)) continue;
-      const totaux = liste.map((t) => t.attente + t.route);
       const dates = liste.map((t) => t.date).sort();
-      const { de, vers, moment, moyen } = liste[0]!;
-      return [{ cle, de, vers, moment, moyen, milieu: milieu(totaux), mini: Math.min(...totaux), maxi: Math.max(...totaux), attente: milieu(liste.map((t) => t.attente)), prix: milieu(liste.map((t) => t.prix)), combien: liste.length, jours: new Set(dates).size, debut: dates[0]!, fin: dates.at(-1)!, ancien }];
+      return [{ liste, commun: { cle, combien: liste.length, jours: new Set(dates).size, debut: dates[0]!, fin: dates.at(-1)!, ancien } }];
     }
     return [];
   });
 }
+
+export const nosTemps = ({ trajets }: Pick<NosTrajets, 'trajets'>, regles: Regles, aujourdhui: string): TempsANous[] =>
+  publiables(trajets, cleDe, regles, aujourdhui).map(({ liste, commun }) => {
+    const totaux = liste.map((t) => t.attente + t.route);
+    const { de, vers, moment, moyen } = liste[0]!;
+    return { ...commun, de, vers, moment, moyen, milieu: milieu(totaux), mini: Math.min(...totaux), maxi: Math.max(...totaux), attente: milieu(liste.map((t) => t.attente)), prix: milieu(liste.map((t) => t.prix)) };
+  });
+
+export interface AttenteANous extends Pick<TempsANous, 'cle' | 'moment' | 'moyen' | 'milieu' | 'mini' | 'maxi' | 'combien' | 'jours' | 'debut' | 'fin' | 'ancien'> {
+  /** Combien d'arrêts et de gares différents. */
+  arrets: number;
+}
+
+/** L'attente du milieu, par moyen et par moment, tous arrêts mélangés. */
+export const nosAttentes = ({ trajets, attendre }: Pick<NosTrajets, 'trajets' | 'attendre'>, regles: Regles, aujourdhui: string): AttenteANous[] =>
+  publiables(trajets.filter((t) => attendre.includes(t.moyen)), (t) => `attente/${t.moyen}/${t.moment}`, regles, aujourdhui).map(({ liste, commun }) => {
+    const attentes = liste.map((t) => t.attente);
+    const { moment, moyen } = liste[0]!;
+    return { ...commun, moment, moyen, milieu: milieu(attentes), mini: Math.min(...attentes), maxi: Math.max(...attentes), arrets: new Set(liste.map((t) => `${t.de}/${t.depart.toLowerCase()}`)).size };
+  });
 
 export interface AChronometrer {
   de: string;
@@ -203,15 +229,22 @@ export function aChronometrer({ cherches, trajets, heures }: NosTrajets, publies
 
 export const dOuVient = (t: TempsANous): string => `${t.combien} trajets en ${t.moyen.toLowerCase()}, sur ${t.jours} jours, ${semaine(t.debut, t.fin)}`;
 
+export const dOuVientLAttente = (t: AttenteANous): string => `${t.combien} attentes, à ${t.arrets} arrêt${t.arrets > 1 ? 's' : ''}, sur ${t.jours} jours, ${semaine(t.debut, t.fin)}`;
+
 /** Les temps publiés par d'autres, puis les nôtres. */
-export function listeTrajets({ menages, yopougon, autour }: TempsDeTrajet, nos: NosTrajets, publies: readonly TempsANous[]): ChiffreDePage[] {
-  const mots = 'temps durée trajet embouteillage bouchon heure de pointe minutes route';
+export function listeTrajets({ menages, yopougon, autour, attente_bus: bus, attentes_vues: vues }: TempsDeTrajet, nos: NosTrajets, publies: readonly TempsANous[], attentes: readonly AttenteANous[] = []): ChiffreDePage[] {
+  const mots = 'temps durée trajet attente attendre arrêt gare embouteillage bouchon heure de pointe minutes route';
   const ligne = (id: string, nom: string, valeur: string, detail: string, lien: string, preuve: PreuvePrix, sorte: ChiffreDePage['sorte'] = 'Petite donnée'): ChiffreDePage => ({ id: `temps-${id}`, nom, valeur, detail, mots, lien, sorte, date: preuve.debut, preuve });
+  const vue = (source: number, quand: string): PreuvePrix => ({ ...vues, debut: quand, fin: null, sources: [vues.sources[source]!] });
+  const aNous = (t: TempsANous | AttenteANous, dou: string): Pick<ChiffreDePage, 'sorte' | 'date' | 'preuve'> => ({ sorte: 'Notre relevé', date: t.fin, preuve: { debut: t.debut, fin: t.fin, sources: [{ nom: `Notre relevé : ${dou}`, adresse: '/releves', date: t.fin }], fiabilite: 'A', collecte_le: t.fin, verifie_le: null } });
   return [
     ligne('moyen', 'Un trajet à Abidjan, en moyenne', duree(menages.trajet), 'attente comprise', '#ta-route', menages),
     ligne('loin', "Un trajet depuis les quartiers éloignés d'Abidjan", duree(menages.loin), 'en moyenne', '#ta-route', menages),
     ...yopougon.axes.map((a) => ligne(`yopougon-${a.id}`, `Sortir de Yopougon, ${a.nom}`, duree(a.pointe), `en voiture, aux heures de pointe, avant le 4e pont. À la vitesse autorisée, il faudrait ${duree(a.libre)}`, '#yopougon', yopougon)),
     ...autour.villes.map((v) => ligne(`autour-${v.id}`, `Aller travailler à Abidjan depuis ${v.nom}`, `${parDuree(v)[0]! + parDuree(v)[1]!} sur 100`, 'en une heure ou moins, parmi 100 travailleurs interrogés', '#autour', autour)),
+    ligne('attente-bus', "L'attente d'un bus de la SOTRA, en moyenne", duree(bus.minutes), "en 2013. Pour le gbaka et le wôrô-wôrô, l'attente est plus courte, sans chiffre publié", '#attente', bus),
+    ...vues.cas.map((c) => ligne(`attente-${c.id}`, `Attendre${INSECABLE}: ${c.nom[0]!.toLowerCase()}${c.nom.slice(1)}`, attenteVue(c), `${c.lieu}. Raconté par la presse, ce n'est pas une moyenne`, '#attentes-vues', vue(c.source, c.quand))),
+    ligne('pinasse', 'Entre deux pinasses, aux heures de pointe', `environ ${duree(vues.pinasse.minutes)}`, 'un départ dès que le bateau est plein. Raconté par la presse', '#attentes-vues', vue(vues.pinasse.source, vues.sources[vues.pinasse.source]!.date!)),
     ...publies.map((t): ChiffreDePage => ({
       id: `temps-${t.cle}`,
       nom: `${majuscule(nomDuTrajet(t))}, ${nomDuMoment(t.moment, nos.heures).toLowerCase()}`,
@@ -219,9 +252,16 @@ export function listeTrajets({ menages, yopougon, autour }: TempsDeTrajet, nos: 
       detail: `${dOuVient(t)}, de ${duree(t.mini)} à ${duree(t.maxi)}, pour ${francs(Math.round(t.prix))}${t.ancien ? '. Temps ancien' : ''}`,
       mots: `${mots} ${t.moyen}`,
       lien: '#dix-trajets',
-      sorte: 'Notre relevé',
-      date: t.fin,
-      preuve: { debut: t.debut, fin: t.fin, sources: [{ nom: `Notre relevé : ${dOuVient(t)}`, adresse: '/releves', date: t.fin }], fiabilite: 'A', collecte_le: t.fin, verifie_le: null },
+      ...aNous(t, dOuVient(t)),
+    })),
+    ...attentes.map((t): ChiffreDePage => ({
+      id: `temps-${t.cle}`,
+      nom: `L'attente, ${t.moyen.toLowerCase()}, ${nomDuMoment(t.moment, nos.heures).toLowerCase()}`,
+      valeur: duree(t.milieu),
+      detail: `${dOuVientLAttente(t)}, de ${duree(t.mini)} à ${duree(t.maxi)}${t.ancien ? '. Temps ancien' : ''}`,
+      mots: `${mots} ${t.moyen}`,
+      lien: '#attente',
+      ...aNous(t, dOuVientLAttente(t)),
     })),
   ];
 }

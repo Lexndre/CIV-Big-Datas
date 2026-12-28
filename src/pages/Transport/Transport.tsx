@@ -119,6 +119,7 @@ export default function Transport() {
               <a href="#cars">Les cars</a>
               <a href="#taxi">Taxi et péages</a>
               <a href="#temps">Le temps de trajet</a>
+              <a href="#attente">L'attente</a>
               <a href="#dix-trajets">Les trajets à chronométrer</a>
               <a href="#methode">Méthode</a>
             </p>
@@ -198,6 +199,15 @@ export default function Transport() {
               </p>
               <p>
                 <b>Bassam, Bingerville, Dabou</b>{INSECABLE}: une thèse a interrogé 300 travailleurs. C'est ancien, et 100 personnes ne parlent pas pour toute une ville.
+              </p>
+              <p>
+                <b>Attente du bus</b>{INSECABLE}: 30 minutes en moyenne en 2013, écrit la Banque mondiale en 2019. C'est ancien, et le nombre de bus a changé depuis. Nous n'avons trouvé aucune moyenne plus récente, ni pour le gbaka, ni pour le wôrô-wôrô.
+              </p>
+              <p>
+                <b>Attentes racontées</b>{INSECABLE}: six cas lus dans la presse, un par article. Deux sont des articles d'opinion. Aucun ne vaut pour toute la ligne, ni pour tous les jours.
+              </p>
+              <p>
+                <b>Attentes relevées</b>{INSECABLE}: l'attente du milieu, par moyen et par moment, tous les arrêts ensemble. Mêmes règles que pour nos trajets. Le temps d'un trajet comprend déjà l'attente{INSECABLE}: ne l'ajoute pas une deuxième fois.
               </p>
               <p>
                 <b>Nos trajets</b>{INSECABLE}: le temps du milieu, attente comprise, pour le même trajet, au même moment et avec le même moyen. Nous choisissons {regles.trajets.nombre} trajets sur {regles.trajets.jours} jours au moins. Avec si peu de trajets, un jour de pluie ou un accident peut peser. Un temps de plus de {regles.age.find((a) => a.id === 'services')!.frais} mois est marqué ancien.

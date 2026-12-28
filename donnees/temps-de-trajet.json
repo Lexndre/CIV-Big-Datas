@@ -302,5 +302,130 @@
       "avant": 120,
       "apres": 25
     }
+  },
+  "attente_bus": {
+    "debut": "2013",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Banque mondiale, projet de mobilité urbaine d'Abidjan, rapport d'évaluation",
+        "adresse": "https://documents1.worldbank.org/curated/en/532181561946508500/pdf/Cote-dIvoire-Abidjan-Urban-Mobility-Project.pdf",
+        "date": "2019-06"
+      }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "minutes": 30
+  },
+  "attentes_vues": {
+    "debut": "2021-09",
+    "fin": "2026-11",
+    "sources": [
+      {
+        "nom": "Le360 Afrique, reportage dans les gares pendant les fêtes",
+        "adresse": "https://afrique.le360.ma/societe/fetes-de-fin-dannee-a-abidjan-cest-la-jolie-pagaille-dans-les-gares_MBOJJ7ZFOBDSBCWTSWMUF56VL4/",
+        "date": "2024-12-30"
+      },
+      {
+        "nom": "Fraternité Matin, reportage sur les bus, les gbakas et les wôrô-wôrô",
+        "adresse": "https://www.fratmat.info/article/232866/economie/transport-urbainbus-gbaka-woro-woro-le-calvaire-quotidien-des-usagers-reportage",
+        "date": "2023-09-19"
+      },
+      {
+        "nom": "Business & Actuality, sur l'attente aux arrêts de la SOTRA",
+        "adresse": "https://businessactuality.com/cote-divoire-sotra-passagers-attendent-trop/",
+        "date": "2021-09-21"
+      },
+      {
+        "nom": "Abidjan TV, sur la ligne 715",
+        "adresse": "https://abidjantv.net/transport/abidjan-transport-la-detresse-des-usagers-de-la-ligne-715-de-la-sotra/",
+        "date": "2026-01-23"
+      },
+      {
+        "nom": "InfoRelayeur, sur les bateaux-bus",
+        "adresse": "https://inforelayeur.net/article/2014-bateau-bus-a-abidjan-sans-concurrence-les-longues-attentes-revelent-les-failles-de-la-sotra",
+        "date": "2026-03-10"
+      },
+      {
+        "nom": "Business & Actuality, sur le service de la SOTRA",
+        "adresse": "https://businessactuality.com/abidjan-a-quoi-sert-la-sotra/",
+        "date": "2026-11-19"
+      },
+      {
+        "nom": "Le360 Afrique, reportage sur les pinasses",
+        "adresse": "https://afrique.le360.ma/societe/transport-quand-les-pinasses-soulagent-les-abidjanais_7E3PSQ4LIBD3XFI2RPPUJHUAZQ/",
+        "date": "2023-10-11"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "cas": [
+      {
+        "id": "cars-fetes",
+        "nom": "Le car, pendant les fêtes",
+        "lieu": "Certaines gares d'Abidjan",
+        "avant": "jusqu'à",
+        "minutes": 300,
+        "apres": null,
+        "quand": "2024-12",
+        "source": 0
+      },
+      {
+        "id": "gbaka-siporex",
+        "nom": "Un gbaka, le matin",
+        "lieu": "Siporex, à Yopougon",
+        "avant": "plus de",
+        "minutes": 60,
+        "apres": null,
+        "quand": "2023-09",
+        "source": 1
+      },
+      {
+        "id": "bus-82",
+        "nom": "Le bus 82",
+        "lieu": "Gare lagunaire du Plateau",
+        "avant": "plus de",
+        "minutes": 60,
+        "apres": null,
+        "quand": "2021-09",
+        "source": 2
+      },
+      {
+        "id": "bus-715",
+        "nom": "Le bus 715",
+        "lieu": "Koumassi",
+        "avant": null,
+        "minutes": 60,
+        "apres": "ou plus",
+        "quand": "2026-01",
+        "source": 3
+      },
+      {
+        "id": "bateau-bus",
+        "nom": "Le bateau-bus, un matin",
+        "lieu": "Abobo-Doumé",
+        "avant": "plus de",
+        "minutes": 45,
+        "apres": null,
+        "quand": "2026-03",
+        "source": 4
+      },
+      {
+        "id": "bus-719",
+        "nom": "Le bus 719 suivant",
+        "lieu": "Angré",
+        "avant": "au moins",
+        "minutes": 30,
+        "apres": null,
+        "quand": "2026-11",
+        "source": 5
+      }
+    ],
+    "pinasse": {
+      "minutes": 5,
+      "source": 6
+    }
   }
 }
