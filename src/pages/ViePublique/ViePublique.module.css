@@ -1,0 +1,76 @@
+/* L'hémicycle : un rond par siège. */
+.salle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.salle svg {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* La légende sert aussi de tableau : la couleur, le parti, ses sièges. */
+.partis {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 10px 0 0;
+}
+
+.partis > div {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  line-height: 1.2;
+  border-top: 1px solid rgb(255 255 255 / 35%);
+}
+
+.partis i {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.partis dt {
+  font-weight: 500;
+}
+
+.partis dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.partis .vide i {
+  border: 2px solid #ffffff;
+}
+
+.reponse {
+  display: block;
+  font-size: clamp(34px, 3.4vw, 48px);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.champ.champ {
+  justify-content: start;
+  margin-top: 14px;
+}
+
+.pieces {
+  margin: 0;
+  padding-left: 20px;
+}
+
+@media (min-width: 1100px) {
+  .courbe {
+    --hauteur: 230px;
+  }
+}

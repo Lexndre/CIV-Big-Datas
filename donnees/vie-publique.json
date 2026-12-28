@@ -1,0 +1,1310 @@
+{
+ "presidentielles": {
+  "debut": "2025-10-25",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, présidentielle de 2025",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_ivoirienne_de_2025",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, présidentielle de 2020",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_ivoirienne_de_2020",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, présidentielle de 2015",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_ivoirienne_de_2015",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, présidentielle de 2010",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_ivoirienne_de_2010",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, présidentielle de 2000",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_ivoirienne_de_2000",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, présidentielle de 1995",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_ivoirienne_de_1995",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, présidentielle de 1990",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_ivoirienne_de_1990",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, présidentielle de 1985",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_ivoirienne_de_1985",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, présidentielle de 1980",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_ivoirienne_de_1980",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, présidentielle de 1975",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_ivoirienne_de_1975",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, présidentielle de 1970",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_ivoirienne_de_1970",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, présidentielle de 1965",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_ivoirienne_de_1965",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, présidentielle de 1960",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_ivoirienne_de_1960",
+    "date": null
+   },
+   {
+    "nom": "LeFaso.net, résultats définitifs de 2025",
+    "adresse": "https://lefaso.net/spip.php?article142093",
+    "date": "2025-11-04"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "votes": [
+   {
+    "id": "2025",
+    "annee": 2025,
+    "nom": "2025",
+    "inscrits": 8568456,
+    "votants": 4292474,
+    "resultats": [
+     {
+      "nom": "RHDP",
+      "part": 89.77
+     },
+     {
+      "nom": "CODE",
+      "part": 3.09
+     },
+     {
+      "nom": "MGC",
+      "part": 2.42
+     },
+     {
+      "nom": "Candidat indépendant",
+      "part": 1.97
+     },
+     {
+      "nom": "Autre candidat indépendant",
+      "part": 1.15
+     }
+    ],
+    "note": "Les bulletins blancs comptent dans les suffrages exprimés : ils font le reste."
+   },
+   {
+    "id": "2020",
+    "annee": 2020,
+    "nom": "2020",
+    "inscrits": 6066441,
+    "votants": 3269813,
+    "resultats": [
+     {
+      "nom": "RHDP",
+      "part": 94.27
+     },
+     {
+      "nom": "Candidat indépendant",
+      "part": 2.01
+     },
+     {
+      "nom": "PDCI",
+      "part": 1.68
+     },
+     {
+      "nom": "FPI",
+      "part": 1.01
+     }
+    ],
+    "note": "L'opposition a appelé à ne pas voter. 17 601 bureaux sur 22 381 ont pu ouvrir : on compte ici les inscrits de ces bureaux."
+   },
+   {
+    "id": "2015",
+    "annee": 2015,
+    "nom": "2015",
+    "inscrits": 6301189,
+    "votants": 3330928,
+    "resultats": [
+     {
+      "nom": "RHDP",
+      "part": 83.66
+     },
+     {
+      "nom": "FPI et ses alliés",
+      "part": 9.29
+     },
+     {
+      "nom": "Candidat indépendant",
+      "part": 3.88
+     }
+    ],
+    "note": null
+   },
+   {
+    "id": "2010-2",
+    "annee": 2010,
+    "nom": "2010, 2e tour",
+    "inscrits": 5780804,
+    "votants": 4689366,
+    "resultats": [
+     {
+      "nom": "RDR",
+      "part": 54.1
+     },
+     {
+      "nom": "FPI",
+      "part": 45.9
+     }
+    ],
+    "note": "C'est le résultat de la Commission électorale, certifié par l'ONU. Le Conseil constitutionnel avait d'abord donné la victoire au FPI, avec 51,45 %. Une grave crise a suivi."
+   },
+   {
+    "id": "2010-1",
+    "annee": 2010,
+    "nom": "2010, 1er tour",
+    "inscrits": 5784490,
+    "votants": 4843445,
+    "resultats": [
+     {
+      "nom": "FPI",
+      "part": 38.04
+     },
+     {
+      "nom": "RDR",
+      "part": 32.07
+     },
+     {
+      "nom": "PDCI",
+      "part": 25.24
+     },
+     {
+      "nom": "UDPCI",
+      "part": 2.57
+     }
+    ],
+    "note": "Personne n'a eu plus de la moitié des voix : il a fallu un second tour."
+   },
+   {
+    "id": "2000",
+    "annee": 2000,
+    "nom": "2000",
+    "inscrits": 5475143,
+    "votants": 2049018,
+    "resultats": [
+     {
+      "nom": "FPI",
+      "part": 59.36
+     },
+     {
+      "nom": "Candidat indépendant",
+      "part": 32.72
+     },
+     {
+      "nom": "PIT",
+      "part": 5.7
+     },
+     {
+      "nom": "UDCI",
+      "part": 1.47
+     }
+    ],
+    "note": "Plusieurs grands candidats avaient été écartés du vote."
+   },
+   {
+    "id": "1995",
+    "annee": 1995,
+    "nom": "1995",
+    "inscrits": 3756926,
+    "votants": 1965645,
+    "resultats": [
+     {
+      "nom": "PDCI",
+      "part": 96.04
+     },
+     {
+      "nom": "PIT",
+      "part": 3.96
+     }
+    ],
+    "note": "Une partie de l'opposition a appelé à ne pas voter."
+   },
+   {
+    "id": "1990",
+    "annee": 1990,
+    "nom": "1990",
+    "inscrits": 4408810,
+    "votants": 3049133,
+    "resultats": [
+     {
+      "nom": "PDCI",
+      "part": 81.68
+     },
+     {
+      "nom": "FPI",
+      "part": 18.32
+     }
+    ],
+    "note": "La première présidentielle avec plusieurs partis."
+   },
+   {
+    "id": "1985",
+    "annee": 1985,
+    "nom": "1985",
+    "inscrits": 3517259,
+    "votants": 3516524,
+    "resultats": [
+     {
+      "nom": "PDCI",
+      "part": 100
+     }
+    ],
+    "note": "Un seul parti avait le droit d'exister, et un seul candidat se présentait."
+   },
+   {
+    "id": "1980",
+    "annee": 1980,
+    "nom": "1980",
+    "inscrits": 3398056,
+    "votants": 2795456,
+    "resultats": [
+     {
+      "nom": "PDCI",
+      "part": 100
+     }
+    ],
+    "note": "Un seul parti avait le droit d'exister, et un seul candidat se présentait."
+   },
+   {
+    "id": "1975",
+    "annee": 1975,
+    "nom": "1975",
+    "inscrits": 2410042,
+    "votants": 2405407,
+    "resultats": [
+     {
+      "nom": "PDCI",
+      "part": 100
+     }
+    ],
+    "note": "Un seul parti avait le droit d'exister, et un seul candidat se présentait."
+   },
+   {
+    "id": "1970",
+    "annee": 1970,
+    "nom": "1970",
+    "inscrits": 2020000,
+    "votants": 2003714,
+    "resultats": [
+     {
+      "nom": "PDCI",
+      "part": 100
+     }
+    ],
+    "note": "Un seul parti avait le droit d'exister, et un seul candidat se présentait."
+   },
+   {
+    "id": "1965",
+    "annee": 1965,
+    "nom": "1965",
+    "inscrits": 1875547,
+    "votants": 1867937,
+    "resultats": [
+     {
+      "nom": "PDCI",
+      "part": 100
+     }
+    ],
+    "note": "Un seul parti avait le droit d'exister, et un seul candidat se présentait."
+   },
+   {
+    "id": "1960",
+    "annee": 1960,
+    "nom": "1960",
+    "inscrits": 1661480,
+    "votants": 1641542,
+    "resultats": [
+     {
+      "nom": "PDCI",
+      "part": 100
+     }
+    ],
+    "note": "Un seul parti avait le droit d'exister, et un seul candidat se présentait."
+   }
+  ]
+ },
+ "assemblee": {
+  "debut": "2026-02",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia en anglais, élections en Côte d'Ivoire",
+    "adresse": "https://en.wikipedia.org/wiki/Elections_in_Ivory_Coast",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, législatives de 2025",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_l%C3%A9gislatives_ivoiriennes_de_2025",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, législatives de 2021",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_l%C3%A9gislatives_ivoiriennes_de_2021",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, législatives de 2016",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_l%C3%A9gislatives_ivoiriennes_de_2016",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, législatives de 2011",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_l%C3%A9gislatives_ivoiriennes_de_2011",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, législatives de 2000",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_l%C3%A9gislatives_ivoiriennes_de_2000",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, législatives de 1995",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_l%C3%A9gislatives_ivoiriennes_de_1995",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia en anglais, législatives de 2000",
+    "adresse": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Ivorian_parliamentary_election",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia en anglais, législatives de 1990",
+    "adresse": "https://en.wikipedia.org/wiki/1990_Ivorian_parliamentary_election",
+    "date": null
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "annees": [
+   {
+    "annee": 2025,
+    "total": 255,
+    "sieges": [
+     {
+      "parti": "RHDP",
+      "sieges": 196
+     },
+     {
+      "parti": "PDCI",
+      "sieges": 32
+     },
+     {
+      "parti": "indep",
+      "sieges": 24
+     },
+     {
+      "parti": "autres",
+      "sieges": 2
+     },
+     {
+      "parti": "FPI",
+      "sieges": 1
+     }
+    ],
+    "note": "Les autres : UNPR 1 siège, Le Buffle 1. Ce compte tient les votes refaits en février 2026."
+   },
+   {
+    "annee": 2021,
+    "total": 255,
+    "sieges": [
+     {
+      "parti": "RHDP",
+      "sieges": 137
+     },
+     {
+      "parti": "PDCI",
+      "sieges": 73
+     },
+     {
+      "parti": "indep",
+      "sieges": 26
+     },
+     {
+      "parti": "autres",
+      "sieges": 16
+     },
+     {
+      "parti": "FPI",
+      "sieges": 2
+     },
+     {
+      "parti": "vide",
+      "sieges": 1
+     }
+    ],
+    "note": "PDCI : 23 sièges seul, 50 sur des listes communes avec EDS. Les autres : EDS 8 sièges, EPB 8."
+   },
+   {
+    "annee": 2016,
+    "total": 255,
+    "sieges": [
+     {
+      "parti": "RHDP",
+      "sieges": 167
+     },
+     {
+      "parti": "indep",
+      "sieges": 76
+     },
+     {
+      "parti": "autres",
+      "sieges": 9
+     },
+     {
+      "parti": "FPI",
+      "sieges": 3
+     }
+    ],
+    "note": "Les autres : UDPCI 6 sièges, UPCI 3."
+   },
+   {
+    "annee": 2011,
+    "total": 255,
+    "sieges": [
+     {
+      "parti": "RDR",
+      "sieges": 127
+     },
+     {
+      "parti": "PDCI",
+      "sieges": 77
+     },
+     {
+      "parti": "indep",
+      "sieges": 35
+     },
+     {
+      "parti": "autres",
+      "sieges": 11
+     },
+     {
+      "parti": "RHDP",
+      "sieges": 4
+     },
+     {
+      "parti": "vide",
+      "sieges": 1
+     }
+    ],
+    "note": "Les autres : UDPCI 7 sièges, MFA 3, UPCI 1."
+   },
+   {
+    "annee": 2000,
+    "total": 225,
+    "sieges": [
+     {
+      "parti": "FPI",
+      "sieges": 96
+     },
+     {
+      "parti": "PDCI",
+      "sieges": 94
+     },
+     {
+      "parti": "indep",
+      "sieges": 22
+     },
+     {
+      "parti": "autres",
+      "sieges": 6
+     },
+     {
+      "parti": "RDR",
+      "sieges": 5
+     },
+     {
+      "parti": "vide",
+      "sieges": 2
+     }
+    ],
+    "note": "Les autres : PIT 4 sièges, UDCY 1, MFA 1. Le vote s'est terminé en janvier 2001."
+   },
+   {
+    "annee": 1995,
+    "total": 175,
+    "sieges": [
+     {
+      "parti": "PDCI",
+      "sieges": 148
+     },
+     {
+      "parti": "RDR",
+      "sieges": 14
+     },
+     {
+      "parti": "FPI",
+      "sieges": 12
+     },
+     {
+      "parti": "vide",
+      "sieges": 1
+     }
+    ],
+    "note": null
+   },
+   {
+    "annee": 1990,
+    "total": 175,
+    "sieges": [
+     {
+      "parti": "PDCI",
+      "sieges": 163
+     },
+     {
+      "parti": "FPI",
+      "sieges": 9
+     },
+     {
+      "parti": "indep",
+      "sieges": 2
+     },
+     {
+      "parti": "autres",
+      "sieges": 1
+     }
+    ],
+    "note": "Les autres : le PIT, 1 siège."
+   }
+  ]
+ },
+ "participation": {
+  "debut": "2025-12-27",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, législatives de 2025",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_l%C3%A9gislatives_ivoiriennes_de_2025",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, législatives de 2021",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_l%C3%A9gislatives_ivoiriennes_de_2021",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, législatives de 2016",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_l%C3%A9gislatives_ivoiriennes_de_2016",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, législatives de 2011",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_l%C3%A9gislatives_ivoiriennes_de_2011",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia en anglais, législatives de 2000",
+    "adresse": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Ivorian_parliamentary_election",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia en anglais, législatives de 1990",
+    "adresse": "https://en.wikipedia.org/wiki/1990_Ivorian_parliamentary_election",
+    "date": null
+   },
+   {
+    "nom": "Le Banco.net, bilan de 2023",
+    "adresse": "https://lebanco.net/news/47973-cote-divoire-retro-2023-de-grands-changements-a-la-tete-des-institutions-de-letat.html",
+    "date": "2023-12"
+   },
+   {
+    "nom": "Wikipédia, élections locales de 2018",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_municipales_et_r%C3%A9gionales_ivoiriennes_de_2018",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, référendum de 2016",
+    "adresse": "https://fr.wikipedia.org/wiki/R%C3%A9f%C3%A9rendum_constitutionnel_ivoirien_de_2016",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, référendum de 2000",
+    "adresse": "https://fr.wikipedia.org/wiki/R%C3%A9f%C3%A9rendum_constitutionnel_ivoirien_de_2000",
+    "date": null
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "votes": {
+   "legislatives": [
+    {
+     "nom": "2025",
+     "part": 35.0
+    },
+    {
+     "nom": "2021",
+     "part": 37.9
+    },
+    {
+     "nom": "2016",
+     "part": 34.1
+    },
+    {
+     "nom": "2011",
+     "part": 36.6
+    },
+    {
+     "nom": "2000",
+     "part": 31.5
+    },
+    {
+     "nom": "1995",
+     "part": null
+    },
+    {
+     "nom": "1990",
+     "part": 42.5
+    }
+   ],
+   "locales": [
+    {
+     "nom": "Régions, 2023",
+     "part": 44.6
+    },
+    {
+     "nom": "Communes, 2023",
+     "part": 36.2
+    },
+    {
+     "nom": "Régions, 2018",
+     "part": 46.4
+    },
+    {
+     "nom": "Communes, 2018",
+     "part": 36.2
+    },
+    {
+     "nom": "Communes, 2013",
+     "part": 36.5
+    }
+   ],
+   "referendums": [
+    {
+     "nom": "Constitution, 2016",
+     "part": 42.4
+    },
+    {
+     "nom": "Constitution, 2000",
+     "part": 56.0
+    }
+   ]
+  },
+  "oui": [
+   {
+    "annee": 2016,
+    "oui": 93.42
+   },
+   {
+    "annee": 2000,
+    "oui": 86.58
+   }
+  ]
+ },
+ "electeurs": {
+  "debut": "2025-06-02",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Connection ivoirienne, liste électorale définitive",
+    "adresse": "https://connectionivoirienne.net/2025/06/02/la-commission-electorale-publie-la-liste-electorale-definitive/",
+    "date": "2025-06-02"
+   },
+   {
+    "nom": "Africa 24, liste électorale définitive",
+    "adresse": "https://africa24tv.com/cote-divoire-presidentielle-2025-8-727-431-electeurs-inscrits-sur-la-liste-electorale-definitive/",
+    "date": "2025-06"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "inscrits": 8727431,
+  "hommes": 4508948,
+  "femmes": 4218483,
+  "lieux": 11906,
+  "bureaux": 25678,
+  "nouveaux": 715006
+ },
+ "inscription": {
+  "debut": "2024-10",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Bénin Web TV, les papiers demandés pour s'inscrire",
+    "adresse": "https://beninwebtv.bj/cote-divoire-inscription-sur-la-liste-electorale-la-cei-clarifie-les-documents-requis/",
+    "date": "2024-10"
+   },
+   {
+    "nom": "Commission électorale, mode opératoire de 2024",
+    "adresse": "https://www.cei.ci/wp-content/uploads/2024/10/mode_operatoire_rle2024_V0710.pdf",
+    "date": "2024-10"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "age": 18,
+  "residence": 6,
+  "pieces": [
+   "La carte nationale d'identité",
+   "Le récépissé de demande de carte (ONECI)",
+   "Le certificat de nationalité"
+  ]
+ },
+ "organisation": {
+  "debut": "2026-12-16",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Présidence, Conseil des ministres du 16 décembre 2026",
+    "adresse": "https://www.presidence.ci/communiques-ministres/communique-du-conseil-des-ministres-du-mercredi-16-decembre-2026/",
+    "date": "2026-12-16"
+   },
+   {
+    "nom": "Afrik Soir, l'après-CEI",
+    "adresse": "https://afriksoir.net/cote-divoire-apres-sept-mois-dattente-le-gouvernement-devoile-lapres-cei/",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Connection ivoirienne, la révision de la liste",
+    "adresse": "https://connectionivoirienne.net/2026/10/31/cote-divoire-la-revision-de-la-liste-electorale-suspendue-a-lapres-cei/",
+    "date": "2026-10-31"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "dissolution": "2026-05-06",
+  "projet": "2026-12-16"
+ },
+ "prochains": {
+  "debut": "2028",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, élections locales de 2023",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_municipales_et_r%C3%A9gionales_ivoiriennes_de_2023",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, élections sénatoriales de 2023",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_s%C3%A9natoriales_ivoiriennes_de_2023",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, présidentielle de 2025",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_ivoirienne_de_2025",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, législatives de 2025",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_l%C3%A9gislatives_ivoiriennes_de_2025",
+    "date": null
+   }
+  ],
+  "fiabilite": "D",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "votes": [
+   {
+    "nom": "Communes et régions",
+    "annee": 2028
+   },
+   {
+    "nom": "Présidence de la République",
+    "annee": 2030
+   },
+   {
+    "nom": "Députés",
+    "annee": 2030
+   }
+  ]
+ },
+ "locaux": {
+  "debut": "2023-09-02",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Le Banco.net, bilan de 2023",
+    "adresse": "https://lebanco.net/news/47973-cote-divoire-retro-2023-de-grands-changements-a-la-tete-des-institutions-de-letat.html",
+    "date": "2023-12"
+   },
+   {
+    "nom": "Wikipédia, élections locales de 2023",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_municipales_et_r%C3%A9gionales_ivoiriennes_de_2023",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, élections locales de 2018",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_municipales_et_r%C3%A9gionales_ivoiriennes_de_2018",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, sénatoriales de 2023",
+    "adresse": "https://fr.wikipedia.org/wiki/%C3%89lections_s%C3%A9natoriales_ivoiriennes_de_2023",
+    "date": null
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "niveaux": [
+   {
+    "id": "communes",
+    "nom": "Les communes",
+    "total": 201,
+    "avant": 2018,
+    "lignes": [
+     {
+      "nom": "RHDP",
+      "part": 123,
+      "avant": 92
+     },
+     {
+      "nom": "Indépendants",
+      "part": 41,
+      "avant": 56
+     },
+     {
+      "nom": "PDCI",
+      "part": 22,
+      "avant": 50
+     },
+     {
+      "nom": "Autres et alliances",
+      "part": 15,
+      "avant": null
+     }
+    ],
+    "note": "Autres et alliances : des listes communes du PDCI et du PPA-CI, le PPA-CI et l'URD. En 2018, le FPI avait 2 communes."
+   },
+   {
+    "id": "regions",
+    "nom": "Les régions",
+    "total": 31,
+    "avant": 2018,
+    "lignes": [
+     {
+      "nom": "RHDP",
+      "part": 25,
+      "avant": 18
+     },
+     {
+      "nom": "PDCI",
+      "part": 3,
+      "avant": 6
+     },
+     {
+      "nom": "PDCI et PPA-CI",
+      "part": 1,
+      "avant": null
+     },
+     {
+      "nom": "Indépendants",
+      "part": 1,
+      "avant": null
+     }
+    ],
+    "note": "Il en manque une : le vote du Guémon a été annulé, puis refait en décembre 2023. En 2018, le FPI avait 1 région, et 2 étaient à une alliance RHDP et PDCI."
+   },
+   {
+    "id": "senat",
+    "nom": "Le Sénat",
+    "total": 99,
+    "avant": 2018,
+    "lignes": [
+     {
+      "nom": "RHDP",
+      "part": 58,
+      "avant": 50
+     },
+     {
+      "nom": "Choisis par la présidence",
+      "part": 33,
+      "avant": 33
+     },
+     {
+      "nom": "PDCI",
+      "part": 6,
+      "avant": null
+     },
+     {
+      "nom": "Indépendants",
+      "part": 2,
+      "avant": 16
+     }
+    ],
+    "note": "Deux tiers des sénateurs sont élus par les conseillers des communes et des régions."
+   }
+  ]
+ },
+ "qui": {
+  "debut": "2023-06-15",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Loi de 2003 sur les compétences, et loi de 2012 sur les communes et les régions",
+    "adresse": "https://static.pseau.org/outils/ouvrages/ministere_de_l_interieur_et_de_la_securite_la_decentralisation_ivoirienne_partie_legislative_2023.pdf",
+    "date": "2023"
+   },
+   {
+    "nom": "Lex Terra, loi du 7 juillet 2003",
+    "adresse": "http://lexterra.ci/data/domaine/coll_terr/CT1/2003-07-07%20L2003-208%20Transfert%20comp%C3%A9tences%20Etat%20Coll%20terr%20(v1).pdf",
+    "date": "2003-07-07"
+   },
+   {
+    "nom": "RFI sur AllAfrica, une décentralisation difficile à appliquer",
+    "adresse": "https://fr.allafrica.com/stories/202603310211.html",
+    "date": "2026-03-31"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "sujets": [
+   {
+    "id": "naissance",
+    "nom": "Naissance, mariage, décès",
+    "qui": "la mairie",
+    "detail": "Le maire est officier de l'état civil. C'est à la mairie qu'on les déclare. Là où il n'y a pas de mairie, va à la sous-préfecture."
+   },
+   {
+    "id": "ecole",
+    "nom": "L'école primaire",
+    "qui": "la mairie",
+    "detail": "Elle construit et entretient les écoles maternelles et primaires. Les cours suivent le programme de l'État."
+   },
+   {
+    "id": "college",
+    "nom": "Le collège et le lycée",
+    "qui": "la région",
+    "detail": "Elle construit et entretient les collèges et les lycées. Les cours suivent le programme de l'État."
+   },
+   {
+    "id": "sante",
+    "nom": "Le centre de santé",
+    "qui": "la mairie",
+    "detail": "Elle construit et entretient les centres de santé du quartier ou du village."
+   },
+   {
+    "id": "hopital",
+    "nom": "L'hôpital général",
+    "qui": "la région",
+    "detail": "Elle construit et entretient les hôpitaux généraux."
+   },
+   {
+    "id": "rue",
+    "nom": "La rue et la piste du village",
+    "qui": "la mairie",
+    "detail": "Elle ouvre et entretient les rues et les pistes de la commune. Les routes qui relient plusieurs communes vont à la région."
+   },
+   {
+    "id": "marche",
+    "nom": "Le marché",
+    "qui": "la mairie",
+    "detail": "Elle crée et gère les marchés, les halles et les foires de la commune."
+   },
+   {
+    "id": "ordures",
+    "nom": "Les ordures",
+    "qui": "l'État",
+    "detail": "La loi les avait confiées aux communes. L'État les a reprises en 2007, avec une agence."
+   },
+   {
+    "id": "construire",
+    "nom": "Le permis de construire",
+    "qui": "la mairie",
+    "detail": "La loi dit que la mairie étudie la demande et donne le permis pour une maison ou un immeuble."
+   },
+   {
+    "id": "sport",
+    "nom": "Le terrain de sport",
+    "qui": "la mairie",
+    "detail": "Elle crée et entretient les terrains et les lieux de loisirs de la commune."
+   }
+  ],
+  "conseil_min": 28,
+  "conseil_max": 75
+ },
+ "confiance": {
+  "debut": "2024-01",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Afrobarometer, enquête de janvier 2024",
+    "adresse": "https://www.afrobarometer.org/wp-content/uploads/2026/01/CDI_R10.Resume-des-resultats_Afrobarometer-6juin24-rev-1nov25.pdf",
+    "date": "2025-11-01"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "personnes": 1200,
+  "institutions": [
+   {
+    "nom": "Les chefs religieux",
+    "pays": 70.8,
+    "ville": 68.5,
+    "village": 73.6
+   },
+   {
+    "nom": "Les chefs traditionnels",
+    "pays": 65.1,
+    "ville": 58.9,
+    "village": 73.2
+   },
+   {
+    "nom": "La présidence de la République",
+    "pays": 58.5,
+    "ville": 57.2,
+    "village": 60.1
+   },
+   {
+    "nom": "L'armée",
+    "pays": 55.7,
+    "ville": 53.9,
+    "village": 58.2
+   },
+   {
+    "nom": "Les associations et ONG",
+    "pays": 49.8,
+    "ville": 48.2,
+    "village": 52.0
+   },
+   {
+    "nom": "La police et la gendarmerie",
+    "pays": 46.6,
+    "ville": 42.9,
+    "village": 51.3
+   },
+   {
+    "nom": "Les partis au pouvoir",
+    "pays": 44.6,
+    "ville": 41.3,
+    "village": 48.8
+   },
+   {
+    "nom": "L'Assemblée nationale",
+    "pays": 44.2,
+    "ville": 42.0,
+    "village": 47.1
+   },
+   {
+    "nom": "Les tribunaux",
+    "pays": 43.6,
+    "ville": 40.4,
+    "village": 47.7
+   },
+   {
+    "nom": "Le conseil municipal",
+    "pays": 41.4,
+    "ville": 38.4,
+    "village": 45.3
+   },
+   {
+    "nom": "La Commission électorale",
+    "pays": 37.8,
+    "ville": 35.5,
+    "village": 40.6
+   },
+   {
+    "nom": "Les partis de l'opposition",
+    "pays": 30.5,
+    "ville": 26.3,
+    "village": 36.1
+   }
+  ],
+  "libre_parler": 54.7,
+  "libre_voter": 81.0,
+  "satisfaits": 40.0,
+  "ecoute": 22.7
+ },
+ "femmes": {
+  "debut": "2025",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Banque mondiale, femmes au Parlement",
+    "adresse": "https://data.worldbank.org/indicator/SG.GEN.PARL.ZS?locations=CI",
+    "date": "2026-12-16"
+   },
+   {
+    "nom": "Union interparlementaire, Côte d'Ivoire",
+    "adresse": "https://data.ipu.org/parliament/CI/CI-LC01/",
+    "date": "2026-04"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "debut_serie": 1997,
+  "valeurs": [
+   8,
+   8,
+   8,
+   null,
+   8.5,
+   8.5,
+   8.5,
+   8.5,
+   8.5,
+   8.5,
+   8.9,
+   8.9,
+   8.9,
+   8.9,
+   11.0,
+   10.4,
+   10.4,
+   9.4,
+   9.2,
+   9.2,
+   10.6,
+   10.6,
+   11.0,
+   11.4,
+   14.2,
+   14.2,
+   13.7,
+   13.4,
+   13.4
+  ],
+  "monde": [
+   11.7,
+   13.1,
+   13.5,
+   13.9,
+   14.1,
+   15.2,
+   15.2,
+   15.9,
+   16.5,
+   17.0,
+   17.9,
+   18.4,
+   19.0,
+   19.2,
+   19.8,
+   20.8,
+   21.8,
+   22.2,
+   22.8,
+   23.1,
+   23.6,
+   24.1,
+   24.6,
+   25.6,
+   26.1,
+   26.5,
+   26.7,
+   27.0,
+   27.2
+  ],
+  "elues": 38,
+  "sieges": 255,
+  "candidates": 30
+ },
+ "corruption": {
+  "debut": "2025",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Afrique sur 7, indice 2025",
+    "adresse": "https://www.afrique-sur7.fr/corruption-ipc-2025-rang-de-la-cote-divoire-et-du-benin",
+    "date": "2026-02"
+   },
+   {
+    "nom": "KOACI, bilan de la Haute autorité",
+    "adresse": "https://www.koaci.com/article/2026/03/06/cote-divoire/economie/cote-divoire-lutte-contre-la-corruption-plus-de-11-000-appels-et-des-centaines-de-plaintes-recues-la-habg-devoile-un-bilan-2025-revelateur_194879.html",
+    "date": "2026-03-06"
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "note": 43,
+  "rang": 76,
+  "pays": 182,
+  "avant_note": 45,
+  "avant_rang": 69
+ },
+ "presse": {
+  "debut": "2026",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Reporters sans frontières, Côte d'Ivoire",
+    "adresse": "https://rsf.org/fr/pays/c%C3%B4te-divoire",
+    "date": "2026"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "note": 66.27,
+  "rang": 54,
+  "pays": 180,
+  "avant_note": 63.69,
+  "avant_rang": 64
+ },
+ "naissances": {
+  "debut": "2016",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Banque mondiale, naissances déclarées",
+    "adresse": "https://data.worldbank.org/indicator/SP.REG.BRTH.ZS?locations=CI",
+    "date": "2026-12-16"
+   }
+  ],
+  "fiabilite": "D",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "annees": [
+   {
+    "annee": 2016,
+    "part": 71.7
+   },
+   {
+    "annee": 2012,
+    "part": 65.0
+   },
+   {
+    "annee": 2006,
+    "part": 55.0
+   },
+   {
+    "annee": 2005,
+    "part": 49.3
+   }
+  ],
+  "ville": 89.8,
+  "village": 60.1
+ }
+}

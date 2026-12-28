@@ -522,6 +522,67 @@ export interface Logement {
   evolution: Record<'courant' | 'eau' | 'toilettes' | 'cuisine' | 'barrages', SerieDeVie>;
 }
 
+/** Une présidentielle, ou un de ses tours. `part` : % des suffrages exprimés. Jamais de nom de personne, seulement le parti. */
+export interface VotePresidentiel {
+  id: string;
+  annee: number;
+  nom: string;
+  inscrits: number;
+  votants: number;
+  resultats: { nom: string; part: number }[];
+  note: string | null;
+}
+
+export type Parti = 'RHDP' | 'indep' | 'PDCI' | 'autres' | 'FPI' | 'RDR' | 'vide';
+
+export interface Assemblee {
+  annee: number;
+  total: number;
+  sieges: { parti: Parti; sieges: number }[];
+  note: string | null;
+}
+
+/** Qui dirige : le nombre de communes, de régions ou de sièges. `avant` null : pas de chiffre. */
+export interface NiveauLocal {
+  id: string;
+  nom: string;
+  total: number;
+  avant: number;
+  lignes: { nom: string; part: number; avant: number | null }[];
+  note: string;
+}
+
+export interface ViePublique {
+  presidentielles: PreuvePrix & { votes: VotePresidentiel[] };
+  assemblee: PreuvePrix & { annees: Assemblee[] };
+  /** Votants sur 100 inscrits. `oui` : % des suffrages exprimés aux référendums. */
+  participation: PreuvePrix & { votes: Record<'legislatives' | 'locales' | 'referendums', { nom: string; part: number | null }[]>; oui: { annee: number; oui: number }[] };
+  electeurs: PreuvePrix & { inscrits: number; hommes: number; femmes: number; lieux: number; bureaux: number; nouveaux: number };
+  /** `residence` en mois. */
+  inscription: PreuvePrix & { age: number; residence: number; pieces: string[] };
+  organisation: PreuvePrix & { dissolution: string; projet: string };
+  /** L'année attendue, tant qu'aucune date officielle n'est donnée. */
+  prochains: PreuvePrix & { votes: { nom: string; annee: number }[] };
+  locaux: PreuvePrix & { niveaux: NiveauLocal[] };
+  qui: PreuvePrix & { sujets: { id: string; nom: string; qui: string; detail: string }[]; conseil_min: number; conseil_max: number };
+  /** Sur 100 adultes. */
+  confiance: PreuvePrix & { personnes: number; institutions: { nom: string; pays: number; ville: number; village: number }[]; libre_parler: number; libre_voter: number; satisfaits: number; ecoute: number };
+  /** `candidates` : la part de femmes demandée par la loi sur les listes, en %. */
+  femmes: SerieEtMonde & { elues: number; sieges: number; candidates: number };
+  corruption: PreuvePrix & Classement;
+  presse: PreuvePrix & Classement;
+  naissances: PreuvePrix & { annees: { annee: number; part: number }[]; ville: number; village: number };
+}
+
+/** Une note sur 100 et un rang dans le monde, avec ceux de l'année d'avant. */
+export interface Classement {
+  note: number;
+  rang: number;
+  pays: number;
+  avant_note: number;
+  avant_rang: number;
+}
+
 /** Un prix relevé dans une ville ou un marché. */
 export interface ReleveMarche {
   lieu: string;
@@ -903,4 +964,5 @@ export interface Donnees {
   nature: Nature;
   telephone: Telephone;
   logement: Logement;
+  'vie-publique': ViePublique;
 }

@@ -1,5 +1,5 @@
 import type { Matiere } from '../domaines/regions';
-import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Telephone, Transport, Travail, VieCulturelle } from '../data/types';
+import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Telephone, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -139,3 +139,7 @@ const NOMS_LOGEMENT: Record<Exclude<keyof Logement, 'evolution'>, string> = { fo
 
 export const sourcesDuLogement = (l: Logement) =>
   regrouperSources([...(Object.keys(NOMS_LOGEMENT) as (keyof typeof NOMS_LOGEMENT)[]).map((k) => ({ quoi: NOMS_LOGEMENT[k], sources: l[k].sources })), ...Object.values(l.evolution).map((s) => ({ quoi: 'évolution', sources: s.sources }))]);
+
+const NOMS_VIE_PUBLIQUE: Record<keyof ViePublique, string> = { presidentielles: 'présidentielles', assemblee: "sièges à l'Assemblée", participation: 'participation', electeurs: 'liste électorale', inscription: "pièces pour s'inscrire", organisation: 'organisation des votes', prochains: 'prochains votes', locaux: 'communes, régions et Sénat', qui: 'qui fait quoi', confiance: 'confiance et libertés', femmes: "femmes à l'Assemblée", corruption: 'corruption', presse: 'liberté de la presse', naissances: 'naissances déclarées' };
+
+export const sourcesDeLaViePublique = (v: ViePublique) => regrouperSources((Object.keys(NOMS_VIE_PUBLIQUE) as (keyof ViePublique)[]).map((k) => ({ quoi: NOMS_VIE_PUBLIQUE[k], sources: v[k].sources })));

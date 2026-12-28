@@ -14,7 +14,7 @@ export const FAMILLES = [
   { id: 'argent-courses', nom: 'Argent et courses', aVenir: ['Marchés et sorties'] },
   { id: 'maison-trajets', nom: 'Maison et trajets', aVenir: [] },
   { id: 'travail-economie', nom: 'Travail et économie', aVenir: [] },
-  { id: 'habitants-etat', nom: 'Habitants et État', aVenir: ['Administration', 'Sécurité et secours'] },
+  { id: 'habitants-etat', nom: 'Habitants et État', aVenir: ['Sécurité et secours'] },
   { id: 'nature-culture', nom: 'Nature et culture', aVenir: ['Petites données'] },
 ] as const satisfies readonly { id: string; nom: string; aVenir: readonly string[] }[];
 
@@ -174,6 +174,15 @@ export const PRATIQUES: readonly PagePratique[] = [
     mots: 'papiers pièces administration mairie carte identité cni passeport acte naissance extrait nationalité permis conduire',
     detail: 'Papiers à fournir, prix et délai',
     charger: () => import('../pages/Demarches/Demarches'),
+  },
+  {
+    id: 'vie-publique',
+    famille: 'habitants-etat',
+    nom: 'Vie publique',
+    chemin: '/vie-publique',
+    mots: 'élections élection vote voter électeur bureau de vote bulletin président présidentielle député députés législatives assemblée nationale sénat maire mairie région conseil municipal parti partis politique rhdp pdci fpi rdr cei commission électorale référendum constitution participation abstention corruption démocratie',
+    detail: 'Élections, Assemblée, mairies et confiance',
+    charger: () => import('../pages/ViePublique/ViePublique'),
   },
   {
     id: 'culture',

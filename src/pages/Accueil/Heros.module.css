@@ -169,7 +169,7 @@
   }
 
   .legendes {
-    gap: 8px;
+    gap: 4px;
   }
 
   /* Deux sujets par ligne dès qu'ils tiennent. */
@@ -210,12 +210,13 @@
 
   .legendes > section {
     max-width: 360px;
-    padding-top: 4px;
+    padding-top: 1px;
     padding-bottom: 0;
   }
 
   .legendes h2 {
-    font-size: 21px;
+    font-size: 20px;
+    line-height: 1.15;
   }
 
   /* Un seul sujet : il tient à côté du titre. */
