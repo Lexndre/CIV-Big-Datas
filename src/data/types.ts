@@ -1077,6 +1077,15 @@ export interface CoutDeLaVie {
   /** Le prix de départ de la pièce seule, puis l'aller-retour à domicile. */
   reparation: PreuvePrix & { lieu: string; pieces: { id: string; nom: string; prix: number }[]; domicile: number };
   plombier: PreuvePrix & { lieu: string; travaux: { id: string; nom: string; montant: [number, number] }[] };
+  /** Au collège public. `pret` et `achat` : les huit livres de 6e et de 5e, loués ou achetés. */
+  ecole: PreuvePrix & { inscription: number; pret: number; achat: number; fournitures: number; tenue: number };
+  /** `inscription` par an, en licence dans le public. */
+  etudes: PreuvePrix & { bourses: { id: string; nom: string; par_an: number }[]; secours: number; inscription: number };
+  chambre: PreuvePrix & { double: number; seule: number };
+  /** La pension de la CNPS, par mois. `proportionnelle` : pour une carrière incomplète. */
+  retraite: PreuvePrix & { minimum: number; avant: number; proportionnelle: number };
+  /** Part des 60 ans et plus qui touchent une retraite, en %. */
+  retraites: PreuvePrix & { annee: number; part: number };
 }
 
 export interface Donnees {

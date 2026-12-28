@@ -77,7 +77,7 @@ const preparer = async () => {
       { nom: 'Culture et sport', methode: '/culture#methode', sources: sourcesDeLaCulture(culture) },
       { nom: 'Logement, eau et énergie', methode: '/logement#methode', sources: sourcesDuLogement(logement) },
       { nom: 'Nos calculs', methode: '/calculs#methode', sources: sourcesDesCalculs({ economie, travail, smig: prix.smig, budget, prix, marche, transport, logement, demarches, population, telephone, agriculture, commerce, nature, pays: { decoupage: pays } }) },
-      { nom: 'Coût de la vie', methode: '/cout-de-la-vie#methode', sources: sourcesDuCout({ cout, budget, prix, marche, telephone }) },
+      { nom: 'Coût de la vie', methode: '/cout-de-la-vie#methode', sources: sourcesDuCout({ cout, budget, prix, marche, telephone, transport, logement }) },
       { nom: 'Nos relevés', methode: '/releves#methode', sources: sourcesDesReleves(releves.regles, marche.bulletin) },
       { nom: 'Vie publique et élections', methode: '/vie-publique#methode', sources: sourcesDeLaViePublique(viePublique) },
       { nom: 'Téléphone et internet', methode: '/telephone#methode', sources: sourcesDuTelephone(telephone) },

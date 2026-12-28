@@ -7,6 +7,7 @@ import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import { preuveDuCalcul } from '../../domaines/calculs';
 import { FAMILLE_PETITES, FAMILLE_SERVICES, enTravail, jourALaMaison, moisEnClair, montantPublie, plats, preuveDuRepas, repas, type BasesDuCout, type Plat } from '../../domaines/cout';
+import type { BasesDesVies } from '../../domaines/vies';
 import { arrondir } from '../../domaines/economie';
 import { nosPrix } from '../../domaines/nos-prix';
 import { aCommune, enPart, francs, nombre } from '../../domaines/outils';
@@ -24,16 +25,17 @@ import prix from '../Prix/Prix.module.css';
 import { lireNombre } from '../Quantite';
 import communs from '../pratique.module.css';
 import { sourcesDuCout } from '../sources';
+import { Budgets } from './Budgets';
 import styles from './CoutDeLaVie.module.css';
 import { Petites } from './Petites';
 import { Produits } from './Produits';
 import { Services } from './Services';
 
-let lecture: Promise<{ bases: BasesDuCout; dehors: Plat[]; petites: Plat[]; services: Plat[] }> | null = null;
+let lecture: Promise<{ bases: BasesDesVies; dehors: Plat[]; petites: Plat[]; services: Plat[] }> | null = null;
 const lire = () =>
-  (lecture ??= Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('nos-releves'), charger('releves'), charger('telephone')]).then(([cout, budget, tarifs, marche, fiche, releves, { regles }, telephone]) => {
+  (lecture ??= Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('nos-releves'), charger('releves'), charger('telephone'), charger('transport'), charger('logement')]).then(([cout, budget, tarifs, marche, fiche, releves, { regles }, telephone, transport, logement]) => {
     const anous = nosPrix(releves, fiche, regles, new Date().toISOString().slice(0, 10));
-    return { bases: { cout, budget, prix: tarifs, marche, telephone }, dehors: plats(cout, fiche, anous), petites: plats(cout, fiche, anous, FAMILLE_PETITES), services: plats(cout, fiche, anous, FAMILLE_SERVICES) };
+    return { bases: { cout, budget, prix: tarifs, marche, telephone, transport, logement }, dehors: plats(cout, fiche, anous), petites: plats(cout, fiche, anous, FAMILLE_PETITES), services: plats(cout, fiche, anous, FAMILLE_SERVICES) };
   }));
 
 const majuscule = (t: string) => t[0]!.toUpperCase() + t.slice(1);
@@ -161,6 +163,7 @@ export default function CoutDeLaVie() {
               <a href="#dehors">Manger dehors</a>
               <a href="#petites">Les petites dépenses</a>
               <a href="#services">Les services</a>
+              <a href="#budgets">Le budget de chacun</a>
               <a href="#methode">Méthode</a>
             </p>
           </div>
@@ -180,6 +183,7 @@ export default function CoutDeLaVie() {
           </section>
           <Petites bases={bases} liste={petites} />
           <Services bases={bases} liste={services} />
+          <Budgets bases={bases} />
         </div>
 
         <div className={communs.fond}>
@@ -218,6 +222,12 @@ export default function CoutDeLaVie() {
               </p>
               <p>
                 <b>Couturier, réparateur, plombier</b>{INSECABLE}: une seule source pour chacun. Pour le plombier, c'est un site qui met en contact avec des plombiers. Ces prix donnent une idée, pas une moyenne.
+              </p>
+              <p>
+                <b>Le budget de chacun</b>{INSECABLE}: quatre exemples à Abidjan, pas des moyennes. Le loyer est le plus bas trouvé. Les enfants qui mangent à l'école à midi sont aussi comptés dans la marmite de la maison{INSECABLE}: le vrai total peut être un peu plus bas.
+              </p>
+              <p>
+                <b>Étudiant et retraité</b>{INSECABLE}: le prix de la chambre date de 2013, nous n'avons pas trouvé plus récent. Les 30{INSECABLE}000{INSECABLE}F d'inscription sont ceux de l'université virtuelle. Le petit déjeuner n'est pas compté. La part des retraités vient d'une étude de 2022, sur des chiffres de 2014.
               </p>
             </div>
             <ListeSources sources={sourcesDuCout(bases)} />

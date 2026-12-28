@@ -649,5 +649,141 @@
         ]
       }
     ]
+  },
+  "ecole": {
+    "debut": "2026-08",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Koaci, frais d'inscription au secondaire, août 2026",
+        "adresse": "https://www.koaci.com/article/2026/08/04/cote-divoire/societe/cote-divoire-rentree-scolaire-2026-2027-inscriptions-en-ligne-au-secondaire-frais-fixes-a-6000-fcfa-public-et-3000-fcfa-prive_199210.html",
+        "date": "2026-08-04"
+      },
+      {
+        "nom": "Koaci, prêt des manuels de 6e et de 5e, septembre 2025",
+        "adresse": "https://www.koaci.com/article/2025/09/12/cote-divoire/societe/cote-divoire-rentree-scolaire-2025-2026-un-nouveau-prix-fixe-pour-le-systeme-de-pret-location-de-manuels-des-classes-de-6e-et-5e_190099.html",
+        "date": "2025-09-12"
+      },
+      {
+        "nom": "Abicours, prix des fournitures scolaires à Abidjan",
+        "adresse": "https://abicours.com/liste-fournitures-scolaires-cote-divoire/",
+        "date": null
+      },
+      {
+        "nom": "TM Business, tenue de collège en kaki",
+        "adresse": "https://tmbusiness.ci/produit/tenue-scolaire-ensemble-secondaire-kaki-chemise-et-pantalon-8-a-9-ans/",
+        "date": null
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "inscription": 6000,
+    "pret": 10000,
+    "achat": 48000,
+    "fournitures": 18000,
+    "tenue": 12000
+  },
+  "etudes": {
+    "debut": "2023-01",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Ministère, foire aux questions sur les bourses",
+        "adresse": "http://www.bourses.enseignement.gouv.ci/public/img/dossiers/DBFOIREAUXQUESTIONS.pdf",
+        "date": null
+      },
+      {
+        "nom": "Le Grand Frère, guide des bourses 2025",
+        "adresse": "https://legrandfrere.africa/guide-complet-des-bourses-detudes-en-cote-divoire-2025/",
+        "date": null
+      },
+      {
+        "nom": "Université virtuelle, frais d'inscription",
+        "adresse": "https://scolarite.uvci.online/main/public/frais_inscription",
+        "date": null
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "bourses": [
+      {
+        "id": "l1",
+        "nom": "Licence 1 et 2",
+        "par_an": 240000
+      },
+      {
+        "id": "l3",
+        "nom": "Licence 3 et master 1",
+        "par_an": 480000
+      },
+      {
+        "id": "m2",
+        "nom": "Master 2 et doctorat",
+        "par_an": 600000
+      }
+    ],
+    "secours": 180000,
+    "inscription": 30000
+  },
+  "chambre": {
+    "debut": "2013-08-22",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "L'intelligent d'Abidjan, prix des résidences universitaires, août 2013",
+        "adresse": "https://news.abidjan.net/articles/469613/residences-universitaires-le-dg-du-crou-annonce-les-nouveaux-prix-et-nouvelles-mesures-la-vie-de-couple-la-vente-et-usage-du-tabac-et-de-lalcool-desormais-interdits",
+        "date": "2013-08-22"
+      },
+      {
+        "nom": "France 24, les cités universitaires d'Abidjan, mai 2015",
+        "adresse": "https://observers.france24.com/fr/20150511-cites-u-abidjan-squattes-hommes-tenue-ex-combattants-abobo-cocody",
+        "date": "2015-05-11"
+      }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "double": 6000,
+    "seule": 10000
+  },
+  "retraite": {
+    "debut": "2026-01",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "AIP, pension minimum de la CNPS, avril 2026",
+        "adresse": "https://www.aip.ci/345050/cote-divoire-aip-la-pension-minimum-de-la-cnps-passe-de-30-000-a-60-000-fcfa-pour-les-retraites/",
+        "date": "2026-04-08"
+      },
+      {
+        "nom": "Le Journal des bonnes nouvelles d'Abidjan, réforme de la CNPS",
+        "adresse": "https://lejournaldesbonnesnouvellesdabidjan.net/cote-divoire-la-cnps-double-la-retraite-minimum-et-reforme-la-protection-sociale/",
+        "date": null
+      }
+    ],
+    "fiabilite": "B",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "minimum": 60000,
+    "avant": 30000,
+    "proportionnelle": 37500
+  },
+  "retraites": {
+    "debut": "2014",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Dayoro et Toowlys, la santé des retraités, 2022",
+        "adresse": "https://saspublishers.com/article/7329/download/",
+        "date": "2022-09-30"
+      }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "annee": 2014,
+    "part": 14.31
   }
 }

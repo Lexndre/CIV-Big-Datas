@@ -1,5 +1,5 @@
 import { preuveDuPib, type Bases } from '../domaines/calculs';
-import type { BasesDuCout } from '../domaines/cout';
+import type { BasesDesVies } from '../domaines/vies';
 import type { BasesDuJour } from '../domaines/jour';
 import type { BasesDuTemps } from '../domaines/temps';
 import type { Matiere } from '../domaines/regions';
@@ -38,7 +38,7 @@ export const sourcesDesReleves = (regles: Releves['regles'], bulletin: PrixMarch
     { quoi: 'les prix montrés en exemple', sources: bulletin.sources },
   ]);
 
-export const sourcesDuCout = ({ cout, budget, prix, marche, telephone }: BasesDuCout) =>
+export const sourcesDuCout = ({ cout, budget, prix, marche, telephone, transport, logement }: BasesDesVies) =>
   regrouperSources([
     { quoi: 'le garba', sources: cout.publies.flatMap((p) => p.sources) },
     { quoi: 'le thon', sources: cout.poisson.sources },
@@ -53,6 +53,14 @@ export const sourcesDuCout = ({ cout, budget, prix, marche, telephone }: BasesDu
     { quoi: 'la couture', sources: cout.couturier.sources },
     { quoi: 'la réparation de téléphone', sources: cout.reparation.sources },
     { quoi: 'le plombier', sources: cout.plombier.sources },
+    { quoi: 'la rentrée', sources: cout.ecole.sources },
+    { quoi: "la bourse et l'inscription", sources: cout.etudes.sources },
+    { quoi: 'la cité universitaire', sources: cout.chambre.sources },
+    { quoi: 'la retraite', sources: [...cout.retraite.sources, ...cout.retraites.sources] },
+    { quoi: 'le loyer', sources: logement.loyers.sources },
+    { quoi: 'le bus', sources: [...transport.tickets.sources, ...transport.abonnements.sources] },
+    { quoi: 'le courant et le gaz', sources: [...prix.electricite.sources, ...prix.gaz.sources] },
+    { quoi: 'les retenues sur la paie', sources: [...budget.paie.sources, ...budget.prime.sources] },
     { quoi: 'le SMIG', sources: prix.smig.sources },
     { quoi: 'les heures de travail', sources: budget.duree.sources },
     { quoi: 'les quantités mangées', sources: budget.aliments.sources },

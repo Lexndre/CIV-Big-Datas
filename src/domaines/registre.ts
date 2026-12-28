@@ -92,8 +92,8 @@ export const PRATIQUES: readonly PagePratique[] = [
     famille: 'argent-courses',
     nom: 'Coût de la vie',
     chemin: '/cout-de-la-vie',
-    mots: 'services coiffeur coupe tresses nattes couturier couture réparation plombier savon lessive couches bébé eau sachet crédit téléphone petites dépenses manger dehors plat repas garba attiéké poisson placali alloco pain garni café kiosque maquis garbadrome cantine resto universitaire crou vie chère',
-    detail: 'Manger dehors, petites dépenses, coiffeur, plombier',
+    mots: 'budget élève étudiant bourse famille retraite pension rentrée services coiffeur coupe tresses nattes couturier couture réparation plombier savon lessive couches bébé eau sachet crédit téléphone petites dépenses manger dehors plat repas garba attiéké poisson placali alloco pain garni café kiosque maquis garbadrome cantine resto universitaire crou vie chère',
+    detail: 'Manger dehors, petites dépenses, services, budget de chacun',
     // L'accueil garde ses liens tant que nos premiers prix ne sont pas là.
     horsAccueil: true,
     charger: () => import('../pages/CoutDeLaVie/CoutDeLaVie'),

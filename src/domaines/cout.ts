@@ -84,7 +84,7 @@ export const auKilo = ({ prix, grammes }: Pick<ArticleAuPoids, 'prix' | 'grammes
 export const laCouche = ({ prix, nombre }: Pick<PaquetDeCouches, 'prix' | 'nombre'>): number => Math.round(prix / nombre);
 
 /** Le savon et les couches qui servent d'exemple dans nos calculs. */
-const savonType = ({ menage }: CoutDeLaVie) => menage.savons.find((s) => s.id === 'bf')!;
+export const savonType = ({ menage }: CoutDeLaVie) => menage.savons.find((s) => s.id === 'bf')!;
 const paquetType = ({ couches }: CoutDeLaVie) => couches.liste.find((c) => c.id === 'custodio')!;
 
 /** Les prix des petites dépenses, sous la même forme que ceux du garba. */

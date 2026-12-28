@@ -43,3 +43,19 @@ test('la coiffure se compte sur un an, et quatre salons ne suffisent pas', async
   await page.locator('#charge').getByRole('link', { name: /Noter un prix/ }).click();
   await expect(page).toHaveURL(/produit=charge/);
 });
+
+test('quatre budgets, et un montant écrit change le mois', async ({ page }) => {
+  await page.goto('/cout-de-la-vie#budgets');
+  const bloc = page.locator('#un-budget');
+  const total = bloc.locator('strong').first();
+  await expect(total).toHaveText(/^20\s900\sF$/);
+  await bloc.getByRole('button', { name: 'Un étudiant' }).click();
+  await expect(bloc.getByRole('button', { name: 'Un étudiant' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(total).toHaveText(/^32\s700\sF$/);
+  await expect(bloc).toContainText(/Il manque12\s700\sF/);
+  await bloc.getByLabel('La chambre').fill('0');
+  await expect(total).toHaveText(/^26\s700\sF$/);
+  // Chaque vie garde ses montants.
+  await bloc.getByRole('button', { name: 'Un élève' }).click();
+  await expect(total).toHaveText(/^20\s900\sF$/);
+});

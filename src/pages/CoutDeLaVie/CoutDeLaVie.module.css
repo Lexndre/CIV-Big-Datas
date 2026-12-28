@@ -37,6 +37,10 @@
   margin-top: 4px;
 }
 
+.qui.qui {
+  margin-top: 14px;
+}
+
 .grand.grand {
   margin-top: 8px;
 }
@@ -152,5 +156,70 @@
   .champs,
   .plats {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Une dépense par ligne : son nom, son montant. */
+.depenses {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.depenses li {
+  flex: 1;
+  border-top: 1px solid rgb(255 255 255 / 45%);
+}
+
+.depenses label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px 5.2em;
+  gap: 10px;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 7px 0;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.depenses small {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.depenses span small {
+  display: block;
+}
+
+.depenses input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  color: var(--encre);
+  font: inherit;
+  font-size: 19px;
+  font-weight: 400;
+  text-align: right;
+  background: var(--blanc);
+  border: 0;
+  border-radius: var(--rayon);
+}
+
+.depenses input:focus-visible {
+  outline: 3px solid #f5b32a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .depenses label {
+    grid-template-columns: minmax(0, 1fr) 92px;
+  }
+
+  .depenses label > small {
+    display: none;
   }
 }
