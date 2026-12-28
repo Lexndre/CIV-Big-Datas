@@ -58,3 +58,16 @@ test('sans réseau, la fiche s’ouvre encore et garde un prix', async ({ page, 
   await expect(page.getByRole('heading', { name: '1 relevé dans ton téléphone' })).toBeVisible();
   await expect(page.getByText('Prête pour le marché')).toBeVisible();
 });
+
+test('un lien règle la fiche, avec ou sans réseau', async ({ page, context }) => {
+  await page.goto('/releves/fiche?produit=garba&commune=Abobo');
+  await expect(page.getByLabel(/^Quoi/)).toHaveValue('garba');
+  await expect(page.getByLabel(/^Où/)).toHaveValue('Abobo');
+  await expect(page.getByText('Prête pour le marché')).toBeVisible();
+  await context.setOffline(true);
+  await page.goto('/releves/fiche?produit=garba&commune=Yopougon');
+  await expect(page.getByLabel(/^Où/)).toHaveValue('Yopougon');
+  await page.goto('/releves/fiche?produit=nimporte&commune=Paris');
+  await expect(page.getByLabel(/^Quoi/)).toHaveValue('');
+  await expect(page.getByLabel(/^Où/)).toHaveValue('');
+});

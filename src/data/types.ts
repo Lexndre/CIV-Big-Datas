@@ -985,6 +985,8 @@ export interface Releve {
 }
 
 export interface NosReleves {
+  /** Ce que nous cherchons à relever en ce moment. null : rien. */
+  essai: { produit: string; communes: string[] } | null;
   releves: Releve[];
   /** « produit/commune » : les prix étonnants ont été redemandés sur place. */
   confirmes: string[];

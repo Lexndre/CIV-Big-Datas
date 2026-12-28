@@ -2,7 +2,7 @@ import { charger } from '../data/chargement';
 import type { IndicateurCommune, Reperes, ThemeCommune, TerritoirePharmacies, TerritoireSante } from '../data/types';
 import { INSECABLE } from '../contenu/format';
 import { barres, type Ligne, type MesureDe, type Theme, type ThemeMesure } from '../domaines/comparaison';
-import { decroissant, nombre, pourcent, somme } from '../domaines/outils';
+import { aCommune, decroissant, nombre, pourcent, somme } from '../domaines/outils';
 import type { Fait, Liste, Statistique } from '../domaines/types';
 import { cheminCommune, FAMILLES, listeLieux, listeQuartiers, ouvrirAbidjan, ouvrirPoints, type Abidjan, type Commune, type Service } from './abidjan';
 
@@ -24,7 +24,7 @@ export interface PageCommune {
 }
 
 /** « à Cocody », « au Plateau ». */
-export const aCommune = (nom: string): string => (nom === 'Plateau' ? 'au Plateau' : `à ${nom}`);
+export { aCommune };
 export const rang = (n: number): string => (n === 1 ? '1er' : `${n}e`);
 
 const REGISTRE = { source: 'AIRP, registre des officines privées', date: '2026-12-23' };

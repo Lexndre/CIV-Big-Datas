@@ -2,7 +2,8 @@
 import type { FicheDeReleve, NosReleves, PreuvePrix, Releves } from '../data/types';
 import type { ChiffreDePage } from './catalogue';
 import { semaine } from './marche';
-import { francs, grouper, nombre } from './outils';
+import { aCommune, francs, grouper, nombre } from './outils';
+import { CHEMIN_FICHE } from './registre';
 import { age, juger, milieu } from './releves';
 
 export interface PrixANous {
@@ -25,7 +26,7 @@ export interface PrixANous {
 const enMois = (date: string) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) + Number(date.slice(8, 10)) / 31;
 
 /** Seulement ce qui respecte toutes les règles. Le reste est n.d. : il n'apparaît pas. */
-export function nosPrix({ releves, confirmes }: NosReleves, { produits }: Pick<FicheDeReleve, 'produits'>, regles: Pick<Releves['regles'], 'prix' | 'age'>, aujourdhui: string): PrixANous[] {
+export function nosPrix({ releves, confirmes }: Pick<NosReleves, 'releves' | 'confirmes'>, { produits }: Pick<FicheDeReleve, 'produits'>, regles: Pick<Releves['regles'], 'prix' | 'age'>, aujourdhui: string): PrixANous[] {
   const duree = (famille: string) => regles.age.find((a) => a.id === (famille === 'Services' ? 'services' : 'courses'))!;
   return [...grouper(releves, (r) => `${r.produit}/${r.commune}`)].flatMap(([cle, tous]) => {
     const produit = produits.find((p) => p.id === tous[0]!.produit);
@@ -44,8 +45,25 @@ export function nosPrix({ releves, confirmes }: NosReleves, { produits }: Pick<F
   });
 }
 
+export interface Recherche {
+  commune: string;
+  combien: number;
+  /** La fiche, déjà réglée sur le bon produit et la bonne commune. */
+  lien: string;
+}
+
+/** L'essai en cours : ce qu'il reste à relever. Une commune déjà publiée n'y est plus. */
+export function enCours({ essai, releves }: NosReleves, { produits }: Pick<FicheDeReleve, 'produits'>, publies: readonly PrixANous[]): { produit: FicheDeReleve['produits'][number]; communes: Recherche[] } | null {
+  const produit = produits.find((p) => p.id === essai?.produit);
+  if (!essai || !produit) return null;
+  const communes = essai.communes
+    .filter((c) => !publies.some((p) => p.cle === `${produit.id}/${c}`))
+    .map((commune) => ({ commune, combien: releves.filter((r) => r.produit === produit.id && r.commune === commune).length, lien: `${CHEMIN_FICHE}?${new URLSearchParams({ produit: produit.id, commune })}` }));
+  return communes.length ? { produit, communes } : null;
+}
+
 /** « 5 vendeurs, dans 2 endroits, à Abobo, le 3 janvier 2027 ». */
-export const dOu = (p: PrixANous): string => `${p.combien} vendeurs, dans ${p.endroits} endroits, ${p.commune === 'Plateau' ? 'au' : 'à'} ${p.commune}, ${semaine(p.debut, p.fin)}`;
+export const dOu = (p: PrixANous): string => `${p.combien} vendeurs, dans ${p.endroits} endroits, ${aCommune(p.commune)}, ${semaine(p.debut, p.fin)}`;
 
 export const preuveDuReleve = (p: PrixANous): PreuvePrix => ({
   debut: p.debut,

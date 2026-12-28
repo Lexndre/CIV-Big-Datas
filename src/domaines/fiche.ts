@@ -83,6 +83,6 @@ export const enFichier = (releves: readonly Releve[], { produits }: Pick<FicheDe
       .toSorted((a, b) => a.date.localeCompare(b.date))
       .map((r) => {
         const p = produits.find((x) => x.id === r.produit);
-        return { produit: r.produit, nom: p?.nom ?? r.produit, prix: r.prix, quantite: r.quantite, unite: p?.unite ?? '', commune: r.commune, endroit: r.endroit, vendeur: r.vendeur, date: r.date };
+        return { id: r.id, produit: r.produit, nom: p?.nom ?? r.produit, prix: r.prix, quantite: r.quantite, unite: p?.unite ?? '', commune: r.commune, endroit: r.endroit, vendeur: r.vendeur, date: r.date };
       }),
   );

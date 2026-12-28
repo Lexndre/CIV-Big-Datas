@@ -104,3 +104,6 @@ export function echelle(max: number): [number, number, number] {
 export const enPart = (n: number): string => `${nombre(n, 1)}${INSECABLE}%`;
 
 export const rang = (n: number): string => (n === 1 ? '1re' : `${n}e`);
+
+/** « à Abobo », « au Plateau ». */
+export const aCommune = (nom: string): string => (nom === 'Plateau' ? 'au Plateau' : `à ${nom}`);

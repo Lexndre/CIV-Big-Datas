@@ -47,8 +47,8 @@ it('ce que le téléphone a gardé se relit, même abîmé', () => {
 
 it('le fichier envoyé dit quoi, combien, où, quand', () => {
   const [entetes, ligne] = enFichier([releve(500)], fiche).split('\r\n');
-  expect(entetes).toBe('\ufeffproduit;nom;prix;quantite;unite;commune;endroit;vendeur;date');
-  expect(ligne).toBe('garba;Garba;500;1;portion;Cocody;Marché A;Étal ou table;2026-12-28');
+  expect(entetes).toBe('\ufeffid;produit;nom;prix;quantite;unite;commune;endroit;vendeur;date');
+  expect(ligne).toBe('500;garba;Garba;500;1;portion;Cocody;Marché A;Étal ou table;2026-12-28');
 });
 
 it('les communes, les marchés et les villes sont ceux du site', async () => {

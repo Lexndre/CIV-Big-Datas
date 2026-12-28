@@ -1,4 +1,8 @@
 {
+  "essai": {
+    "produit": "garba",
+    "communes": ["Abobo", "Yopougon"]
+  },
   "releves": [],
   "confirmes": []
 }

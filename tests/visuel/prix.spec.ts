@@ -32,6 +32,8 @@ test('sur un petit écran d’ordinateur, toutes les familles se voient dès l�
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto('/');
+  // La police de secours est plus large : on mesure avec la vraie.
+  await page.evaluate(() => document.fonts.ready);
   const derniere = await page.locator('[data-legendes] section').last().boundingBox();
   expect(derniere!.y + derniere!.height).toBeLessThanOrEqual(720);
 });

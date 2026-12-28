@@ -1,5 +1,5 @@
 import { use, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { Cadre } from '../../app/Cadre';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
@@ -56,7 +56,11 @@ export default function Fiche() {
   const { fiche, regles } = use(lire());
   const [releves, setReleves] = useState(gardes);
   const dernier = releves.at(-1);
-  const [saisie, setSaisie] = useState<Saisie>(() => ({ produit: dernier?.produit ?? '', prix: '', quantite: '1', commune: dernier?.commune ?? '', endroit: dernier?.endroit ?? '', vendeur: dernier?.vendeur ?? '', date: aujourdhui() }));
+  const [demande] = useSearchParams();
+  // Un lien peut régler la fiche : /releves/fiche?produit=garba&commune=Abobo
+  const voulu = fiche.produits.find((p) => p.id === demande.get('produit'))?.id;
+  const ou = [...fiche.communes.map((c) => c.nom), ...fiche.villes].find((n) => n === demande.get('commune'));
+  const [saisie, setSaisie] = useState<Saisie>(() => ({ produit: voulu ?? dernier?.produit ?? '', prix: '', quantite: '1', commune: ou ?? dernier?.commune ?? '', endroit: ou && ou !== dernier?.commune ? '' : (dernier?.endroit ?? ''), vendeur: dernier?.vendeur ?? '', date: aujourdhui() }));
   const [erreurs, setErreurs] = useState<Erreurs>({});
   const [message, setMessage] = useState('');
   const [supprime, setSupprime] = useState<{ releve: Releve; place: number } | null>(null);

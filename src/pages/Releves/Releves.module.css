@@ -74,6 +74,18 @@
   letter-spacing: -0.03em;
 }
 
+.aller {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 0 20px;
+  color: #2b1a2e;
+  font-weight: 700;
+  line-height: 48px;
+  text-decoration: none;
+  background: #f5b32a;
+  border-radius: var(--rayon);
+}
+
 .marques.marques p {
   margin: 0;
   padding: 0;

@@ -7,8 +7,8 @@ import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { PrixMarche, Releves as Donnees } from '../../data/types';
 import { classer, semaine } from '../../domaines/marche';
-import { dOu, nosPrix, type PrixANous } from '../../domaines/nos-prix';
-import { francs, nombre } from '../../domaines/outils';
+import { dOu, enCours, nosPrix, type PrixANous } from '../../domaines/nos-prix';
+import { aCommune, francs, nombre } from '../../domaines/outils';
 import { MOTS, age, chance, juger, marge, milieu, moyenne, precision } from '../../domaines/releves';
 import { CHEMIN_FICHE, CHEMIN_QUESTIONS } from '../../domaines/registre';
 import { Bloc3D } from '../../ui/Bloc3D';
@@ -26,13 +26,12 @@ import styles from './Releves.module.css';
 type Regles = Donnees['regles'];
 type Bulletin = PrixMarche['bulletin'];
 
-let lecture: Promise<{ regles: Regles; bulletin: Bulletin; publies: PrixANous[] }> | null = null;
+let lecture: Promise<{ regles: Regles; bulletin: Bulletin; publies: PrixANous[]; essai: ReturnType<typeof enCours> }> | null = null;
 const lire = () =>
-  (lecture ??= Promise.all([charger('releves'), charger('prix-marche'), charger('nos-releves'), charger('fiche')]).then(([{ regles }, { bulletin }, releves, fiche]) => ({
-    regles,
-    bulletin,
-    publies: nosPrix(releves, fiche, regles, new Date().toISOString().slice(0, 10)),
-  })));
+  (lecture ??= Promise.all([charger('releves'), charger('prix-marche'), charger('nos-releves'), charger('fiche')]).then(([{ regles }, { bulletin }, releves, fiche]) => {
+    const publies = nosPrix(releves, fiche, regles, new Date().toISOString().slice(0, 10));
+    return { regles, bulletin, publies, essai: enCours(releves, fiche, publies) };
+  }));
 
 const CASES = 8;
 const rond = (n: number) => francs(Math.round(n));
@@ -150,6 +149,30 @@ function Marques({ bulletin, publies }: { bulletin: Bulletin; publies: readonly 
     </Bloc3D>
   );
 }
+
+/** Ce qu'on relève en ce moment, et la fiche déjà réglée pour y aller. */
+const EnCours = ({ essai: { produit, communes }, regles }: { essai: NonNullable<ReturnType<typeof enCours>>; regles: Regles }) => (
+  <Bloc3D id="en-cours" fond="#6d3a83" encre="#ffffff" flex="1 1 100%" rang={0}>
+    <h2>
+      En ce moment, on relève{INSECABLE}: {produit.nom.toLowerCase()}
+    </h2>
+    <p className={styles.sous}>{produit.precision}.</p>
+    <ul className={styles.marques}>
+      {communes.map((c) => (
+        <li key={c.commune}>
+          <h3>{c.commune}</h3>
+          <strong>
+            {c.combien} sur {regles.prix.vendeurs}
+          </strong>
+          <p>vendeurs, dans {regles.prix.endroits} endroits au moins</p>
+          <Link to={c.lien} className={styles.aller}>
+            Relever {aCommune(c.commune)}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </Bloc3D>
+);
 
 /** Ce que nos relevés permettent déjà de publier. Absent tant qu'il n'y a rien. */
 const NosPrix = ({ publies }: { publies: readonly PrixANous[] }) => (
@@ -279,7 +302,7 @@ const Reponses = ({ regles }: { regles: Regles }) => (
 );
 
 export default function Releves() {
-  const { regles, bulletin, publies } = use(lire());
+  const { regles, bulletin, publies, essai } = use(lire());
   useAncre();
   const { vendeurs, endroits, communes, ecart } = regles.prix;
   const courses = regles.age[0]!;
@@ -311,6 +334,11 @@ export default function Releves() {
           {publies.length > 0 && (
             <div className={prix.caisses}>
               <NosPrix publies={publies} />
+            </div>
+          )}
+          {essai && (
+            <div className={prix.caisses}>
+              <EnCours essai={essai} regles={regles} />
             </div>
           )}
           <div className={prix.caisses}>
