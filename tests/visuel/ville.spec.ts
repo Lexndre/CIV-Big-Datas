@@ -71,6 +71,7 @@ test('à 360 px, les tableaux dépliés restent dans leur caisse', async ({ page
       return [...document.querySelectorAll('main article table')].filter((t) => t.getBoundingClientRect().right > t.closest('article')!.getBoundingClientRect().right).length;
     });
     expect(depassent, chemin).toBe(0);
+    await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), chemin).toBeLessThanOrEqual(360);
   }
 });

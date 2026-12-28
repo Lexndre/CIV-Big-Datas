@@ -3,6 +3,7 @@ import { INSECABLE } from '../contenu/format';
 import type { PreuvePrix, TrajetEnCar, Transport, TrajetsFixes } from '../data/types';
 import { fourchette } from './marche';
 import { francs } from './outils';
+import { normaliser } from './recherche';
 
 export interface PrixTrajet {
   id: string;
@@ -14,6 +15,8 @@ export interface PrixTrajet {
   ancre: string;
   /** Donné par des sites, sans source officielle. */
   estime: boolean;
+  /** Donné par une personne qui prend ce trajet. */
+  donne?: true;
   preuve: PreuvePrix;
 }
 
@@ -29,11 +32,14 @@ export function billets({ billets: liste }: TrajetEnCar) {
 export const prixDesCars = ({ cars, cars_estimes }: Pick<Transport, 'cars' | 'cars_estimes'>) =>
   new Map([...cars_estimes.trajets.map((t) => [t.arrivee, { mini: t.mini, maxi: t.maxi }] as const), ...cars.trajets.map((t) => [t.arrivee, { mini: billets(t).mini, maxi: billets(t).maxi }] as const)]);
 
-export function listeTransport({ tickets, abonnements, gbaka, woro_woro, communal, pointe, taxi, moto_taxi, cars, cars_bouake, cars_estimes, peages }: Transport): PrixTrajet[] {
+export function listeTransport({ tickets, lignes_bus, abonnements, gbaka, woro_woro, taxis_cocody, communal, pointe, taxi, moto_taxi, cars, cars_bouake, cars_estimes, peages }: Transport): PrixTrajet[] {
   const fixes = (id: string, nom: string, mots: string, liste: PreuvePrix & TrajetsFixes, unite = 'le trajet') =>
     liste.trajets.map((t, i): PrixTrajet => ({ id: `${id}-${i}`, nom: `${nom} de ${liste.depart} à ${t.arrivee}`, valeur: francs(t.montant), unite, mots, ancre: id.replace('-bouake', ''), estime: false, preuve: liste }));
   return [
     ...tickets.lignes.map((l): PrixTrajet => ({ id: l.id, nom: `Ticket ${l.nom}${l.detail ? `, ${l.detail}` : ''}`, valeur: francs(l.montant), unite: 'le trajet', mots: `bus sotra ${l.mots}`, ancre: 'bus', estime: false, preuve: tickets })),
+    ...lignes_bus.prix.flatMap(({ montant, lignes }) =>
+      lignes.map((n): PrixTrajet => ({ id: `ligne-${n}`, nom: `Bus, ligne ${n}`, valeur: francs(montant), unite: `le trajet${lignes_bus.anciens[n] ? `, anciennement ${lignes_bus.anciens[n]}` : ''}`, mots: 'sotra ticket numéro', ancre: 'numeros-bus', estime: false, donne: true, preuve: lignes_bus })),
+    ),
     ...abonnements.formules.map((f): PrixTrajet => ({ id: `abonnement-${f.id}`, nom: `Abonnement de bus, ${f.nom.toLowerCase()}`, valeur: francs(f.montant), unite: 'par mois', mots: 'sotra carte monpass', ancre: 'mois', estime: false, preuve: abonnements })),
     ...fixes('gbaka', 'Gbaka', 'minibus', gbaka),
     ...woro_woro.lignes.map((l): PrixTrajet => {
@@ -41,6 +47,9 @@ export function listeTransport({ tickets, abonnements, gbaka, woro_woro, communa
       return { id: `woro-${l.id}`, nom: `Wôrô-wôrô à ${woro_woro.commune}, ligne ${l.nom}`, valeur: dela(Math.min(...connus), Math.max(...connus)), unite: connus.length < l.arrets.length ? "selon l'arrêt ; la fin de la ligne : n.d." : "selon l'arrêt", mots: `taxi ${l.depart} ${l.arrets.map((a) => a.nom).join(' ')}`, ancre: 'woro-woro', estime: false, preuve: woro_woro };
     }),
     { id: 'communal', nom: 'Taxi communal', valeur: francs(communal.montant), unite: 'la course dans la commune', mots: 'wôrô-wôrô woro taxi officiel homologué', ancre: 'communal', estime: false, preuve: communal },
+    ...taxis_cocody.departs.flatMap((d, i) =>
+      d.prix.flatMap(({ montant, vers }) => vers.map((v): PrixTrajet => ({ id: `taxi-cocody-${i}-${normaliser(v)}`, nom: `Taxi communal, ${d.nom} – ${v}`, valeur: francs(montant), unite: `la place, à ${taxis_cocody.commune}`, mots: 'wôrô-wôrô woro', ancre: 'taxis-cocody', estime: false, donne: true, preuve: taxis_cocody }))),
+    ),
     ...pointe.trajets.flatMap((t) => [
       { id: `pointe-${t.id}`, nom: `${t.moyen} ${t.nom.replace(/^D/, 'd')}`, valeur: francs(t.normal), unite: 'le trajet, raconté par la presse en 2023', mots: 'taxi minibus pointe', ancre: 'pointe', estime: true, preuve: pointe },
       { id: `pointe-${t.id}-plus`, nom: `${t.moyen} ${t.nom.replace(/^D/, 'd')}, ${t.quand}`, valeur: francs(t.plus), unite: 'le trajet, raconté par la presse en 2023', mots: 'taxi minibus pointe', ancre: 'pointe', estime: true, preuve: pointe },

@@ -427,5 +427,28 @@
       "minutes": 5,
       "source": 6
     }
+  },
+  "part_du_budget": {
+    "debut": "2019-01",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Banque mondiale, projet de mobilité urbaine d'Abidjan, rapport d'évaluation",
+        "adresse": "https://documents1.worldbank.org/curated/en/532181561946508500/pdf/Cote-dIvoire-Abidjan-Urban-Mobility-Project.pdf",
+        "date": "2019-06"
+      },
+      {
+        "nom": "Banque mondiale, situation économique en Côte d'Ivoire, janvier 2019",
+        "adresse": "https://documents1.worldbank.org/curated/en/624341549322162402/pdf/133722-FRENCH-WP-P168565-PUBLIC-4-2-2019-15-48-37-CtedIvoireeightheconomicupdatereport.pdf",
+        "date": "2019-01"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "moyenne": 17,
+    "modestes": 30,
+    "seuil": 10,
+    "par_jour": 1075
   }
 }

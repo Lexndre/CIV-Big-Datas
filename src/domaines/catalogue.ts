@@ -30,6 +30,7 @@ import { listeEconomie } from './economie';
 import { listeEducation } from './education';
 import { listePays } from './pays';
 import { listePopulation } from './population';
+import { listePart } from './part-du-trajet';
 import { listeTrajets, nosAttentes, nosTemps } from './trajets';
 import { listeTransport } from './transport';
 import { listeTravail } from './travail';
@@ -182,7 +183,7 @@ export async function rassembler(): Promise<Donnee[]> {
     valeur: p.valeur,
     texte: `${p.nom}, ${p.unite}.`,
     domaine: TRANSPORT,
-    sorte: p.estime ? 'Estimation' : p.ancre === 'cars' ? 'Prix relevé' : 'Tarif officiel',
+    sorte: p.estime ? 'Estimation' : p.ancre === 'cars' || p.donne ? 'Prix relevé' : 'Tarif officiel',
     source: p.preuve.sources.map((s) => s.nom).join(' ; '),
     date: p.preuve.debut,
     lien: `/transport#${p.ancre}`,
@@ -208,7 +209,7 @@ export async function rassembler(): Promise<Donnee[]> {
     lien: `${chemin}${e.lien}`,
   });
   const aujourdhui = new Date().toISOString().slice(0, 10);
-  const durees = listeTrajets(temps, nosTrajets, nosTemps(nosTrajets, regles, aujourdhui), nosAttentes(nosTrajets, regles, aujourdhui)).map(dePage(TRANSPORT, '/transport'));
+  const durees = [...listeTrajets(temps, nosTrajets, nosTemps(nosTrajets, regles, aujourdhui), nosAttentes(nosTrajets, regles, aujourdhui)), ...listePart({ transport, budget, prix, travail, temps })].map(dePage(TRANSPORT, '/transport'));
   const parDepartement = listePays(pays).map(dePage(POPULATION, CHEMIN_PAYS));
   const examens = [...listeEducation(education), ...listeEcoles(ecoles)].map(dePage(EDUCATION, '/education'));
   const argent = listeEconomie(economie).map(dePage(ECONOMIE, '/economie'));

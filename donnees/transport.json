@@ -23,6 +23,20 @@
     "collecte_le": "2026-12-25",
     "verifie_le": null
   },
+  "lignes_bus": {
+    "debut": "2026-12",
+    "fin": null,
+    "sources": [{ "nom": "Un usager des transports à Abidjan, décembre 2026", "adresse": "/transport#methode", "date": "2026-12-28" }],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "prix": [
+      { "montant": 200, "lignes": ["28", "75", "80", "81", "82", "90", "98"] },
+      { "montant": 300, "lignes": ["704", "705"] },
+      { "montant": 500, "lignes": ["715", "719", "732", "733", "775"] }
+    ],
+    "anciens": { "704": "Wibus", "732": "205" }
+  },
   "abonnements": {
     "formules": [
       { "id": "eleve", "nom": "Élève, étudiant, stagiaire", "montant": 3000 },

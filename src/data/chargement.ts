@@ -13,7 +13,10 @@ const FICHIERS: { [D in keyof Donnees]: () => Promise<{ default: unknown }> } = 
   reperes: () => import('../../donnees/reperes.json'),
   'prix-officiels': () => import('../../donnees/prix-officiels.json'),
   'prix-marche': () => import('../../donnees/prix-marche.json'),
-  transport: () => import('../../donnees/transport.json'),
+  transport: async () => {
+    const [prix, taxis] = await Promise.all([import('../../donnees/transport.json'), import('../../donnees/taxis-cocody.json')]);
+    return { default: { ...prix.default, taxis_cocody: taxis.default } };
+  },
   pays: () => import('../../donnees/pays.json'),
   population: () => import('../../donnees/population.json'),
   education: () => import('../../donnees/education.json'),

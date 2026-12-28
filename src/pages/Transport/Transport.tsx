@@ -18,12 +18,14 @@ import prix from '../Prix/Prix.module.css';
 import { Quantite, lireNombre } from '../Quantite';
 import communs from '../pratique.module.css';
 import { sourcesDuTransport } from '../sources';
-import { Cars, DansLaCommune, PointeEtMoto, Taxi } from './Collectifs';
+import { Cars, DansLaCommune, NumerosDeBus, PointeEtMoto, Taxi, TaxisDeCocody } from './Collectifs';
+import type { BasesDeLaPart } from '../../domaines/part-du-trajet';
+import { Part } from './Part';
 import { Temps, type BasesDuTrajet } from './Temps';
 import styles from './Transport.module.css';
 
-let lecture: Promise<{ transport: Donnees } & BasesDuTrajet> | null = null;
-const lire = () => (lecture ??= Promise.all([charger('transport'), charger('temps-de-trajet'), charger('nos-trajets'), charger('releves')]).then(([transport, temps, nos, { regles }]) => ({ transport, temps, nos, regles })));
+let lecture: Promise<BasesDeLaPart & BasesDuTrajet> | null = null;
+const lire = () => (lecture ??= Promise.all([charger('transport'), charger('temps-de-trajet'), charger('nos-trajets'), charger('releves'), charger('budget-du-mois'), charger('prix-officiels'), charger('travail')]).then(([transport, temps, nos, { regles }, budget, officiels, travail]) => ({ transport, temps, nos, regles, budget, prix: officiels, travail })));
 
 const MAX_PAR_JOUR = 20;
 const JOURS = 31;
@@ -101,7 +103,8 @@ function Bus({ tickets, abonnements }: Pick<Donnees, 'tickets' | 'abonnements'>)
 }
 
 export default function Transport() {
-  const { transport, temps, nos, regles } = use(lire());
+  const bases = use(lire());
+  const { transport, temps, nos, regles } = bases;
   useAncre();
   const { tickets, abonnements, peages } = transport;
   const nord = peages.routes[0]!;
@@ -115,17 +118,23 @@ export default function Transport() {
             <h1>Combien le trajet{INSECABLE}?</h1>
             <p className={population.sauts}>
               <a href="#bus">Bus et bateau</a>
+              <a href="#taxis-cocody">Taxis de Cocody</a>
               <a href="#woro-woro">Wôrô-wôrô et gbaka</a>
               <a href="#cars">Les cars</a>
               <a href="#taxi">Taxi et péages</a>
               <a href="#temps">Le temps de trajet</a>
               <a href="#attente">L'attente</a>
               <a href="#dix-trajets">Les trajets à chronométrer</a>
+              <a href="#part">La part du salaire</a>
               <a href="#methode">Méthode</a>
             </p>
           </div>
           <div className={`${prix.caisses} ${marche.caisses}`}>
             <Bus tickets={tickets} abonnements={abonnements} />
+          </div>
+          <div className={`${prix.caisses} ${marche.caisses}`}>
+            <NumerosDeBus numeros={transport.lignes_bus} />
+            <TaxisDeCocody taxis={transport.taxis_cocody} />
           </div>
           <div className={`${prix.caisses} ${marche.caisses}`}>
             <DansLaCommune woro_woro={transport.woro_woro} communal={transport.communal} gbaka={transport.gbaka} />
@@ -158,6 +167,7 @@ export default function Transport() {
             </Bloc3D>
           </div>
           <Temps temps={temps} nos={nos} regles={regles} />
+          <Part bases={bases} />
         </div>
 
         <div className={communs.fond}>
@@ -172,6 +182,9 @@ export default function Transport() {
               </p>
               <p>
                 <b>Wôrô-wôrô</b>{INSECABLE}: la mairie de Cocody a fixé les lignes et les prix par un arrêté. Nous les recopions de la presse. À la ligne Cocody – Angré, un arrêt plus loin coûte moins cher que celui d'avant{INSECABLE}: c'est publié comme ça. En décembre 2025, KOACI écrivait que des conducteurs ne respectaient pas l'arrêté.
+              </p>
+              <p>
+                <b>Prix payés à Cocody et numéros de bus</b>{INSECABLE}: une personne qui prend ces transports nous les a donnés en décembre 2026. C'est une seule source. Pour les bus, ils collent avec les tickets à 200, 300 et 500{INSECABLE}F de la SOTRA. Pour les taxis, le prix peut changer selon l'heure et le chauffeur. Entre Petro Ivoire et le 22e, nous avons deux prix différents selon le sens{INSECABLE}: à confirmer.
               </p>
               <p>
                 <b>Taxi communal</b>{INSECABLE}: les transporteurs l'ont confirmé en 2022 pour Abidjan. En novembre 2026, le maire de Bondoukou parlait encore de 250{INSECABLE}F comme du tarif national.
@@ -193,6 +206,12 @@ export default function Transport() {
               </p>
               <p>
                 <b>Temps moyen</b>{INSECABLE}: les 33 et 78 minutes viennent de la Banque mondiale, en 2019. Le temps d'une famille est notre calcul{INSECABLE}: 33 minutes pour chacun des 6 trajets environ qu'elle fait en un jour.
+              </p>
+              <p>
+                <b>Part du salaire</b>{INSECABLE}: notre calcul prend un aller-retour pendant 22 jours. Le SMIG est compté avant les retenues, sans la prime de transport. Pour un agent de l'État, c'est le salaire du milieu. Les 17 et 30{INSECABLE}% de la Banque mondiale comptent toute la famille et toutes ses dépenses{INSECABLE}: ils ne se comparent pas exactement à nos barres.
+              </p>
+              <p>
+                <b>Temps pour payer le trajet</b>{INSECABLE}: le prix de l'aller-retour, divisé par ce que rapporte une minute de travail. Avec un salaire plus haut, il faut moins de minutes pour le même ticket.
               </p>
               <p>
                 <b>Yopougon</b>{INSECABLE}: un chercheur a roulé sur sept voies avec un chronomètre, de 6 h à 9 h et de 17 h à 20 h, du lundi au vendredi. L'étude ne dit pas combien de fois. Le 4e pont n'existait pas encore.

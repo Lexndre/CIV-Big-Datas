@@ -20,6 +20,7 @@ test('sur un petit téléphone, rien ne déborde des caisses', async ({ page }) 
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/transport');
   await page.locator('#mois').getByLabel('Trajets par jour').fill('20');
+  await page.evaluate(() => document.fonts.ready);
   const { vus, trop } = await page.locator('main article').evaluateAll((caisses) => {
     const cellules = caisses.flatMap((c) => {
       const face = c.lastElementChild!.getBoundingClientRect();
@@ -29,6 +30,29 @@ test('sur un petit téléphone, rien ne déborde des caisses', async ({ page }) 
   });
   expect(vus).toBeGreaterThan(40);
   expect(trop).toEqual([]);
+});
+
+test('je vois ce qu’on paie à Cocody depuis mon arrêt', async ({ page }) => {
+  await page.goto('/transport#taxis-cocody');
+  const taxis = page.locator('#taxis-cocody');
+  await taxis.getByLabel('Tu pars de').selectOption('La Vie');
+  await expect(taxis.locator('dl > div').first()).toContainText(/200\sFSaint-JeanBlockhaus/);
+  await expect(page.locator('#numeros-bus dl > div').last()).toContainText(/500\sF715719/);
+});
+
+test('je vois la part de mon salaire et de ma journée qui part dans le trajet', async ({ page }) => {
+  await page.goto('/transport#part');
+  const part = page.locator('#part');
+  await expect(part).toContainText(/11,7\s% de ton salaire/);
+  await expect(part).toContainText(/2\sh\s01 par jour/);
+  await part.getByLabel("Prix de l'aller-retour").fill('1000');
+  await expect(part).toContainText(/29,3\s% de ton salaire\s: 22\s000\sF par mois/);
+  await part.getByLabel('Ton salaire par mois').fill('');
+  await expect(part).toContainText('Écris ton salaire pour voir la part.');
+  const selon = page.locator('#selon-le-trajet');
+  await expect(selon.getByRole('listitem').first()).toContainText(/Le bus.*11,7\s%/);
+  await selon.getByRole('button', { name: "Agent de l'État" }).click();
+  await expect(selon.getByRole('listitem').first()).toContainText(/2,4\s%/);
 });
 
 test('je choisis ma ligne de wôrô-wôrô, puis ma ville de départ en car', async ({ page }) => {

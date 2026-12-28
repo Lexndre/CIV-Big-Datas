@@ -18,6 +18,7 @@ for (const chemin of PAGES) {
     await page.getByRole('heading', { level: 1 }).waitFor();
     for (const width of [360, 390, 768, 1024, 1280, 1920]) {
       await page.setViewportSize({ width, height: 800 });
+      await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width} px`).toBeLessThanOrEqual(width);
       const petites = await page.locator('a, button, select, input, summary').evaluateAll((els) =>
         els

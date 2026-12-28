@@ -55,6 +55,7 @@ for (const largeur of [360, 768])
     for (const choix of ['', '?annee=2016&can=2006&club=san-pedro&jours=2028&jeux=paralympiques&base=viandes&mondial=2006']) {
       await page.goto(`/culture${choix}`);
       await expect(page.locator('#mots dt')).toHaveCount(12);
+      await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(largeur);
       const { vus, trop } = await page.locator('main article').evaluateAll((caisses) => {
         const morceaux = caisses.flatMap((c) => {

@@ -940,11 +940,15 @@ export interface TrajetEnCar {
 
 export interface Transport {
   tickets: PreuvePrix & { lignes: { id: string; nom: string; detail: string | null; mots: string; montant: number }[] };
+  /** Le prix du ticket, numéro par numéro. `anciens` : le nom d'avant. */
+  lignes_bus: PreuvePrix & { prix: { montant: number; lignes: string[] }[]; anciens: Record<string, string> };
   /** Par mois. */
   abonnements: PreuvePrix & { formules: { id: string; nom: string; montant: number }[] };
   gbaka: PreuvePrix & TrajetsFixes;
   /** Les lignes d'une commune et le prix à chaque arrêt, dans l'ordre publié. null : prix non publié. */
   woro_woro: PreuvePrix & { commune: string; lignes: LigneWoro[] };
+  /** Les prix payés, dans le sens où ils nous ont été donnés. Rempli par `outils/taxis.py`. */
+  taxis_cocody: PreuvePrix & { commune: string; departs: { nom: string; prix: { montant: number; vers: string[] }[] }[] };
   /** La course dans sa commune, prix national. */
   communal: PreuvePrix & { montant: number };
   /** Le même trajet, un moment ordinaire puis un moment chargé. */
@@ -1028,6 +1032,8 @@ export interface TempsDeTrajet {
   autour: PreuvePrix & { durees: string[]; villes: { id: string; nom: string; vers: Record<string, number[]> }[] };
   /** Le 4e pont : ce qui est annoncé, et ce que racontent des usagers. */
   pont: PreuvePrix & { annonce: { plateau: number; adjame: number }; taxi: number; habitant: { avant: number; apres: number } };
+  /** Le transport dans les dépenses d'une famille d'Abidjan, en %, et par jour en francs. `seuil` : au-dessus, c'est jugé trop cher. */
+  part_du_budget: PreuvePrix & { moyenne: number; modestes: number; seuil: number; par_jour: number };
   /** L'attente d'un bus de la SOTRA, en moyenne. */
   attente_bus: PreuvePrix & { minutes: number };
   /** Des attentes racontées par la presse, pas des moyennes. `source` : la place dans `sources`. */

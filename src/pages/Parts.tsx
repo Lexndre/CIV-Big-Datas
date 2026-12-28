@@ -4,7 +4,7 @@ interface PartsProps {
   /** Le nom de la liste, lu à voix haute. */
   titre: string;
   /** null : pas de chiffre, la barre reste vide. */
-  lignes: readonly { nom: string; part: number | null }[];
+  lignes: readonly { nom: string; part: number | null; detail?: string }[];
   /** La valeur d'une barre pleine. */
   max: number;
   ecrire: (part: number) => string;
@@ -15,7 +15,10 @@ export const Parts = ({ titre, lignes, max, ecrire }: PartsProps) => (
   <ol className={styles.parts} aria-label={titre}>
     {lignes.map((p) => (
       <li key={p.nom}>
-        <span>{p.nom}</span>
+        <span>
+          {p.nom}
+          {p.detail && <small>{p.detail}</small>}
+        </span>
         <b>{p.part === null ? 'n.d.' : ecrire(p.part)}</b>
         <i aria-hidden="true">
           <i style={{ width: `${((p.part ?? 0) / max) * 100}%` }} />

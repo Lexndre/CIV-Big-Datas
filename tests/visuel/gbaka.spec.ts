@@ -28,5 +28,6 @@ test('mouvement réduit : le gbaka est déjà arrivé, et la page ne s’élargi
   await page.getByRole('button', { name: 'Nature et culture' }).click();
   await expect(page.locator('[data-gbaka="5"]')).toBeAttached();
   expect(await ecart(page, 'Nature et culture')).toBeCloseTo(31, 0);
+  await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1440);
 });

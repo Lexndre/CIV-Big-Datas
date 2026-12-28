@@ -75,6 +75,7 @@ test('sur un petit téléphone, rien ne déborde des caisses', async ({ page }) 
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/education?direction=ferkessedougou&region=indenie-djuablin');
   await expect(page.getByLabel('Ta direction régionale')).toHaveValue('ferkessedougou');
+  await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   const { vus, trop } = await page.locator('main article').evaluateAll((caisses) => {
     const cellules = caisses.flatMap((c) => {

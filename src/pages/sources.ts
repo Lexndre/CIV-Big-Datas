@@ -76,15 +76,16 @@ export const sourcesDuMarche = (m: PrixMarche) =>
     { quoi: 'attiéké', sources: m.attieke?.sources ?? [] },
   ]);
 
-const NOMS_TRANSPORT: Record<keyof Transport, string> = { tickets: 'tickets de bus', abonnements: 'abonnements', gbaka: 'gbaka', woro_woro: 'wôrô-wôrô', communal: 'taxi communal', pointe: 'heures de pointe', taxi: 'taxi compteur', moto_taxi: 'moto-taxi', cars: 'cars', cars_bouake: 'cars de Bouaké', cars_estimes: 'cars de San-Pédro et Man', peages: 'péages' };
+const NOMS_TRANSPORT: Record<keyof Transport, string> = { tickets: 'tickets de bus', lignes_bus: 'prix par numéro de bus', abonnements: 'abonnements', gbaka: 'gbaka', woro_woro: 'wôrô-wôrô', taxis_cocody: 'taxis à Cocody', communal: 'taxi communal', pointe: 'heures de pointe', taxi: 'taxi compteur', moto_taxi: 'moto-taxi', cars: 'cars', cars_bouake: 'cars de Bouaké', cars_estimes: 'cars de San-Pédro et Man', peages: 'péages' };
 
-export const sourcesDuTransport = (t: Transport, { menages, yopougon, autour, pont, attente_bus, attentes_vues }: TempsDeTrajet) =>
+export const sourcesDuTransport = (t: Transport, { menages, yopougon, autour, pont, attente_bus, attentes_vues, part_du_budget }: TempsDeTrajet) =>
   regrouperSources([
     ...(Object.keys(NOMS_TRANSPORT) as (keyof Transport)[]).map((k) => ({ quoi: NOMS_TRANSPORT[k], sources: t[k].sources })),
     { quoi: 'temps moyen', sources: menages.sources },
     { quoi: 'temps à Yopougon', sources: yopougon.sources },
     { quoi: 'temps depuis Bassam, Bingerville et Dabou', sources: autour.sources },
     { quoi: '4e pont', sources: pont.sources },
+    { quoi: 'la part du budget', sources: part_du_budget.sources },
     { quoi: "l'attente", sources: [...attente_bus.sources, ...attentes_vues.sources] },
   ]);
 

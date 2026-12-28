@@ -112,6 +112,7 @@ for (const width of [360, 390, 768, 1024, 1280, 1920]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
     await page.evaluate(() => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = 9000; }));
+    await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }
@@ -162,6 +163,7 @@ test('sur téléphone, le menu montre toute la ligne et mène à un sujet en deu
   await expect(menu).toBeHidden();
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(menu.getByRole('listitem')).toHaveCount(6);
+  await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   await menu.getByRole('link', { name: 'Supermarchés' }).click();
   await expect(page).toHaveURL('/supermarches');

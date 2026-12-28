@@ -130,6 +130,7 @@ for (const largeur of [360, 768])
     for (const choix of ['', '?annee=1980&etat=2012&jadis=1960']) {
       await page.goto(`/calculs${choix}`);
       await expect(page.locator('#mots dt')).toHaveCount(6);
+      await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(largeur);
       const { vus, trop } = await page.locator('main article').evaluateAll((caisses) => {
         const morceaux = caisses.flatMap((c) => {

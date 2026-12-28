@@ -1,0 +1,132 @@
+{
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+    {
+      "nom": "Un usager des transports à Abidjan, décembre 2026",
+      "adresse": "/transport#methode",
+      "date": "2026-12-28"
+    }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-28",
+  "verifie_le": null,
+  "commune": "Cocody",
+  "departs": [
+    {
+      "nom": "Petro Ivoire",
+      "prix": [
+        {
+          "montant": 100,
+          "vers": [
+            "Terminus"
+          ]
+        },
+        {
+          "montant": 200,
+          "vers": [
+            "22e arrondissement",
+            "Carrefour Mandela"
+          ]
+        },
+        {
+          "montant": 300,
+          "vers": [
+            "Carrefour Prière",
+            "Carrefour Château",
+            "Dokui"
+          ]
+        },
+        {
+          "montant": 400,
+          "vers": [
+            "Fin goudron"
+          ]
+        },
+        {
+          "montant": 500,
+          "vers": [
+            "La Vie"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "22e arrondissement",
+      "prix": [
+        {
+          "montant": 100,
+          "vers": [
+            "Petro Ivoire",
+            "Pharmacie Lauréades"
+          ]
+        },
+        {
+          "montant": 200,
+          "vers": [
+            "Dokui",
+            "Ambassade de Chine",
+            "Carrefour Sonatt",
+            "Marché Cocovico"
+          ]
+        },
+        {
+          "montant": 300,
+          "vers": [
+            "Aghien",
+            "Pharmacie Les Arums"
+          ]
+        },
+        {
+          "montant": 400,
+          "vers": [
+            "Carrefour Las Palmas",
+            "Carrefour Duncan",
+            "Sococé",
+            "Deux Plateaux"
+          ]
+        },
+        {
+          "montant": 500,
+          "vers": [
+            "La Vie",
+            "Farandole",
+            "ENA",
+            "BMW",
+            "Immeuble Carbone",
+            "RTI",
+            "Saint-Jean",
+            "Mairie de Cocody",
+            "Rond-point de la Riviera 2"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "La Vie",
+      "prix": [
+        {
+          "montant": 200,
+          "vers": [
+            "Saint-Jean",
+            "Blockhaus"
+          ]
+        },
+        {
+          "montant": 400,
+          "vers": [
+            "Deux Plateaux"
+          ]
+        },
+        {
+          "montant": 500,
+          "vers": [
+            "Petro Ivoire",
+            "22e arrondissement",
+            "Plateau"
+          ]
+        }
+      ]
+    }
+  ]
+}

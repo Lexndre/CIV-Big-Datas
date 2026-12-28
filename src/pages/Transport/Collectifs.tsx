@@ -67,6 +67,60 @@ export function DansLaCommune({ woro_woro: woro, communal, gbaka }: Pick<Transpo
   );
 }
 
+/** Un prix à gauche, tout ce qu'on a pour ce prix à droite. */
+const ParPrix = ({ lignes }: { lignes: readonly { montant: number; quoi: readonly string[]; detail?: string }[] }) => (
+  <dl className={styles.parPrix}>
+    {lignes.map(({ montant, quoi, detail }) => (
+      <div key={montant}>
+        <dt>{francs(montant)}</dt>
+        <dd>
+          {quoi.map((q) => (
+            <span key={q}>{q}</span>
+          ))}
+          {detail && <small>{detail}</small>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+);
+
+export const NumerosDeBus = ({ numeros }: { numeros: Transport['lignes_bus'] }) => (
+  <Bloc3D id="numeros-bus" fond="#0b6b7a" encre="#ffffff" flex="1 1 280px" rang={2}>
+    <h2>Le prix par numéro de bus</h2>
+    <p className={prix.periode}>En décembre 2026, donné par une personne qui prend ces lignes.</p>
+    <ParPrix lignes={numeros.prix.map((p) => ({ montant: p.montant, quoi: p.lignes, detail: `${francs(p.montant * 2 * JOURS_DE_TRAVAIL)} par mois` }))} />
+    <p>
+      {Object.entries(numeros.anciens).map(([n, avant]) => `La ${n}, c'est l'ancien ${avant}. `)}
+      Les autres lignes{INSECABLE}: n.d.
+    </p>
+    <NotreCalcul p={numeros}>Le mois{INSECABLE}: un aller-retour pendant {JOURS_DE_TRAVAIL} jours, au ticket.</NotreCalcul>
+  </Bloc3D>
+);
+
+export function TaxisDeCocody({ taxis }: { taxis: Transport['taxis_cocody'] }) {
+  const [choix, setChoix] = useState(taxis.departs[0]!.nom);
+  const depart = taxis.departs.find((d) => d.nom === choix)!;
+  return (
+    <Bloc3D id="taxis-cocody" fond="#1f57a4" encre="#ffffff" flex="1.8 1 380px" rang={3}>
+      <h2>{taxis.commune}{INSECABLE}: ce qu'on paie en taxi communal</h2>
+      <p className={prix.periode}>La place, en décembre 2026. Donné par une personne qui prend ces taxis.</p>
+      <label className={`${marche.ville} ${styles.ligne}`}>
+        Tu pars de
+        <select value={choix} onChange={(e) => setChoix(e.target.value)}>
+          {taxis.departs.map((d) => (
+            <option key={d.nom}>{d.nom}</option>
+          ))}
+        </select>
+      </label>
+      <div aria-live="polite">
+        <ParPrix lignes={depart.prix.map((p) => ({ montant: p.montant, quoi: p.vers }))} />
+      </div>
+      <p>La liste n'est pas finie. Entre Saint-Jean et le 22e, la mairie a fixé 700{INSECABLE}F en 2025{INSECABLE}: ici, on paie 500{INSECABLE}F.</p>
+      <Preuve p={taxis} />
+    </Bloc3D>
+  );
+}
+
 export function PointeEtMoto({ pointe, moto_taxi: moto }: Pick<Transport, 'pointe' | 'moto_taxi'>) {
   const plus = Math.min(...pointe.trajets.map((t) => t.plus - t.normal));
   return (

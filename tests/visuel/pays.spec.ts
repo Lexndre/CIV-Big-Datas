@@ -75,6 +75,7 @@ for (const largeur of [360, 768])
     for (const suite of ['', '?niveau=departements&couleur=evolution', '?niveau=districts&lieu=sassandra-marahoue']) {
       await page.goto(`/carte${suite}`);
       await expect(page.locator('[data-lieu]').first()).toBeAttached();
+      await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(largeur);
     }
   });

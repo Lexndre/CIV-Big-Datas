@@ -62,6 +62,7 @@ for (const largeur of [360, 768, 1280])
     for (const adresse of ['gbeke', 'abidjan', 'belier?chiffre=bac', 'agneby-tiassa?departement=tiassale']) {
       await page.goto(`/carte/${adresse}`);
       await expect(page.locator('#statistiques')).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
     }
   });

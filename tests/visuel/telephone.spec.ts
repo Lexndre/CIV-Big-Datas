@@ -55,6 +55,7 @@ for (const largeur of [360, 768])
     for (const choix of ['', '?service=maison&question=argent&lieu=sassandra-marahoue&mesure=fixe&duree=mois']) {
       await page.goto(`/telephone${choix}`);
       await expect(page.locator('#mots dt')).toHaveCount(12);
+      await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(largeur);
       const { vus, trop } = await page.locator('main article').evaluateAll((caisses) => {
         const morceaux = caisses.flatMap((c) => {

@@ -1,0 +1,128 @@
+# Écris le prix après les deux points. Laisse vide si tu ne sais pas.
+# Le prix est le même au retour, sauf si tu ajoutes une ligne pour l'autre sens.
+# Un lieu qui manque ? Ajoute une ligne : Départ -> Arrivée : prix
+
+# À confirmer : aujourd’hui 100 F dans un sens, 200 F dans l’autre
+22e arrondissement -> Petro Ivoire : 
+Petro Ivoire -> 22e arrondissement : 
+
+# Au départ de Petro Ivoire
+Petro Ivoire -> Pharmacie Lauréades : 
+Petro Ivoire -> Ambassade de Chine : 
+Petro Ivoire -> Carrefour Sonatt : 
+Petro Ivoire -> Marché Cocovico : 
+Petro Ivoire -> Aghien : 
+Petro Ivoire -> Pharmacie Les Arums : 
+Petro Ivoire -> Carrefour Las Palmas : 
+Petro Ivoire -> Carrefour Duncan : 
+Petro Ivoire -> Sococé : 
+Petro Ivoire -> Deux Plateaux : 
+Petro Ivoire -> Farandole : 
+Petro Ivoire -> ENA : 
+Petro Ivoire -> BMW : 
+Petro Ivoire -> Immeuble Carbone : 
+Petro Ivoire -> RTI : 
+Petro Ivoire -> Saint-Jean : 
+Petro Ivoire -> Mairie de Cocody : 
+Petro Ivoire -> Blockhaus : 
+Petro Ivoire -> Rond-point de la Riviera 2 : 
+Petro Ivoire -> Plateau : 
+Petro Ivoire -> Attoban : 
+Petro Ivoire -> Anono : 
+Petro Ivoire -> Bonoumin : 
+Petro Ivoire -> Riviera 3 : 
+Petro Ivoire -> Riviera Palmeraie : 
+Petro Ivoire -> CHU d'Angré : 
+
+# Au départ de 22e arrondissement
+22e arrondissement -> Terminus : 
+22e arrondissement -> Carrefour Mandela : 
+22e arrondissement -> Carrefour Prière : 
+22e arrondissement -> Carrefour Château : 
+22e arrondissement -> Fin goudron : 
+22e arrondissement -> Blockhaus : 
+22e arrondissement -> Plateau : 
+22e arrondissement -> Attoban : 
+22e arrondissement -> Anono : 
+22e arrondissement -> Bonoumin : 
+22e arrondissement -> Riviera 3 : 
+22e arrondissement -> Riviera Palmeraie : 
+22e arrondissement -> CHU d'Angré : 
+
+# Au départ de La Vie
+La Vie -> Terminus : 
+La Vie -> Carrefour Mandela : 
+La Vie -> Carrefour Prière : 
+La Vie -> Carrefour Château : 
+La Vie -> Fin goudron : 
+La Vie -> Pharmacie Lauréades : 
+La Vie -> Dokui : 
+La Vie -> Ambassade de Chine : 
+La Vie -> Carrefour Sonatt : 
+La Vie -> Marché Cocovico : 
+La Vie -> Aghien : 
+La Vie -> Pharmacie Les Arums : 
+La Vie -> Carrefour Las Palmas : 
+La Vie -> Carrefour Duncan : 
+La Vie -> Sococé : 
+La Vie -> Farandole : 
+La Vie -> ENA : 
+La Vie -> BMW : 
+La Vie -> Immeuble Carbone : 
+La Vie -> RTI : 
+La Vie -> Mairie de Cocody : 
+La Vie -> Rond-point de la Riviera 2 : 
+La Vie -> Attoban : 
+La Vie -> Anono : 
+La Vie -> Bonoumin : 
+La Vie -> Riviera 3 : 
+La Vie -> Riviera Palmeraie : 
+La Vie -> CHU d'Angré : 
+
+# Au départ de Saint-Jean
+Saint-Jean -> Deux Plateaux : 
+Saint-Jean -> Dokui : 
+Saint-Jean -> Marché Cocovico : 
+Saint-Jean -> Carrefour Duncan : 
+Saint-Jean -> Rond-point de la Riviera 2 : 
+Saint-Jean -> Fin goudron : 
+Saint-Jean -> Carrefour Prière : 
+
+# Au départ de Deux Plateaux
+Deux Plateaux -> Dokui : 
+Deux Plateaux -> Marché Cocovico : 
+Deux Plateaux -> Carrefour Duncan : 
+Deux Plateaux -> Rond-point de la Riviera 2 : 
+Deux Plateaux -> Fin goudron : 
+Deux Plateaux -> Carrefour Prière : 
+
+# Au départ de Dokui
+Dokui -> Marché Cocovico : 
+Dokui -> Carrefour Duncan : 
+Dokui -> Rond-point de la Riviera 2 : 
+Dokui -> Fin goudron : 
+Dokui -> Carrefour Prière : 
+
+# Au départ de Marché Cocovico
+Marché Cocovico -> Carrefour Duncan : 
+Marché Cocovico -> Rond-point de la Riviera 2 : 
+Marché Cocovico -> Fin goudron : 
+Marché Cocovico -> Carrefour Prière : 
+
+# Au départ de Carrefour Duncan
+Carrefour Duncan -> Rond-point de la Riviera 2 : 
+Carrefour Duncan -> Fin goudron : 
+Carrefour Duncan -> Carrefour Prière : 
+
+# Au départ de Rond-point de la Riviera 2
+Rond-point de la Riviera 2 -> Fin goudron : 
+Rond-point de la Riviera 2 -> Carrefour Prière : 
+
+# Au départ de Fin goudron
+Fin goudron -> Carrefour Prière : 
+
+# Les bus : écris les numéros que tu connais, à côté du prix du ticket
+# Vus dans la presse, sans leur prix : 62, 67, 712, 725, 726
+Bus à 200 F : 
+Bus à 300 F : 
+Bus à 500 F : 
