@@ -155,6 +155,17 @@ export const PRATIQUES: readonly PagePratique[] = [
     charger: () => import('../pages/Travail/Travail'),
   },
   {
+    id: 'metiers',
+    famille: 'travail-economie',
+    nom: 'La débrouille',
+    chemin: '/metiers',
+    mots: 'métier métiers débrouille petit boulot informel gagner par jour vendeuse garba attiéké coiffeuse tresseuse couturier couturière tailleur gérant cabine mobile money apprenti chauffeur gbaka mototaxi livreur coursier mécanicien garagiste maçon manœuvre cireur ménage nounou servante boutiquier',
+    detail: 'Quinze métiers, ce qui rentre et ce qui reste',
+    // À retirer avec nos premières réponses.
+    horsAccueil: true,
+    charger: () => import('../pages/Metiers/Metiers'),
+  },
+  {
     id: 'agriculture',
     famille: 'travail-economie',
     nom: 'Agriculture',

@@ -1,0 +1,68 @@
+.fiche {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 18px;
+}
+
+.fiche > p:first-child {
+  margin: 0;
+}
+
+.appel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.appel a {
+  padding: 12px 0;
+  color: #ffd98a;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.colonnes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  margin-top: 18px;
+}
+
+.colonnes > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.colonnes h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.colonnes h3 + p {
+  margin: 0;
+}
+
+@media (min-width: 481px) {
+  .colonnes dl > div {
+    flex-wrap: nowrap;
+  }
+
+  .colonnes dd {
+    flex: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .colonnes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.choix.choix {
+  margin-top: 14px;
+}

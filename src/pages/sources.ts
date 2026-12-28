@@ -3,7 +3,7 @@ import type { BasesDesVies } from '../domaines/vies';
 import type { BasesDuJour } from '../domaines/jour';
 import type { BasesDuTemps } from '../domaines/temps';
 import type { Matiere } from '../domaines/regions';
-import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Releves, Telephone, TempsDeTrajet, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
+import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Releves, Telephone, TempsDeTrajet, Transport, Travail, Metier, VieCulturelle, ViePublique } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -166,6 +166,9 @@ export const sourcesDuTravail = ({ emploi, metiers, salaires, entreprises, creat
     { quoi: 'les entreprises', sources: entreprises.sources },
     { quoi: 'les entreprises créées', sources: creations.sources },
   ]);
+
+export const sourcesDesMetiers = (metiers: readonly Metier[], { entreprises }: Travail) =>
+  regrouperSources([...metiers.flatMap((m) => m.paroles.map((p) => ({ quoi: m.nom.toLowerCase(), sources: p.sources }))), { quoi: 'les petits commerces du pays', sources: entreprises.sources }]);
 
 const DE_LA_CULTURE = { cacao: 'du cacao', cafe: 'du café', anacarde: "de l'anacarde", hevea: "de l'hévéa", coton: 'du coton' } as const;
 

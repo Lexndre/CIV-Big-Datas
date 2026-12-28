@@ -824,6 +824,31 @@ export interface RegionEntreprises extends ParStatut<number> {
   pour_mille: number;
 }
 
+/** Ce qu'une personne ou une étude a dit d'un métier. `debut` : la date de l'article. Jamais de nom. */
+export interface Parole extends PreuvePrix {
+  sorte: 'rentre' | 'reste' | 'paie';
+  bas: number;
+  /** null : un seul montant. */
+  haut: number | null;
+  sens: string | null;
+  par: 'jour' | 'mois' | 'chemise';
+  qui: string;
+  ou: string;
+  a_savoir: string | null;
+}
+
+export interface Metier {
+  id: string;
+  /** Aussi le choix proposé par le questionnaire « Ton métier ». */
+  nom: string;
+  detail: string;
+  mots: string;
+  /** Le nom de l'activité dans `travail.entreprises.activites`. */
+  activite: string | null;
+  /** La plus parlante d'abord. */
+  paroles: Parole[];
+}
+
 export interface Travail {
   /** `part`, `sexes` et `ages` : sur 100 personnes de 16 ans ou plus. Le reste : sur 100 personnes qui travaillent. */
   emploi: PreuvePrix & {
@@ -1202,6 +1227,7 @@ export interface Donnees {
   ecoles: Ecoles;
   economie: Economie;
   travail: Travail;
+  metiers: { metiers: Metier[] };
   agriculture: Agriculture;
   'commerce-exterieur': CommerceExterieur;
   culture: VieCulturelle;

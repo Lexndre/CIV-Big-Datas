@@ -28,10 +28,11 @@ import { listePrix } from '../../domaines/prix';
 import { listePart } from '../../domaines/part-du-trajet';
 import { listeTrajets } from '../../domaines/trajets';
 import { listeTransport } from '../../domaines/transport';
+import { listeMetiers } from '../../domaines/metiers';
 import { listeTravail } from '../../domaines/travail';
 import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminVille, REGISTRE } from '../../domaines/registre';
 import { ouvrirVilles } from '../../domaines/villes';
-import { regrouperSources, sourcesDesNumeros, sourcesDuCout, sourcesDeLAgriculture, sourcesDeLaCulture, sourcesDeLaNature, sourcesDeLEconomie, sourcesDeLEducation, sourcesDeLaPopulation, sourcesDeLaViePublique, sourcesDesCalculs, sourcesDesReleves, sourcesDesPrix, sourcesDuCommerce, sourcesDuMarche, sourcesDuPays, sourcesDuLogement, sourcesDuTelephone, sourcesDuTransport, sourcesDuTravail } from '../sources';
+import { regrouperSources, sourcesDesNumeros, sourcesDuCout, sourcesDeLAgriculture, sourcesDeLaCulture, sourcesDeLaNature, sourcesDeLEconomie, sourcesDeLEducation, sourcesDeLaPopulation, sourcesDeLaViePublique, sourcesDesCalculs, sourcesDesReleves, sourcesDesPrix, sourcesDuCommerce, sourcesDuMarche, sourcesDuPays, sourcesDuLogement, sourcesDuTelephone, sourcesDuTransport, sourcesDuTravail, sourcesDesMetiers } from '../sources';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
@@ -51,6 +52,7 @@ const preparer = async () => {
   const ecoles = await charger('ecoles');
   const economie = await charger('economie');
   const travail = await charger('travail');
+  const { metiers } = await charger('metiers');
   const agriculture = await charger('agriculture');
   const commerce = await charger('commerce-exterieur');
   const culture = await charger('culture');
@@ -63,7 +65,7 @@ const preparer = async () => {
   const releves = await charger('releves');
   const pays = await charger('pays');
   const villes = await ouvrirVilles();
-  const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listeTrajets(trajets, { moyens: [], heures: [], attendre: [], cherches: [], trajets: [] }, []), ...listePart({ transport, budget, prix, travail, temps: trajets }), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles), ...listeEconomie(economie), ...listeTravail(travail), ...listeAgriculture(agriculture), ...listeCommerce(commerce), ...listeCulture(culture), ...listeNature(nature), ...listeTelephone(telephone), ...listeLogement(logement), ...listeViePublique(viePublique), ...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map((p) => p.preuve.fiabilite)].filter(Boolean);
+  const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listeTrajets(trajets, { moyens: [], heures: [], attendre: [], cherches: [], trajets: [] }, []), ...listePart({ transport, budget, prix, travail, temps: trajets }), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles), ...listeEconomie(economie), ...listeTravail(travail), ...listeMetiers(metiers), ...listeAgriculture(agriculture), ...listeCommerce(commerce), ...listeCulture(culture), ...listeNature(nature), ...listeTelephone(telephone), ...listeLogement(logement), ...listeViePublique(viePublique), ...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map((p) => p.preuve.fiabilite)].filter(Boolean);
   return {
     total: notes.length,
     niveaux: NIVEAUX.map((n) => ({ ...n, fiches: notes.filter((x) => x === n.lettre).length })),
@@ -75,6 +77,7 @@ const preparer = async () => {
       { nom: 'Transport', methode: '/transport#methode', sources: sourcesDuTransport(transport, trajets) },
       { nom: 'Éducation', methode: '/education#methode', sources: sourcesDeLEducation(education, ecoles) },
       { nom: 'Travail', methode: '/travail#methode', sources: sourcesDuTravail(travail, prix.smig) },
+      { nom: 'La débrouille', methode: '/metiers#methode', sources: sourcesDesMetiers(metiers, travail) },
       { nom: 'Agriculture', methode: '/agriculture#methode', sources: sourcesDeLAgriculture(agriculture) },
       { nom: 'Commerce extérieur', methode: '/commerce-exterieur#methode', sources: sourcesDuCommerce(commerce) },
       { nom: 'Culture et sport', methode: '/culture#methode', sources: sourcesDeLaCulture(culture) },

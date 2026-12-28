@@ -1,0 +1,511 @@
+{
+  "metiers": [
+    {
+      "id": "garba",
+      "nom": "Garba",
+      "detail": "Frire le thon, servir l'attiéké, tenir le garbadrome",
+      "mots": "garbadrome vendeur vendeuse poisson thon manger",
+      "activite": null,
+      "paroles": [
+        {
+          "sorte": "reste",
+          "bas": 100000,
+          "haut": null,
+          "sens": null,
+          "par": "jour",
+          "qui": "Un tenancier",
+          "ou": "Yopougon",
+          "a_savoir": "Un gros point de vente, et une seule personne le dit. Ne le prends pas pour le gain de tous.",
+          "debut": "2022-01-19",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Connectionivoirienne, reportage sur les garbadromes",
+              "adresse": "https://connectionivoirienne.net/2022/01/19/cote-divoire-de-la-baraque-a-lechoppe-plus-attirante-le-garbadrome-fait-vivre-tenanciers-et-clients-reportage/",
+              "date": "2022-01-19"
+            }
+          ],
+          "fiabilite": "D",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        },
+        {
+          "sorte": "rentre",
+          "bas": 250000,
+          "haut": 260000,
+          "sens": null,
+          "par": "jour",
+          "qui": "Le même tenancier",
+          "ou": "Yopougon",
+          "a_savoir": null,
+          "debut": "2022-01-19",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Connectionivoirienne, reportage sur les garbadromes",
+              "adresse": "https://connectionivoirienne.net/2022/01/19/cote-divoire-de-la-baraque-a-lechoppe-plus-attirante-le-garbadrome-fait-vivre-tenanciers-et-clients-reportage/",
+              "date": "2022-01-19"
+            }
+          ],
+          "fiabilite": "D",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        },
+        {
+          "sorte": "paie",
+          "bas": 1000,
+          "haut": 1500,
+          "sens": null,
+          "par": "jour",
+          "qui": "Les vendeurs employés",
+          "ou": "Cocody",
+          "a_savoir": null,
+          "debut": "2022-01-19",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Connectionivoirienne, reportage sur les garbadromes",
+              "adresse": "https://connectionivoirienne.net/2022/01/19/cote-divoire-de-la-baraque-a-lechoppe-plus-attirante-le-garbadrome-fait-vivre-tenanciers-et-clients-reportage/",
+              "date": "2022-01-19"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ]
+    },
+    {
+      "id": "repas",
+      "nom": "Attiéké, alloco et repas",
+      "detail": "Vendre des plats devant la maison, au bord de la route ou au marché",
+      "mots": "vendeuse attiéké alloco placali riz manger étal restaurant",
+      "activite": "Repas vendus sur étal",
+      "paroles": [
+        {
+          "sorte": "rentre",
+          "bas": 20000,
+          "haut": null,
+          "sens": null,
+          "par": "jour",
+          "qui": "Une vendeuse",
+          "ou": "Treichville",
+          "a_savoir": "15 000 F d'attiéké et 5 000 F d'alloco. Il faut encore payer la marchandise.",
+          "debut": "2026-09-01",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Guineematin, une vendeuse d'attiéké",
+              "adresse": "https://guineematin.com/2026/09/01/je-me-leve-a-4-heures-pour-rentrer-tard-le-quotidien-eprouvant-dune-guineenne-vendeuse-dattieke-abidjan-cote-divoire/",
+              "date": "2026-09-01"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ]
+    },
+    {
+      "id": "marche",
+      "nom": "Vente au marché",
+      "detail": "Acheter des légumes ou des fruits en gros, les revendre au détail",
+      "mots": "vendeuse commerçante légumes fruits étal vivrier",
+      "activite": "Fruits et légumes au marché",
+      "paroles": [
+        {
+          "sorte": "reste",
+          "bas": 2000,
+          "haut": null,
+          "sens": "au moins",
+          "par": "jour",
+          "qui": "Une vendeuse de légumes",
+          "ou": "Yopougon",
+          "a_savoir": "Un marché de l'aube : les vendeuses s'en vont à 8 heures.",
+          "debut": "2018-07-01",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Connectionivoirienne, les marchés de l'aube",
+              "adresse": "https://connectionivoirienne.net/2018/07/01/insecurite-sommeil-pluies-en-cote-divoire-rien-narretent-les-marches-de-laube-a-abidjan-magazine/",
+              "date": "2018-07-01"
+            }
+          ],
+          "fiabilite": "D",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ]
+    },
+    {
+      "id": "boutique",
+      "nom": "Boutique",
+      "detail": "Tenir la boutique du quartier : riz, huile, savon, lait, sucre",
+      "mots": "boutiquier commerçant supérette magasin",
+      "activite": "Boutique ou supérette",
+      "paroles": []
+    },
+    {
+      "id": "coiffure",
+      "nom": "Coiffure ou tresses",
+      "detail": "Couper, tresser, poser des mèches, en salon ou à la maison",
+      "mots": "coiffeur coiffeuse tresseuse salon nattes beauté",
+      "activite": "Coiffure et beauté",
+      "paroles": []
+    },
+    {
+      "id": "couture",
+      "nom": "Couture",
+      "detail": "Coudre sur mesure, retoucher, ou travailler à la pièce dans un atelier",
+      "mots": "couturier couturière tailleur atelier habits",
+      "activite": "Atelier de couture",
+      "paroles": [
+        {
+          "sorte": "paie",
+          "bas": 250,
+          "haut": null,
+          "sens": null,
+          "par": "chemise",
+          "qui": "Un atelier de 26 couturiers",
+          "ou": "Adjamé",
+          "a_savoir": "Le complet est payé 800 F. Le gain dépend donc du nombre de pièces cousues.",
+          "debut": "2026-07-05",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Guineematin, un atelier de couture",
+              "adresse": "https://guineematin.com/2026/07/05/",
+              "date": "2026-07-05"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ]
+    },
+    {
+      "id": "cabine",
+      "nom": "Cabine ou argent mobile",
+      "detail": "Vendre du crédit, faire les dépôts et les retraits d'argent",
+      "mots": "gérant mobile money transfert crédit téléphone unités",
+      "activite": null,
+      "paroles": [
+        {
+          "sorte": "reste",
+          "bas": 2000,
+          "haut": null,
+          "sens": "moins de",
+          "par": "jour",
+          "qui": "Un gérant",
+          "ou": "Abidjan",
+          "a_savoir": "C'est vieux : on vendait surtout du crédit. Les gérants vivent maintenant aussi des dépôts et des retraits.",
+          "debut": "2017-01-18",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Le360 Afrique, les gérants de cabine",
+              "adresse": "https://afrique.le360.ma/cote-divoire/societe/2017/01/18/9058-cote-divoire-gerant-de-cabine-telephonique-un-placebo-contre-le-chomage-9058/",
+              "date": "2017-01-18"
+            }
+          ],
+          "fiabilite": "D",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        },
+        {
+          "sorte": "rentre",
+          "bas": 25000,
+          "haut": 30000,
+          "sens": null,
+          "par": "jour",
+          "qui": "Le même gérant",
+          "ou": "Abidjan",
+          "a_savoir": null,
+          "debut": "2017-01-18",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Le360 Afrique, les gérants de cabine",
+              "adresse": "https://afrique.le360.ma/cote-divoire/societe/2017/01/18/9058-cote-divoire-gerant-de-cabine-telephonique-un-placebo-contre-le-chomage-9058/",
+              "date": "2017-01-18"
+            }
+          ],
+          "fiabilite": "D",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ]
+    },
+    {
+      "id": "apprenti-gbaka",
+      "nom": "Apprenti gbaka",
+      "detail": "Appeler les clients, encaisser, rendre la monnaie, à la portière",
+      "mots": "balanceur apprentis transport ration",
+      "activite": null,
+      "paroles": [
+        {
+          "sorte": "paie",
+          "bas": 4000,
+          "haut": 5000,
+          "sens": null,
+          "par": "jour",
+          "qui": "Des apprentis",
+          "ou": "Yopougon",
+          "a_savoir": "Certains gardent en plus une partie de la monnaie.",
+          "debut": "2025-05-11",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Oxygène, reportage dans les gbakas",
+              "adresse": "https://oxygene-benin.bj/dans-lunivers-des-gbaka-a-abidjan-entre-incivisme-et-recettes-appreciables-un-environnement-reglemente/",
+              "date": "2025-05-11"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        },
+        {
+          "sorte": "paie",
+          "bas": 3000,
+          "haut": null,
+          "sens": null,
+          "par": "jour",
+          "qui": "Cinq apprentis",
+          "ou": "Adjamé",
+          "a_savoir": null,
+          "debut": "2019-03-19",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Fraternité Matin, la vie des apprentis gbaka",
+              "adresse": "https://www.fratmat.info/article/88647/10074/apprentis-gbaka-coxer-syndicats-une-vie-de-chien-une-culture-peu-polie",
+              "date": "2019-03-19"
+            }
+          ],
+          "fiabilite": "D",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ]
+    },
+    {
+      "id": "chauffeur-gbaka",
+      "nom": "Chauffeur de gbaka",
+      "detail": "Conduire le gbaka d'un propriétaire, et lui rendre des comptes",
+      "mots": "conducteur transport recette propriétaire",
+      "activite": null,
+      "paroles": [
+        {
+          "sorte": "rentre",
+          "bas": 30000,
+          "haut": 38000,
+          "sens": null,
+          "par": "jour",
+          "qui": "Des chauffeurs",
+          "ou": "Yopougon – Adjamé",
+          "a_savoir": "C'est la recette de la journée. Le chauffeur doit des comptes au propriétaire du gbaka.",
+          "debut": "2025-05-11",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Oxygène, reportage dans les gbakas",
+              "adresse": "https://oxygene-benin.bj/dans-lunivers-des-gbaka-a-abidjan-entre-incivisme-et-recettes-appreciables-un-environnement-reglemente/",
+              "date": "2025-05-11"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ]
+    },
+    {
+      "id": "mototaxi",
+      "nom": "Mototaxi",
+      "detail": "Emmener les gens à moto, surtout hors du centre des grandes villes",
+      "mots": "moto taxi conducteur bouaké transport",
+      "activite": null,
+      "paroles": [
+        {
+          "sorte": "rentre",
+          "bas": 10000,
+          "haut": null,
+          "sens": "au moins",
+          "par": "jour",
+          "qui": "Un conducteur",
+          "ou": "Bouaké",
+          "a_savoir": "Le conducteur paie ensuite le carburant, puis 1 500 à 2 000 F au propriétaire de la moto.",
+          "debut": "2024-03-27",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Le Banco, les mototaxis de Bouaké",
+              "adresse": "https://lebanco.net/news/48240-cote-divoire-mototaxis-comment-ca-marche-a-bouake.html",
+              "date": "2024-03-27"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ]
+    },
+    {
+      "id": "livraison",
+      "nom": "Livraison à moto",
+      "detail": "Porter les colis et les repas, seul ou avec une application",
+      "mots": "livreur coursier yango glovo colis moto",
+      "activite": null,
+      "paroles": [
+        {
+          "sorte": "reste",
+          "bas": 7000,
+          "haut": 10000,
+          "sens": null,
+          "par": "jour",
+          "qui": "Un livreur",
+          "ou": "Abobo",
+          "a_savoir": "Une fois 7 000 F remis à l'employeur, qui possède la moto. Sa journée dure de 6 h à 18 h.",
+          "debut": "2026-07-30",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Connectionivoirienne, les coursiers à moto d'Abidjan",
+              "adresse": "https://connectionivoirienne.net/2026/07/30/enquete-les-coursiers-a-moto-dabidjan-face-a-la-precarite-aux-controles-et-aux-dangers-de-la-route/",
+              "date": "2026-07-30"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ]
+    },
+    {
+      "id": "mecanique",
+      "nom": "Mécanique",
+      "detail": "Réparer les voitures et les motos, au garage ou au bord de la route",
+      "mots": "mécanicien garage garagiste réparation voiture moto apprenti",
+      "activite": null,
+      "paroles": [
+        {
+          "sorte": "rentre",
+          "bas": 20000,
+          "haut": 30000,
+          "sens": null,
+          "par": "jour",
+          "qui": "Une étude, avec 50 patrons de garage",
+          "ou": "Entre Agban et le Zoo",
+          "a_savoir": "L'étude dit « gains » sans dire si les pièces et les apprentis sont déjà payés. Nous comptons donc ce qui rentre.",
+          "debut": "2023-07-01",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Revue RETSSA, les garages entre Agban et le carrefour Zoo",
+              "adresse": "http://www.retssa-ci.com/detail_article/289/12",
+              "date": "2023-07-01"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ]
+    },
+    {
+      "id": "chantier",
+      "nom": "Maçon ou manœuvre",
+      "detail": "Porter, creuser, monter les murs, payé à la journée ou à la tâche",
+      "mots": "maçon chantier bâtiment btp ouvrier journalier construction",
+      "activite": null,
+      "paroles": [
+        {
+          "sorte": "paie",
+          "bas": 3500,
+          "haut": null,
+          "sens": null,
+          "par": "jour",
+          "qui": "Les manœuvres d'un chantier",
+          "ou": "Abobo-Doumé",
+          "a_savoir": "Sur ce chantier, les menuisiers touchaient 5 000 ou 6 500 F. Pour les maçons : n.d.",
+          "debut": "2023-10-02",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "UATCI, un chantier à Abobo-Doumé",
+              "adresse": "https://www.uatci.org/patci-article/le-quotidien-des-travailleurs-cmec-chantier-abobo-doume-les-travailleurs-en-lutte-pour-de-meilleurs-salaires/",
+              "date": "2023-10-02"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ]
+    },
+    {
+      "id": "cireur",
+      "nom": "Cirer les chaussures",
+      "detail": "Cirer, coller et recoudre, assis à sa place ou en marchant",
+      "mots": "cireur cordonnier chaussures plateau",
+      "activite": null,
+      "paroles": [
+        {
+          "sorte": "reste",
+          "bas": 4000,
+          "haut": null,
+          "sens": "environ",
+          "par": "jour",
+          "qui": "Une étude, avec 79 cireurs",
+          "ou": "Plateau",
+          "a_savoir": "Un revenu moyen, au milieu des bureaux. Ailleurs, on n'en sait rien.",
+          "debut": "2022-01-20",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Regards suds, les cireurs du Plateau",
+              "adresse": "https://regardsuds.org/logique-spatiale-et-profil-sociodemographique-des-cireurs-de-la-commune-du-plateau-abidjan-cote-divoire/",
+              "date": "2022-01-20"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ]
+    },
+    {
+      "id": "menage",
+      "nom": "Ménage ou garde d'enfants",
+      "detail": "Nettoyer, cuisiner, laver, garder les enfants chez une famille",
+      "mots": "servante bonne nounou fille femme de ménage domestique",
+      "activite": null,
+      "paroles": [
+        {
+          "sorte": "paie",
+          "bas": 60000,
+          "haut": 100000,
+          "sens": null,
+          "par": "mois",
+          "qui": "Une personne qui emploie",
+          "ou": "Abidjan",
+          "a_savoir": "Chez des familles aisées. Le SMIG est de 75 000 F par mois.",
+          "debut": "2026-04-12",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Life of Repat, le personnel de maison",
+              "adresse": "https://lifeofrepat.com/blog/ep40-personnel-maison-cote-divoire-salaires-conseils",
+              "date": "2026-04-12"
+            }
+          ],
+          "fiabilite": "D",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ]
+    }
+  ]
+}

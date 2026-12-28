@@ -333,7 +333,7 @@ Un sujet à la fois, dans l'ordre de ton choix :
 
 ### Chantier 12 : les métiers de la débrouille
 
-1. Une quinzaine de métiers : vendeuse de garba, coiffeuse, couturier, apprenti gbaka, gérant de cabine, mécanicien, maçon, livreur.
+1. Une quinzaine de métiers : vendeuse de garba, coiffeuse, couturier, apprenti gbaka, gérant de cabine, mécanicien, maçon, livreur. *La page `/metiers` est prête, avec quinze métiers. Pour treize d'entre eux, un reportage ou une étude donne ce qui rentre, ce qui reste ou la paie, avec le lieu et l'année ; la boutique et la coiffure : n.d. Le recensement de 2024 en compte cinq dans tout le pays. Le questionnaire « Ton métier » propose maintenant les mêmes quinze noms.*
 2. Pour chacun : ce qui entre en un jour, ce qui sort, ce qui reste, les heures.
 3. L'argent pour se lancer et le temps pour apprendre.
 4. La comparaison avec le SMIG et avec les fonctionnaires.

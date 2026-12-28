@@ -23,6 +23,7 @@ const FICHIERS: { [D in keyof Donnees]: () => Promise<{ default: unknown }> } = 
   ecoles: () => import('../../donnees/ecoles.json'),
   economie: () => import('../../donnees/economie.json'),
   travail: () => import('../../donnees/travail.json'),
+  metiers: () => import('../../donnees/metiers.json'),
   agriculture: () => import('../../donnees/agriculture.json'),
   'commerce-exterieur': () => import('../../donnees/commerce-exterieur.json'),
   culture: () => import('../../donnees/culture.json'),
