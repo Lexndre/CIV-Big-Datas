@@ -21,7 +21,7 @@ const lire = (): NosReleves => JSON.parse(readFileSync(site, 'utf8'));
 it('du téléphone au site : le fichier est vérifié, ajouté une seule fois, puis publié', () => {
   writeFileSync(site, JSON.stringify({ essai: { produit: 'garba', communes: ['Abobo', 'Yopougon'] }, releves: [], confirmes: [] }));
   writeFileSync(recu, enFichier(releves, fiche));
-  expect(recevoir()).toContain('Garba, Abobo : 5 vendeurs, 2 endroits, 600 F au milieu');
+  expect(recevoir()).toContain('Garba, Abobo, 12/2026 : 5 vendeurs, 2 endroits, 600 F au milieu');
   expect(lire().releves).toEqual([]);
 
   recevoir('--garder');

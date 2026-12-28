@@ -27,15 +27,16 @@ import communs from '../pratique.module.css';
 import { sourcesDuCout } from '../sources';
 import { Budgets } from './Budgets';
 import styles from './CoutDeLaVie.module.css';
+import { Indice, type BasesDeLIndice } from './Indice';
 import { Petites } from './Petites';
 import { Produits } from './Produits';
 import { Services } from './Services';
 
-let lecture: Promise<{ bases: BasesDesVies; dehors: Plat[]; petites: Plat[]; services: Plat[] }> | null = null;
+let lecture: Promise<{ bases: BasesDesVies; dehors: Plat[]; petites: Plat[]; services: Plat[]; suivi: BasesDeLIndice }> | null = null;
 const lire = () =>
   (lecture ??= Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('nos-releves'), charger('releves'), charger('telephone'), charger('transport'), charger('logement')]).then(([cout, budget, tarifs, marche, fiche, releves, { regles }, telephone, transport, logement]) => {
     const anous = nosPrix(releves, fiche, regles, new Date().toISOString().slice(0, 10));
-    return { bases: { cout, budget, prix: tarifs, marche, telephone, transport, logement }, dehors: plats(cout, fiche, anous), petites: plats(cout, fiche, anous, FAMILLE_PETITES), services: plats(cout, fiche, anous, FAMILLE_SERVICES) };
+    return { bases: { cout, budget, prix: tarifs, marche, telephone, transport, logement }, dehors: plats(cout, fiche, anous), petites: plats(cout, fiche, anous, FAMILLE_PETITES), services: plats(cout, fiche, anous, FAMILLE_SERVICES), suivi: { nos: releves, fiche, regles } };
   }));
 
 const majuscule = (t: string) => t[0]!.toUpperCase() + t.slice(1);
@@ -148,7 +149,7 @@ function Universite({ bases }: { bases: BasesDuCout }) {
 }
 
 export default function CoutDeLaVie() {
-  const { bases, dehors, petites, services } = use(lire());
+  const { bases, dehors, petites, services, suivi } = use(lire());
   useAncre();
   return (
     <Cadre pleinEcran>
@@ -164,6 +165,7 @@ export default function CoutDeLaVie() {
               <a href="#petites">Les petites dépenses</a>
               <a href="#services">Les services</a>
               <a href="#budgets">Le budget de chacun</a>
+              <a href="#indice">L'indice du garba</a>
               <a href="#methode">Méthode</a>
             </p>
           </div>
@@ -184,6 +186,7 @@ export default function CoutDeLaVie() {
           <Petites bases={bases} liste={petites} />
           <Services bases={bases} liste={services} />
           <Budgets bases={bases} />
+          <Indice {...suivi} depart={bases.cout.publies.find((p) => p.id === 'garba-2022')!.montant[0]} />
         </div>
 
         <div className={communs.fond}>
@@ -228,6 +231,12 @@ export default function CoutDeLaVie() {
               </p>
               <p>
                 <b>Étudiant et retraité</b>{INSECABLE}: le prix de la chambre date de 2013, nous n'avons pas trouvé plus récent. Les 30{INSECABLE}000{INSECABLE}F d'inscription sont ceux de l'université virtuelle. Le petit déjeuner n'est pas compté. La part des retraités vient d'une étude de 2022, sur des chiffres de 2014.
+              </p>
+              <p>
+                <b>L'indice du garba</b>{INSECABLE}: chaque mois, le prix du milieu d'au moins cinq vendeurs, comparé à celui du premier mois de la même commune. Avec si peu de vendeurs, un petit écart peut venir du hasard. Pour toutes les communes ensemble, chacune est comparée avec elle-même, puis nous faisons la moyenne.
+              </p>
+              <p>
+                <b>Ce que l'indice ne voit pas</b>{INSECABLE}: si la portion devient plus petite au même prix, l'indice ne bouge pas.
               </p>
             </div>
             <ListeSources sources={sourcesDuCout(bases)} />

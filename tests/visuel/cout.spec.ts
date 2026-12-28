@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import nos from '../../donnees/nos-releves.json' with { type: 'json' };
 
 test('« Coût de la vie » compte le mois avec le prix du visiteur', async ({ page }) => {
   await page.goto('/cout-de-la-vie');
@@ -58,4 +59,21 @@ test('quatre budgets, et un montant écrit change le mois', async ({ page }) => 
   // Chaque vie garde ses montants.
   await bloc.getByRole('button', { name: 'Un élève' }).click();
   await expect(total).toHaveText(/^20\s900\sF$/);
+});
+
+test("l'indice du garba : rien sans relevés, 110 après un deuxième mois plus cher", async ({ page }) => {
+  await page.goto('/cout-de-la-vie#indice');
+  const suivi = page.locator('#suivi');
+  if (nos.releves.length === 0) await expect(suivi.getByText('n.d.', { exact: true })).toHaveCount(3);
+  await page.locator('#lire').getByLabel("Aujourd'hui").fill('600');
+  await expect(page.locator('#lire strong')).toHaveText('120');
+
+  // Des prix d'essai, donnés seulement à cette page.
+  const releves = ['2027-01', '2027-02'].flatMap((mois, m) => [0, 1, 2, 3, 4].map((i) => ({ id: `${m}${i}`, produit: 'garba', prix: m ? 550 : 500, quantite: 1, commune: 'Abobo', endroit: i % 2 ? 'Gare' : 'Marché', vendeur: 'Étal ou table', date: `${mois}-1${i}` })));
+  await page.route(/\/nos-releves-[^/]*\.js$/, (r) => r.fulfill({ contentType: 'text/javascript', body: `export default ${JSON.stringify({ essai: { produit: 'garba', communes: ['Abobo', 'Yopougon'] }, releves, confirmes: [] })};` }));
+  await page.reload();
+  const abobo = suivi.getByRole('listitem').filter({ hasText: 'Abobo' }).first();
+  await expect(abobo.locator('strong')).toHaveText('110');
+  await expect(abobo).toContainText(/\+\s10\s% depuis janvier 2027/);
+  await expect(suivi).toContainText('Il en faut 3, il y en a 1');
 });

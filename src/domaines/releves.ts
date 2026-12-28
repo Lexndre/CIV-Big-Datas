@@ -8,6 +8,7 @@ export const MOTS = [
   { id: 'mot-releve', nom: 'Relevé', texte: 'Un prix vu ou demandé sur place, un jour précis, chez un vendeur précis. Nous gardons le lieu et la date, jamais le nom du vendeur.' },
   { id: 'mot-milieu', nom: 'Chiffre du milieu', texte: 'On range les prix du plus petit au plus grand et on prend celui du centre. La moitié des vendeurs est en dessous, la moitié au-dessus. On dit aussi « la médiane ».' },
   { id: 'mot-fourchette', nom: 'Fourchette', texte: 'Le prix le plus bas et le prix le plus haut que nous avons vus.' },
+  { id: 'mot-indice', nom: 'Indice', texte: "Un nombre qui suit un prix dans le temps. Le premier mois vaut 100. 110, c'est 10 % de plus qu'au départ ; 90, c'est 10 % de moins." },
   { id: 'mot-marge', nom: "Marge d'erreur", texte: "On n'interroge jamais tout le monde. La marge dit de combien notre chiffre peut se tromper, si les personnes sont prises au hasard." },
 ] as const;
 

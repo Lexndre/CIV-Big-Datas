@@ -90,11 +90,15 @@
   list-style: none;
 }
 
+.deux {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .quatre {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.plats li {
+.plats > li {
   display: flex;
   flex-direction: column;
   padding-top: 12px;
@@ -109,7 +113,7 @@
   line-height: 1.2;
 }
 
-.plats.plats p {
+.plats.plats > li > p {
   flex: 1;
   margin: 2px 0 0;
   padding: 0;
@@ -117,6 +121,10 @@
 
 .plats a:not(.noter) {
   color: inherit;
+}
+
+.mois {
+  margin-top: 12px;
 }
 
 .noter {

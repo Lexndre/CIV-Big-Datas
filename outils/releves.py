@@ -81,16 +81,17 @@ def ouvrir(chemin):
 
 
 def bilan(releves, fiche, regles):
+    """Un bilan par mois : l'indice compare des mois entiers."""
     noms = {p['id']: p['nom'] for p in fiche['produits']}
     groupes = defaultdict(list)
     for r in releves:
-        groupes[r['produit'], r['commune']].append(r)
-    for (produit, commune), liste in sorted(groupes.items()):
+        groupes[r['produit'], r['commune'], r['date'][:7]].append(r)
+    for (produit, commune, mois), liste in sorted(groupes.items()):
         prix = [r['prix'] / r['quantite'] for r in liste]
         endroits = {r['endroit'].lower() for r in liste}
         milieu = statistics.median(prix)
         loin = sorted({round(p) for p in prix if p > milieu * regles['ecart'] or p < milieu / regles['ecart']}) if len(prix) >= 3 else []
-        print(f'\n{noms[produit]}, {commune} : {len(liste)} vendeurs, {len(endroits)} endroits, {round(milieu)} F au milieu, de {round(min(prix))} à {round(max(prix))} F')
+        print(f'\n{noms[produit]}, {commune}, {mois[5:]}/{mois[:4]} : {len(liste)} vendeurs, {len(endroits)} endroits, {round(milieu)} F au milieu, de {round(min(prix))} à {round(max(prix))} F')
         for e in sorted({r['endroit'] for r in liste}):
             print(f'  - {e}')
         if len(liste) < regles['vendeurs']:
