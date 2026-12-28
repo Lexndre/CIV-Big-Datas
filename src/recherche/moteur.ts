@@ -31,7 +31,7 @@ import { listePrix } from '../domaines/prix';
 import { listeTransport } from '../domaines/transport';
 import { MOTS as MOTS_TRAVAIL, listeTravail } from '../domaines/travail';
 import { chercher, indexer, normaliser } from '../domaines/recherche';
-import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_COMPARER, CHEMIN_DONNEES, CHEMIN_PAYS, cheminVille, FAMILLES, PRATIQUES, REGISTRE, VILLES } from '../domaines/registre';
+import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_COMPARER, CHEMIN_DONNEES, CHEMIN_FICHE, CHEMIN_PAYS, cheminVille, FAMILLES, PRATIQUES, REGISTRE, VILLES } from '../domaines/registre';
 import type { Liste } from '../domaines/types';
 
 export interface Resultat {
@@ -108,6 +108,7 @@ const PAGES: readonly (Resultat & { mots: string })[] = [
   ...VILLES.map((v) => ({ cle: `ville-${v.id}`, nom: v.nom, detail: 'La ville, ses quartiers et ses lieux', lien: cheminVille(v.id), mots: 'plan carte ville quartier' })),
   { cle: 'comparer', nom: 'Compare deux lieux', detail: 'Deux villes, deux régions ou deux communes côte à côte', lien: CHEMIN_COMPARER, mots: 'comparer comparaison différence entre versus ville région commune côte à côte' },
   { cle: 'donnees', nom: 'Toutes les données', detail: 'Le catalogue complet', lien: CHEMIN_DONNEES, mots: 'catalogue chiffre statistique' },
+  { cle: 'fiche', nom: 'Relever un prix', detail: 'La fiche pour le marché, même sans réseau', lien: CHEMIN_FICHE, mots: 'relevé fiche formulaire noter prix marché téléphone sans réseau hors ligne participer contribuer donner envoyer' },
   { cle: 'a-propos', nom: 'À propos', detail: 'Méthode, sources et fiabilité', lien: CHEMIN_A_PROPOS, mots: 'fiabilité méthode source licence limite vie privée projet contact' },
   ...FAMILLES.flatMap((f) => f.aVenir.map((nom) => ({ cle: nom, nom, detail: 'À venir', lien: null, mots: f.nom }))),
 ];

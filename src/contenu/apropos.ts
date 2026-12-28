@@ -10,7 +10,7 @@ export const A_PROPOS = {
 export const REGLES = [
   { nom: 'La source à côté', texte: `Chaque chiffre montre sa source et sa date. Quand une information manque, tu lis «${INSECABLE}n.d.${INSECABLE}», pour «${INSECABLE}non disponible${INSECABLE}».` },
   { nom: 'Aucun chiffre deviné', texte: `Une valeur d'exemple porte toujours la mention «${INSECABLE}Exemple${INSECABLE}». Elle n'entre ni dans le catalogue, ni dans la recherche, ni dans les téléchargements.` },
-  { nom: 'Ta vie privée', texte: "Aucun traceur et aucune mesure d'audience. Les noms de personnes présents dans les registres ne sont pas repris." },
+  { nom: 'Ta vie privée', texte: "Aucun traceur et aucune mesure d'audience. Les prix notés dans la fiche de relevé restent dans ton téléphone. Les noms de personnes présents dans les registres ne sont pas repris." },
 ] as const;
 
 export const ETAPES = [

@@ -302,7 +302,7 @@ Un sujet à la fois, dans l'ordre de ton choix :
 **Pourquoi ici** : les six chantiers suivants en dépendent.
 
 1. Les règles : combien de relevés ou de réponses au minimum avant de publier, comment choisir le chiffre du milieu, quand un relevé est trop vieux. **Fait le 28 décembre 2026** : page `/releves` « Nos relevés ». Cinq vendeurs dans deux endroits au moins pour un prix, trois communes pour une ville, le prix du milieu, un prix étonnant redemandé sur place, trois âges selon la sorte de chiffre, 30 réponses pour des mots et 100 pour un pourcentage. À revoir après l'essai de l'étape 5 : les durées et les seuils, qui sont nos choix.
-2. La fiche de relevé, utilisable sur un téléphone et sans réseau : quoi, combien, où, quand.
+2. La fiche de relevé, utilisable sur un téléphone et sans réseau : quoi, combien, où, quand. **Fait le 28 décembre 2026** : page `/releves/fiche` « Relever un prix ». Vingt produits décrits au plus juste, les 13 communes avec 130 marchés, 34 autres villes, l'avancement selon les règles de l'étape 1, un fichier de tableur à envoyer soi-même. Tout reste dans le téléphone, et la page s'ouvre sans réseau après une première visite. À relire : la liste des produits et leur description.
 3. Les questionnaires : courts, sans nom ni numéro, avec des tranches pour l'argent.
 4. La marque « Notre relevé » et « Notre calcul » à côté du chiffre, avec le nombre de réponses et le lieu.
 5. Un essai : dix prix, dans deux ou trois communes.

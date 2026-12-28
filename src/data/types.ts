@@ -961,6 +961,14 @@ export interface Releves {
   };
 }
 
+/** Ce que propose la fiche de relevé. Les communes et les villes viennent de outils/fiche.py. */
+export interface FicheDeReleve {
+  produits: { id: string; nom: string; /** Exactement quoi, pour que deux personnes relèvent la même chose. */ precision: string; unite: string; famille: string }[];
+  vendeurs: string[];
+  communes: { nom: string; marches: string[] }[];
+  villes: string[];
+}
+
 export interface BudgetDuMois {
   /** `retraite` en % du salaire, `cmu` en F par personne couverte ; au-delà de `couverts` personnes, le salarié paie `cmu_entiere`. */
   paie: PreuvePrix & { retraite: number; cmu: number; cmu_entiere: number; couverts: number; /** Pas d'impôt jusqu'à ce salaire. */ sans_impot: number };
@@ -1004,4 +1012,5 @@ export interface Donnees {
   'vie-publique': ViePublique;
   'budget-du-mois': BudgetDuMois;
   releves: Releves;
+  fiche: FicheDeReleve;
 }

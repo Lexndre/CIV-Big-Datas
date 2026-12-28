@@ -1,0 +1,385 @@
+{
+  "produits": [
+    {
+      "id": "garba",
+      "nom": "Garba",
+      "precision": "Attiéké et thon frit, la plus petite portion vendue, sans supplément",
+      "unite": "portion",
+      "famille": "Manger dehors"
+    },
+    {
+      "id": "attieke-poisson",
+      "nom": "Attiéké-poisson",
+      "precision": "Attiéké et un poisson entier, frit ou braisé",
+      "unite": "plat",
+      "famille": "Manger dehors"
+    },
+    {
+      "id": "placali",
+      "nom": "Placali",
+      "precision": "Avec sa sauce, sans viande ni poisson en plus",
+      "unite": "plat",
+      "famille": "Manger dehors"
+    },
+    {
+      "id": "alloco",
+      "nom": "Alloco",
+      "precision": "Banane frite seule, la plus petite portion vendue",
+      "unite": "portion",
+      "famille": "Manger dehors"
+    },
+    {
+      "id": "pain-garni",
+      "nom": "Pain garni",
+      "precision": "Une demi-baguette avec œuf, haricots ou spaghettis",
+      "unite": "pain",
+      "famille": "Manger dehors"
+    },
+    {
+      "id": "cafe",
+      "nom": "Café au lait",
+      "precision": "Un verre ou une tasse, au kiosque",
+      "unite": "verre",
+      "famille": "Manger dehors"
+    },
+    {
+      "id": "riz-importe",
+      "nom": "Riz importé",
+      "precision": "Le moins cher de la boutique, vendu au détail",
+      "unite": "kilo",
+      "famille": "Au marché"
+    },
+    {
+      "id": "riz-local",
+      "nom": "Riz local",
+      "precision": "Blanchi, vendu au détail",
+      "unite": "kilo",
+      "famille": "Au marché"
+    },
+    {
+      "id": "attieke",
+      "nom": "Attiéké",
+      "precision": "Frais, sans rien. Pèse le sachet si tu peux",
+      "unite": "kilo",
+      "famille": "Au marché"
+    },
+    {
+      "id": "huile",
+      "nom": "Huile raffinée",
+      "precision": "Une bouteille fermée",
+      "unite": "litre",
+      "famille": "Au marché"
+    },
+    {
+      "id": "tomate",
+      "nom": "Tomate",
+      "precision": "Fraîche. Pèse le tas si tu peux",
+      "unite": "kilo",
+      "famille": "Au marché"
+    },
+    {
+      "id": "oignon",
+      "nom": "Oignon",
+      "precision": "Pèse le tas si tu peux",
+      "unite": "kilo",
+      "famille": "Au marché"
+    },
+    {
+      "id": "oeufs",
+      "nom": "Œufs",
+      "precision": "Un plateau de 30",
+      "unite": "plateau",
+      "famille": "Au marché"
+    },
+    {
+      "id": "eau",
+      "nom": "Sachet d'eau",
+      "precision": "Un sachet fermé, frais",
+      "unite": "sachet",
+      "famille": "Petites dépenses"
+    },
+    {
+      "id": "savon",
+      "nom": "Savon",
+      "precision": "Un morceau, pour la lessive à la main",
+      "unite": "morceau",
+      "famille": "Petites dépenses"
+    },
+    {
+      "id": "lessive",
+      "nom": "Lessive en poudre",
+      "precision": "Le plus petit sachet vendu",
+      "unite": "sachet",
+      "famille": "Petites dépenses"
+    },
+    {
+      "id": "couches",
+      "nom": "Couches pour bébé",
+      "precision": "Au détail, une seule couche",
+      "unite": "couche",
+      "famille": "Petites dépenses"
+    },
+    {
+      "id": "coupe",
+      "nom": "Coupe homme",
+      "precision": "Tondeuse, sans barbe ni teinture",
+      "unite": "coupe",
+      "famille": "Services"
+    },
+    {
+      "id": "tresses",
+      "nom": "Tresses simples",
+      "precision": "La main-d'œuvre, sans les mèches",
+      "unite": "coiffure",
+      "famille": "Services"
+    },
+    {
+      "id": "couture",
+      "nom": "Ourlet",
+      "precision": "Raccourcir un pantalon",
+      "unite": "pantalon",
+      "famille": "Services"
+    }
+  ],
+  "vendeurs": [
+    "Étal ou table",
+    "Boutique",
+    "Supermarché",
+    "Maquis ou restaurant",
+    "Vendeur ambulant",
+    "Atelier ou salon"
+  ],
+  "communes": [
+    {
+      "nom": "Abobo",
+      "marches": [
+        "Ancien marché de PK 18",
+        "Grand marché d’Aboboté",
+        "Grand marché d’Avocatier",
+        "Marché Abobo Anador",
+        "Marché Assoumin/Canaan",
+        "Marché Coprova",
+        "Marché Fortune Anoikouté",
+        "Marché Gavo Ekiva",
+        "Marché Habitat",
+        "Marché Kennedy Clouetcha",
+        "Marché Penouel",
+        "Marché Sagbé Céleste",
+        "Marché Siaka Kone",
+        "Marché d'Akeïkoi",
+        "Marché de Belle Cité",
+        "Marché de Belleville",
+        "Marché de Bocabo",
+        "Marché de Bokabo",
+        "Marché de La SODECI",
+        "Marché de Sogegare",
+        "Marché de bois",
+        "Marché de gros d’Abobo",
+        "Marché de nuit Abobo Avocatier",
+        "Petit marché N’dotré"
+      ]
+    },
+    {
+      "nom": "Adjamé",
+      "marches": [
+        "Black Market d’Adjamé",
+        "Espace Refrigerateur",
+        "Forum des marchés d’Adjamé",
+        "Isca Market",
+        "Marché Bracodi",
+        "Marché Canaan",
+        "Marché Cogesvi",
+        "Marché Corema",
+        "Marché Covevi",
+        "Marché Gouro d’Adjamé",
+        "Marché Kadjikou",
+        "Marché Roesao-Ci",
+        "Marché VDI",
+        "Marché Yeclat Gare",
+        "Marché Yeclat Trazo Bi",
+        "Marché Yeclat de Manflat",
+        "Marché d'Adjamé Dabananni",
+        "Marché de Bétail",
+        "Marché de Pailler",
+        "Marché de Williamsville"
+      ]
+    },
+    {
+      "nom": "Anyama",
+      "marches": [
+        "Grand marché d’Akoupé-Zeudji"
+      ]
+    },
+    {
+      "nom": "Attécoubé",
+      "marches": [
+        "Marché Abobo-Doumé",
+        "Marché Locodjoro",
+        "Marché Santé II",
+        "Marché central d’Attécoubé",
+        "Marché de Fruits et Légumes"
+      ]
+    },
+    {
+      "nom": "Bingerville",
+      "marches": [
+        "Marché de Bingerville"
+      ]
+    },
+    {
+      "nom": "Cocody",
+      "marches": [
+        "Marché Cocovico",
+        "Marché Du Monde de Riviera Mpouto",
+        "Marché Emmanuelle M'pouto",
+        "Marché Prix Choc",
+        "Marché Valentin",
+        "Marché d'Akouédo",
+        "Marché d'Anono",
+        "Marché d'Attoban",
+        "Marché de Blindé",
+        "Marché de Blockhaus",
+        "Marché de Cocody Saint-Jean",
+        "Marché de Dokui",
+        "Marché de M'Badon",
+        "Marché de la Palmeraie",
+        "Marché des Deux Plateaux",
+        "Petit marché de Blockhaus",
+        "Petit marché de Cocody",
+        "Petit marché de Cocody (Ancien marché)"
+      ]
+    },
+    {
+      "nom": "Koumassi",
+      "marches": [
+        "Djassa de Koumassi",
+        "Grand marché de Koumassi",
+        "Marché Djê Konan",
+        "Marché d'Akromianble",
+        "Petit marché Koumassi Sicogi"
+      ]
+    },
+    {
+      "nom": "Marcory",
+      "marches": [
+        "Grand marché de Marcory",
+        "Marché d'Anoumabo",
+        "Marché de Sans-Fils"
+      ]
+    },
+    {
+      "nom": "Plateau",
+      "marches": [
+        "Marché de Carena",
+        "Marché du forum"
+      ]
+    },
+    {
+      "nom": "Port-Bouët",
+      "marches": [
+        "Marché Adjoufou",
+        "Marché Vridi Canal",
+        "Marché aux Bestiaux",
+        "Marché de Port-Bouët",
+        "Petit marché de Gonzague"
+      ]
+    },
+    {
+      "nom": "Songon",
+      "marches": [
+        "Marché de Songon Kilomètre 17"
+      ]
+    },
+    {
+      "nom": "Treichville",
+      "marches": [
+        "Black Market de Treichville",
+        "Grand marché de Treichville",
+        "Marché Nanan Yamousso",
+        "Marché aux poissons du port de pêche",
+        "Marché de Belleville",
+        "Market de la Gare",
+        "Petit marché Av 21"
+      ]
+    },
+    {
+      "nom": "Yopougon",
+      "marches": [
+        "Marché Acoya",
+        "Marché Canaan Yopougon",
+        "Marché Djédjé Bagnon",
+        "Marché GFCI",
+        "Marché Gouro",
+        "Marché La Paix Micao",
+        "Marché La Référence (marché de nuit)",
+        "Marché Mami Faitai",
+        "Marché Maroc",
+        "Marché Micao Nouveau",
+        "Marché Nouveau Sicogi",
+        "Marché Saint Pierre",
+        "Marché Selmer",
+        "Marché Sideci",
+        "Marché Siporex 8 (Gouro)",
+        "Marché Soleil Micao",
+        "Marché UDM Toits Rouges",
+        "Marché Zan Konaté ex Port Bouët 2",
+        "Marché de Bracodi",
+        "Marché de Béago",
+        "Marché de Gesco",
+        "Marché de Kouté",
+        "Marché de Kouté Village",
+        "Marché de Koweït",
+        "Marché de Lokoa",
+        "Marché de Manioc",
+        "Marché de Niangon Continu",
+        "Marché de Niangon Nord",
+        "Marché de Sicogi",
+        "Marché de Siporex",
+        "Marché de Wassakara",
+        "Marché de l'Académie",
+        "Marché d’Andokoi",
+        "Marché d’animal",
+        "Marché petit Toits Rouges",
+        "Nouveau marché de Port-Bouët 2",
+        "Nouveau marché de Port-Bouët 2, Cité la Paix",
+        "Petit marché de la Zone"
+      ]
+    }
+  ],
+  "villes": [
+    "Abengourou",
+    "Aboisso",
+    "Adzopé",
+    "Agboville",
+    "Bondoukou",
+    "Bongouanou",
+    "Bouaflé",
+    "Bouaké",
+    "Bouna",
+    "Boundiali",
+    "Dabou",
+    "Daloa",
+    "Daoukro",
+    "Dimbokro",
+    "Divo",
+    "Duékoué",
+    "Ferkessédougou",
+    "Gagnoa",
+    "Guiglo",
+    "Katiola",
+    "Korhogo",
+    "Man",
+    "Mankono",
+    "Méagui",
+    "Minignan",
+    "Odienné",
+    "Ouangolodougou",
+    "San-Pédro",
+    "Sassandra",
+    "Séguéla",
+    "Soubré",
+    "Touba",
+    "Toumodi",
+    "Yamoussoukro"
+  ]
+}
