@@ -12,8 +12,8 @@ test('je retrouve l’année de mon examen, au clavier ou sur la courbe', async 
   await expect(caisse).toContainText('CEPE n.d.');
   await page.getByLabel('Année').fill('19');
   await expect(caisse).toContainText('Écris une année entre 1960 et 2026.');
-  const zone = (await caisse.locator('svg').first().boundingBox())!;
-  await page.mouse.click(zone.x + 2, zone.y + 40);
+  // Playwright attend que la courbe ne bouge plus avant de cliquer.
+  await caisse.locator('svg').first().locator('..').click({ position: { x: 2, y: 40 } });
   await expect(page.getByLabel('Année')).toHaveValue('1960');
   await expect(caisse).toContainText(/CEPE 46,6\s%/);
 });

@@ -17,6 +17,7 @@ import { listeViePublique } from '../../domaines/vie-publique';
 import { listeCalculs } from '../../domaines/calculs';
 import { listeSmig } from '../../domaines/smig';
 import { listeTemps } from '../../domaines/temps';
+import { listeJour } from '../../domaines/jour';
 import { listeEcoles } from '../../domaines/ecoles';
 import { listeEconomie } from '../../domaines/economie';
 import { listeEducation } from '../../domaines/education';
@@ -56,7 +57,7 @@ const preparer = async () => {
   const budget = await charger('budget-du-mois');
   const pays = await charger('pays');
   const villes = await ouvrirVilles();
-  const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles), ...listeEconomie(economie), ...listeTravail(travail), ...listeAgriculture(agriculture), ...listeCommerce(commerce), ...listeCulture(culture), ...listeNature(nature), ...listeTelephone(telephone), ...listeLogement(logement), ...listeViePublique(viePublique), ...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches })].map((p) => p.preuve.fiabilite)].filter(Boolean);
+  const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles), ...listeEconomie(economie), ...listeTravail(travail), ...listeAgriculture(agriculture), ...listeCommerce(commerce), ...listeCulture(culture), ...listeNature(nature), ...listeTelephone(telephone), ...listeLogement(logement), ...listeViePublique(viePublique), ...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map((p) => p.preuve.fiabilite)].filter(Boolean);
   return {
     total: notes.length,
     niveaux: NIVEAUX.map((n) => ({ ...n, fiches: notes.filter((x) => x === n.lettre).length })),
@@ -72,7 +73,7 @@ const preparer = async () => {
       { nom: 'Commerce extérieur', methode: '/commerce-exterieur#methode', sources: sourcesDuCommerce(commerce) },
       { nom: 'Culture et sport', methode: '/culture#methode', sources: sourcesDeLaCulture(culture) },
       { nom: 'Logement, eau et énergie', methode: '/logement#methode', sources: sourcesDuLogement(logement) },
-      { nom: 'Nos calculs', methode: '/calculs#methode', sources: sourcesDesCalculs({ economie, travail, smig: prix.smig, budget, prix, marche, transport, logement, demarches }) },
+      { nom: 'Nos calculs', methode: '/calculs#methode', sources: sourcesDesCalculs({ economie, travail, smig: prix.smig, budget, prix, marche, transport, logement, demarches, population, telephone, agriculture, commerce, nature }) },
       { nom: 'Vie publique et élections', methode: '/vie-publique#methode', sources: sourcesDeLaViePublique(viePublique) },
       { nom: 'Téléphone et internet', methode: '/telephone#methode', sources: sourcesDuTelephone(telephone) },
       { nom: 'Nature et climat', methode: '/nature#methode', sources: sourcesDeLaNature(nature) },

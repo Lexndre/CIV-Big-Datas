@@ -1,0 +1,114 @@
+/* Douze cases : un nom, un nombre, son unité. Chacune mène à la page du chiffre. */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cases li {
+  display: flex;
+  border-top: 1px solid rgb(255 255 255 / 35%);
+}
+
+.cases a {
+  flex: 1;
+  padding: 12px 0 14px;
+  color: inherit;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.cases a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cases a:focus-visible {
+  outline: 3px solid #f5b32a;
+  outline-offset: 2px;
+}
+
+.cases span {
+  display: block;
+  font-weight: 500;
+}
+
+.cases b {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(25px, 2.35vw, 32px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.cases small {
+  font-size: 17px;
+}
+
+/* Vingt minutes, de gauche à droite : un trait à chaque fois. */
+.rythmes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rythmes li {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  align-content: center;
+  padding: 9px 0;
+  line-height: 1.2;
+  border-top: 1px solid rgb(255 255 255 / 35%);
+}
+
+.rythmes b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rythmes li > i {
+  position: relative;
+  display: block;
+  grid-column: 1 / -1;
+  height: 16px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 14%);
+  border-radius: 4px;
+}
+
+.rythmes i i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -2px;
+  background: #f5b32a;
+}
+
+@media (max-width: 1100px) {
+  .cases {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .cases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cases b {
+    display: inline;
+    font-size: 26px;
+  }
+}

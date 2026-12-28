@@ -7,6 +7,7 @@ import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import { MOTS, budgetParJour, etatParPersonne, grandeSomme, habitants, journees, parcours, partages, preuveDuCalcul, preuveDuPib, type Bases } from '../../domaines/calculs';
 import { arrondir } from '../../domaines/economie';
+import type { BasesDuJour } from '../../domaines/jour';
 import type { BasesDuTemps } from '../../domaines/temps';
 import { enPart, francs, nombre } from '../../domaines/outils';
 import { Bloc3D } from '../../ui/Bloc3D';
@@ -27,13 +28,14 @@ import { Lignes, anneesRondes, useAnnee } from '../annees';
 import communs from '../pratique.module.css';
 import { sourcesDesCalculs } from '../sources';
 import styles from './Calculs.module.css';
+import { Jour } from './Jour';
 import { Smig } from './Smig';
 import { Temps } from './Temps';
 
-type Tout = Bases & BasesDuTemps;
+type Tout = Bases & BasesDuTemps & BasesDuJour;
 
 let lecture: Promise<Tout> | null = null;
-const lire = () => (lecture ??= Promise.all([charger('economie'), charger('travail'), charger('prix-officiels'), charger('budget-du-mois'), charger('prix-marche'), charger('transport'), charger('logement'), charger('demarches')]).then(([e, travail, tarifs, budget, m, transport, logement, demarches]) => ({ economie: e, travail, smig: tarifs.smig, prix: tarifs, budget, marche: m, transport, logement, demarches })));
+const lire = () => (lecture ??= Promise.all([charger('economie'), charger('travail'), charger('prix-officiels'), charger('budget-du-mois'), charger('prix-marche'), charger('transport'), charger('logement'), charger('demarches'), charger('population'), charger('telephone'), charger('agriculture'), charger('commerce-exterieur'), charger('nature')]).then(([e, travail, tarifs, budget, m, transport, logement, demarches, habitantsDuPays, telephone, agriculture, commerce, nature]) => ({ economie: e, travail, smig: tarifs.smig, prix: tarifs, budget, marche: m, transport, logement, demarches, population: habitantsDuPays, telephone, agriculture, commerce, nature })));
 
 const COLONNES = `${population.courbes} ${education.trois} ${education.rentree}`;
 const auFranc = (n: number) => francs(Math.round(n));
@@ -295,7 +297,7 @@ const Mots = () => (
 export default function Calculs() {
   const bases = use(lire());
   const [params] = useSearchParams();
-  const [annee, etat] = [params.get('annee'), params.get('etat')];
+  const [annee, etat, jadis] = [params.get('annee'), params.get('etat'), params.get('jadis')];
   const fin = bases.economie.annees.liste.at(-1)!.annee;
   useAncre();
   return (
@@ -308,6 +310,7 @@ export default function Calculs() {
             <h1>Le pays, ramené à toi</h1>
             <p>Les grands chiffres du pays, et ceux de ta fin de mois.</p>
             <p className={population.sauts}>
+              <a href="#une-journee">Une journée du pays</a>
               <a href="#smig">Vivre avec le SMIG</a>
               <a href="#temps">En heures de travail</a>
               <a href="#argent-etat">L'argent de l'État</a>
@@ -322,6 +325,7 @@ export default function Calculs() {
             <Parcours {...bases} />
             <Partage {...bases} />
           </div>
+          <Jour key={jadis} {...bases} depart={jadis} />
           <Smig {...bases} />
           <Temps {...bases} />
           <section id="argent-etat" className={population.evolution}>
@@ -354,6 +358,12 @@ export default function Calculs() {
               </p>
               <p>
                 <b>Les personnes qui travaillent</b>{INSECABLE}: celles de {bases.travail.emploi.periode}, de 16 ans ou plus, divisent le PIB de {fin}. Les deux dates ne sont pas les mêmes, donc le résultat est arrondi.
+              </p>
+              <p>
+                <b>Une journée du pays</b>{INSECABLE}: nous partageons une année entière entre 365 jours, et trois mois de téléphone entre 92 jours. La vraie vie ne s'étale pas ainsi{INSECABLE}: le cacao se récolte surtout d'octobre à mars, et on appelle peu la nuit. «{INSECABLE}Depuis minuit{INSECABLE}» est donc une estimation, pas un compteur branché sur le pays.
+              </p>
+              <p>
+                <b>Ce que chaque ligne compte</b>{INSECABLE}: l'eau est celle que la SODECI facture, sans les puits ni les fuites. Le courant est celui que le pays produit, exportations comprises. La forêt vient d'une estimation de la FAO. Un terrain de foot fait 105{INSECABLE}m sur 68{INSECABLE}m. Un habitant de plus, ce sont les naissances moins les décès, sans les arrivées ni les départs.
               </p>
               <p>
                 <b>La paie au SMIG</b>{INSECABLE}: la retraite et la CMU sont retenues, l'impôt ne commence qu'au-dessus de {francs(bases.budget.paie.sans_impot)}. La prime de transport d'Abidjan vient de la presse, qui cite un syndicat et des employeurs{INSECABLE}: nous n'avons pas trouvé le texte officiel. Ailleurs, elle est plus basse.

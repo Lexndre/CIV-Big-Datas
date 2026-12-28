@@ -37,6 +37,33 @@ test("l'argent de l'État par personne, et un lien vers une année", async ({ pa
   await expect(page.locator('#budget')).toContainText(/Rembourser la dette\s*404\sF/);
 });
 
+test('je passe du jour à la minute, puis au compteur depuis minuit', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-28T12:00:00Z') });
+  await page.goto('/calculs#une-journee');
+  const jour = page.locator('#jour');
+  await expect(jour).toContainText(/Naissances\s*2\s760\s*bébés/);
+  await jour.getByRole('button', { name: 'Une minute' }).click();
+  await expect(jour).toContainText(/Naissances\s*1,9\s*bébé/);
+  await jour.getByRole('button', { name: 'Depuis minuit' }).click();
+  await expect(jour).toContainText(/Il est 12\sh\s00/);
+  // Midi : la moitié de la journée, à quelques secondes près.
+  await expect(jour).toContainText(/Naissances\s*1\s38\d\s*bébés/);
+  const avant = await jour.locator('li', { hasText: 'Eau du robinet' }).innerText();
+  await page.clock.runFor(3000);
+  await expect(jour.locator('li', { hasText: 'Eau du robinet' })).not.toHaveText(avant);
+  await jour.getByRole('link', { name: /Cacao récolté/ }).click();
+  await expect(page).toHaveURL(/\/agriculture$/);
+});
+
+test('un lien mène à une journée de 1980', async ({ page }) => {
+  await page.goto('/calculs?jadis=1980#jadis');
+  const jadis = page.locator('#jadis');
+  await expect(jadis).toContainText(/Naissances\s*1\s110/);
+  await expect(jadis).toContainText(/Cacao\s*1\s140\st/);
+  await jadis.getByLabel('Année').fill('1960');
+  await expect(jadis).toContainText(/Cacao\s*n\.d\./);
+});
+
 test('je change de foyer, de commune et de quantités, et le reste se refait', async ({ page }) => {
   await page.goto('/calculs#smig');
   const mois = page.locator('#mois');
@@ -85,7 +112,7 @@ test('je convertis un prix en heures de travail', async ({ page }) => {
 for (const largeur of [360, 768])
   test(`à ${largeur} px, rien ne déborde des caisses`, async ({ page }) => {
     await page.setViewportSize({ width: largeur, height: 900 });
-    for (const choix of ['', '?annee=1980&etat=2012']) {
+    for (const choix of ['', '?annee=1980&etat=2012&jadis=1960']) {
       await page.goto(`/calculs${choix}`);
       await expect(page.locator('#mots dt')).toHaveCount(6);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(largeur);

@@ -1,4 +1,5 @@
 import { preuveDuPib, type Bases } from '../domaines/calculs';
+import type { BasesDuJour } from '../domaines/jour';
 import type { BasesDuTemps } from '../domaines/temps';
 import type { Matiere } from '../domaines/regions';
 import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Telephone, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
@@ -53,7 +54,7 @@ export const sourcesDeLEducation = ({ anciennes, sessions, directions }: Educati
     { quoi: 'les examens de 1960 à 2012', sources: anciennes.sources },
   ]);
 
-export const sourcesDesCalculs = ({ economie, travail, smig, budget, prix, marche, transport, logement, demarches }: Bases & BasesDuTemps) =>
+export const sourcesDesCalculs = ({ economie, travail, smig, budget, prix, marche, transport, logement, demarches, population, telephone, agriculture, commerce, nature }: Bases & BasesDuTemps & BasesDuJour) =>
   regrouperSources([
     { quoi: 'la richesse et les habitants', sources: preuveDuPib(economie).sources },
     { quoi: "l'argent de l'État", sources: economie.etat.sources },
@@ -70,6 +71,13 @@ export const sourcesDesCalculs = ({ economie, travail, smig, budget, prix, march
     { quoi: 'le courant', sources: prix.electricite.sources },
     { quoi: "l'eau", sources: prix.eau.sources },
     { quoi: 'le gaz', sources: prix.gaz.sources },
+    { quoi: 'les naissances et les décès', sources: population.annees.sources },
+    { quoi: "l'eau et le courant du pays", sources: [...logement.robinet.sources, ...logement.courant.sources] },
+    { quoi: "les appels, les SMS et Internet", sources: telephone.usages.sources },
+    { quoi: 'le cacao et le cajou', sources: agriculture.cultures.filter((c) => c.id === 'cacao' || c.id === 'anacarde').flatMap((c) => c.production.sources) },
+    { quoi: 'le commerce', sources: commerce.annees.sources },
+    { quoi: 'la forêt', sources: nature.foret.sources },
+    { quoi: 'les entreprises créées', sources: travail.creations.sources },
     { quoi: 'les heures de travail', sources: budget.duree.sources },
     { quoi: 'les prix de 2013', sources: budget.en_2013.sources },
     { quoi: "l'essence", sources: prix.carburant.sources },
