@@ -953,7 +953,7 @@ export interface BudgetDuMois {
   /** `retraite` en % du salaire, `cmu` en F par personne couverte ; au-delà de `couverts` personnes, le salarié paie `cmu_entiere`. */
   paie: PreuvePrix & { retraite: number; cmu: number; cmu_entiere: number; couverts: number; /** Pas d'impôt jusqu'à ce salaire. */ sans_impot: number };
   /** Prime de transport d'un salarié du privé, en F par mois. */
-  prime: PreuvePrix & { abidjan: number };
+  prime: PreuvePrix & { abidjan: number; /** Selon la ville. */ ailleurs: [mini: number, maxi: number] };
   aliments: PreuvePrix & { annee: number; liste: Aliment[] };
   /** La semaine légale en heures, celle des gardiens et des employés de maison, et la journée. */
   duree: PreuvePrix & { semaine: number; garde: number; jour: number };

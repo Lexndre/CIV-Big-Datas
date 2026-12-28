@@ -9,6 +9,7 @@ import { MOTS, budgetParJour, etatParPersonne, grandeSomme, habitants, journees,
 import { arrondir } from '../../domaines/economie';
 import type { BasesDuJour } from '../../domaines/jour';
 import type { BasesDuTemps } from '../../domaines/temps';
+import { ouvrirPays, type Pays } from '../../carte/pays';
 import { enPart, francs, nombre } from '../../domaines/outils';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Courbe } from '../../ui/Courbe';
@@ -31,11 +32,12 @@ import styles from './Calculs.module.css';
 import { Jour } from './Jour';
 import { Smig } from './Smig';
 import { Temps } from './Temps';
+import { Villes } from './Villes';
 
-type Tout = Bases & BasesDuTemps & BasesDuJour;
+type Tout = Bases & BasesDuTemps & BasesDuJour & { pays: Pays };
 
 let lecture: Promise<Tout> | null = null;
-const lire = () => (lecture ??= Promise.all([charger('economie'), charger('travail'), charger('prix-officiels'), charger('budget-du-mois'), charger('prix-marche'), charger('transport'), charger('logement'), charger('demarches'), charger('population'), charger('telephone'), charger('agriculture'), charger('commerce-exterieur'), charger('nature')]).then(([e, travail, tarifs, budget, m, transport, logement, demarches, habitantsDuPays, telephone, agriculture, commerce, nature]) => ({ economie: e, travail, smig: tarifs.smig, prix: tarifs, budget, marche: m, transport, logement, demarches, population: habitantsDuPays, telephone, agriculture, commerce, nature })));
+const lire = () => (lecture ??= Promise.all([charger('economie'), charger('travail'), charger('prix-officiels'), charger('budget-du-mois'), charger('prix-marche'), charger('transport'), charger('logement'), charger('demarches'), charger('population'), charger('telephone'), charger('agriculture'), charger('commerce-exterieur'), charger('nature'), ouvrirPays()]).then(([e, travail, tarifs, budget, m, transport, logement, demarches, habitantsDuPays, telephone, agriculture, commerce, nature, pays]) => ({ economie: e, travail, smig: tarifs.smig, prix: tarifs, budget, marche: m, transport, logement, demarches, population: habitantsDuPays, telephone, agriculture, commerce, nature, pays })));
 
 const COLONNES = `${population.courbes} ${education.trois} ${education.rentree}`;
 const auFranc = (n: number) => francs(Math.round(n));
@@ -297,7 +299,7 @@ const Mots = () => (
 export default function Calculs() {
   const bases = use(lire());
   const [params] = useSearchParams();
-  const [annee, etat, jadis] = [params.get('annee'), params.get('etat'), params.get('jadis')];
+  const [annee, etat, jadis, ville] = ['annee', 'etat', 'jadis', 'ville'].map((p) => params.get(p)) as [string | null, string | null, string | null, string | null];
   const fin = bases.economie.annees.liste.at(-1)!.annee;
   useAncre();
   return (
@@ -313,6 +315,7 @@ export default function Calculs() {
               <a href="#une-journee">Une journée du pays</a>
               <a href="#smig">Vivre avec le SMIG</a>
               <a href="#temps">En heures de travail</a>
+              <a href="#villes">Dans ta ville</a>
               <a href="#argent-etat">L'argent de l'État</a>
               <a href="#methode">Comment on calcule</a>
             </p>
@@ -328,6 +331,7 @@ export default function Calculs() {
           <Jour key={jadis} {...bases} depart={jadis} />
           <Smig {...bases} />
           <Temps {...bases} />
+          <Villes key={`ville-${ville}`} {...bases} depart={ville} />
           <section id="argent-etat" className={population.evolution}>
             <h2>L'argent de l'État, par personne</h2>
             <div className={prix.caisses}>
@@ -382,6 +386,9 @@ export default function Calculs() {
               </p>
               <p>
                 <b>Les terrains</b>{INSECABLE}: le prix le plus bas des annonces, sans les frais ni les papiers. «{INSECABLE}Au plus{INSECABLE}» veut dire que nous n'avons trouvé que le prix le plus haut.
+              </p>
+              <p>
+                <b>Ville par ville</b>{INSECABLE}: les mêmes quantités partout, avec les prix d'une seule semaine et d'une seule ville par région. Un marché mal fourni cette semaine-là suffit à faire bouger le total, comme le manioc à Bouaké. On ne mange pas non plus la même chose partout{INSECABLE}: ce calcul compare des prix, pas des habitudes. Nous prenons le riz le moins cher du marché. Le pain et l'huile sont comptés au même prix partout.
               </p>
               <p>
                 <b>Les salaires</b>{INSECABLE}: le SMIG, et le salaire du milieu des agents de l'État{INSECABLE}: la moitié gagne plus, l'autre moins. Nous comptons 12 mois étalés sur 365 jours, avant ce qui est retenu sur la paie.

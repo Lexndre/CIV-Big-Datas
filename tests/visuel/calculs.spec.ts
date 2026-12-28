@@ -64,6 +64,21 @@ test('un lien mène à une journée de 1980', async ({ page }) => {
   await expect(jadis).toContainText(/Cacao\s*n\.d\./);
 });
 
+test('je choisis ma ville sur la carte, puis un aliment', async ({ page }) => {
+  await page.goto('/calculs?ville=daloa#ici');
+  await expect(page.locator('#ici')).toContainText(/La marmite à Daloa\s*18\s700\sF/);
+  await expect(page.locator('#ici')).toContainText(/24\s% de moins qu'à Abidjan/);
+  const carte = page.locator('#carte-des-prix');
+  await expect(carte.locator('path[class*="touche"]')).toHaveCount(24);
+  await carte.locator('path', { hasText: 'Bondoukou' }).click();
+  await expect(carte.getByLabel('Ta ville')).toHaveValue('bondoukou');
+  await carte.getByLabel('Ta ville').selectOption({ label: 'Yamoussoukro' });
+  await expect(page.locator('#ici')).toContainText('sans oignon');
+  await expect(carte.getByRole('listitem').filter({ hasText: 'Yamoussoukro' })).toContainText('n.d.');
+  await carte.getByLabel('Que comparer').selectOption({ label: 'Le kilo de riz' });
+  await expect(carte.getByRole('listitem').filter({ hasText: 'Yamoussoukro' })).toContainText(/500\sF/);
+});
+
 test('je change de foyer, de commune et de quantités, et le reste se refait', async ({ page }) => {
   await page.goto('/calculs#smig');
   const mois = page.locator('#mois');

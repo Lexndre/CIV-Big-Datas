@@ -20,6 +20,7 @@ import { listeCalculs } from './calculs';
 import { listeSmig } from './smig';
 import { listeTemps } from './temps';
 import { listeJour } from './jour';
+import { listePaniers } from './panier';
 import { listeEconomie } from './economie';
 import { listeEducation } from './education';
 import { listePays } from './pays';
@@ -197,7 +198,7 @@ export async function rassembler(): Promise<Donnee[]> {
   const reseau = listeTelephone(telephone).map(dePage(TELEPHONE, '/telephone'));
   const maison = listeLogement(logement).map(dePage(LOGEMENT, '/logement'));
   const votes = listeViePublique(viePublique).map(dePage(VIE_PUBLIQUE, '/vie-publique'));
-  const calculs = [...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map(dePage(CALCULS, '/calculs'));
+  const calculs = [...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map(dePage(CALCULS, '/calculs'));
   const deLaCarte = abidjan.faits.map((f): Donnee => ({
     id: `abidjan-${f.id}`,
     valeur: f.valeur,

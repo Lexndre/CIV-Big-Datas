@@ -46,7 +46,11 @@
     "fiabilite": "C",
     "collecte_le": "2026-12-28",
     "verifie_le": null,
-    "abidjan": 30000
+    "abidjan": 30000,
+    "ailleurs": [
+      20000,
+      22000
+    ]
   },
   "aliments": {
     "debut": "2024",

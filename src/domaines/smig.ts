@@ -82,12 +82,12 @@ export const marmite = (bases: Pick<BasesDuMois, 'marche' | 'budget'>, quantites
 
 const totalDe = (liste: readonly { cout: number }[]) => liste.reduce((t, l) => t + l.cout, 0);
 
-function courant({ electricite }: PrixOfficiels, kwh: number) {
+export function courant({ electricite }: PrixOfficiels, kwh: number, ou: 'abidjan' | 'ailleurs' = 'abidjan') {
   if (!kwh) return 0;
   const social = electricite.compteurs.find((c) => c.id === 'social')!;
   // La facture couvre deux mois. Au-dessus du plafond, on perd le tarif social.
   const compteur = kwh * 2 > social.plafond! ? electricite.compteurs.find((c) => c.id === 'general-5')! : social;
-  return factureElectricite(compteur, kwh * 2, electricite.ordures.abidjan).total / 2;
+  return factureElectricite(compteur, kwh * 2, electricite.ordures[ou]).total / 2;
 }
 
 export function depenses(bases: BasesDuMois, foyer: Foyer) {

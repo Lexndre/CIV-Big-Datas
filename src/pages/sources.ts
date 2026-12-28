@@ -54,7 +54,7 @@ export const sourcesDeLEducation = ({ anciennes, sessions, directions }: Educati
     { quoi: 'les examens de 1960 à 2012', sources: anciennes.sources },
   ]);
 
-export const sourcesDesCalculs = ({ economie, travail, smig, budget, prix, marche, transport, logement, demarches, population, telephone, agriculture, commerce, nature }: Bases & BasesDuTemps & BasesDuJour) =>
+export const sourcesDesCalculs = ({ economie, travail, smig, budget, prix, marche, transport, logement, demarches, population, telephone, agriculture, commerce, nature, pays }: Bases & BasesDuTemps & BasesDuJour & { pays: { decoupage: Pays } }) =>
   regrouperSources([
     { quoi: 'la richesse et les habitants', sources: preuveDuPib(economie).sources },
     { quoi: "l'argent de l'État", sources: economie.etat.sources },
@@ -67,6 +67,8 @@ export const sourcesDesCalculs = ({ economie, travail, smig, budget, prix, march
     { quoi: 'les quantités mangées', sources: budget.aliments.sources },
     { quoi: 'les prix du marché', sources: [...marche.bulletin.sources, ...marche.pain.sources, ...marche.huile_raffinee.sources] },
     { quoi: 'les loyers', sources: logement.loyers.sources },
+    { quoi: 'les terrains', sources: logement.terrains.sources },
+    { quoi: 'la carte des régions', sources: pays.decoupage.sources.slice(0, 1) },
     { quoi: 'le bus', sources: [...transport.tickets.sources, ...transport.abonnements.sources] },
     { quoi: 'le courant', sources: prix.electricite.sources },
     { quoi: "l'eau", sources: prix.eau.sources },
