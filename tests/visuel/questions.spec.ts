@@ -48,8 +48,13 @@ test('je réponds, je reviens en arrière, je passe, et le fichier ne dit pas qu
 test('arrêter en route ne garde rien', async ({ page }) => {
   await page.goto('/releves/questions');
   await commencer(page, /^Ton métier/);
-  // Un double appui ne répond qu'à une question.
-  await page.getByRole('button', { name: 'Couture' }).dblclick();
+  // Un double appui ne répond qu'à une question, même si la suivante arrive entre les deux.
+  const couture = (await page.getByRole('button', { name: 'Couture' }).boundingBox())!;
+  await page.waitForTimeout(450);
+  await page.mouse.click(couture.x + 40, couture.y + 20);
+  await page.waitForTimeout(80);
+  await page.mouse.click(couture.x + 40, couture.y + 20);
+  await page.waitForTimeout(450);
   await expect(page.getByText('question 2 sur 7')).toBeVisible();
   await page.getByRole('button', { name: 'Tout arrêter' }).click();
   await expect(page.getByRole('heading', { name: 'Choisis un sujet' })).toBeVisible();

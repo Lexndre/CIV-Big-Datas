@@ -54,6 +54,13 @@ export default function Questions() {
     avant.current = place;
   }, [place]);
 
+  // Le second appui d'un double appui tomberait sur la question suivante : les boutons attendent un instant.
+  const [prets, setPrets] = useState(place);
+  useEffect(() => {
+    const attente = setTimeout(() => setPrets(place), 400);
+    return () => clearTimeout(attente);
+  }, [place]);
+
   const actuel = questionnaires.find((q) => q.id === cours?.questionnaire);
   const question = cours && actuel?.questions[cours.etape];
 
@@ -63,7 +70,6 @@ export default function Questions() {
     setCours({ questionnaire, etape: -1, age: '', reponses: {} });
   };
 
-  /** Les boutons ignorent le second appui d'un double appui : il répondrait à la question suivante. */
   const repondre = (reponse: string) => {
     if (!cours || !actuel || !question) return;
     const reponses = { ...cours.reponses, [question.id]: reponse };
@@ -93,112 +99,114 @@ export default function Questions() {
           </div>
           <div className={prix.caisses}>
             <Bloc3D id="questions" fond="#6d3a83" encre="#ffffff" flex="1.5 1 480px" rang={0}>
-              {!cours || !actuel ? (
-                <>
-                  <h2 ref={titre} tabIndex={-1}>
-                    Choisis un sujet
-                  </h2>
-                  <p role="status" className={styles.merci}>
-                    {message}
-                  </p>
-                  <ul className={styles.sujets}>
-                    {questionnaires.map((q) => (
-                      <li key={q.id}>
-                        <button type="button" onClick={() => commencer(q.id)}>
-                          <b>{q.nom}</b>
-                          <span>{q.detail}</span>
-                          <small>{q.questions.length} questions</small>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : !question ? (
-                <form
-                  className={styles.depart}
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    setCours({ ...cours, etape: 0 });
-                  }}
-                >
-                  <h2 ref={titre} tabIndex={-1}>
-                    {actuel.nom}
-                  </h2>
-                  <p>{actuel.detail}. Personne ne te demandera ton nom.</p>
-                  <div className={fiches.fiche}>
-                    <div className={fiches.case}>
-                      <label htmlFor="commune">Tu habites où{INSECABLE}?</label>
-                      <select id="commune" required value={commune} onChange={(e) => setCommune(e.target.value)}>
-                        <option value="">Choisis</option>
-                        <optgroup label="District d'Abidjan">
-                          {lieux.communes.map((c) => (
-                            <option key={c.nom}>{c.nom}</option>
+              <fieldset className={styles.etape} disabled={prets !== place}>
+                {!cours || !actuel ? (
+                  <>
+                    <h2 ref={titre} tabIndex={-1}>
+                      Choisis un sujet
+                    </h2>
+                    <p role="status" className={styles.merci}>
+                      {message}
+                    </p>
+                    <ul className={styles.sujets}>
+                      {questionnaires.map((q) => (
+                        <li key={q.id}>
+                          <button type="button" onClick={() => commencer(q.id)}>
+                            <b>{q.nom}</b>
+                            <span>{q.detail}</span>
+                            <small>{q.questions.length} questions</small>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : !question ? (
+                  <form
+                    className={styles.depart}
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      setCours({ ...cours, etape: 0 });
+                    }}
+                  >
+                    <h2 ref={titre} tabIndex={-1}>
+                      {actuel.nom}
+                    </h2>
+                    <p>{actuel.detail}. Personne ne te demandera ton nom.</p>
+                    <div className={fiches.fiche}>
+                      <div className={fiches.case}>
+                        <label htmlFor="commune">Tu habites où{INSECABLE}?</label>
+                        <select id="commune" required value={commune} onChange={(e) => setCommune(e.target.value)}>
+                          <option value="">Choisis</option>
+                          <optgroup label="District d'Abidjan">
+                            {lieux.communes.map((c) => (
+                              <option key={c.nom}>{c.nom}</option>
+                            ))}
+                          </optgroup>
+                          <optgroup label="Autres villes">
+                            {lieux.villes.map((v) => (
+                              <option key={v}>{v}</option>
+                            ))}
+                          </optgroup>
+                        </select>
+                      </div>
+                      <div className={fiches.case}>
+                        <label htmlFor="age">Tu as quel âge{INSECABLE}?</label>
+                        <select id="age" required value={cours.age} onChange={(e) => setCours({ ...cours, age: e.target.value })}>
+                          <option value="">Choisis</option>
+                          {[...ages, PASSER].map((a) => (
+                            <option key={a}>{a}</option>
                           ))}
-                        </optgroup>
-                        <optgroup label="Autres villes">
-                          {lieux.villes.map((v) => (
-                            <option key={v}>{v}</option>
-                          ))}
-                        </optgroup>
-                      </select>
+                        </select>
+                      </div>
                     </div>
-                    <div className={fiches.case}>
-                      <label htmlFor="age">Tu as quel âge{INSECABLE}?</label>
-                      <select id="age" required value={cours.age} onChange={(e) => setCours({ ...cours, age: e.target.value })}>
-                        <option value="">Choisis</option>
-                        {[...ages, PASSER].map((a) => (
-                          <option key={a}>{a}</option>
-                        ))}
-                      </select>
+                    <label className={styles.accord}>
+                      <input type="checkbox" required checked={accord} onChange={(e) => setAccord(e.target.checked)} />
+                      <span>J'ai 18 ans ou plus, et je suis d'accord pour répondre. Je peux arrêter quand je veux.</span>
+                    </label>
+                    <div className={styles.bas}>
+                      <button type="submit" className={styles.principal}>
+                        Commencer
+                      </button>
+                      <button type="button" onClick={() => setCours(null)}>
+                        Changer de sujet
+                      </button>
                     </div>
-                  </div>
-                  <label className={styles.accord}>
-                    <input type="checkbox" required checked={accord} onChange={(e) => setAccord(e.target.checked)} />
-                    <span>J'ai 18 ans ou plus, et je suis d'accord pour répondre. Je peux arrêter quand je veux.</span>
-                  </label>
-                  <div className={styles.bas}>
-                    <button type="submit" className={styles.principal}>
-                      Commencer
-                    </button>
-                    <button type="button" onClick={() => setCours(null)}>
-                      Changer de sujet
-                    </button>
-                  </div>
-                </form>
-              ) : (
-                <>
-                  <p className={styles.numero}>
-                    {actuel.nom}, question {cours.etape + 1} sur {actuel.questions.length}
-                  </p>
-                  <div className={styles.barre} aria-hidden="true">
-                    <i style={{ transform: `scaleX(${(cours.etape + 1) / actuel.questions.length})` }} />
-                  </div>
-                  <h2 ref={titre} tabIndex={-1} className={styles.question}>
-                    {question.question}
-                  </h2>
-                  {question.aide && <p className={styles.aide}>{question.aide}</p>}
-                  <ul className={styles.choix}>
-                    {choixDe(question).map((c) => (
-                      <li key={c}>
-                        <button type="button" aria-pressed={cours.reponses[question.id] === c} onClick={(e) => e.detail < 2 && repondre(c)}>
-                          {c}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className={styles.bas}>
-                    <button type="button" onClick={(e) => e.detail < 2 && repondre(PASSER)}>
-                      {PASSER}
-                    </button>
-                    <button type="button" onClick={() => setCours({ ...cours, etape: cours.etape - 1 })}>
-                      Retour
-                    </button>
-                    <button type="button" onClick={() => setCours(null)}>
-                      Tout arrêter
-                    </button>
-                  </div>
-                </>
-              )}
+                  </form>
+                ) : (
+                  <>
+                    <p className={styles.numero}>
+                      {actuel.nom}, question {cours.etape + 1} sur {actuel.questions.length}
+                    </p>
+                    <div className={styles.barre} aria-hidden="true">
+                      <i style={{ transform: `scaleX(${(cours.etape + 1) / actuel.questions.length})` }} />
+                    </div>
+                    <h2 ref={titre} tabIndex={-1} className={styles.question}>
+                      {question.question}
+                    </h2>
+                    {question.aide && <p className={styles.aide}>{question.aide}</p>}
+                    <ul className={styles.choix}>
+                      {choixDe(question).map((c) => (
+                        <li key={c}>
+                          <button type="button" aria-pressed={cours.reponses[question.id] === c} onClick={() => repondre(c)}>
+                            {c}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className={styles.bas}>
+                      <button type="button" onClick={() => repondre(PASSER)}>
+                        {PASSER}
+                      </button>
+                      <button type="button" onClick={() => setCours({ ...cours, etape: cours.etape - 1 })}>
+                        Retour
+                      </button>
+                      <button type="button" onClick={() => setCours(null)}>
+                        Tout arrêter
+                      </button>
+                    </div>
+                  </>
+                )}
+              </fieldset>
             </Bloc3D>
             <Bloc3D id="reponses" fond="#2b1a2e" encre="#ffffff" flex="1 1 340px" rang={1}>
               <h2>Dans ce téléphone</h2>

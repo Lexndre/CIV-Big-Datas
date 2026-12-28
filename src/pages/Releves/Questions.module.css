@@ -1,3 +1,8 @@
+/* Sans boîte à lui : la caisse garde sa mise en page. */
+.etape {
+  display: contents;
+}
+
 .merci.merci {
   margin: 0;
   font-size: 20px;
