@@ -7,7 +7,7 @@ import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import { MOTS, budgetParJour, etatParPersonne, grandeSomme, habitants, journees, parcours, partages, preuveDuCalcul, preuveDuPib, type Bases } from '../../domaines/calculs';
 import { arrondir } from '../../domaines/economie';
-import type { BasesDuMois } from '../../domaines/smig';
+import type { BasesDuTemps } from '../../domaines/temps';
 import { enPart, francs, nombre } from '../../domaines/outils';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Courbe } from '../../ui/Courbe';
@@ -28,11 +28,12 @@ import communs from '../pratique.module.css';
 import { sourcesDesCalculs } from '../sources';
 import styles from './Calculs.module.css';
 import { Smig } from './Smig';
+import { Temps } from './Temps';
 
-type Tout = Bases & BasesDuMois;
+type Tout = Bases & BasesDuTemps;
 
 let lecture: Promise<Tout> | null = null;
-const lire = () => (lecture ??= Promise.all([charger('economie'), charger('travail'), charger('prix-officiels'), charger('budget-du-mois'), charger('prix-marche'), charger('transport'), charger('logement')]).then(([e, travail, tarifs, budget, m, transport, logement]) => ({ economie: e, travail, smig: tarifs.smig, prix: tarifs, budget, marche: m, transport, logement })));
+const lire = () => (lecture ??= Promise.all([charger('economie'), charger('travail'), charger('prix-officiels'), charger('budget-du-mois'), charger('prix-marche'), charger('transport'), charger('logement'), charger('demarches')]).then(([e, travail, tarifs, budget, m, transport, logement, demarches]) => ({ economie: e, travail, smig: tarifs.smig, prix: tarifs, budget, marche: m, transport, logement, demarches })));
 
 const COLONNES = `${population.courbes} ${education.trois} ${education.rentree}`;
 const auFranc = (n: number) => francs(Math.round(n));
@@ -308,6 +309,7 @@ export default function Calculs() {
             <p>Les grands chiffres du pays, et ceux de ta fin de mois.</p>
             <p className={population.sauts}>
               <a href="#smig">Vivre avec le SMIG</a>
+              <a href="#temps">En heures de travail</a>
               <a href="#argent-etat">L'argent de l'État</a>
               <a href="#methode">Comment on calcule</a>
             </p>
@@ -321,6 +323,7 @@ export default function Calculs() {
             <Partage {...bases} />
           </div>
           <Smig {...bases} />
+          <Temps {...bases} />
           <section id="argent-etat" className={population.evolution}>
             <h2>L'argent de l'État, par personne</h2>
             <div className={prix.caisses}>
@@ -362,6 +365,15 @@ export default function Calculs() {
                 <b>Les charges</b>{INSECABLE}: le tarif social du courant jusqu'à 100{INSECABLE}kWh par mois, le prix de l'eau sans assainissement, la bouteille de gaz de 6{INSECABLE}kg et le ticket de bus ordinaire. Les loyers viennent d'annonces, pas de relevés. Le premier mois coûte bien plus, avec l'avance et la caution.
               </p>
               <p>
+                <b>Les heures de travail</b>{INSECABLE}: aucun texte ne fixe un SMIG de l'heure. Nous partons des {bases.budget.duree.semaine} heures par semaine de la loi, pendant 52 semaines, partagées en 12 mois. Un jour compte {bases.budget.duree.jour} heures. Un gardien ou un employé de maison peut faire {bases.budget.duree.garde} heures pour la même paie. Un mois veut dire un mois de salaire entier.
+              </p>
+              <p>
+                <b>Les prix de 2013</b>{INSECABLE}: ils viennent d'un relevé de presse à Abidjan en décembre 2013 et de textes officiels. Les marques et les variétés ne sont pas toujours les mêmes qu'aujourd'hui, surtout pour le riz et la tomate. L'huile d'aujourd'hui est au prix maximum, ramené au litre.
+              </p>
+              <p>
+                <b>Les terrains</b>{INSECABLE}: le prix le plus bas des annonces, sans les frais ni les papiers. «{INSECABLE}Au plus{INSECABLE}» veut dire que nous n'avons trouvé que le prix le plus haut.
+              </p>
+              <p>
                 <b>Les salaires</b>{INSECABLE}: le SMIG, et le salaire du milieu des agents de l'État{INSECABLE}: la moitié gagne plus, l'autre moins. Nous comptons 12 mois étalés sur 365 jours, avant ce qui est retenu sur la paie.
               </p>
               <p>
@@ -379,6 +391,7 @@ export default function Calculs() {
               <Link to="/prix-du-marche">Prix du marché</Link>
               <Link to="/logement">Logement</Link>
               <Link to="/transport">Transport</Link>
+              <Link to="/demarches">Démarches</Link>
             </p>
             <ListeSources sources={sourcesDesCalculs(bases)} />
           </section>

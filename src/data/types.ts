@@ -955,6 +955,10 @@ export interface BudgetDuMois {
   /** Prime de transport d'un salarié du privé, en F par mois. */
   prime: PreuvePrix & { abidjan: number };
   aliments: PreuvePrix & { annee: number; liste: Aliment[] };
+  /** La semaine légale en heures, celle des gardiens et des employés de maison, et la journée. */
+  duree: PreuvePrix & { semaine: number; garde: number; jour: number };
+  /** Fin 2013, juste après la hausse du SMIG ; le super est de juillet 2014. Au kilo ou au litre, le gaz à la bouteille de 6 kg. */
+  en_2013: PreuvePrix & { smig: number; smig_avant: number; prix: { id: string; montant: number }[] };
 }
 
 export interface Donnees {

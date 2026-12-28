@@ -141,5 +141,88 @@
         "prix": "tomate"
       }
     ]
+  },
+  "duree": {
+    "debut": "2024-10-16",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Loidici, décret n° 2024-898 sur la durée du travail",
+        "adresse": "https://loidici.biz/2026/01/08/la-duree-du-travail-en-vigueur/bon-a-savoir/75129/naty/",
+        "date": "2024-10-16"
+      },
+      {
+        "nom": "Faolex, décret n° 96-203 sur la durée du travail",
+        "adresse": "https://faolex.fao.org/docs/pdf/ivc207595.pdf",
+        "date": "1996-03-07"
+      }
+    ],
+    "fiabilite": "B",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "semaine": 40,
+    "garde": 56,
+    "jour": 8
+  },
+  "en_2013": {
+    "debut": "2013-12-13",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Connection ivoirienne, prix des aliments à Abidjan, décembre 2013",
+        "adresse": "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-prix-des-denrees-alimentaires-sensiblement-stables-abidjan/",
+        "date": "2013-12-13"
+      },
+      {
+        "nom": "Gouvernement, prix du carburant et du gaz, mars 2013",
+        "adresse": "https://www.gouv.ci/uploads/publications/1372162614COMMUNIQUE_PRODUITS_PETROLIERS_GAZBUTANE.pdf",
+        "date": "2013-03-31"
+      },
+      {
+        "nom": "Connection ivoirienne, prix du super, juillet 2014",
+        "adresse": "https://connectionivoirienne.net/2014/07/23/cote-divoire-augmentation-prix-du-carburant-super-plomb/",
+        "date": "2014-07-23"
+      },
+      {
+        "nom": "Abidjan.net avec AFP, hausse du SMIG, novembre 2013",
+        "adresse": "https://news.abidjan.net/articles/480432/cote-d8217ivoire-le-gouvernement-augmente-le-salaire-minimum-de-plus-de-60",
+        "date": "2013-11-20"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-28",
+    "verifie_le": null,
+    "smig": 60000,
+    "smig_avant": 36607,
+    "prix": [
+      {
+        "id": "riz-importe",
+        "montant": 450
+      },
+      {
+        "id": "riz-local",
+        "montant": 400
+      },
+      {
+        "id": "boeuf",
+        "montant": 2100
+      },
+      {
+        "id": "tomate",
+        "montant": 500
+      },
+      {
+        "id": "huile",
+        "montant": 1000
+      },
+      {
+        "id": "gaz",
+        "montant": 2000
+      },
+      {
+        "id": "super",
+        "montant": 755
+      }
+    ]
   }
 }

@@ -81,7 +81,7 @@ export const PRATIQUES: readonly PagePratique[] = [
     famille: 'argent-courses',
     nom: 'Nos calculs',
     chemin: '/calculs',
-    mots: 'calcul calculer smig smic vivre budget du mois fin de mois reste dépenses salaire net prime de transport cnps cmu cotisation retraite moyenne par jour par personne par habitant pib richesse seconde chrono budget dette impôts partager',
+    mots: 'calcul calculer smig smic vivre budget du mois fin de mois reste dépenses salaire net prime de transport cnps cmu cotisation retraite temps de travail heures taux horaire 2013 moyenne par jour par personne par habitant pib richesse seconde chrono budget dette impôts partager',
     detail: 'Le SMIG face aux charges, et le pays par personne et par jour',
     charger: () => import('../pages/Calculs/Calculs'),
   },

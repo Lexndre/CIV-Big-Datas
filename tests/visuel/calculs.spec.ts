@@ -61,6 +61,27 @@ test('je change de foyer, de commune et de quantités, et le reste se refait', a
   expect(new URL(page.url()).search).toBe('');
 });
 
+test('je convertis un prix en heures de travail', async ({ page }) => {
+  await page.goto('/calculs#temps');
+  const heures = page.locator('#heures');
+  const reponse = heures.locator('[aria-live]');
+  await expect(reponse).toContainText(/Un mois de loyer\s*8,7\sjours/);
+  await heures.getByRole('button', { name: /Une bouteille de gaz/ }).click();
+  await expect(heures.getByRole('button', { name: /Une bouteille de gaz/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(reponse).toContainText(/4\sh\s37/);
+  await heures.getByLabel('Un autre prix, en F').fill('150000');
+  await expect(reponse).toContainText(/Ton prix\s*2\smois/);
+  await heures.getByLabel('Salaire du mois, en F').fill('300000');
+  await expect(reponse).toContainText(/11\sjours/);
+  await heures.getByLabel('Salaire du mois, en F').fill('75000');
+  await heures.getByRole('button', { name: /Gardien/ }).click();
+  await expect(heures).toContainText(/309\sF de l'heure/);
+  await expect(page.locator('#en-2013')).toContainText(/Gaz, la bouteille de 6 kg\s*2013\s*5\sh\s47\s*2026\s*4\sh\s37/);
+  await page.locator('#terrain').getByRole('button', { name: '500 m²' }).click();
+  await expect(page.locator('#terrain')).toContainText(/Plateau\s*278\sans/);
+  expect(new URL(page.url()).search).toBe('');
+});
+
 for (const largeur of [360, 768])
   test(`à ${largeur} px, rien ne déborde des caisses`, async ({ page }) => {
     await page.setViewportSize({ width: largeur, height: 900 });

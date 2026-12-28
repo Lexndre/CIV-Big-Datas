@@ -1,0 +1,173 @@
+/* Les achats : une ligne se choisit, la grille d'à côté se remplit. */
+.choses {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choses li {
+  display: flex;
+  flex: 1;
+  border-top: 1px solid rgb(255 255 255 / 35%);
+}
+
+.choses button {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 4px 12px;
+  color: inherit;
+  font: inherit;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+}
+
+.choses button[aria-pressed='true'] {
+  color: #2b1a2e;
+  background: #f5b32a;
+}
+
+.choses button:focus-visible {
+  outline: 3px solid #f5b32a;
+  outline-offset: 3px;
+}
+
+.choses span {
+  font-weight: 500;
+}
+
+.choses small {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.choses b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.large.large {
+  grid-column: 1 / -1;
+}
+
+.horaire {
+  margin-top: 4px;
+}
+
+.reponse {
+  margin-top: 18px;
+}
+
+.reponse.reponse > p {
+  margin: 0;
+  padding: 0;
+}
+
+.reponse > strong {
+  display: block;
+  font-size: clamp(46px, 5.6vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.reponse.reponse > strong + p {
+  margin-top: 8px;
+}
+
+.mois {
+  display: grid;
+  grid-auto-flow: column;
+  flex: none;
+  gap: 3px;
+  margin: 16px 0 10px;
+}
+
+.mois > i {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: rgb(255 255 255 / 20%);
+  border-radius: 2px;
+}
+
+.mois i i {
+  display: block;
+  height: 100%;
+  background: #f5b32a;
+  transform-origin: left;
+}
+
+/* Deux barres par achat : 2013 en clair, aujourd'hui en couleur. */
+.paires {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paires li {
+  padding: 8px 0;
+  line-height: 1.25;
+  border-top: 1px solid rgb(255 255 255 / 35%);
+}
+
+.paires li > span {
+  font-weight: 500;
+}
+
+.paires div {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 74px;
+  gap: 10px;
+  align-items: center;
+}
+
+.paires small {
+  font-size: 15px;
+}
+
+.paires b {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.paires .maintenant b {
+  font-weight: 700;
+}
+
+.paires div > i {
+  display: block;
+  height: 10px;
+}
+
+.paires i i {
+  display: block;
+  height: 100%;
+  background: rgb(255 255 255 / 60%);
+  border-radius: 0 4px 4px 0;
+}
+
+.paires .maintenant i i {
+  background: #f5b32a;
+}
+
+@media (max-width: 860px) {
+  .choses {
+    order: 1;
+  }
+}
