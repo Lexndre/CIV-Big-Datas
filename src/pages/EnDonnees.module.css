@@ -1,0 +1,58 @@
+.gros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 4px 18px;
+  margin-top: 10px;
+}
+
+.gros p {
+  flex: 1 1 180px;
+  margin: 0;
+  padding: 0;
+}
+
+.lignes {
+  margin: 14px 0 0;
+}
+
+.lignes > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 8px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.lignes dt,
+.lignes dd {
+  margin: 0;
+}
+
+.lignes dd {
+  font-weight: 600;
+}
+
+.etapes {
+  margin: 14px 0 0;
+  padding-left: 1.3em;
+  line-height: 1.35;
+}
+
+.etapes li + li {
+  margin-top: 8px;
+}
+
+.lien {
+  display: inline-block;
+  padding: 10px 0;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+/* Deux ou trois barres restent ensemble, elles ne s'étalent pas sur tout le bloc. */
+.parts {
+  margin-bottom: 8px;
+}

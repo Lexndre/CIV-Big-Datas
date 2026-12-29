@@ -1,0 +1,79 @@
+{
+  "debut": "2024",
+  "fin": null,
+  "sources": {
+    "actes": {
+      "nom": "Connectionivoirienne, l'état civil en 2024",
+      "adresse": "https://connectionivoirienne.net/2025/09/10/cote-divoire-pres-de-590-000-naissances-et-plus-de-62-000-deces-enregistres-en-2024/",
+      "date": "2025-09-10"
+    },
+    "delai": {
+      "nom": "Fraternité Matin, les naissances déclarées à temps",
+      "adresse": "https://www.fratmat.info/article/2635039/economie/annuaire-statistique-detat-civil-de-lannee-2024-le-taux-denregistrement-des-naissances-dans-les-delais-en-nette-regression",
+      "date": "2025-07-01"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["L'état civil", "ces chiffres comptent les actes écrits dans l'année, pas toutes les naissances ni tous les décès. Ils viennent de l'annuaire de l'état civil 2024, lu dans la presse."]
+  ],
+  "parties": [
+    {
+      "id": "etat-civil",
+      "titre": "Naître et mourir sur les papiers",
+      "blocs": [
+        {
+          "id": "naissances-ecrites",
+          "titre": "Les naissances écrites à la mairie",
+          "debut": "2024",
+          "gros": {
+            "valeur": "589 667",
+            "phrase": "naissances déclarées en 2024, dont 567 114 dans les délais."
+          },
+          "calcul": {
+            "phrase": "Cela fait {r} déclarations par jour.",
+            "compte": "589667 / 366"
+          },
+          "mots": "acte de naissance extrait déclarer bébé état civil",
+          "sources": ["actes"]
+        },
+        {
+          "id": "naissances-a-temps",
+          "titre": "Déclarées à temps",
+          "debut": "2024",
+          "parts": {
+            "titre": "Naissances déclarées dans les délais",
+            "unite": "%",
+            "max": 100,
+            "lignes": [
+              ["En 2021", 66.8],
+              ["En 2023", 56.6],
+              ["En 2024", 55.4]
+            ]
+          },
+          "texte": "Un enfant se déclare dans les trois mois. Après, il faut passer par le tribunal.",
+          "mots": "acte de naissance délai trois mois jugement",
+          "sources": ["delai"]
+        },
+        {
+          "id": "deces-ecrits",
+          "titre": "Les décès écrits",
+          "debut": "2024",
+          "parts": {
+            "titre": "Décès déclarés",
+            "unite": "",
+            "lignes": [
+              ["En 2023", 60156],
+              ["En 2024", 62471]
+            ]
+          },
+          "texte": "Beaucoup de décès ne sont jamais déclarés, surtout au village. Ce n'est donc pas le nombre de morts du pays.",
+          "mots": "mort décès acte déclaration",
+          "sources": ["actes"]
+        }
+      ]
+    }
+  ]
+}

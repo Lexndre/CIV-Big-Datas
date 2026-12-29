@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { use, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Cadre } from '../app/Cadre';
 import { useAncre } from '../app/useAncre';
@@ -6,27 +6,20 @@ import { NOM_SITE } from '../contenu/accueil';
 import { INSECABLE } from '../contenu/format';
 import type { Fiche, Serie } from '../domaines/fiches';
 import { SUJETS } from '../domaines/registre';
+import { ouvrirSujet } from '../domaines/sujets';
 import { Contribuer } from './Accueil/Contribuer';
 import { Entete } from './Accueil/Entete';
+import { PartiesEnDonnees, sourcesDuSujet } from './EnDonnees';
+import { propre } from './Culture/propre';
 import { ListeFiches } from './Fiches/ListeFiches';
 import { ListeSources } from './ListeSources';
 import { Mots, type Mot } from './Mots';
 import styles from './PageSujet.module.css';
 import population from './Population/Population.module.css';
 import communs from './pratique.module.css';
-import prix from './Prix/Prix.module.css';
 import { Repli } from './Repli';
 
-/** Des blocs côte à côte. */
-export const Rangee = ({ children, className }: { children: ReactNode; className?: string }) => <div className={[prix.caisses, className].filter(Boolean).join(' ')}>{children}</div>;
-
-/** Une partie de la page, avec son titre et son ancre. */
-export const Partie = ({ id, titre, children, className }: { id?: string; titre: string; children: ReactNode; className?: string }) => (
-  <section id={id} className={[population.evolution, className].filter(Boolean).join(' ')}>
-    <h2>{titre}</h2>
-    {children}
-  </section>
-);
+export { Partie, Rangee } from './Partie';
 
 interface Props {
   /** L'identifiant de la page dans le registre : il donne son nom à l'onglet. */
@@ -50,12 +43,15 @@ interface Props {
   aPart?: ReactNode;
   /** La série de fiches que porte la page, et ses fiches ouvertes. */
   fiches?: readonly [Serie, readonly Fiche[]];
-  children: ReactNode;
+  children?: ReactNode;
 }
 
 /** Le modèle commun : le titre, le sommaire, les blocs, les pages voisines, la méthode. Une page n'écrit que son contenu. */
 export function PageSujet({ id, titre, phrase, sommaire = [], choix, voisines, mots = [], methode, sources, aPart, fiches, children }: Props) {
   useAncre();
+  const lecture = ouvrirSujet(id);
+  const enDonnees = lecture && use(lecture);
+  const tousLesMots = [...mots, ...(enDonnees?.mots ?? [])];
   return (
     <Cadre pleinEcran>
       <title>{`${SUJETS.find((s) => s.id === id)!.nom} · ${NOM_SITE}`}</title>
@@ -77,6 +73,7 @@ export function PageSujet({ id, titre, phrase, sommaire = [], choix, voisines, m
             )}
           </div>
           {children}
+          {enDonnees && <PartiesEnDonnees parties={enDonnees.parties} />}
         </div>
 
         <div className={communs.fond}>
@@ -98,11 +95,11 @@ export function PageSujet({ id, titre, phrase, sommaire = [], choix, voisines, m
               })}
             </ul>
           </nav>
-          {mots.length > 0 && (
+          {tousLesMots.length > 0 && (
             <section id="mots" className={communs.section}>
               <h2>Les mots compliqués</h2>
-              <Repli resume={mots.map((m) => m.nom).join(', ')}>
-                <Mots mots={mots} />
+              <Repli resume={tousLesMots.map((m) => m.nom).join(', ')}>
+                <Mots mots={tousLesMots} />
               </Repli>
             </section>
           )}
@@ -111,6 +108,12 @@ export function PageSujet({ id, titre, phrase, sommaire = [], choix, voisines, m
             <Repli resume="Comment on a compté, et ce qui manque encore">
               <div className={communs.explications}>
                 {methode}
+                {enDonnees?.methode.map(([nom, texte]) => (
+                  <p key={nom}>
+                    <b>{nom}</b>
+                    {INSECABLE}: {propre(texte)}
+                  </p>
+                ))}
                 {fiches && (
                   <p>
                     <b>Les fiches</b>{INSECABLE}: chacune montre ses propres sources. Une fiche n'ouvre que si nous connaissons au moins deux de ses trois faits.
@@ -119,7 +122,7 @@ export function PageSujet({ id, titre, phrase, sommaire = [], choix, voisines, m
                 <p>Projet indépendant, sans lien avec les services ni les entreprises cités.</p>
               </div>
             </Repli>
-            <ListeSources sources={sources} />
+            <ListeSources sources={enDonnees ? [...sources, ...sourcesDuSujet(enDonnees).filter((s) => !sources.some((x) => x.adresse === s.adresse))] : sources} />
           </section>
         </div>
         <Contribuer />

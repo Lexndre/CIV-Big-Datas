@@ -1,0 +1,41 @@
+{
+  "debut": "2024",
+  "fin": null,
+  "sources": {
+    "nn-ci": {
+      "nom": "Banque mondiale, la mortalité avant 5 ans",
+      "adresse": "https://data.worldbank.org/indicator/SH.DYN.MORT?locations=CI",
+      "date": "2024"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["Les enfants sauvés", "c'est une estimation des Nations unies, publiée par la Banque mondiale."]
+  ],
+  "parties": [
+    {
+      "id": "avant-cinq-ans",
+      "titre": "Moins d’enfants meurent",
+      "blocs": [
+        {
+          "id": "enfants-sauves",
+          "titre": "Avant cinq ans",
+          "debut": "2024",
+          "parts": {
+            "titre": "Enfants morts avant 5 ans, pour 1 000 naissances",
+            "unite": "",
+            "lignes": [
+              ["En 1960", 319.3],
+              ["En 2024", 64.5]
+            ]
+          },
+          "texte": "Cinq fois moins qu'en 1960. Les vaccins, l'eau propre et la moustiquaire y sont pour beaucoup.",
+          "mots": "mortalité infantile enfant décès",
+          "sources": ["nn-ci"]
+        }
+      ]
+    }
+  ]
+}

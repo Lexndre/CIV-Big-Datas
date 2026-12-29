@@ -1,0 +1,942 @@
+{
+  "debut": "2025",
+  "fin": null,
+  "sources": {
+    "pays": {
+      "nom": "OMS, les chiffres de la Côte d'Ivoire",
+      "adresse": "https://data.who.int/countries/384",
+      "date": null
+    },
+    "bm-tb": {
+      "nom": "Banque mondiale, la tuberculose",
+      "adresse": "https://data.worldbank.org/indicator/SH.TBS.INCD?locations=CI",
+      "date": "2024"
+    },
+    "bm-anemie": {
+      "nom": "Banque mondiale, l'anémie des femmes",
+      "adresse": "https://data.worldbank.org/indicator/SH.ANM.ALLW.ZS?locations=CI",
+      "date": "2023"
+    },
+    "palu": {
+      "nom": "OMS, le paludisme",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/malaria",
+      "date": null
+    },
+    "typhoide": {
+      "nom": "OMS, la typhoïde",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/typhoid",
+      "date": null
+    },
+    "cholera": {
+      "nom": "OMS, le choléra",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/cholera",
+      "date": null
+    },
+    "vih": {
+      "nom": "OMS, le VIH",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/hiv-aids",
+      "date": null
+    },
+    "tb": {
+      "nom": "OMS, la tuberculose",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/tuberculosis",
+      "date": null
+    },
+    "hepb": {
+      "nom": "OMS, l'hépatite B",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/hepatitis-b",
+      "date": null
+    },
+    "drepano": {
+      "nom": "OMS, la drépanocytose",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/sickle-cell-disease",
+      "date": null
+    },
+    "diabete": {
+      "nom": "OMS, le diabète",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/diabetes",
+      "date": null
+    },
+    "tension": {
+      "nom": "OMS, l'hypertension",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/hypertension",
+      "date": null
+    },
+    "dengue": {
+      "nom": "OMS, la dengue",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+      "date": null
+    },
+    "pep": {
+      "nom": "Nations unies, le traitement après un risque de VIH",
+      "adresse": "https://hr.un.org/sites/hr.un.org/files/HIV_PEP_FAQ_2021-06-01_Patients%20FR_0.pdf",
+      "date": "2021-06"
+    },
+    "fj": {
+      "nom": "OMS, la fièvre jaune",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/yellow-fever",
+      "date": null
+    },
+    "meningite": {
+      "nom": "OMS, la méningite",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/meningitis",
+      "date": null
+    },
+    "diarrhee": {
+      "nom": "OMS, la diarrhée",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/diarrhoeal-disease",
+      "date": null
+    },
+    "rage": {
+      "nom": "OMS, la rage",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/rabies",
+      "date": null
+    },
+    "rougeole": {
+      "nom": "OMS, la rougeole",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/measles",
+      "date": null
+    },
+    "anemie": {
+      "nom": "OMS, l'anémie",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/anaemia",
+      "date": null
+    },
+    "bilharziose": {
+      "nom": "OMS, la bilharziose",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/schistosomiasis",
+      "date": null
+    },
+    "buruli": {
+      "nom": "OMS, l'ulcère de Buruli",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/buruli-ulcer-(mycobacterium-ulcerans-infection)",
+      "date": null
+    },
+    "lepre": {
+      "nom": "OMS, la lèpre",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/leprosy",
+      "date": null
+    },
+    "asthme": {
+      "nom": "OMS, l'asthme",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/asthma",
+      "date": null
+    },
+    "col": {
+      "nom": "OMS, le cancer du col de l'utérus",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/cervical-cancer",
+      "date": null
+    },
+    "cholera-ci": {
+      "nom": "Fédération de la Croix-Rouge, le choléra à Vridi",
+      "adresse": "https://www.ifrc.org/fr/article/cholera-en-cote-divoire-dans-communaute-vivante-au-bord-leau-croix-rouge-sengage-contre",
+      "date": "2025-08"
+    },
+    "vih-ci": {
+      "nom": "AIP, le bilan du VIH",
+      "adresse": "https://www.aip.ci/cote-divoire-aip-le-pnls-releve-des-progres-dans-la-lutte-contre-le-vih-mais-appelle-a-intensifier-le-depistage/",
+      "date": "2026-11-30"
+    },
+    "hep-ci": {
+      "nom": "AIP, les hépatites",
+      "adresse": "https://www.aip.ci/aip-36-millions-de-cas-dhepatite-virale-en-cote-divoire-alertent-les-specialistes/",
+      "date": "2026-07-28"
+    },
+    "drepano-ci": {
+      "nom": "Abidjan.net, la drépanocytose",
+      "adresse": "https://news.abidjan.net/articles/459425/prevalence-de-la-drepanocytose-14-divoiriens-affectes-par-la-maladie",
+      "date": null
+    },
+    "dengue-ci": {
+      "nom": "Koaci, la dengue en 2023",
+      "adresse": "https://www.koaci.com/article/2024/04/19/cote-divoire/sante/cote-divoire-epidemie-de-dengue-321-cas-confirmes-dont-27-deces-en-2023-une-campagne-de-demoustication-lancee-pour-endiguer-le-mal-a-abidjan_177370.html",
+      "date": "2024-04-19"
+    },
+    "col-ci": {
+      "nom": "Abidjan.net, le cancer du col de l'utérus",
+      "adresse": "https://news.abidjan.net/articles/740749/cancer-du-col-de-luterus-1400-cas-enregistres-chaque-annee",
+      "date": "2025"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "fiches": [
+    {
+      "id": "paludisme",
+      "nom": "Le paludisme",
+      "phrase": "La fièvre du moustique : elle tue vite un petit enfant, et elle se soigne bien.",
+      "groupe": "moustiques",
+      "mots": "palu paludisme malaria fièvre moustique corps chaud",
+      "faits": [
+        {
+          "valeur": "La piqûre d'un moustique",
+          "detail": "il pique surtout la nuit"
+        },
+        {
+          "valeur": "Fièvre, mal de tête, frissons",
+          "detail": "10 à 15 jours après la piqûre"
+        },
+        {
+          "valeur": "8,8 millions de cas en 2025",
+          "detail": "estimation de l'OMS, avec environ 7 900 morts"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Va vite te faire soigner si",
+          "etapes": ["La personne est confuse ou perd connaissance.", "Elle a des convulsions.", "Elle respire mal, ou ne peut plus boire.", "C'est un bébé ou une femme enceinte : on n'attend pas."]
+        },
+        {
+          "titre": "Se protéger",
+          "etapes": ["Dors sous une moustiquaire imprégnée, toute la famille.", "Vide les eaux qui dorment autour de la maison.", "Fais le test avant de prendre un médicament : toutes les fièvres ne sont pas le palu."]
+        },
+        {
+          "titre": "Se soigner",
+          "texte": "Un test rapide prend quinze minutes. S'il est positif, on prend le traitement jusqu'au bout, même si la fièvre tombe."
+        }
+      ],
+      "sources": ["palu", "pays"]
+    },
+    {
+      "id": "typhoide",
+      "nom": "La fièvre typhoïde",
+      "phrase": "Une fièvre qui dure, attrapée par l'eau ou la nourriture sale.",
+      "groupe": "eau",
+      "mots": "typhoïde fièvre typhoide eau sale ventre",
+      "faits": [
+        {
+          "valeur": "L'eau et la nourriture sales",
+          "detail": "souillées par les selles d'un malade"
+        },
+        {
+          "valeur": "Forte fièvre qui dure",
+          "detail": "fatigue, mal de tête, mal au ventre"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Se protéger",
+          "etapes": ["Bois une eau propre : robinet, sachet fermé, eau bouillie.", "Lave tes mains au savon avant de manger et après les toilettes.", "Lave les fruits et les crudités.", "Un vaccin existe : demande au centre de santé."]
+        },
+        {
+          "titre": "Se soigner",
+          "texte": "Une prise de sang confirme la maladie. Elle se soigne avec des antibiotiques, qu'on prend jusqu'au dernier jour. Même guéri, on peut encore la donner."
+        },
+        {
+          "titre": "Attention au « palu-typhoïde »",
+          "texte": "Les deux donnent de la fièvre. Seul un examen dit lequel des deux tu as."
+        }
+      ],
+      "sources": ["typhoide"]
+    },
+    {
+      "id": "cholera",
+      "nom": "Le choléra",
+      "phrase": "Une diarrhée comme de l'eau, qui peut tuer en quelques heures et se soigne facilement.",
+      "groupe": "eau",
+      "mots": "choléra cholera diarrhée épidémie eau vridi",
+      "faits": [
+        {
+          "valeur": "L'eau et la nourriture sales",
+          "detail": "souillées par des selles"
+        },
+        {
+          "valeur": "Une diarrhée comme de l'eau",
+          "detail": "12 heures à 5 jours après"
+        },
+        {
+          "valeur": "491 cas et 20 morts en 2025",
+          "detail": "du 25 mai au 3 août ; la première épidémie depuis plus de quinze ans"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Tout de suite",
+          "etapes": ["Fais boire la personne, petit à petit, sans arrêt : des sels de réhydratation (SRO).", "Emmène-la au centre de santé le plus proche sans attendre.", "Lave tes mains au savon après chaque contact."],
+          "sources": ["cholera"]
+        },
+        {
+          "titre": "Se protéger",
+          "etapes": ["Bois une eau traitée ou bouillie.", "Mange chaud et bien cuit.", "Utilise des toilettes, jamais la lagune."],
+          "sources": ["cholera", "cholera-ci"]
+        },
+        {
+          "titre": "Si on ne traite pas",
+          "texte": "Le corps se vide de son eau. Avec une réhydratation rapide, moins d'un malade sur cent meurt.",
+          "sources": ["cholera"]
+        }
+      ],
+      "sources": ["cholera", "cholera-ci"],
+      "debut": "2025"
+    },
+    {
+      "id": "vih",
+      "nom": "Le VIH et le sida",
+      "phrase": "On ne guérit pas encore du VIH, mais avec le traitement on vit longtemps et on ne le transmet plus.",
+      "groupe": "contact",
+      "mots": "vih sida maladie sexuelle dépistage préservatif capote séropositif",
+      "faits": [
+        {
+          "valeur": "Le sang, le sexe, la naissance",
+          "detail": "jamais en mangeant ensemble ni en se saluant"
+        },
+        {
+          "valeur": "Souvent rien pendant des années",
+          "detail": "parfois une petite grippe au début"
+        },
+        {
+          "valeur": "414 078 personnes",
+          "detail": "fin 2025, dont environ 19 000 enfants"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Se protéger",
+          "etapes": ["Mets un préservatif à chaque rapport.", "Fais le test avec ton ou ta partenaire.", "Enceinte, fais le test : un traitement protège le bébé.", "Une prise de risque ? Va dans les 72 heures au centre de santé demander le traitement d'urgence."],
+          "sources": ["vih", "pep"]
+        },
+        {
+          "titre": "Se soigner",
+          "texte": "Un comprimé par jour, à vie. Quand le virus devient indétectable dans le sang, il ne se transmet plus par le sexe.",
+          "sources": ["vih"]
+        },
+        {
+          "titre": "Où on en est",
+          "lignes": [
+            ["Connaissent leur statut", "351 539 personnes"],
+            ["Nouvelles infections en 2025", "9 382"],
+            ["Transmis de la mère au bébé", "9,73 %"]
+          ],
+          "sources": ["vih-ci"]
+        }
+      ],
+      "sources": ["vih", "vih-ci"],
+      "debut": "2025",
+      "fiabilite": "B"
+    },
+    {
+      "id": "tuberculose",
+      "nom": "La tuberculose",
+      "phrase": "Une toux qui dure plus de deux semaines : c'est peut-être elle, et elle se guérit.",
+      "groupe": "contact",
+      "mots": "tuberculose toux crachat sang poumon maigrir",
+      "faits": [
+        {
+          "valeur": "L'air",
+          "detail": "quand un malade tousse, parle ou crache"
+        },
+        {
+          "valeur": "Une toux qui ne passe pas",
+          "detail": "fièvre, sueurs la nuit, perte de poids"
+        },
+        {
+          "valeur": "99 cas pour 100 000 habitants",
+          "detail": "en 2024 ; 166 en 2000"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Que faire",
+          "etapes": ["Une toux de plus de deux semaines : va faire un examen de crachat.", "Tousse dans ton coude, aère la maison.", "Fais examiner ceux qui vivent avec toi."],
+          "sources": ["tb"]
+        },
+        {
+          "titre": "Se soigner",
+          "texte": "Des antibiotiques tous les jours, pendant quatre à six mois. Arrêter trop tôt est dangereux : le microbe devient résistant.",
+          "sources": ["tb"]
+        },
+        {
+          "titre": "Vaccin",
+          "texte": "Le BCG, donné à la naissance, protège surtout les bébés des formes graves.",
+          "sources": ["tb"]
+        }
+      ],
+      "sources": ["tb", "bm-tb"],
+      "debut": "2024",
+      "fiabilite": "B"
+    },
+    {
+      "id": "hepatite-b",
+      "nom": "L’hépatite B",
+      "phrase": "Une maladie du foie, silencieuse pendant des années, contre laquelle il existe un vaccin.",
+      "groupe": "contact",
+      "mots": "hépatite hepatite b foie jaunisse yeux jaunes vaccin",
+      "faits": [
+        {
+          "valeur": "Le sang, le sexe, la naissance",
+          "detail": "et les lames ou aiguilles partagées"
+        },
+        {
+          "valeur": "Le plus souvent, rien",
+          "detail": "parfois yeux jaunes, urines foncées, fatigue"
+        },
+        {
+          "valeur": "Environ 8 % des habitants",
+          "detail": "ont une trace du virus dans le sang"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Se protéger",
+          "etapes": ["Fais vacciner le bébé dès la naissance, puis selon le carnet.", "Adulte, fais le test puis le vaccin si tu n'es pas touché.", "Ne partage pas les rasoirs, les aiguilles, les lames.", "Mets un préservatif."],
+          "sources": ["hepb"]
+        },
+        {
+          "titre": "Si le test est positif",
+          "texte": "Pas de panique : il faut un suivi. Un médicament par jour peut protéger le foie. L'alcool l'abîme encore plus.",
+          "sources": ["hepb"]
+        },
+        {
+          "titre": "Le danger",
+          "texte": "Sans suivi, elle peut finir en cirrhose ou en cancer du foie, des années plus tard.",
+          "sources": ["hepb", "hep-ci"]
+        }
+      ],
+      "sources": ["hepb", "hep-ci"],
+      "fiabilite": "B"
+    },
+    {
+      "id": "drepanocytose",
+      "nom": "La drépanocytose",
+      "phrase": "Une maladie du sang qu'on reçoit de ses deux parents, avec des crises de douleur.",
+      "groupe": "longue",
+      "mots": "drépanocytose drepanocytose SS AS électrophorèse os douleur crise sang",
+      "faits": [
+        {
+          "valeur": "De naissance",
+          "detail": "un gène de chaque parent ; elle ne se transmet pas en vivant ensemble"
+        },
+        {
+          "valeur": "Des crises de douleur",
+          "detail": "mains et pieds gonflés chez le bébé"
+        },
+        {
+          "valeur": "Environ 14 % portent le gène",
+          "detail": "selon une fondation ; les études vont de 12 à 18 %"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Avant le mariage",
+          "texte": "Deux porteurs AS ont, à chaque grossesse, une chance sur quatre d'avoir un enfant malade. Un examen du sang, l'électrophorèse, dit si tu portes le gène.",
+          "sources": ["drepano"]
+        },
+        {
+          "titre": "Éviter les crises",
+          "etapes": ["Bois beaucoup, tous les jours.", "Évite le grand froid, la grosse chaleur et l’effort trop fort.", "Fais tous les vaccins.", "Vois le médecin régulièrement, même sans douleur."],
+          "sources": ["drepano"]
+        },
+        {
+          "titre": "Va vite te faire soigner si",
+          "etapes": ["La douleur ne passe pas.", "Il y a de la fièvre.", "La personne respire mal, ou ne bouge plus un côté du corps."],
+          "sources": ["drepano"]
+        }
+      ],
+      "sources": ["drepano", "drepano-ci"]
+    },
+    {
+      "id": "diabete",
+      "nom": "Le diabète",
+      "phrase": "Trop de sucre dans le sang : on boit beaucoup, on urine beaucoup, et on ne le sait pas toujours.",
+      "groupe": "longue",
+      "mots": "diabète diabete sucre glycémie insuline soif",
+      "faits": [
+        {
+          "valeur": "Le corps gère mal le sucre",
+          "detail": "le poids et le manque de mouvement aident la maladie"
+        },
+        {
+          "valeur": "Très soif, urines fréquentes",
+          "detail": "fatigue, vue floue, perte de poids"
+        },
+        {
+          "valeur": "Environ 11 % des adultes",
+          "detail": "estimation de l'OMS en 2022 ; une autre source dit 5 %"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Le savoir",
+          "texte": "Une goutte de sang au bout du doigt suffit. Le test se fait en pharmacie en une minute.",
+          "sources": ["diabete"]
+        },
+        {
+          "titre": "L’éviter",
+          "etapes": ["Bouge au moins 150 minutes par semaine : marcher compte.", "Moins de sucre, de sodas et de friture.", "Ne fume pas."],
+          "sources": ["diabete"]
+        },
+        {
+          "titre": "Vivre avec",
+          "texte": "Des comprimés, parfois l'insuline, et un contrôle régulier. Surveille tes pieds et tes yeux : c'est là que ça s'abîme.",
+          "sources": ["diabete"]
+        }
+      ],
+      "sources": ["diabete", "pays"],
+      "debut": "2022"
+    },
+    {
+      "id": "hypertension",
+      "nom": "L’hypertension",
+      "phrase": "La « tension » : elle ne fait pas mal, et elle abîme le cœur, la tête et les reins.",
+      "groupe": "longue",
+      "mots": "tension hypertension avc palpitation sel cœur coeur",
+      "faits": [
+        {
+          "valeur": "L'âge, le sel, le poids",
+          "detail": "et la famille : elle se retrouve souvent chez les parents"
+        },
+        {
+          "valeur": "Le plus souvent, rien",
+          "detail": "parfois maux de tête, vue floue"
+        },
+        {
+          "valeur": "37 % des 30 à 79 ans",
+          "detail": "estimation de l'OMS en 2019 ; un malade sur quatre environ est soigné"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Le savoir",
+          "texte": "Fais mesurer ta tension une fois par an, plus souvent après 40 ans. Au-dessus de 14/9 plusieurs jours de suite, vois un médecin.",
+          "sources": ["tension"]
+        },
+        {
+          "titre": "La faire baisser",
+          "etapes": ["Moins de sel et de bouillon en cube.", "Plus de fruits et de légumes.", "Marche tous les jours.", "Arrête de fumer.", "Prends ton médicament tous les jours, même quand tu te sens bien."],
+          "sources": ["tension"]
+        },
+        {
+          "titre": "Va vite te faire soigner si",
+          "etapes": ["Un côté du visage tombe, un bras ne bouge plus, la parole est bizarre.", "Une grosse douleur serre la poitrine."],
+          "sources": ["tension"]
+        }
+      ],
+      "sources": ["tension", "pays"],
+      "debut": "2019"
+    },
+    {
+      "id": "dengue",
+      "nom": "La dengue",
+      "phrase": "Une forte fièvre donnée par un moustique qui pique le jour, surtout à Abidjan.",
+      "groupe": "moustiques",
+      "mots": "dengue fièvre moustique tigre cocody bingerville corps douleur yeux",
+      "faits": [
+        {
+          "valeur": "La piqûre d'un moustique",
+          "detail": "il pique le jour, et vit dans les eaux propres qui dorment"
+        },
+        {
+          "valeur": "Forte fièvre, douleur aux yeux",
+          "detail": "mal aux muscles, boutons"
+        },
+        {
+          "valeur": "321 cas confirmés en 2023",
+          "detail": "et 27 morts"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Attention aux médicaments",
+          "texte": "Pas d'aspirine ni d'ibuprofène : ils font saigner. Repose-toi, bois, et demande conseil pour la fièvre.",
+          "sources": ["dengue"]
+        },
+        {
+          "titre": "Va vite te faire soigner si",
+          "etapes": ["Tu as très mal au ventre ou tu vomis sans arrêt.", "Tu saignes du nez ou des gencives.", "La fièvre tombe et tu te sens plus mal."],
+          "sources": ["dengue"]
+        },
+        {
+          "titre": "Se protéger",
+          "texte": "Vide une fois par semaine les pots, les pneus, les seaux et les bidons ouverts. Le moustique y pond.",
+          "sources": ["dengue"]
+        }
+      ],
+      "sources": ["dengue", "dengue-ci"],
+      "debut": "2023"
+    },
+    {
+      "id": "fievre-jaune",
+      "nom": "La fièvre jaune",
+      "phrase": "Rare aujourd'hui grâce au vaccin, mais grave : le vaccin protège toute la vie.",
+      "groupe": "moustiques",
+      "mots": "fièvre jaune fievre jaune vaccin carnet jaune voyage",
+      "faits": [
+        {
+          "valeur": "La piqûre d'un moustique",
+          "detail": "en ville comme en forêt"
+        },
+        {
+          "valeur": "Fièvre, mal de tête, courbatures",
+          "detail": "puis, parfois, yeux jaunes et saignements"
+        },
+        {
+          "valeur": "5 cas déclarés en 2025",
+          "detail": "56 en 2023"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Le vaccin",
+          "texte": "Une seule dose suffit pour la vie. Elle est au calendrier des enfants, et il faut le carnet jaune pour voyager.",
+          "sources": ["fj"]
+        },
+        {
+          "titre": "Quand ça devient grave",
+          "texte": "Environ 15 malades sur 100 font une forme grave. Il n'y a pas de médicament contre le virus : on soutient le corps à l'hôpital.",
+          "sources": ["fj"]
+        }
+      ],
+      "sources": ["fj", "pays"],
+      "debut": "2025",
+      "fiabilite": "B"
+    },
+    {
+      "id": "meningite",
+      "nom": "La méningite",
+      "phrase": "Une urgence : fièvre et nuque raide, on part à l'hôpital tout de suite.",
+      "groupe": "contact",
+      "mots": "méningite meningite nuque raide saison sèche nord",
+      "faits": [
+        {
+          "valeur": "La toux et les postillons",
+          "detail": "d'une personne à l'autre, surtout en saison sèche"
+        },
+        {
+          "valeur": "Fièvre et nuque raide",
+          "detail": "mal de tête, lumière qui gêne, confusion"
+        },
+        {
+          "valeur": "Le nord est le plus exposé",
+          "detail": "le pays touche la « ceinture de la méningite »"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Tout de suite",
+          "texte": "C'est une course contre la montre. Emmène la personne à l'hôpital sans attendre le lendemain, même la nuit.",
+          "sources": ["meningite"]
+        },
+        {
+          "titre": "Chez un bébé",
+          "texte": "La nuque n'est pas toujours raide. Il pleure sans arrêt, refuse de manger, dort trop, ou le dessus de la tête est gonflé.",
+          "sources": ["meningite"]
+        },
+        {
+          "titre": "Se protéger",
+          "texte": "Des vaccins protègent des méningites les plus courantes. Suis le calendrier de l'enfant et les campagnes.",
+          "sources": ["meningite"]
+        }
+      ],
+      "sources": ["meningite"]
+    },
+    {
+      "id": "diarrhee",
+      "nom": "La diarrhée de l’enfant",
+      "phrase": "Ce n'est pas la diarrhée qui tue, c'est l'eau que le corps perd.",
+      "groupe": "eau",
+      "mots": "diarrhée diarrhee ventre bébé vomir sro déshydratation",
+      "faits": [
+        {
+          "valeur": "L'eau et les mains sales",
+          "detail": "virus, microbes ou parasites"
+        },
+        {
+          "valeur": "Trois selles molles ou plus par jour",
+          "detail": "parfois vomissements et fièvre"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "À la maison",
+          "etapes": ["Fais boire un sachet de SRO dans un litre d’eau propre, petit à petit.", "Continue le sein et la nourriture.", "Donne du zinc, sur conseil du centre de santé."],
+          "sources": ["diarrhee"]
+        },
+        {
+          "titre": "Va vite te faire soigner si",
+          "etapes": ["Il y a du sang dans les selles.", "L’enfant ne boit plus, ou vomit tout.", "Ses yeux sont creux, il pleure sans larmes, il urine peu."],
+          "sources": ["diarrhee"]
+        },
+        {
+          "titre": "L’éviter",
+          "etapes": ["Eau propre et mains lavées au savon.", "Le sein seulement, jusqu’à six mois.", "Le vaccin contre le rotavirus, au calendrier."],
+          "sources": ["diarrhee"]
+        }
+      ],
+      "sources": ["diarrhee"]
+    },
+    {
+      "id": "rage",
+      "nom": "La rage",
+      "phrase": "Une fois les signes là, on en meurt presque toujours. Avant, le vaccin sauve.",
+      "groupe": "contact",
+      "mots": "rage chien mordu morsure chat griffure",
+      "faits": [
+        {
+          "valeur": "La morsure d'un animal",
+          "detail": "surtout le chien ; aussi une griffure ou une lèche sur une plaie"
+        },
+        {
+          "valeur": "Fourmillements à la plaie",
+          "detail": "deux à trois mois après, puis agitation et peur de l’eau"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Mordu ? Tout de suite",
+          "etapes": ["Lave la plaie à l’eau et au savon pendant 15 minutes.", "Va au centre de santé le jour même : le vaccin se fait avant les signes.", "Une griffure ou une petite morsure compte aussi."],
+          "sources": ["rage"]
+        },
+        {
+          "titre": "Ton chien",
+          "texte": "Presque tous les cas viennent d'un chien. Fais vacciner le tien, même chiot.",
+          "sources": ["rage"]
+        }
+      ],
+      "sources": ["rage"]
+    },
+    {
+      "id": "rougeole",
+      "nom": "La rougeole",
+      "phrase": "Très contagieuse : un malade peut la donner à dix-huit personnes non vaccinées.",
+      "groupe": "contact",
+      "mots": "rougeole boutons enfant vaccin yeux rouges",
+      "faits": [
+        {
+          "valeur": "L'air et la toux",
+          "detail": "le virus reste deux heures dans une pièce"
+        },
+        {
+          "valeur": "Fièvre, toux, yeux rouges",
+          "detail": "puis des boutons, du visage vers le corps"
+        },
+        {
+          "valeur": "1 013 cas déclarés en 2025",
+          "detail": "1 872 en 2024"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Le vaccin",
+          "texte": "Deux doses, la première à neuf mois. Un enfant sur quatre ne l'a pas reçue en 2024."
+        },
+        {
+          "titre": "Va vite te faire soigner si",
+          "etapes": ["L’enfant respire vite ou mal.", "Il ne boit plus.", "Il est très endormi, ou convulse."]
+        },
+        {
+          "titre": "Soigner",
+          "texte": "Pas de médicament contre le virus. On fait boire, on nourrit, et le centre de santé donne de la vitamine A."
+        }
+      ],
+      "sources": ["rougeole", "pays"],
+      "debut": "2025",
+      "fiabilite": "B"
+    },
+    {
+      "id": "anemie",
+      "nom": "L’anémie",
+      "phrase": "Le « manque de sang » : une femme sur deux est touchée.",
+      "groupe": "longue",
+      "mots": "anémie anemie manque de sang fatigue fer pâle grossesse",
+      "faits": [
+        {
+          "valeur": "Pas assez de fer",
+          "detail": "et aussi le palu, les vers, les règles abondantes"
+        },
+        {
+          "valeur": "Fatigue, essoufflement",
+          "detail": "peau et paupières pâles"
+        },
+        {
+          "valeur": "51 % des femmes de 15 à 49 ans",
+          "detail": "en 2023"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Manger du fer",
+          "etapes": ["Viande, foie, poisson.", "Feuilles vertes, haricots, gombo.", "Un fruit avec le repas aide le corps à prendre le fer."],
+          "sources": ["anemie"]
+        },
+        {
+          "titre": "Enceinte",
+          "texte": "Le centre de santé donne du fer pendant la grossesse. Prends-le tous les jours, même s'il noircit les selles.",
+          "sources": ["anemie"]
+        },
+        {
+          "titre": "Va vite te faire soigner si",
+          "texte": "La personne est très pâle, respire vite au repos, ou son cœur bat très fort. Chez l'enfant, le palu peut vider le sang en deux jours.",
+          "sources": ["anemie"]
+        }
+      ],
+      "sources": ["anemie", "bm-anemie"],
+      "debut": "2023",
+      "fiabilite": "B"
+    },
+    {
+      "id": "bilharziose",
+      "nom": "La bilharziose",
+      "phrase": "Du sang dans les urines après la baignade au marigot : ce sont de petits vers.",
+      "groupe": "eau",
+      "mots": "bilharziose sang urine pisse marigot rivière vers",
+      "faits": [
+        {
+          "valeur": "L'eau douce qui dort",
+          "detail": "marigot, barrage, rizière : le ver entre par la peau"
+        },
+        {
+          "valeur": "Du sang dans les urines",
+          "detail": "ou mal au ventre et sang dans les selles"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Se soigner",
+          "texte": "Un comprimé, le praziquantel, suffit souvent. On le donne aussi à l'école pendant les campagnes."
+        },
+        {
+          "titre": "L’éviter",
+          "etapes": ["Ne te baigne pas dans les eaux qui dorment.", "Mets des bottes dans la rizière.", "N’urine jamais dans l’eau."]
+        }
+      ],
+      "sources": ["bilharziose"]
+    },
+    {
+      "id": "ulcere-de-buruli",
+      "nom": "L’ulcère de Buruli",
+      "phrase": "Une boule sous la peau qui ne fait pas mal, puis une plaie qui grandit.",
+      "groupe": "contact",
+      "mots": "buruli ulcère plaie bouton zoukougbeu grande plaie",
+      "faits": [
+        {
+          "valeur": "On ne sait pas encore comment",
+          "detail": "le microbe vit près des eaux qui dorment"
+        },
+        {
+          "valeur": "Une boule ou un gonflement",
+          "detail": "sans douleur ni fièvre ; elle s’ouvre en quatre semaines"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "N’attends pas",
+          "texte": "Prise tôt, la maladie se soigne avec des antibiotiques. Tard, elle laisse un handicap et demande une opération."
+        },
+        {
+          "titre": "À éviter",
+          "texte": "Pas de poudre, de décoction ou de coupure sur la plaie. Couvre-la avec un linge propre et va au centre de santé."
+        }
+      ],
+      "sources": ["buruli"]
+    },
+    {
+      "id": "lepre",
+      "nom": "La lèpre",
+      "phrase": "Elle se guérit complètement, et le traitement est gratuit partout.",
+      "groupe": "contact",
+      "mots": "lèpre lepre tache peau insensible",
+      "faits": [
+        {
+          "valeur": "Un contact proche et long",
+          "detail": "avec un malade non soigné ; serrer la main ne suffit pas"
+        },
+        {
+          "valeur": "Une tache claire qui ne sent rien",
+          "detail": "ni le chaud, ni la piqûre"
+        },
+        {
+          "valeur": "575 nouveaux cas en 2025",
+          "detail": "584 en 2024"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Se soigner",
+          "texte": "Trois médicaments, pendant six ou douze mois. Dès le début du traitement, on ne la donne plus."
+        },
+        {
+          "titre": "Contre les idées fausses",
+          "texte": "Ce n'est ni un sort ni une punition. Une personne soignée travaille, se marie et vit avec les autres."
+        }
+      ],
+      "sources": ["lepre", "pays"],
+      "debut": "2025",
+      "fiabilite": "B"
+    },
+    {
+      "id": "asthme",
+      "nom": "L’asthme",
+      "phrase": "La poitrine siffle et se serre, surtout la nuit : ça se contrôle, ça ne se guérit pas.",
+      "groupe": "longue",
+      "mots": "asthme siffle respirer essoufflement ventoline poussière",
+      "faits": [
+        {
+          "valeur": "Les poumons sont trop sensibles",
+          "detail": "poussière, fumée, froid, effort"
+        },
+        {
+          "valeur": "Toux la nuit, sifflement",
+          "detail": "souffle court, poitrine serrée"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Pendant une crise",
+          "etapes": ["Assieds la personne, bien droite.", "Donne-lui son inhalateur, comme le médecin l’a montré.", "Éloigne la fumée et la poussière.", "Ça ne passe pas ? Hôpital, sans attendre."]
+        },
+        {
+          "titre": "Éviter les crises",
+          "etapes": ["Loin de la fumée : charbon, encens, cigarette.", "Aère et secoue les nattes dehors.", "Prends le traitement de fond, même sans crise."]
+        }
+      ],
+      "sources": ["asthme"]
+    },
+    {
+      "id": "cancer-du-col",
+      "nom": "Le cancer du col de l’utérus",
+      "phrase": "Un vaccin pour les filles et un examen pour les femmes l'évitent presque toujours.",
+      "groupe": "longue",
+      "mots": "cancer col utérus uterus hpv papillomavirus vaccin fille saignement",
+      "faits": [
+        {
+          "valeur": "Un virus transmis par le sexe",
+          "detail": "le papillomavirus, très courant"
+        },
+        {
+          "valeur": "Rien au début",
+          "detail": "puis des saignements après un rapport ou après la ménopause"
+        },
+        {
+          "valeur": "Environ 2 360 cas par an",
+          "detail": "et plus de 1 400 femmes mortes"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Pour les filles",
+          "texte": "Le vaccin se fait entre 9 et 14 ans, avant les premiers rapports. Une dose suffit.",
+          "sources": ["col", "col-ci"]
+        },
+        {
+          "titre": "Pour les femmes",
+          "texte": "Un examen à partir de 30 ans, ou 25 ans si tu vis avec le VIH, même sans douleur. On enlève la lésion avant qu'elle devienne un cancer.",
+          "sources": ["col"]
+        },
+        {
+          "titre": "Un signe à ne pas laisser",
+          "texte": "Saigner après un rapport, entre deux règles ou après la ménopause n'est pas normal. Va te faire examiner.",
+          "sources": ["col"]
+        }
+      ],
+      "sources": ["col", "col-ci"],
+      "debut": "2022"
+    }
+  ]
+}

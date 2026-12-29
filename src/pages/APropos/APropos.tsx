@@ -31,6 +31,7 @@ import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminVille, REGISTRE, SUJETS } from '../.
 import { listeSeSoigner } from '../../domaines/se-soigner';
 import { listeSecurite } from '../../domaines/securite';
 import { listeSmig } from '../../domaines/smig';
+import { listeSujet, ouvrirSujet, SUJETS_ECRITS } from '../../domaines/sujets';
 import { listeTelephone } from '../../domaines/telephone';
 import { listeTemps } from '../../domaines/temps';
 import { listeTrajets } from '../../domaines/trajets';
@@ -83,8 +84,9 @@ const preparer = async () => {
   const releves = await charger('releves');
   const pays = await charger('pays');
   const villes = await ouvrirVilles();
+  const enDonnees = await Promise.all(SUJETS_ECRITS.map(async (id) => ({ page: SUJETS.find((s) => s.id === id)!, sujet: await ouvrirSujet(id)!, chiffres: await listeSujet(id) })));
   const series = await Promise.all(SERIES.map(async (serie) => ({ serie, fiches: await ouvrirSerie(serie) })));
-  const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listeTrajets(trajets, { moyens: [], heures: [], attendre: [], cherches: [], trajets: [] }, []), ...listePart({ transport, budget, prix, travail, temps: trajets }), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles), ...listeEconomie(economie), ...listeTravail(travail), ...listeQuartier({ quartier, aPied }), ...listeFamille({ famille, ecole: cout.ecole }), ...listeSeSoigner(soins), ...listeSecurite(securite), ...listeGrandesVilles(grandes), ...listeMetiers(metiers), ...listeAgriculture(agriculture), ...listeCommerce(commerce), ...listeCulture(culture), ...listeNature(nature), ...listeTelephone(telephone), ...listeLogement(logement), ...listeViePublique(viePublique), ...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map((p) => p.preuve.fiabilite)].filter(Boolean);
+  const notes = [...enDonnees.flatMap((x) => x.chiffres.map((c) => c.preuve.fiabilite)), ...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listeTrajets(trajets, { moyens: [], heures: [], attendre: [], cherches: [], trajets: [] }, []), ...listePart({ transport, budget, prix, travail, temps: trajets }), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles), ...listeEconomie(economie), ...listeTravail(travail), ...listeQuartier({ quartier, aPied }), ...listeFamille({ famille, ecole: cout.ecole }), ...listeSeSoigner(soins), ...listeSecurite(securite), ...listeGrandesVilles(grandes), ...listeMetiers(metiers), ...listeAgriculture(agriculture), ...listeCommerce(commerce), ...listeCulture(culture), ...listeNature(nature), ...listeTelephone(telephone), ...listeLogement(logement), ...listeViePublique(viePublique), ...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map((p) => p.preuve.fiabilite)].filter(Boolean);
   return {
     total: notes.length,
     niveaux: NIVEAUX.map((n) => ({ ...n, fiches: notes.filter((x) => x === n.lettre).length })),
@@ -124,6 +126,7 @@ const preparer = async () => {
       de('famille', sourcesDeLaFamille(famille, cout.ecole, prix.smig)),
       de('nature', sourcesDeLaNature(nature)),
       de('villes', sourcesDesGrandesVilles({ grandes, population, marche, transport, education, logement })),
+      ...enDonnees.map(({ page, sujet }) => ({ nom: page.nom, methode: `${page.chemin}#methode`, sources: regrouperSources(sujet.parties.flatMap((p) => p.blocs.map((b) => ({ quoi: b.titre.toLowerCase(), sources: b.preuve.sources })))) })),
       ...series.map(({ serie, fiches }) => ({ nom: serie.nom, methode: `${serie.chemin}#${serie.ancre}`, sources: regrouperSources(fiches.map((f) => ({ quoi: f.nom.toLowerCase(), sources: [...f.faits, ...f.blocs].flatMap((x) => x?.preuve.sources ?? []) }))) })),
       { nom: 'Carte du pays', methode: `${CHEMIN_PAYS}#methode`, sources: sourcesDuPays(pays, population.villes) },
       { nom: "Carte d'Abidjan", methode: `${CHEMIN_ABIDJAN}#methode`, sources: SOURCES_CARTE },

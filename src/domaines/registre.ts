@@ -13,7 +13,7 @@ import type { Definition } from './types';
  * Une page absente de cette liste existe et se trouve par la recherche, mais n'est pas dans le menu.
  */
 export const FAMILLES = [
-  { id: 'sante-ecole', nom: 'Santé et école', pages: ['sante', 'pharmacies', 'soins', 'maladies', 'education', 'etudes'] },
+  { id: 'sante-ecole', nom: 'Santé et école', pages: ['sante', 'pharmacies', 'soins', 'maladies', 'avoir-un-enfant', 'rester-en-forme', 'education', 'etudes'] },
   { id: 'argent-courses', nom: 'Argent et courses', pages: ['prix', 'cout-de-la-vie', 'smig', 'manger', 'supermarches', 'banques'] },
   { id: 'maison-trajets', nom: 'Maison et trajets', pages: ['logement', 'eau-et-courant', 'quartier', 'transport', 'temps-de-trajet', 'telephone'] },
   { id: 'travail-economie', nom: 'Travail et économie', pages: ['travail', 'metiers', 'entreprises', 'agriculture', 'commerce-exterieur', 'economie'] },
@@ -60,6 +60,9 @@ export interface PagePratique {
   detail: string;
   charger: () => Promise<{ default: ComponentType }>;
 }
+
+/** Une page faite tout entière de données : `donnees/sujets/<id>.json`. */
+const enDonnees = (id: string) => async () => (await import('../pages/PageEnDonnees')).pageEnDonnees(id);
 
 export const PRATIQUES: readonly PagePratique[] = [
   {
@@ -242,8 +245,8 @@ export const PRATIQUES: readonly PagePratique[] = [
     id: 'numeros-utiles',
     nom: 'Urgences et numéros',
     chemin: '/numeros-utiles',
-    mots: 'numéros utiles urgence secours téléphone appeler police pompiers samu ambulance gendarmerie sécurité numéro vert',
-    detail: 'Urgences, eau, électricité, droits',
+    mots: 'numéros utiles urgence secours téléphone appeler police pompiers samu ambulance gendarmerie sécurité numéro vert gestes qui sauvent premiers secours étouffement brûlure violence femme battue viol',
+    detail: 'Qui appeler, les gestes qui sauvent, violences',
     charger: () => import('../pages/NumerosUtiles/NumerosUtiles'),
   },
   {
@@ -266,9 +269,25 @@ export const PRATIQUES: readonly PagePratique[] = [
     id: 'maladies',
     nom: 'Maladies et vaccins',
     chemin: '/maladies',
-    mots: 'maladie maladies palu paludisme test tdr vaccin vaccins vaccination moustiquaire fièvre',
-    detail: 'Palu, tests en pharmacie, vaccins des enfants',
+    mots: 'maladie maladies palu paludisme test tdr vaccin vaccins vaccination moustiquaire fièvre symptôme signe soigner éviter typhoïde diabète tension vih',
+    detail: 'Vingt et une maladies, palu, tests et vaccins',
     charger: () => import('../pages/Soins/Maladies'),
+  },
+  {
+    id: 'avoir-un-enfant',
+    nom: 'Avoir un enfant',
+    chemin: '/avoir-un-enfant',
+    mots: 'grossesse enceinte accoucher accouchement naissance bébé nouveau-né sein allaiter contraception pilule planning familial préservatif avortement',
+    detail: 'Grossesse, naissance, bébé et contraception',
+    charger: enDonnees('avoir-un-enfant'),
+  },
+  {
+    id: 'rester-en-forme',
+    nom: 'Rester en forme',
+    chemin: '/rester-en-forme',
+    mots: 'forme santé mentale dépression stress suicide bien manger poids obésité sport bouger alcool tabac cigarette drogue kadhafi',
+    detail: 'Le moral, bien manger, bouger, arrêter',
+    charger: enDonnees('rester-en-forme'),
   },
   {
     id: 'securite',

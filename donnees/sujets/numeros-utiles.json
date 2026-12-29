@@ -1,0 +1,111 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "vbg24": {
+      "nom": "AIP, les violences en 2024",
+      "adresse": "https://www.aip.ci/cote-divoire-aip-plus-de-9-600-victimes-de-violences-basees-sur-le-genre-prises-en-charge-en-2024-selon-le-ministere-de-la-femme/",
+      "date": "2025-06-11"
+    },
+    "vbg25": {
+      "nom": "Afrique sur 7, les violences en 2025",
+      "adresse": "https://www.afrique-sur7.fr/cote-divoire-les-chiffres-cles-de-la-lutte-contre-les-vbg-en-2025",
+      "date": "2026"
+    },
+    "certif": {
+      "nom": "Koaci, le certificat médical payant",
+      "adresse": "https://www.koaci.com/index.php/article/2026/04/08/cote-divoire/sante/cote-divoire-violences-sexuelles-le-certificat-medical-payant-un-frein-majeur-a-la-justice-pour-les-survivantes-des-osc-sonnent-lalarme_195669.html",
+      "date": "2026-04-08"
+    },
+    "faq": {
+      "nom": "Ministère de la Femme, questions fréquentes",
+      "adresse": "https://famille.gouv.ci/faq",
+      "date": null
+    },
+    "pep": {
+      "nom": "Nations unies, le traitement après un risque de VIH",
+      "adresse": "https://hr.un.org/sites/hr.un.org/files/HIV_PEP_FAQ_2021-06-01_Patients%20FR_0.pdf",
+      "date": "2021-06"
+    },
+    "police": {
+      "nom": "Gouvernement britannique, après une agression sexuelle",
+      "adresse": "https://www.gov.uk/government/publications/cote-divoire-information-for-survivors-of-rape-and-sexual-assault/information-for-survivors-of-rape-and-sexual-assault-in-cote-divoire",
+      "date": null
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["Les gestes qui sauvent", "ils sont résumés à partir des pages de la Croix-Rouge et de l'OMS. Un soignant ivoirien doit encore les relire. Rien ne remplace une formation : la Croix-Rouge en donne."],
+    ["Les violences", "les nombres comptent les personnes suivies par les centres de l'État. Ils montent aussi parce que plus de gens osent parler. Nous ne donnons aucun nom ni aucune adresse de refuge."]
+  ],
+  "parties": [
+    {
+      "id": "violences-maison",
+      "titre": "Quand la violence est à la maison",
+      "blocs": [
+        {
+          "id": "violences-que-faire",
+          "titre": "Que faire, tout de suite",
+          "large": true,
+          "etapes": ["Mets-toi à l’abri : une voisine, un parent, un lieu avec du monde.", "Appelle le 1308, gratuit, jour et nuit. Pour un enfant, le 116.", "Après un viol, va à l’hôpital le plus vite possible, avant trois jours : un traitement peut empêcher le VIH.", "Si tu veux porter plainte, garde tes habits sans les laver.", "Va au commissariat ou à la gendarmerie : une personne formée peut t’écouter."],
+          "texte": "Ce n'est pas ta faute. Tu peux appeler juste pour parler, ou pour quelqu'un d'autre.",
+          "mots": "violence frapper bat mari femme battue viol agression porter plainte",
+          "sources": ["faq", "police", "pep"]
+        },
+        {
+          "id": "violences-chiffres",
+          "titre": "Les cas suivis par les centres",
+          "debut": "2025",
+          "gros": {
+            "valeur": "10 747",
+            "phrase": "cas de violence suivis en 2025."
+          },
+          "parts": {
+            "titre": "Cas suivis",
+            "unite": "",
+            "lignes": [
+              ["En 2023", 8862],
+              ["En 2024", 9607],
+              ["En 2025", 10747]
+            ]
+          },
+          "calcul": {
+            "phrase": "Cela fait {r} cas par jour. Beaucoup de personnes ne parlent à personne.",
+            "compte": "10747 / 365"
+          },
+          "fiabilite": "B",
+          "mots": "violence femme viol vbg",
+          "sources": ["vbg24", "vbg25", "certif"]
+        },
+        {
+          "id": "violences-qui",
+          "titre": "Qui est touché",
+          "debut": "2024",
+          "lignes": [
+            ["Femmes", "7 950"],
+            ["Enfants", "3 290"],
+            ["Viols", "920"],
+            ["Mariages d’enfants", "107"],
+            ["Enfants qui vivent dans la rue, repérés", "1 209"]
+          ],
+          "texte": "Une même personne peut être comptée deux fois : une fille est à la fois une femme et une enfant.",
+          "mots": "viol enfant mariage forcé rue",
+          "sources": ["vbg24"]
+        },
+        {
+          "id": "violences-certificat",
+          "titre": "Le certificat médical",
+          "gros": {
+            "valeur": "50 000 F",
+            "phrase": "c’est souvent ce qu’on demande pour ce papier."
+          },
+          "texte": "Il aide à prouver, devant le juge. L'État a prévu qu'il soit gratuit quand la police ou le juge le demande : on appelle ça une réquisition. Réclame-la.",
+          "mots": "certificat médical viol coups preuve prix",
+          "sources": ["certif"]
+        }
+      ]
+    }
+  ]
+}

@@ -99,6 +99,47 @@ export const SERIES: readonly Serie[] = [
     mots: 'métier métiers travail boulot gagner débrouille',
     autres: async () => (await import('./metiers')).fichesDesMetiers((await charger('metiers')).metiers, await charger('travail')),
   },
+  {
+    id: 'gestes',
+    nom: 'Les gestes qui sauvent',
+    tous: 'Tous les gestes qui sauvent',
+    page: 'numeros-utiles',
+    chemin: '/numeros-utiles',
+    ancre: 'gestes',
+    faits: ['Le premier geste', 'À ne pas faire', 'Qui appeler'],
+    filtre: {
+      nom: 'Une sorte de danger',
+      parametre: 'danger',
+      groupes: [
+        { id: 'respire', nom: 'Il respire mal' },
+        { id: 'blessure', nom: 'Une blessure' },
+        { id: 'accident', nom: 'Un accident' },
+        { id: 'malaise', nom: 'Un malaise' },
+        { id: 'morsure', nom: 'Une morsure' },
+      ],
+    },
+    mots: 'geste gestes qui sauvent premiers secours secourisme urgence',
+  },
+  {
+    id: 'maladies',
+    nom: 'Les maladies, une par une',
+    tous: 'Toutes les maladies',
+    page: 'maladies',
+    chemin: '/maladies',
+    ancre: 'fiches',
+    faits: ['Comment on l’attrape', 'Les signes', 'En Côte d’Ivoire'],
+    filtre: {
+      nom: 'Une sorte de maladie',
+      parametre: 'sorte',
+      groupes: [
+        { id: 'moustiques', nom: 'Les moustiques' },
+        { id: 'eau', nom: 'L’eau et la nourriture' },
+        { id: 'contact', nom: 'D’une personne à l’autre' },
+        { id: 'longue', nom: 'Pour longtemps' },
+      ],
+    },
+    mots: 'maladie maladies symptômes signes soigner',
+  },
 ];
 
 /** Une fiche n'ouvre que si on connaît au moins deux de ses trois faits. */

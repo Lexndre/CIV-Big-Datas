@@ -1,0 +1,482 @@
+{
+  "debut": "2020",
+  "fin": null,
+  "sources": {
+    "alerte": {
+      "nom": "Croix-Rouge française, donner l'alerte",
+      "adresse": "https://www.futura-sciences.com/sante/dossiers/medecine-secourisme-gestes-sauvent-396/page/3/",
+      "date": "2020-06-01"
+    },
+    "saigne": {
+      "nom": "Croix-Rouge française, le saignement",
+      "adresse": "https://www.futura-sciences.com/sante/dossiers/medecine-secourisme-gestes-sauvent-396/page/4/",
+      "date": "2020-06-01"
+    },
+    "malaise": {
+      "nom": "Croix-Rouge française, le malaise",
+      "adresse": "https://www.futura-sciences.com/sante/dossiers/medecine-secourisme-gestes-sauvent-396/page/5/",
+      "date": "2020-06-01"
+    },
+    "pls": {
+      "nom": "Croix-Rouge française, la perte de connaissance",
+      "adresse": "https://www.futura-sciences.com/sante/dossiers/medecine-secourisme-gestes-sauvent-396/page/6/",
+      "date": "2020-06-01"
+    },
+    "chaud": {
+      "nom": "Croix-Rouge française, la brûlure et les produits avalés",
+      "adresse": "https://www.futura-sciences.com/sante/dossiers/medecine-secourisme-gestes-sauvent-396/page/7/",
+      "date": "2020-06-01"
+    },
+    "etouffe": {
+      "nom": "Croix-Rouge française, l'étouffement",
+      "adresse": "https://www.futura-sciences.com/sante/dossiers/medecine-secourisme-gestes-sauvent-396/page/9/",
+      "date": "2020-06-01"
+    },
+    "plaie": {
+      "nom": "Croix-Rouge française, la plaie grave",
+      "adresse": "https://www.futura-sciences.com/sante/dossiers/medecine-secourisme-gestes-sauvent-396/page/10/",
+      "date": "2020-06-01"
+    },
+    "rcr": {
+      "nom": "Croix-Rouge canadienne, la réanimation",
+      "adresse": "https://www.redcross.ca/crc/documentsfr/fa_poster_cpr_fr_web.pdf",
+      "date": null
+    },
+    "coup": {
+      "nom": "Que Choisir, face à un arrêt du cœur",
+      "adresse": "https://www.quechoisir.org/enquete-faire-contre-malaise-cardiaque-bon-coeur-n1413",
+      "date": null
+    },
+    "brulure": {
+      "nom": "OMS, les brûlures",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/burns",
+      "date": null
+    },
+    "morsure": {
+      "nom": "OMS, les morsures d'animaux",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/animal-bites",
+      "date": null
+    },
+    "noyade": {
+      "nom": "OMS, la noyade",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/drowning",
+      "date": null
+    },
+    "convulse": {
+      "nom": "Groupama, la crise d’épilepsie",
+      "adresse": "https://www.groupama.fr/mutuelle-sante/gestes-premiers-secours/crise-epilepsie/",
+      "date": null
+    },
+    "msf": {
+      "nom": "Médecins sans frontières, les convulsions",
+      "adresse": "https://medicalguidelines.msf.org/viewport/CG/francais/convulsions-16689374.html",
+      "date": null
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "fiches": [
+    {
+      "id": "coeur",
+      "nom": "Il ne répond pas et ne respire pas",
+      "phrase": "Appuie fort sur sa poitrine tout de suite : chaque minute compte.",
+      "groupe": "respire",
+      "mots": "arrêt cardiaque massage cœur coeur respire plus inconscient mort",
+      "faits": [
+        {
+          "valeur": "Appuie sur la poitrine",
+          "detail": "fort, au milieu, deux fois par seconde"
+        },
+        {
+          "valeur": "Attendre les secours sans rien faire",
+          "detail": "même un geste mal fait vaut mieux que rien"
+        },
+        {
+          "valeur": "Le 185 ou le 180",
+          "detail": "gratuit, jour et nuit"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les gestes",
+          "etapes": ["Fais appeler les secours.", "Allonge la personne sur le dos, sur le sol dur.", "Mets tes deux mains au milieu de la poitrine, bras tendus.", "Appuie fort et vite, sans t’arrêter.", "Relaie-toi avec quelqu’un jusqu’à l’arrivée des secours."]
+        },
+        {
+          "titre": "Tu sais souffler ?",
+          "texte": "Deux souffles, bouche contre bouche, après trente pressions. Tu ne sais pas ? Appuie seulement."
+        }
+      ],
+      "sources": ["rcr", "coup"]
+    },
+    {
+      "id": "inconscient",
+      "nom": "Il ne répond pas mais il respire",
+      "phrase": "Mets-le sur le côté pour que sa langue ne l'étouffe pas.",
+      "groupe": "respire",
+      "mots": "évanoui malaise perd connaissance position latérale côté tombé",
+      "faits": [
+        {
+          "valeur": "Mets-le sur le côté",
+          "detail": "la bouche vers le sol"
+        },
+        {
+          "valeur": "Le laisser sur le dos",
+          "detail": "sa langue peut boucher la gorge"
+        },
+        {
+          "valeur": "Le 185 ou le 180",
+          "detail": "gratuit, jour et nuit"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les gestes",
+          "etapes": ["Parle-lui, serre sa main : il ne répond pas.", "Desserre la ceinture et le col.", "Bascule doucement la tête en arrière et regarde s’il respire.", "Tourne-le sur le côté.", "Regarde sans arrêt s’il respire, jusqu’à l’arrivée des secours."]
+        }
+      ],
+      "sources": ["pls"]
+    },
+    {
+      "id": "etouffement",
+      "nom": "Quelqu'un s'étouffe",
+      "phrase": "Une arête, un bonbon, une cacahuète : cinq claques dans le dos.",
+      "groupe": "respire",
+      "mots": "arête poisson avaler travers étouffement bébé heimlich coincé gorge",
+      "faits": [
+        {
+          "valeur": "Cinq claques entre les épaules",
+          "detail": "avec le plat de la main, la personne penchée en avant"
+        },
+        {
+          "valeur": "Taper s’il tousse encore",
+          "detail": "tant qu’il tousse, laisse-le tousser"
+        },
+        {
+          "valeur": "Le 185 ou le 180",
+          "detail": "gratuit, jour et nuit"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les gestes",
+          "etapes": ["Il ne peut plus parler, ni tousser, ni respirer : penche-le en avant.", "Donne cinq claques entre les épaules.", "Toujours bloqué ? Passe derrière lui, le poing au-dessus du nombril, et tire d’un coup vers toi et vers le haut.", "Recommence : cinq claques, puis le ventre."]
+        },
+        {
+          "titre": "Chez un bébé",
+          "etapes": ["N’appuie jamais sur son ventre.", "Couche-le sur ton avant-bras, le visage vers le sol.", "Donne cinq claques dans le dos.", "Retourne-le et appuie avec deux doigts au milieu de la poitrine."]
+        }
+      ],
+      "sources": ["etouffe"]
+    },
+    {
+      "id": "noyade",
+      "nom": "Une noyade",
+      "phrase": "Ne saute pas si tu ne sais pas sauver : tends quelque chose.",
+      "groupe": "respire",
+      "mots": "eau lagune mer piscine baignade noyé marigot puits",
+      "faits": [
+        {
+          "valeur": "Tends un bâton ou une corde",
+          "detail": "ou lance un bidon vide fermé"
+        },
+        {
+          "valeur": "Sauter si tu nages mal",
+          "detail": "on se noie souvent à deux"
+        },
+        {
+          "valeur": "Le 185 ou le 180",
+          "detail": "gratuit, jour et nuit"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Une fois sorti de l’eau",
+          "etapes": ["Regarde s’il respire.", "Il respire : mets-le sur le côté et tiens-le au chaud.", "Il ne respire pas : souffle deux fois si tu sais, puis appuie sur la poitrine.", "Même s’il va mieux, emmène-le à l’hôpital."],
+          "sources": ["rcr", "pls"]
+        },
+        {
+          "titre": "Éviter",
+          "texte": "Un petit enfant se noie sans bruit. Couvre les puits et les fûts, et ne le quitte pas des yeux près de l'eau.",
+          "sources": ["noyade"]
+        }
+      ],
+      "sources": ["noyade", "rcr"]
+    },
+    {
+      "id": "saignement",
+      "nom": "Ça saigne beaucoup",
+      "phrase": "Appuie sur la plaie et ne lâche plus.",
+      "groupe": "blessure",
+      "mots": "sang coupure machette hémorragie plaie blessure couteau",
+      "faits": [
+        {
+          "valeur": "Appuie fort sur la plaie",
+          "detail": "avec un linge propre, ou un sachet autour de la main"
+        },
+        {
+          "valeur": "Retirer ce qui est planté",
+          "detail": "le fer ou le verre bouche la plaie"
+        },
+        {
+          "valeur": "Le 185 ou le 180",
+          "detail": "gratuit, jour et nuit"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les gestes",
+          "etapes": ["Appuie avec la paume de la main.", "Allonge la personne.", "Fais appeler les secours.", "Garde la pression jusqu’à leur arrivée."]
+        },
+        {
+          "titre": "Ne donne rien",
+          "texte": "Ni à boire ni à manger, même si la personne le demande."
+        }
+      ],
+      "sources": ["saigne"]
+    },
+    {
+      "id": "plaie-grave",
+      "nom": "Une plaie profonde",
+      "phrase": "Au ventre, à la poitrine ou à l'œil, chaque plaie a sa position.",
+      "groupe": "blessure",
+      "mots": "plaie profonde ventre poitrine œil oeil couteau balle",
+      "faits": [
+        {
+          "valeur": "Installe bien la personne",
+          "detail": "la position dépend de la plaie"
+        },
+        {
+          "valeur": "Fouiller ou nettoyer dedans",
+          "detail": "n’enlève rien de ce qui est planté"
+        },
+        {
+          "valeur": "Le 185 ou le 180",
+          "detail": "gratuit, jour et nuit"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "La bonne position",
+          "lignes": [
+            ["À la poitrine", "À demi assis"],
+            ["Au ventre", "Allongé, jambes pliées"],
+            ["À l’œil", "Sur le dos, les yeux fermés"]
+          ]
+        }
+      ],
+      "sources": ["plaie"]
+    },
+    {
+      "id": "brulure",
+      "nom": "Une brûlure",
+      "phrase": "De l'eau fraîche qui coule, et rien d'autre dessus.",
+      "groupe": "blessure",
+      "mots": "feu eau chaude huile chaude brûlé gaz marmite",
+      "faits": [
+        {
+          "valeur": "L’eau fraîche qui coule",
+          "detail": "environ 20 minutes"
+        },
+        {
+          "valeur": "Dentifrice, huile, beurre, glace",
+          "detail": "ils aggravent la brûlure"
+        },
+        {
+          "valeur": "Hôpital si c’est grand ou profond",
+          "detail": "ou au visage, aux mains, ou chez un bébé"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les gestes",
+          "etapes": ["Éloigne la personne du feu ou de la marmite.", "Mets la brûlure sous l’eau.", "Enlève les habits, sauf ce qui colle à la peau.", "Couvre avec un linge propre.", "Ne perce pas les cloques."]
+        }
+      ],
+      "sources": ["brulure", "chaud"]
+    },
+    {
+      "id": "courant",
+      "nom": "Quelqu’un a pris le courant",
+      "phrase": "Coupe le courant avant de le toucher, sinon tu y restes aussi.",
+      "groupe": "accident",
+      "mots": "courant électricité électrocution fil prise compteur choc",
+      "faits": [
+        {
+          "valeur": "Coupe le courant",
+          "detail": "au compteur, ou au disjoncteur"
+        },
+        {
+          "valeur": "Le toucher avant",
+          "detail": "le courant passe d’un corps à l’autre"
+        },
+        {
+          "valeur": "Le 185 ou le 180",
+          "detail": "et le 179 pour un câble tombé dans la rue"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ensuite",
+          "etapes": ["Appelle les secours.", "Il ne respire pas : appuie sur la poitrine.", "Il respire mais ne répond pas : mets-le sur le côté."],
+          "sources": ["alerte", "rcr", "pls"]
+        }
+      ],
+      "sources": ["alerte", "rcr"]
+    },
+    {
+      "id": "produit-avale",
+      "nom": "Il a avalé un produit",
+      "phrase": "Javel, soude, pétrole : ne le fais pas vomir et ne lui donne rien.",
+      "groupe": "accident",
+      "mots": "javel soude pétrole poison produit avalé enfant médicament empoisonné",
+      "faits": [
+        {
+          "valeur": "Garde le flacon",
+          "detail": "et montre-le au soignant"
+        },
+        {
+          "valeur": "Faire vomir, ou donner du lait",
+          "detail": "le produit brûle une deuxième fois en remontant"
+        },
+        {
+          "valeur": "Le 185 ou le 180",
+          "detail": "gratuit, jour et nuit"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les gestes",
+          "etapes": ["Enlève ce qui reste dans la bouche.", "Appelle, et dis quel produit et combien.", "Emmène la personne à l’hôpital avec le flacon."]
+        },
+        {
+          "titre": "Éviter",
+          "texte": "Ne garde jamais un produit dans une bouteille d'eau ou de jus. Range-le en hauteur."
+        }
+      ],
+      "sources": ["chaud"]
+    },
+    {
+      "id": "douleur-poitrine",
+      "nom": "Une douleur qui serre la poitrine",
+      "phrase": "Un étau dans la poitrine : c'est peut-être le cœur.",
+      "groupe": "malaise",
+      "mots": "cœur coeur infarctus poitrine douleur bras mâchoire crise cardiaque",
+      "faits": [
+        {
+          "valeur": "Mets la personne au repos",
+          "detail": "assise ou couchée, comme elle préfère"
+        },
+        {
+          "valeur": "La faire marcher",
+          "detail": "même pour aller à la voiture, si on peut l’éviter"
+        },
+        {
+          "valeur": "Le 185 ou le 180",
+          "detail": "gratuit, jour et nuit"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les signes",
+          "etapes": ["La douleur serre comme un étau.", "Elle va parfois dans le bras, la mâchoire ou le dos.", "La personne a peur et transpire."]
+        },
+        {
+          "titre": "À dire aux secours",
+          "etapes": ["Depuis quand ça fait mal.", "Si c’est la première fois.", "Les médicaments qu’elle prend."]
+        }
+      ],
+      "sources": ["malaise"]
+    },
+    {
+      "id": "convulsions",
+      "nom": "Une crise, des convulsions",
+      "phrase": "Protège la tête, attends la fin, puis tourne la personne sur le côté.",
+      "groupe": "malaise",
+      "mots": "crise épilepsie convulsion tremble tombe bave fièvre enfant",
+      "faits": [
+        {
+          "valeur": "Protège la tête",
+          "detail": "avec un pagne plié ou ta main"
+        },
+        {
+          "valeur": "La tenir de force",
+          "detail": "laisse la crise passer"
+        },
+        {
+          "valeur": "Appelle si ça dure 5 minutes",
+          "detail": "ou si ça recommence, ou si c’est un petit enfant"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les gestes",
+          "etapes": ["Regarde l’heure.", "Éloigne ce qui peut la blesser.", "Desserre les habits.", "À la fin, mets-la sur le côté et reste avec elle."],
+          "sources": ["convulse"]
+        },
+        {
+          "titre": "Un enfant brûlant de fièvre",
+          "texte": "C'est souvent le palu. Va tout de suite au centre de santé, même si la crise est finie.",
+          "sources": ["msf"]
+        }
+      ],
+      "sources": ["convulse", "msf"]
+    },
+    {
+      "id": "serpent",
+      "nom": "Une morsure de serpent",
+      "phrase": "Ne bouge plus la partie mordue et pars à l'hôpital.",
+      "groupe": "morsure",
+      "mots": "serpent mordu venin sérum vipère cobra mamba",
+      "faits": [
+        {
+          "valeur": "Ne bouge plus le bras ou la jambe",
+          "detail": "le venin avance moins vite"
+        },
+        {
+          "valeur": "Garrot, coupure, aspirer",
+          "detail": "ils abîment et font perdre du temps"
+        },
+        {
+          "valeur": "L’hôpital, tout de suite",
+          "detail": "seul le sérum arrête le venin"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les gestes",
+          "etapes": ["Éloigne-toi du serpent, n’essaie pas de l’attraper.", "Enlève la bague, la montre, la chaussure.", "Cale le bras ou la jambe pour qu’il ne bouge plus.", "Fais-toi porter ou emmener à moto, sans marcher."]
+        }
+      ],
+      "sources": ["morsure"]
+    },
+    {
+      "id": "chien",
+      "nom": "Mordu par un chien",
+      "phrase": "Quinze minutes d'eau et de savon, puis le vaccin contre la rage.",
+      "groupe": "morsure",
+      "mots": "chien rage morsure chat singe griffure",
+      "faits": [
+        {
+          "valeur": "Lave à l’eau et au savon",
+          "detail": "pendant 15 minutes"
+        },
+        {
+          "valeur": "Attendre de voir",
+          "detail": "quand la rage se montre, il est trop tard"
+        },
+        {
+          "valeur": "Le centre de santé, le jour même",
+          "detail": "demande le vaccin contre la rage"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "La rage",
+          "texte": "Une griffure ou une petite morsure compte aussi. Le chien du voisin peut la donner, même s'il a l'air calme."
+        }
+      ],
+      "sources": ["morsure"]
+    }
+  ]
+}

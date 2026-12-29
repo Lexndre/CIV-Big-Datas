@@ -1,0 +1,273 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "dep": {
+      "nom": "OMS, la dépression",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/depression",
+      "date": null
+    },
+    "sui": {
+      "nom": "OMS, le suicide",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/suicide",
+      "date": null
+    },
+    "psy": {
+      "nom": "OMS Afrique, la santé mentale",
+      "adresse": "https://afro.who.int/fr/countries/cote-divoire/news/cote-divoire-des-soins-appropries-en-sante-mentale-dans-des-camps-de-priere",
+      "date": "2023"
+    },
+    "n143": {
+      "nom": "Abidjan.net, le 143 et les psychologues",
+      "adresse": "https://news.abidjan.net/articles/734304/bientot-une-decentralisation-renforcee-des-services-de-sante-mentale-a-tous-les-niveaux-de-la-pyramide-sanitaire-ministere-de-la-sante",
+      "date": "2024-09-12"
+    },
+    "bing": {
+      "nom": "Fraternité Matin, l'hôpital de Bingerville",
+      "adresse": "https://www.fratmat.info/article/2633809/societe/sante/hopital-psychiatrique-de-bingerville-plaidoyer-pour-lacquisition-dun-espace-daccueil",
+      "date": "2025-05"
+    },
+    "manger": {
+      "nom": "OMS, bien manger",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/healthy-diet",
+      "date": null
+    },
+    "sel": {
+      "nom": "OMS, le sel",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/salt-reduction",
+      "date": null
+    },
+    "bouger": {
+      "nom": "OMS, bouger",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/physical-activity",
+      "date": null
+    },
+    "poids": {
+      "nom": "OMS, les chiffres de la Côte d'Ivoire",
+      "adresse": "https://data.who.int/countries/384",
+      "date": "2024"
+    },
+    "tabac": {
+      "nom": "OMS, le tabac",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/tobacco",
+      "date": null
+    },
+    "tabac-ci": {
+      "nom": "Banque mondiale, le tabac",
+      "adresse": "https://data.worldbank.org/indicator/SH.PRV.SMOK?locations=CI",
+      "date": "2024"
+    },
+    "alcool": {
+      "nom": "OMS, l'alcool",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/alcohol",
+      "date": null
+    },
+    "casa": {
+      "nom": "Seneweb avec l’AFP, un centre pour sortir de la drogue",
+      "adresse": "https://seneweb.com/en/news/Afrique/a-abidjan-un-centre-daccueil-pour-sortir-de-la-drogue-et-des-fumoirs_n_470451.html",
+      "date": "2026"
+    },
+    "kad": {
+      "nom": "Fraternité Matin, le « kadhafi »",
+      "adresse": "https://www.fratmat.info/article/233353/societe/lutte-contre-kadhafi-les-recommandations-des-pharmaciens-de-cote-divoire",
+      "date": null
+    },
+    "dose": {
+      "nom": "Allo Docteurs, le « kadhafi »",
+      "adresse": "https://www.allodocteurs.fr/drogue-kadhafi-des-risques-pour-la-sante-meme-a-petite-dose-40822.html",
+      "date": null
+    },
+    "jeunes": {
+      "nom": "Le360 Afrique, la drogue à l'école",
+      "adresse": "https://afrique.le360.ma/societe/cote-divoire-drogue-en-milieu-scolaire-un-fleau-dope-par-une-demission-generale_ZCTX4ZEYMVD47AWN2NUGIVBJTY/",
+      "date": "2026-01-29"
+    },
+    "retard": {
+      "nom": "Banque mondiale, les enfants trop petits pour leur âge",
+      "adresse": "https://data.worldbank.org/indicator/SH.STA.STNT.ZS?locations=CI",
+      "date": "2021"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "page": {
+    "titre": "Tu te sens bien ?",
+    "phrase": "La tête, l'assiette, le sport, et comment arrêter ce qui fait du mal.",
+    "voisines": ["soins", "maladies", "manger"]
+  },
+  "methode": [
+    ["Les conseils", "ils résument les pages de l'OMS. Un soignant ivoirien doit encore les relire."],
+    ["Les drogues", "le nombre d'usagers est l'avis d'un médecin du centre CASA, pas un comptage. Les 12 % viennent des Nations unies, lus dans la presse."]
+  ],
+  "parties": [
+    {
+      "id": "tete",
+      "titre": "La santé dans la tête",
+      "blocs": [
+        {
+          "id": "triste",
+          "titre": "Fatigue, ou dépression ?",
+          "etapes": ["Tu es triste ou vide presque toute la journée, depuis deux semaines.", "Plus rien ne te fait plaisir.", "Tu dors mal, ou tu dors trop.", "Tu te sens coupable, ou bon à rien.", "Tu n’arrives plus à te concentrer."],
+          "texte": "Si tu te reconnais, ce n'est ni de la paresse ni un sort. C'est une maladie, et elle se soigne en parlant, parfois avec un médicament.",
+          "mots": "dépression triste stress déprime moral psychologue",
+          "sources": ["dep"]
+        },
+        {
+          "id": "parler",
+          "titre": "Parler à quelqu’un",
+          "gros": {
+            "valeur": "143",
+            "phrase": "le numéro vert de la santé : un appel gratuit, jour et nuit."
+          },
+          "texte": "Tu penses à mourir ? Dis-le maintenant à une personne de confiance, ou appelle. Quelqu'un te le dit ? Écoute, ne le laisse pas seul, éloigne ce qui est dangereux, et emmène-le à l'hôpital.",
+          "mots": "suicide mourir écoute aide psychologue parler",
+          "sources": ["n143", "sui"]
+        },
+        {
+          "id": "ou-consulter",
+          "titre": "Où consulter",
+          "lignes": [
+            ["Centres de soins pour la santé mentale", "34"],
+            ["Spécialistes dans tout le pays", "Moins de 100"],
+            ["Hôpital public spécialisé", "Bingerville"],
+            ["Camps de prière et autres lieux", "541"]
+          ],
+          "texte": "Plus de 98 % de ces camps ne donnent aucun soin. Un centre de santé ordinaire peut déjà t'orienter.",
+          "debut": "2023",
+          "mots": "psychiatre psychologue fou folie bingerville camp de prière",
+          "sources": ["psy", "bing", "n143"]
+        },
+        {
+          "id": "suicides",
+          "titre": "Ce que le ministère a compté",
+          "debut": "2021",
+          "lignes": [
+            ["Suicides, de 2019 à 2021", "418"],
+            ["Tentatives", "927"]
+          ],
+          "texte": "Beaucoup de familles n'en parlent pas : le vrai nombre est plus grand. En parler n'y pousse pas, ça aide.",
+          "mots": "suicide nombre",
+          "sources": ["n143"]
+        }
+      ]
+    },
+    {
+      "id": "assiette",
+      "titre": "Bien manger et bouger",
+      "blocs": [
+        {
+          "id": "assiette-jour",
+          "titre": "Ton assiette, chaque jour",
+          "lignes": [
+            ["Fruits et légumes", "400 g, soit cinq portions"],
+            ["Sucre ajouté", "Moins de 12 petites cuillères"],
+            ["Sel, avec les cubes de bouillon", "Moins d’une petite cuillère"],
+            ["Huile", "Peu, et pas déjà brûlée"]
+          ],
+          "texte": "Une bouteille de soda en prend déjà une grande part. L'attiéké, le poisson, le gombo et l'orange font déjà un bon repas.",
+          "mots": "manger équilibré légumes sucre sel cube maggi régime",
+          "sources": ["manger", "sel"]
+        },
+        {
+          "id": "bouger",
+          "titre": "Bouger",
+          "gros": {
+            "valeur": "150 minutes",
+            "phrase": "par semaine pour un adulte. Une heure par jour pour un enfant."
+          },
+          "calcul": {
+            "phrase": "Cela fait environ {r} minutes par jour : marcher vite jusqu’à l’arrêt compte.",
+            "compte": "150 / 7"
+          },
+          "mots": "sport marcher exercice courir",
+          "sources": ["bouger"]
+        },
+        {
+          "id": "poids",
+          "titre": "Le poids",
+          "debut": "2024",
+          "parts": {
+            "titre": "Adultes obèses, en 2024",
+            "unite": "%",
+            "max": 100,
+            "lignes": [
+              ["Femmes", 17.7],
+              ["Hommes", 8.2],
+              ["Tous", 12.8]
+            ]
+          },
+          "texte": "Obèse veut dire un poids qui abîme la santé : le cœur, le sucre, les genoux. Avoir des formes n'est pas forcément l'être.",
+          "mots": "gros obésité surpoids maigrir régime",
+          "sources": ["poids"]
+        },
+        {
+          "id": "trop-petits",
+          "titre": "Les enfants mal nourris",
+          "debut": "2021",
+          "gros": {
+            "valeur": "23 %",
+            "phrase": "des moins de cinq ans sont trop petits pour leur âge."
+          },
+          "texte": "C'est le signe qu'ils ont manqué de bons aliments longtemps. Un œuf, du haricot ou du poisson dans la bouillie changent beaucoup.",
+          "mots": "malnutrition enfant petit bouillie",
+          "sources": ["retard"]
+        }
+      ]
+    },
+    {
+      "id": "arreter",
+      "titre": "Alcool, tabac et drogues",
+      "blocs": [
+        {
+          "id": "tabac",
+          "titre": "Le tabac",
+          "debut": "2024",
+          "parts": {
+            "titre": "Adultes qui fument",
+            "unite": "%",
+            "max": 100,
+            "lignes": [
+              ["En 2000", 21.4],
+              ["En 2024", 7.3]
+            ]
+          },
+          "texte": "Trois fois moins qu'en 2000. La chicha est aussi du tabac. Si tu veux arrêter, un soignant peut t'aider : seul, c'est plus dur.",
+          "mots": "cigarette fumer chicha tabac arrêter",
+          "sources": ["tabac", "tabac-ci"]
+        },
+        {
+          "id": "alcool",
+          "titre": "L’alcool",
+          "texte": "Aucune quantité n'est sans danger pour le corps. Enceinte, ou au volant, c'est zéro. Tu bois tous les jours, ou tu trembles quand tu ne bois pas : parles-en à un médecin avant d'arrêter d'un coup.",
+          "mots": "alcool boire bière koutoukou vin arrêter alcoolique",
+          "sources": ["alcool"]
+        },
+        {
+          "id": "drogues",
+          "titre": "Les drogues",
+          "lignes": [
+            ["Le « kadhafi »", "Tramadol et alcool mélangés"],
+            ["Le risque", "Grave, même à petite dose"],
+            ["Pour un usager, la loi", "1 à 3 mois de prison, depuis 2022"],
+            ["Usagers à Abidjan, selon un médecin", "30 000 à 40 000"],
+            ["Élèves de 15 à 24 ans qui ont essayé dans l’année", "12 %"]
+          ],
+          "mots": "drogue tramadol kadhafi fumoir cannabis tramol",
+          "sources": ["kad", "dose", "casa", "jeunes"]
+        },
+        {
+          "id": "sortir-drogue",
+          "titre": "S’en sortir",
+          "gros": {
+            "valeur": "Gratuit",
+            "phrase": "au centre CASA, à Abidjan, ouvert depuis 2018."
+          },
+          "texte": "On peut s'y reposer, se laver, voir un médecin ou un psychologue.",
+          "mots": "désintoxication centre drogue aide casa",
+          "sources": ["casa"]
+        }
+      ]
+    }
+  ]
+}

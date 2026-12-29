@@ -1,0 +1,292 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "cpn": {
+      "nom": "OMS, les visites de grossesse",
+      "adresse": "https://www.who.int/fr/publications/i/item/WHO-RHR-16.12",
+      "date": "2016"
+    },
+    "msf": {
+      "nom": "Médecins sans frontières, les consultations prénatales",
+      "adresse": "https://medicalguidelines.msf.org/fr/node/456",
+      "date": null
+    },
+    "plan": {
+      "nom": "OMS Afrique, le plan d'accouchement à Bouaké",
+      "adresse": "https://www.afro.who.int/fr/photo-story/un-plan-daccouchement-pour-reduire-les-deces-maternels-en-cote-divoire",
+      "date": null
+    },
+    "gratuit": {
+      "nom": "Ministère de la Santé, soins gratuits",
+      "adresse": "https://sante.gouv.ci/index.php/actualite/1153",
+      "date": "2021-07"
+    },
+    "mm": {
+      "nom": "OMS, la mortalité maternelle",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/maternal-mortality",
+      "date": null
+    },
+    "mm-ci": {
+      "nom": "Banque mondiale, la mortalité maternelle",
+      "adresse": "https://data.worldbank.org/indicator/SH.STA.MMRT?locations=CI",
+      "date": "2023"
+    },
+    "cpn-ci": {
+      "nom": "Banque mondiale, les visites de grossesse",
+      "adresse": "https://data.worldbank.org/indicator/SH.STA.ANVC.ZS?locations=CI",
+      "date": "2016"
+    },
+    "nn": {
+      "nom": "OMS, le nouveau-né",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/newborn-mortality",
+      "date": null
+    },
+    "sein": {
+      "nom": "OMS, l'alimentation du bébé",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/infant-and-young-child-feeding",
+      "date": null
+    },
+    "sein-ci": {
+      "nom": "Banque mondiale, l'allaitement",
+      "adresse": "https://data.worldbank.org/indicator/SH.STA.BFED.ZS?locations=CI",
+      "date": "2016"
+    },
+    "pev": {
+      "nom": "Alwihda Info, les vaccins gratuits",
+      "adresse": "https://www.alwihdainfo.com/cote-divoire-la-gratuite-du-pev-un-levier-decisif-pour-la-vaccination-infantile/",
+      "date": "2026"
+    },
+    "contra": {
+      "nom": "OMS, la contraception",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/family-planning-contraception",
+      "date": null
+    },
+    "contra-ci": {
+      "nom": "Banque mondiale, la contraception",
+      "adresse": "https://data.worldbank.org/indicator/SP.DYN.CONU.ZS?locations=CI",
+      "date": "2022"
+    },
+    "pf": {
+      "nom": "Koaci, la contraception gratuite",
+      "adresse": "https://www.koaci.com/article/2026/02/26/cote-divoire/sante/cote-divoire-depuis-dabou-legouvernement-et-ses-partenaires-lancent-lacces-universel-a-la-contraception-moderne-dun-cout-de-25-milliards-fcfa-pour-accelerer-le-planning-familial_194700.html",
+      "date": "2026-02-26"
+    },
+    "ist": {
+      "nom": "OMS, les infections du sexe",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/sexually-transmitted-infections-(stis)",
+      "date": null
+    },
+    "ado": {
+      "nom": "Banque mondiale, les mères adolescentes",
+      "adresse": "https://data.worldbank.org/indicator/SP.ADO.TFRT?locations=CI",
+      "date": "2024"
+    },
+    "ecole": {
+      "nom": "APA News, les grossesses à l’école",
+      "adresse": "https://fr.apanews.net/education/rci-education-baisse-des-grossesses-a-4-266-cas-en-2025/",
+      "date": "2025"
+    },
+    "loi": {
+      "nom": "Connectionivoirienne, ce que dit la loi",
+      "adresse": "https://connectionivoirienne.net/2025/04/15/sante-de-la-reproduction-en-cote-divoire-livg-nest-plus-un-crime-dans-certains-cas-mais-peu-de-femmes-le-savent/",
+      "date": "2025-04-15"
+    },
+    "loi2": {
+      "nom": "Abidjan.net, informer sur la loi",
+      "adresse": "https://news.abidjan.net/articles/740960/sante-cote-divoire-une-campagne-de-sensibilisation-pour-informer-sur-livg-legale-et-lutter-contre-la-stigmatisation",
+      "date": "2025-04"
+    },
+    "avort": {
+      "nom": "OMS, l'avortement",
+      "adresse": "https://www.who.int/fr/news-room/fact-sheets/detail/abortion",
+      "date": null
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "page": {
+    "titre": "Tu attends un enfant ?",
+    "phrase": "Les visites, l'accouchement, le bébé, et comment choisir le bon moment.",
+    "voisines": ["soins", "maladies", "famille"]
+  },
+  "methode": [
+    ["Les chiffres", "ils viennent des enquêtes nationales, lues à la Banque mondiale. Certains sont de 2016 : ce sont les derniers publiés."],
+    ["Les conseils", "ils résument les pages de l'OMS et de Médecins sans frontières. Une sage-femme ou un médecin doit encore les relire. Ils ne remplacent pas une visite."],
+    ["L'avortement", "nous résumons la loi d'après deux articles de presse, pas d'après le Journal officiel."]
+  ],
+  "parties": [
+    {
+      "id": "grossesse",
+      "titre": "Pendant la grossesse",
+      "blocs": [
+        {
+          "id": "huit-visites",
+          "titre": "Combien de visites",
+          "gros": {
+            "valeur": "8 visites",
+            "phrase": "au moins, dont la première avant trois mois."
+          },
+          "parts": {
+            "titre": "En Côte d’Ivoire, en 2016",
+            "unite": "%",
+            "max": 100,
+            "lignes": [
+              ["Une visite ou plus", 93.2],
+              ["Quatre visites ou plus", 51.3]
+            ]
+          },
+          "mots": "consultation prénatale cpn enceinte grossesse visite",
+          "sources": ["cpn", "cpn-ci"]
+        },
+        {
+          "id": "danger-grossesse",
+          "titre": "Va tout de suite à l’hôpital si",
+          "etapes": ["Tu saignes.", "Tu as très mal à la tête, ou tu vois trouble.", "Tu as de la fièvre.", "Tu perds les eaux, ou tu as des contractions trop tôt.", "Tu convulses, ou tu perds connaissance."],
+          "texte": "Même la nuit, même si ça passe. La tension et le saignement sont les deux grands dangers.",
+          "mots": "enceinte saigne mal de tête fièvre danger grossesse",
+          "sources": ["msf", "mm"]
+        },
+        {
+          "id": "gratuit-mere",
+          "titre": "Ce qui est gratuit",
+          "debut": "2021",
+          "lignes": [
+            ["Les visites de grossesse", "Oui"],
+            ["L’accouchement", "Oui"],
+            ["La césarienne", "Oui"],
+            ["Les soins de l’enfant, jusqu’à 5 ans", "Oui"]
+          ],
+          "texte": "C'est la règle dans les hôpitaux publics. Quand les kits manquent, on te demande parfois d'acheter : fais-toi donner un reçu.",
+          "lien": ["Ce que ça coûte vraiment", "/se-soigner"],
+          "mots": "gratuit accouchement césarienne prix hôpital public",
+          "sources": ["gratuit"]
+        }
+      ]
+    },
+    {
+      "id": "accouchement",
+      "titre": "Le jour de la naissance",
+      "blocs": [
+        {
+          "id": "plan-accouchement",
+          "titre": "Prépare ce jour-là",
+          "etapes": ["Choisis la maternité avec ta sage-femme.", "Mets de l’argent de côté, un peu chaque mois.", "Garde le numéro d’un chauffeur.", "Décide qui vient avec toi, et qui garde les enfants.", "Prépare le sac : pagnes, habits du bébé, serviettes, carnet."],
+          "lien": ["Où l’on accouche avec un soignant", "/se-soigner#accouchement"],
+          "mots": "accoucher maternité sac plan naissance",
+          "sources": ["plan"]
+        },
+        {
+          "id": "meres",
+          "titre": "Les mères qui meurent",
+          "debut": "2023",
+          "gros": {
+            "valeur": "359",
+            "phrase": "femmes pour 100 000 naissances, en 2023."
+          },
+          "parts": {
+            "titre": "Décès pour 100 000 naissances",
+            "unite": "",
+            "lignes": [
+              ["En 2021", 459],
+              ["En 2022", 409],
+              ["En 2023", 359]
+            ]
+          },
+          "texte": "La première cause est le saignement après la naissance. Une piqûre faite à temps l'arrête.",
+          "mots": "mortalité maternelle décès mère accouchement",
+          "sources": ["mm", "mm-ci"]
+        }
+      ]
+    },
+    {
+      "id": "bebe",
+      "titre": "Les premiers mois",
+      "blocs": [
+        {
+          "id": "danger-bebe",
+          "titre": "Un nouveau-né à emmener vite",
+          "etapes": ["Il ne tète plus, ou il bouge peu.", "Il respire vite ou mal.", "Il est très chaud, ou très froid.", "Il convulse."],
+          "texte": "Garde-le au chaud, contre ta peau, même pendant le trajet.",
+          "mots": "bébé nouveau né malade fièvre tète",
+          "sources": ["nn"]
+        },
+        {
+          "id": "le-sein",
+          "titre": "Le sein",
+          "debut": "2016",
+          "gros": {
+            "valeur": "6 mois",
+            "phrase": "avec le lait de la mère, et rien d’autre. Même pas d’eau."
+          },
+          "texte": "Mets le bébé au sein dans l'heure qui suit la naissance. À six mois, ajoute la bouillie et les purées, et continue le sein jusqu'à deux ans ou plus. En 2016, 23 % des bébés de moins de six mois ne prenaient que le sein.",
+          "mots": "allaiter allaitement lait biberon bouillie bébé eau",
+          "sources": ["sein", "sein-ci"]
+        },
+        {
+          "id": "vaccins-bebe",
+          "titre": "Ses vaccins",
+          "gros": {
+            "valeur": "0 F",
+            "phrase": "jusqu’à deux ans, dans les centres publics."
+          },
+          "texte": "On commence à la naissance. Le carnet donne chaque date : garde-le bien.",
+          "lien": ["Où en sont les vaccins", "/maladies#vaccins"],
+          "mots": "vaccin carnet bébé gratuit pev",
+          "sources": ["pev"]
+        }
+      ]
+    },
+    {
+      "id": "choisir",
+      "titre": "Choisir quand avoir un enfant",
+      "blocs": [
+        {
+          "id": "contraception",
+          "titre": "Les moyens de ne pas tomber enceinte",
+          "large": true,
+          "lignes": [
+            ["Implant, sous la peau du bras", "Plusieurs années"],
+            ["Stérilet", "Plusieurs années"],
+            ["Piqûre", "Quelques mois"],
+            ["Pilule", "Un comprimé par jour"],
+            ["Préservatif", "Une fois ; protège aussi du VIH et des maladies du sexe"],
+            ["Pilule du lendemain", "Après un rapport non protégé, le plus vite possible"]
+          ],
+          "texte": "La règle du pays veut que ce soit gratuit dans les centres publics. Une sage-femme t'aide à choisir. Seul le préservatif protège des maladies. En 2022, 32 % des femmes en couple utilisaient un moyen, et 22 % voulaient attendre ou s'arrêter sans rien utiliser.",
+          "mots": "contraception pilule implant stérilet piqûre planning familial capote préservatif lendemain",
+          "sources": ["contra", "pf", "contra-ci"]
+        },
+        {
+          "id": "tres-jeunes",
+          "titre": "Mère trop tôt",
+          "debut": "2024",
+          "gros": {
+            "valeur": "4 266",
+            "phrase": "élèves enceintes en 2024-2025, selon le ministère. Elles étaient 6 681 deux ans avant."
+          },
+          "texte": "Une autre commission en compte 4 481. Les deux comptes ne se font pas de la même façon.",
+          "mots": "grossesse école élève enceinte adolescente",
+          "sources": ["ado", "ecole"]
+        },
+        {
+          "id": "maladies-sexe",
+          "titre": "Les maladies du sexe",
+          "texte": "Le plus souvent, on ne sent rien. Un écoulement, une plaie, une brûlure en urinant ou un mal au bas-ventre : fais-toi examiner, avec ton ou ta partenaire. La plupart se guérissent. Sans soin, certaines empêchent d'avoir des enfants.",
+          "lien": ["La fiche du VIH", "/maladies/vih"],
+          "mots": "ist mst infection écoulement brûle pisse",
+          "sources": ["ist"]
+        },
+        {
+          "id": "loi-avortement",
+          "titre": "Ce que dit la loi sur l’avortement",
+          "debut": "2024",
+          "texte": "Depuis juin 2024, un médecin peut arrêter une grossesse quand la vie ou la santé de la femme est en danger, ou après un viol ou un inceste. Dans les autres cas, la loi le punit. Fait en cachette, avec des plantes ou des objets, il peut tuer ou rendre stérile. En cas de saignement ou de fièvre, va à l'hôpital sans attendre.",
+          "mots": "avortement avorter ivg grossesse enlever loi",
+          "sources": ["loi", "loi2", "avort"]
+        }
+      ]
+    }
+  ]
+}

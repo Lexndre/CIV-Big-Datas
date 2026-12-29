@@ -1482,8 +1482,8 @@ Puis le **chantier 38**, la grande relecture, et le **chantier 17**, la mise en 
 
 ### Chantier 20 : les annuaires de l'État
 
-1. Lire les sept documents trouvés à l'étape 2 : justice, état civil, ministère de la Femme, transports, enquête agricole, conditions de vie, santé.
-2. En sortir les chiffres utiles, avec leur page et leur date, et les ranger dans leurs pages.
+1. Lire les sept documents trouvés à l'étape 2 : justice, état civil, ministère de la Femme, transports, enquête agricole, conditions de vie, santé. **En attente** : cinq PDF demandent une autorisation de téléchargement (49 Mo en tout), et les deux enquêtes demandent un compte à la Banque mondiale. Une seule partie est faite : ce que la presse en a déjà publié.
+2. En sortir les chiffres utiles, avec leur page et leur date, et les ranger dans leurs pages. **Commencé le 29 décembre 2026** : naissances et décès écrits en 2024, naissances déclarées à temps, divorces, violences suivies par les centres. Un bloc s'écrit maintenant en données, dans `donnees/sujets/`, sans toucher au code.
 3. Mettre à jour la liste des statistiques : ce qui est trouvé, ce qui manque encore.
 
 **Ton rôle** : autoriser les téléchargements. Certaines enquêtes demandent un compte : ce sera à toi de décider.  
@@ -1498,6 +1498,8 @@ Puis le **chantier 38**, la grande relecture, et le **chantier 17**, la mise en 
 | 3 | **Avoir un enfant** (nouvelle) | 2.5 Grossesse et naissance ★ |
 | 4 | **Se soigner** ; **Hôpitaux et cliniques** ; **Pharmacies** | 2.2 La pharmacie de garde ★ |
 | 5 | **Rester en forme** (nouvelle) | 2.11 Soigner avec les plantes |
+
+**Fait le 29 décembre 2026**, étapes 1, 2, 3 et 5 : 13 gestes qui sauvent et 21 maladies ont leur fiche. « Avoir un enfant » et « Rester en forme » ouvrent avec douze blocs chacune. Les conseils résument l'OMS, la Croix-Rouge et Médecins sans frontières : **un soignant doit encore tout relire**. Il manque surtout une source ivoirienne pour les premiers secours et le vrai calendrier des vaccins, dose par dose. **Étape 4, en attente** : la pharmacie de garde change chaque semaine ; il faut quelqu'un pour la mettre à jour.
 
 **Ton rôle** : trouver un soignant pour relire les gestes qui sauvent et les fiches de maladies.  
 **Fini quand** : dix maladies ont leur fiche, et les gestes qui sauvent sont relus par un soignant.

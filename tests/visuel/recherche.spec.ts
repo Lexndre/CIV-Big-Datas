@@ -108,7 +108,7 @@ test('avant de taper, douze besoins ; une faute de frappe se corrige', async ({ 
   await expect(boite.getByRole('listitem')).toHaveCount(12);
   await champ(page).fill('paludime');
   await expect(boite.getByText(/Voici «\spaludisme\s»/)).toBeVisible({ timeout: 8000 });
-  await expect(boite.getByRole('link', { name: /^Le palu/ })).toBeVisible();
+  await expect(boite.getByRole('link', { name: /^Le palu,/ })).toBeVisible();
 });
 
 test('chaque mot de tous les jours mène à un endroit qui existe', async ({ page }) => {

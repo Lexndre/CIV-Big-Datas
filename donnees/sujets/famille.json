@@ -1,0 +1,37 @@
+{
+  "debut": "2024",
+  "fin": null,
+  "sources": {
+    "divorce": {
+      "nom": "AllAfrica, les demandes de divorce",
+      "adresse": "https://fr.allafrica.com/stories/202601100154.html",
+      "date": "2026-01-10"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["Les divorces", "le nombre vient de l'annuaire de l'état civil 2024, cité par un juriste dans la presse."]
+  ],
+  "parties": [
+    {
+      "id": "couple",
+      "titre": "Le couple",
+      "blocs": [
+        {
+          "id": "divorces",
+          "titre": "Se séparer",
+          "debut": "2024",
+          "gros": {
+            "valeur": "1 710",
+            "phrase": "demandes de divorce en 2024, chez les couples mariés à la mairie."
+          },
+          "texte": "Les couples unis à la coutume ou à la mosquée ne sont pas comptés : leur séparation ne passe pas par le tribunal.",
+          "mots": "divorce séparation mariage couple",
+          "sources": ["divorce"]
+        }
+      ]
+    }
+  ]
+}

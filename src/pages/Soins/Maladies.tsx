@@ -4,6 +4,7 @@ import { charger } from '../../data/chargement';
 import type { SeSoigner } from '../../data/types';
 import { entre } from '../../domaines/famille';
 import { francs } from '../../domaines/outils';
+import { ouvrirSerie, SERIES } from '../../domaines/fiches';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
 import { Faits } from '../Culture/Faits';
 import famille from '../Famille/Famille.module.css';
@@ -13,6 +14,8 @@ import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { sourcesDesMaladies } from '../sources';
 import { PaluEnfants, PaluPays, Vaccins } from './Prevention';
+
+const SERIE = SERIES.find((s) => s.id === 'maladies')!;
 
 let lecture: Promise<SeSoigner> | null = null;
 
@@ -48,12 +51,14 @@ const Tests = ({ s: { tests } }: { s: SeSoigner }) => (
 
 export default function Maladies() {
   const s = use(lire());
+  const fiches = use(ouvrirSerie(SERIE));
   return (
     <PageSujet
       id="maladies"
-      titre={`Palu, vaccins${INSECABLE}: où en est-on${INSECABLE}?`}
-      phrase={"Ce que coûte un palu, les tests vendus en pharmacie et les vaccins des enfants."}
+      titre={`C'est quelle maladie${INSECABLE}?`}
+      phrase={"Les signes, comment l'éviter, quand aller vite à l'hôpital. Et ce que coûte un palu."}
       sommaire={[
+        ['fiches', 'Maladie par maladie'],
         ['palu', 'Le palu'],
         ['tests', 'Les tests'],
         ['palu-enfants', 'Les enfants'],
@@ -70,6 +75,7 @@ export default function Maladies() {
           </p>
         </>
       }
+      fiches={[SERIE, fiches]}
       sources={sourcesDesMaladies(s)}
     >
       <Rangee>

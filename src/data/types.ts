@@ -310,6 +310,44 @@ export interface FichierDeFiches extends Omit<PreuvePrix, 'sources'> {
   }[];
 }
 
+/** Un bloc d'une page, écrit en données. Un de ses contenus au moins : `gros`, `texte`, `parts`, `lignes` ou `etapes`. */
+export interface BlocDeSujet {
+  /** Son ancre dans la page. */
+  id: string;
+  titre: string;
+  /** Le chiffre qu'on retient. */
+  gros?: { valeur: string; phrase: string };
+  texte?: string | string[];
+  /** Des barres : [nom, valeur, détail]. */
+  parts?: { titre: string; unite: string; max?: number; lignes: [nom: string, part: number | null, detail?: string][] };
+  lignes?: [nom: string, valeur: string][];
+  etapes?: string[];
+  /** « {r} » dans la phrase laisse sa place au résultat de `compte`, « 10747 / 365 ». */
+  calcul?: { phrase: string; compte: string };
+  /** [texte, adresse] */
+  lien?: [string, string];
+  /** Toute la largeur. */
+  large?: boolean;
+  /** Les mots de tous les jours, pour la recherche. */
+  mots?: string;
+  sources: string[];
+  fiabilite?: Fiabilite;
+  debut?: string;
+}
+
+/** `donnees/sujets/<page>.json`. */
+export interface FichierDeSujet extends Omit<PreuvePrix, 'sources'> {
+  /** Chaque source une seule fois, sous un nom court. */
+  sources: Record<string, PreuvePrix['sources'][number]>;
+  /** Pour une page faite tout entière de ces blocs. */
+  page?: { titre: string; phrase: string; voisines: [string, string, string] };
+  /** Les paragraphes de la méthode : [titre, texte]. */
+  methode: [string, string][];
+  /** Les mots compliqués. */
+  mots?: { id: string; nom: string; texte: string }[];
+  parties: { id: string; titre: string; blocs: BlocDeSujet[] }[];
+}
+
 export interface CompteurElectrique {
   id: string;
   nom: string;

@@ -37,6 +37,7 @@ import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminVille, REGISTRE, SUJETS } from './re
 import { listeSeSoigner } from './se-soigner';
 import { listeSecurite } from './securite';
 import { listeSmig } from './smig';
+import { listeSujet, SUJETS_ECRITS } from './sujets';
 import { tableau } from './tableau';
 import { listeTelephone } from './telephone';
 import { listeTemps } from './temps';
@@ -235,6 +236,7 @@ export async function rassembler(): Promise<Donnee[]> {
   const duMETROPOLES = listeGrandesVilles(metropoles).map(dePage('/grandes-villes'));
   const debrouille = listeMetiers(metiers).map(dePage('/metiers'));
   const desFiches = (await Promise.all(SERIES.map(async (s) => (await listeFiches(s)).map(dePage(s.chemin))))).flat();
+  const desSujets = (await Promise.all(SUJETS_ECRITS.map(async (id) => (await listeSujet(id)).map(dePage(SUJETS.find((s) => s.id === id)!.chemin))))).flat();
   const champs = listeAgriculture(agriculture).map(dePage('/agriculture'));
   const echanges = listeCommerce(commerce).map(dePage('/commerce-exterieur'));
   const fetesEtSport = listeCulture(culture).map(dePage('/culture'));
@@ -318,7 +320,7 @@ export async function rassembler(): Promise<Donnee[]> {
     );
     return { petites: contenu.petites.map(fait('Petite donnée')), chiffres: contenu.chiffres.map(fait('Chiffre clé')), points };
   });
-  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...durees, ...examens, ...argent, ...emplois, ...debrouille, ...desFiches, ...duMETROPOLES, ...duSECURITE, ...duSOINS, ...duFAMILLE, ...voisinage, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...reseau, ...maison, ...votes, ...calculs, ...quotidien, ...preleves, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)].map(ranger).map(marquer);
+  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...durees, ...examens, ...argent, ...emplois, ...debrouille, ...desFiches, ...desSujets, ...duMETROPOLES, ...duSECURITE, ...duSOINS, ...duFAMILLE, ...voisinage, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...reseau, ...maison, ...votes, ...calculs, ...quotidien, ...preleves, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)].map(ranger).map(marquer);
 }
 
 export const listeCatalogue = (donnees: readonly Donnee[]): Liste => ({

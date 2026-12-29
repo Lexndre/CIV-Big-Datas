@@ -5,17 +5,25 @@ import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { NumeroUtile } from '../../data/types';
+import { ouvrirSerie, SERIES } from '../../domaines/fiches';
+import { ouvrirSujet } from '../../domaines/sujets';
 import { FIABILITES, grouper, jour, texteOu } from '../../domaines/outils';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
 import communs from '../pratique.module.css';
 import { sourcesDesNumeros } from '../sources';
+import { PartiesEnDonnees, sourcesDuSujet } from '../EnDonnees';
+import { propre } from '../Culture/propre';
+import { ListeFiches } from '../Fiches/ListeFiches';
 import { ListeSources } from '../ListeSources';
+import population from '../Population/Population.module.css';
 import styles from './NumerosUtiles.module.css';
 
 /** Fond des trois caisses d'urgence. Texte blanc, contraste d'au moins 4,5:1. */
 const FONDS: Record<string, string> = { samu: '#1f57a4', pompiers: '#b8350f', police: '#2b1a2e' };
+
+const GESTES = SERIES.find((s) => s.id === 'gestes')!;
 
 let lecture: Promise<NumeroUtile[]> | null = null;
 const lire = () => (lecture ??= charger('numeros-utiles'));
@@ -42,6 +50,8 @@ const Preuve = ({ n }: { n: NumeroUtile }) => (
 
 export default function NumerosUtiles() {
   const numeros = use(lire());
+  const sujet = use(ouvrirSujet('numeros-utiles')!);
+  const gestes = use(ouvrirSerie(GESTES));
   useAncre();
   const urgences = numeros.filter((n) => n.id in FONDS);
   const groupes = grouper(numeros.filter((n) => !(n.id in FONDS)), (n) => n.groupe);
@@ -53,7 +63,15 @@ export default function NumerosUtiles() {
         <div className={communs.ouverture}>
           <div className={communs.accroche}>
             <h1>Quel numéro appeler{INSECABLE}?</h1>
-            <p>En cas d'urgence, touche une caisse pour appeler.</p>
+            <p>En cas d'urgence, touche une caisse pour appeler. En attendant les secours, regarde les gestes qui sauvent.</p>
+            <p className={population.sauts}>
+              <a href={`#${GESTES.ancre}`}>{GESTES.nom}</a>
+              {sujet.parties.map((p) => (
+                <a key={p.id} href={`#${p.id}`}>
+                  {propre(p.titre)}
+                </a>
+              ))}
+            </p>
           </div>
           <div className={styles.urgences}>
             {urgences.map((n, i) => (
@@ -67,9 +85,11 @@ export default function NumerosUtiles() {
               </Bloc3D>
             ))}
           </div>
+          <PartiesEnDonnees parties={sujet.parties} />
         </div>
 
         <div className={communs.fond}>
+          <ListeFiches serie={GESTES} fiches={gestes} />
           {[...groupes].map(([nom, liste]) => (
             <section key={nom} className={communs.section}>
               <h2>{nom}</h2>
@@ -110,8 +130,13 @@ export default function NumerosUtiles() {
                 <p>
                   <b>Mis de côté pour l'instant</b>{INSECABLE}: les numéros sans source officielle, comme le 139 pour l'écoute psychologique ou le 1324 pour les enfants. Projet indépendant, sans lien avec les services cités.
                 </p>
+                {sujet.methode.map(([nom, texte]) => (
+                  <p key={nom}>
+                    <b>{nom}</b>{INSECABLE}: {propre(texte)}
+                  </p>
+                ))}
             </div>
-            <ListeSources sources={sourcesDesNumeros(numeros)} />
+            <ListeSources sources={[...sourcesDesNumeros(numeros), ...sourcesDuSujet(sujet)]} />
           </section>
         </div>
         <Contribuer />
