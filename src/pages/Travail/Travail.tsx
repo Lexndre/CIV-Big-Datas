@@ -229,7 +229,7 @@ export default function Travail() {
         ['ta-paie', 'Ta paie'],
         ['mots', 'Les mots compliqués'],
       ]}
-      voisines={['entreprises', 'metiers', 'smig']}
+      voisines={['fiches-metiers', 'droits-au-travail', 'smig']}
       mots={motsDeLaPage('/travail', '/travail', MOTS)}
       methode={
         <>

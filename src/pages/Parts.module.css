@@ -40,14 +40,14 @@
 .parts li > i {
   grid-column: 1 / -1;
   height: 10px;
-  background: rgb(255 255 255 / 20%);
+  background: var(--rail, rgb(255 255 255 / 20%));
   border-radius: 0 4px 4px 0;
 }
 
 .parts i i {
   display: block;
   height: 100%;
-  background: #f5b32a;
+  background: var(--barre, #f5b32a);
   border-radius: 0 4px 4px 0;
 }
 

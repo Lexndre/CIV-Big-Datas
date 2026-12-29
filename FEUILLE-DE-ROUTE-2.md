@@ -607,11 +607,11 @@ Voici, partie par partie, les chiffres que le site montrera. La page « Toutes l
 | 6.1 | Personnes qui travaillent | pays, sexe, âge, région | **13,7 millions** |
 | 6.1 | Taux de chômage | sexe, âge, région, diplôme | **4,3 %** |
 | 6.1 | Emplois informels | pays, branche | **87,0 %** |
-| 6.2 | Métiers décrits, avec salaire et études | métier | **15** (métiers de la débrouille) |
+| 6.2 | Métiers décrits, avec salaire et études | métier | **38**, dont 15 de la débrouille |
 | 6.3 | Salaire médian d'un salarié du privé | métier, secteur, ville | à chercher |
 | 6.3 | Salaire moyen d'un fonctionnaire, brut | grade, ministère | **400 822 F** |
 | 6.3 | SMIG | par an depuis sa création | **75 000 F** |
-| 6.4 | Heures travaillées par semaine | métier, sexe | à chercher |
+| 6.4 | Heures travaillées par semaine | métier, sexe | à chercher ; la loi dit **40 heures** |
 | 6.4 | Accidents du travail par an | secteur | à chercher |
 | 6.4 | Salariés qui ont un contrat écrit | secteur, sexe | à chercher |
 | 6.5 | Jeunes placés en emploi ou en stage par l'État | par an, région | à chercher |
@@ -1539,6 +1539,8 @@ Puis le **chantier 38**, la grande relecture, et le **chantier 17**, la mise en 
 | 1 | **Métiers** (nouvelle) ; **La débrouille** | 6.2 Fiches de métiers ★ |
 | 2 | **Emploi et salaires** | 6.3 Ce qu'on gagne vraiment ★ |
 | 3 | **Droits au travail** (nouvelle) | 6.4 Tes droits au travail ★ |
+
+**Fait le 29 décembre 2026** : « Métiers » ouvre avec 23 fiches de métiers salariés, qui s'ajoutent aux quinze de la débrouille : 38 en tout. « Droits au travail » ouvre avec douze blocs, tirés du Code du travail et de ses décrets de 2024 et 2026. « Emploi et salaires » dit l'écart entre les femmes et les hommes, et combien touchent moins que le SMIG. Il manque la paie des électriciens, soudeurs, plombiers et frigoristes, et les accidents du travail par an.
 
 **Ton rôle** : choisir les métiers à ajouter en premier.  
 **Fini quand** : trente métiers ont leur fiche. Le but est 60, au fil du temps.

@@ -4,6 +4,7 @@ import { CHARGEMENT, DESCRIPTION_GBAKA, etiquette } from '../../src/contenu/char
 import { formater } from '../../src/contenu/format';
 import { charger } from '../../src/data/chargement';
 import { anneeSante, totalGuichets, totalMagasins, totalPharmacies } from '../../src/data/selecteurs';
+import { FAMILLES } from '../../src/domaines/registre';
 
 it('écrit les nombres au format français', () => {
   expect(formater(2907)).toBe('2\u00a0907');
@@ -44,6 +45,6 @@ it('chaque caisse additionne les lieux de ses pages, ou les compte', () => {
   expect(CHARGEMENT).toHaveLength(7);
   expect(nombre('sante-ecole')).toBe(CHIFFRES.centresSante.valeur + CHIFFRES.pharmacies.valeur);
   expect(nombre('argent-courses')).toBe(CHIFFRES.guichets.valeur + CHIFFRES.magasins.valeur);
-  expect(etiquette(CHARGEMENT.find((f) => f.id === 'papiers-droits')!)).toBe('5 pages');
+  expect(etiquette(CHARGEMENT.find((f) => f.id === 'papiers-droits')!)).toBe(`${FAMILLES.find((f) => f.id === 'papiers-droits')!.pages.length} pages`);
   for (const f of CHARGEMENT) expect(DESCRIPTION_GBAKA.toLowerCase()).toContain(f.nom.toLowerCase());
 });

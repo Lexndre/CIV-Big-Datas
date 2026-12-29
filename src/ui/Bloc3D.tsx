@@ -19,7 +19,7 @@ export const Bloc3D = ({ fond, encre, flex, rang, titre, id, children }: Bloc3DP
   <article id={id} className={`caisse ${styles.bloc}`} style={{ flex, animationDelay: `${(rang * 0.14).toFixed(2)}s` }}>
     <div className={styles.dessus} style={{ background: melanger(fond, 1.3) }} />
     <div className={styles.cote} style={{ background: melanger(fond, 0.72) }} />
-    <div className={styles.face} style={{ background: fond, color: encre }}>
+    <div className={`${styles.face} ${encre.toLowerCase() === '#ffffff' ? '' : styles.clair}`.trim()} style={{ background: fond, color: encre }}>
       {titre && <h3 className={styles.titre}>{titre}</h3>}
       {children}
     </div>

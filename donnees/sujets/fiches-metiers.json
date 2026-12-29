@@ -1,0 +1,148 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "grille": {
+      "nom": "ErooambaHub, salaires de l’État en 2026",
+      "adresse": "https://erooamba.com/posts/grille-salaires-fonction-publique-cote-ivoire-par-corps-2026",
+      "date": "2026-12-28"
+    },
+    "plomb": {
+      "nom": "I am Beezy, devenir plombier",
+      "adresse": "https://blog.iambeezy.app/fr/emploi-plombier-cote-ivoire-offres-salaire-formation-2026/",
+      "date": "2026-12"
+    },
+    "agefop": {
+      "nom": "I am Beezy, l’AGEFOP et ses formations",
+      "adresse": "https://blog.iambeezy.app/fr/formation-soudure-cote-divoire-centres-certification-cqm-2026/",
+      "date": "2026-12-28"
+    },
+    "grey": {
+      "nom": "Afrique-sur7, les métiers les mieux payés",
+      "adresse": "https://www.afrique-sur7.fr/cote-divoire-les-10-metiers-les-mieux-payes",
+      "date": "2025"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "page": {
+    "titre": "Quel métier faire, et pour quelle paie ?",
+    "phrase": "Ce qu’on fait, ce qu’il faut étudier, ce qu’on gagne : un métier par fiche.",
+    "voisines": ["metiers", "concours", "etudes"]
+  },
+  "methode": [
+    ["La paie du public", "un guide l’a calculée à partir des indices et des indemnités. Ton bulletin peut être différent. Les métiers où les sources se contredisent sont notés D."],
+    ["La paie du privé", "elle vient d’une enquête en ligne : chacun répond ce qu’il veut, et peu de gens répondent. Nous donnons la fourchette où se trouvent huit personnes sur dix, sans la moyenne."],
+    ["Ce qui manque", "la paie des électriciens, des soudeurs, des plombiers et des frigoristes, les salaires des journalistes et des avocats, et le nombre de personnes dans chaque métier."]
+  ],
+  "parties": [
+    {
+      "id": "gagner",
+      "titre": "Ce que ça paie",
+      "blocs": [
+        {
+          "id": "debuter-a-l-etat",
+          "titre": "Débuter à l’État, métier par métier",
+          "parts": {
+            "titre": "Net par mois, au premier échelon, à Abidjan",
+            "unite": "F",
+            "lignes": [
+              ["Médecin", 488000],
+              ["Professeur de lycée", 350000],
+              ["Professeur de collège", 322000],
+              ["Infirmier, sage-femme", 280000],
+              ["Attaché administratif", 246000],
+              ["Agent de catégorie B", 217000],
+              ["Adjoint administratif", 173000]
+            ]
+          },
+          "texte": "Pour une personne sans enfant, qui n’est pas logée. C’est une estimation d’un guide : aucun organisme officiel ne publie les salaires nets.",
+          "mots": "salaire fonctionnaire net débutant grille",
+          "large": true,
+          "sources": ["grille"]
+        },
+        {
+          "id": "calcul-etat",
+          "titre": "Comment l’État calcule ta paie",
+          "gros": {
+            "valeur": "233,457 F",
+            "phrase": "par point d’indice : c’est la même valeur pour tout le monde."
+          },
+          "calcul": {
+            "phrase": "Un infirmier commence à 680 points : {r} F de salaire de base. Le reste, ce sont les indemnités.",
+            "compte": "680 * 233.457"
+          },
+          "lignes": [
+            ["Logement, jusqu’au grade A3", "60 000 F par mois"],
+            ["Transport à Abidjan", "20 000 F par mois"],
+            ["Prime de fin d’année", "deux tiers du salaire de base"]
+          ],
+          "mots": "indice point grade échelon indemnité prime",
+          "sources": ["grille"]
+        },
+        {
+          "id": "mieux-payes",
+          "titre": "Les postes les mieux payés du privé",
+          "parts": {
+            "titre": "Moyenne par mois, avec plus de dix ans d’expérience",
+            "unite": "millions F",
+            "lignes": [
+              ["Directeur administratif et financier", 3.7],
+              ["Directeur informatique", 2.7],
+              ["Directeur technique", 2.6],
+              ["Directeur des ressources humaines", 1.9]
+            ]
+          },
+          "texte": "Une étude d’un cabinet de recrutement, sur de grandes entreprises. Très peu de gens touchent ces sommes.",
+          "mots": "directeur cadre mieux payé riche",
+          "debut": "2025",
+          "fiabilite": "D",
+          "sources": ["grey"]
+        }
+      ]
+    },
+    {
+      "id": "apprendre",
+      "titre": "Apprendre et trouver",
+      "blocs": [
+        {
+          "id": "secteurs",
+          "titre": "Qui embauche le plus",
+          "parts": {
+            "titre": "Emplois comptés par l’étude",
+            "unite": "",
+            "lignes": [
+              ["Commerce", 43795],
+              ["Industrie", 19946],
+              ["Bâtiment et routes", 16998],
+              ["Bureaux et études", 11024],
+              ["Agriculture moderne", 8956]
+            ]
+          },
+          "mots": "secteur recrute embauche emploi",
+          "debut": "2025",
+          "fiabilite": "D",
+          "sources": ["grey"]
+        },
+        {
+          "id": "sans-diplome",
+          "titre": "Apprendre un métier sans diplôme",
+          "gros": {
+            "valeur": "30 000 F",
+            "phrase": "par mois : ce que touche un apprenti de l’Agence Emploi Jeunes."
+          },
+          "lignes": [
+            ["Apprentissage de l’Agence Emploi Jeunes", "3 à 6 mois"],
+            ["Formation courte à l’AGEFOP", "3 à 9 mois"],
+            ["Contrat d’apprentissage", "3 à 24 mois"],
+            ["Faire reconnaître ce que tu sais déjà", "avec 3 ans d’expérience"]
+          ],
+          "texte": "L’Agence Emploi Jeunes prend de 18 à 40 ans. L’inscription est gratuite.",
+          "mots": "apprentissage apprenti agefop agence emploi jeunes formation courte métier manuel",
+          "sources": ["plomb", "agefop"]
+        }
+      ]
+    }
+  ]
+}

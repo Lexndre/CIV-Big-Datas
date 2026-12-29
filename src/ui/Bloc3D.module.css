@@ -60,3 +60,9 @@
     transition: none;
   }
 }
+
+/* Sur un fond clair, les barres prennent la couleur du texte : jaune sur jaune, elles disparaîtraient. */
+.clair {
+  --barre: #2b1a2e;
+  --rail: rgb(43 26 46 / 18%);
+}

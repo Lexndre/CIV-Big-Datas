@@ -1,0 +1,323 @@
+{
+  "debut": "2026-04",
+  "fin": null,
+  "sources": {
+    "cdd": {
+      "nom": "Code du travail, contrat à durée déterminée",
+      "adresse": "https://loidici.biz/2018/08/26/chapitre-5-contrat-a-duree-determineere-2015/",
+      "date": "2015-07-20"
+    },
+    "contrat": {
+      "nom": "Décret n° 2026-197, le contrat de travail",
+      "adresse": "https://loidici.biz/2026/05/19/decret-n-2026-197-du-15-avril-2026-relatif-au-contrat-de-travail/lois-article-par-article/plus-de-textes-de-lois/76761/naty/",
+      "date": "2026-04-15"
+    },
+    "essai": {
+      "nom": "Décret n° 2024-900, la période d’essai",
+      "adresse": "https://loidici.biz/2025/03/09/lessai-et-la-duree-de-la-periode-dessai/lois-article-par-article/codes/le-code-du-travail/68628/naty/",
+      "date": "2024-10-16"
+    },
+    "duree": {
+      "nom": "Décret n° 2024-898, la durée du travail",
+      "adresse": "https://loidici.biz/2026/01/08/la-duree-du-travail-en-vigueur/lois-article-par-article/codes/le-code-du-travail/75129/naty/",
+      "date": "2024-10-16"
+    },
+    "conges": {
+      "nom": "Code du travail, congés et permissions",
+      "adresse": "https://loidici.biz/2018/08/26/chapitre-5-conges-payes-et-permissions-exceptionnelles-2015/",
+      "date": "2021-12-22"
+    },
+    "maternite": {
+      "nom": "Code du travail, femmes et enfants",
+      "adresse": "https://loidici.biz/2018/08/26/chapitre-3-travail-des-enfants-et-des-femmes-protection-de-la-maternite-et-education-des-enfants-2015/",
+      "date": "2021-12-22"
+    },
+    "enceinte": {
+      "nom": "Décret n° 2021-919, femmes enceintes au travail",
+      "adresse": "https://loidici.biz/2023/10/08/la-protection-des-femmes-enceintes-au-travail/lois-article-par-article/codes/le-code-du-travail/46146/naty/",
+      "date": "2021-12-22"
+    },
+    "preavis": {
+      "nom": "Décret n° 2026-198, le préavis",
+      "adresse": "https://loidici.biz/2026/05/19/decret-n-2026-198-du-15-avril-2026-relatif-a-la-duree-du-preavis-de-rupture-du-contrat-de-travail/lois-article-par-article/plus-de-textes-de-lois/76737/naty/",
+      "date": "2026-04-15"
+    },
+    "indemnite": {
+      "nom": "Décret n° 96-201, l’indemnité de licenciement",
+      "adresse": "https://loidici.biz/2018/08/24/decret-n-96-201-du-7-mars-1996-relatif-a-lindemnite-de-licenciement/lois-article-par-article/codes/le-code-du-travail/1458/naty/",
+      "date": "1996-03-07"
+    },
+    "rupture": {
+      "nom": "Code du travail, rupture du contrat",
+      "adresse": "https://loidici.biz/2018/08/26/chapitre-8-rupture-du-contrat-de-travail/",
+      "date": "2015-07-20"
+    },
+    "paie": {
+      "nom": "Code du travail, paiement du salaire",
+      "adresse": "https://loidici.biz/2018/08/26/chapitre-2-paiement-du-salaire-2015/",
+      "date": "2015-07-20"
+    },
+    "prescription": {
+      "nom": "Code du travail, prescription du salaire",
+      "adresse": "https://loidici.biz/2018/08/26/chapitre-3-privileges-garanties-et-prescription-du-salaire-2015/",
+      "date": "2015-07-20"
+    },
+    "litige": {
+      "nom": "Code du travail, différends individuels",
+      "adresse": "https://loidici.biz/2018/08/26/chapitre-premier-differends-individuels/",
+      "date": "2015-07-20"
+    },
+    "conciliation": {
+      "nom": "Service public, après la conciliation",
+      "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/185/14",
+      "date": "2016"
+    },
+    "registre": {
+      "nom": "Décret n° 2026-203, le registre d’employeur",
+      "adresse": "https://loidici.biz/2026/05/21/decret-n-2026-203-du-15-avril-2026-relatif-au-modele-du-registre-demployeur/bon-a-savoir/76800/naty/",
+      "date": "2026-04-15"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "page": {
+    "titre": "Quels sont tes droits au travail ?",
+    "phrase": "Contrat, heures, congés, préavis : ce que dit la loi, en mots simples.",
+    "voisines": ["travail", "fiches-metiers", "demarches"]
+  },
+  "methode": [
+    ["La loi", "ces règles viennent du Code du travail de 2015, modifié en 2021, et de ses décrets de 2024 et 2026. Nous les avons lus sur un site qui recopie les textes officiels, et réécrits en mots simples. Seul le texte du Journal officiel fait foi."],
+    ["Ta convention", "la convention de ton métier ou ton contrat peut te donner plus. Jamais moins."],
+    ["Ce qui manque", "le nombre de plaintes à l’inspection du travail, les accidents du travail par an, et la part des salariés qui ont un contrat écrit."]
+  ],
+  "parties": [
+    {
+      "id": "commencer",
+      "titre": "Quand tu commences",
+      "blocs": [
+        {
+          "id": "contrat",
+          "titre": "Ce que ton contrat doit dire",
+          "gros": {
+            "valeur": "2 ans",
+            "phrase": "la durée la plus longue d’un CDD, renouvellements compris."
+          },
+          "texte": "Un CDD doit être écrit. Sans écrit, il compte comme un CDI. L’employeur te remet un exemplaire signé.",
+          "lignes": [
+            ["Ton métier et ta catégorie", "écrits"],
+            ["Ton salaire et ses primes", "écrits"],
+            ["La durée du contrat", "écrite"],
+            ["Une lettre d’embauche", "peut remplacer le contrat"]
+          ],
+          "mots": "contrat cdi cdd embauche lettre",
+          "debut": "2026-04",
+          "sources": ["contrat", "cdd"]
+        },
+        {
+          "id": "essai",
+          "titre": "La période d’essai",
+          "texte": "Elle se renouvelle une seule fois, par écrit. Pendant l’essai, chacun peut partir sans préavis, et le travail est payé.",
+          "lignes": [
+            ["Payé à l’heure ou à la journée", "8 jours"],
+            ["Payé au mois", "1 mois"],
+            ["Agent de maîtrise, technicien", "2 mois"],
+            ["Ingénieur, cadre", "3 mois"],
+            ["Cadre supérieur", "6 mois"]
+          ],
+          "mots": "essai période essai embauche",
+          "debut": "2024-10",
+          "sources": ["essai"]
+        }
+      ]
+    },
+    {
+      "id": "pendant",
+      "titre": "Pendant que tu travailles",
+      "blocs": [
+        {
+          "id": "heures",
+          "titre": "Quarante heures, puis plus cher",
+          "gros": {
+            "valeur": "40 heures",
+            "phrase": "par semaine. Au-delà, chaque heure est payée plus."
+          },
+          "parts": {
+            "titre": "Ce que l’heure rapporte en plus",
+            "unite": "%",
+            "max": 100,
+            "lignes": [
+              ["De la 41e à la 46e heure", 15],
+              ["Après la 46e heure", 50],
+              ["La nuit", 75],
+              ["Dimanche ou jour férié", 75],
+              ["La nuit, un dimanche ou un jour férié", 100]
+            ]
+          },
+          "texte": "Tu peux refuser une heure supplémentaire, et on ne peut pas te renvoyer pour ça. Le maximum est de 15 par semaine. Aux champs, la semaine compte 48 heures ; pour le personnel de maison et de gardiennage, jusqu’à 56 heures de présence.",
+          "mots": "heures supplémentaires durée travail semaine nuit dimanche gardien nounou",
+          "debut": "2024-10",
+          "large": true,
+          "sources": ["duree"]
+        },
+        {
+          "id": "conges",
+          "titre": "Tes congés payés",
+          "gros": {
+            "valeur": "2,2 jours",
+            "phrase": "ouvrables par mois de travail. On peut les prendre après un an."
+          },
+          "calcul": {
+            "phrase": "Soit {r} jours ouvrables par an.",
+            "compte": "2.2 * 12"
+          },
+          "lignes": [
+            ["Après 5 ans dans l’entreprise", "+ 1 jour"],
+            ["Après 10 ans", "+ 2 jours"],
+            ["Après 20 ans", "+ 5 jours"],
+            ["Par enfant de moins de 21 ans", "+ 2 jours"]
+          ],
+          "mots": "congé congés payés vacances jours",
+          "debut": "2021-12",
+          "sources": ["conges"]
+        },
+        {
+          "id": "permissions",
+          "titre": "Un mariage, un deuil, une naissance",
+          "texte": "Après six mois dans l’entreprise, ces jours sont payés, dans la limite de dix par an. Il faut l’accord de l’employeur, ou une preuve dans les quinze jours si c’est arrivé d’un coup.",
+          "lignes": [
+            ["Ton mariage", "4 jours"],
+            ["Décès d’un parent, d’un enfant, du conjoint", "5 jours"],
+            ["Décès d’un frère ou d’une sœur", "2 jours"],
+            ["Naissance de ton enfant", "2 jours"],
+            ["Baptême de ton enfant", "1 jour"],
+            ["Déménagement", "1 jour"]
+          ],
+          "mots": "permission absence deuil mariage naissance",
+          "debut": "2021-12",
+          "sources": ["conges"]
+        },
+        {
+          "id": "maternite",
+          "titre": "Enceinte au travail",
+          "gros": {
+            "valeur": "14 semaines",
+            "phrase": "de congé : six avant la naissance, huit après."
+          },
+          "texte": "La CNPS verse ton salaire pendant ce temps. On ne peut pas te renvoyer parce que tu es enceinte : si c’est fait, envoie un certificat médical dans les quinze jours, et le renvoi est annulé.",
+          "lignes": [
+            ["Charge la plus lourde à porter", "10 kg"],
+            ["Pause pour allaiter", "1 heure par jour, pendant 15 mois"],
+            ["Examens médicaux obligatoires", "absence payée"]
+          ],
+          "mots": "grossesse enceinte maternité allaitement congé",
+          "debut": "2021-12",
+          "sources": ["maternite", "enceinte"]
+        },
+        {
+          "id": "paie",
+          "titre": "Le jour de la paie",
+          "gros": {
+            "valeur": "8 jours",
+            "phrase": "après la fin du mois : passé ce délai, un salaire mensuel est en retard."
+          },
+          "texte": "Le bulletin de paie est obligatoire. Personne ne peut te payer en boisson, ni dans un bar. Signer « pour solde de tout compte » ne te fait perdre aucun droit.",
+          "lien": ["Ce qu’on retire de ta paie", "/travail#ta-paie"],
+          "mots": "salaire retard bulletin paie impayé",
+          "debut": "2015-07",
+          "sources": ["paie"]
+        }
+      ]
+    },
+    {
+      "id": "partir",
+      "titre": "Quand ça s’arrête",
+      "blocs": [
+        {
+          "id": "preavis",
+          "titre": "Le préavis, selon ton ancienneté",
+          "texte": "Pour une personne payée au mois, des cinq premières catégories. Pendant le préavis, tu as deux jours libres payés par semaine pour chercher ailleurs.",
+          "parts": {
+            "titre": "Mois de préavis",
+            "unite": "mois",
+            "lignes": [
+              ["Jusqu’à 6 ans", 1],
+              ["De 6 à 11 ans", 2],
+              ["De 11 à 16 ans", 3],
+              ["Plus de 16 ans", 4]
+            ]
+          },
+          "lignes": [
+            ["Payé à la journée, moins de six mois", "8 jours"],
+            ["À partir de la sixième catégorie", "3 mois, jusqu’à 16 ans"]
+          ],
+          "mots": "préavis démission licenciement renvoyé",
+          "debut": "2026-04",
+          "sources": ["preavis", "rupture"]
+        },
+        {
+          "id": "indemnite",
+          "titre": "L’indemnité de licenciement",
+          "texte": "À partir d’un an de présence, sauf faute lourde. On compte une part de ton salaire du mois, moyenne des douze derniers mois, pour chaque année.",
+          "parts": {
+            "titre": "La part, par année",
+            "unite": "% du salaire",
+            "max": 100,
+            "lignes": [
+              ["De la 1re à la 5e année", 30],
+              ["De la 6e à la 10e", 35],
+              ["Après la 10e", 40]
+            ]
+          },
+          "calcul": {
+            "phrase": "Quatre ans à 100 000 F par mois : {r} F.",
+            "compte": "100000 * 0.3 * 4"
+          },
+          "mots": "indemnité licenciement calcul",
+          "debut": "1996-03",
+          "sources": ["indemnite"]
+        },
+        {
+          "id": "renvoi",
+          "titre": "Renvoyé sans raison",
+          "gros": {
+            "valeur": "3 à 20 mois",
+            "phrase": "de salaire : ce qu’un juge peut te donner si le renvoi est abusif."
+          },
+          "texte": "Compte un mois par année de présence. L’employeur doit écrire la raison du renvoi, et te remettre un certificat de travail.",
+          "lignes": [
+            ["Fin de CDD sans CDI derrière", "3 % de tout ce que tu as touché"],
+            ["Congés non pris", "payés"],
+            ["Faute lourde", "pas de préavis"]
+          ],
+          "mots": "licenciement abusif renvoi viré indemnité",
+          "debut": "2015-07",
+          "sources": ["rupture"]
+        },
+        {
+          "id": "recours",
+          "titre": "Ton patron ne te paie pas : que faire",
+          "etapes": ["Garde tout : contrat, messages, bulletins, noms des collègues.", "Réclame par lettre recommandée. Garde le reçu.", "Va à l’inspection du travail de ta ville. C’est obligatoire avant le tribunal.", "Présente-toi le jour de la convocation, seul, avec un syndicat ou un avocat.", "Vous vous mettez d’accord : l’inspecteur écrit un procès-verbal, et le tribunal peut le faire appliquer.", "Pas d’accord : avec le procès-verbal d’échec, tu vas au tribunal du travail."],
+          "texte": "Tu as deux ans pour réclamer un salaire. Au-delà, c’est perdu.",
+          "mots": "salaire impayé inspection du travail plainte tribunal patron employeur",
+          "debut": "2015-07",
+          "large": true,
+          "sources": ["litige", "conciliation", "prescription"]
+        },
+        {
+          "id": "maison",
+          "titre": "Tu travailles dans une maison",
+          "gros": {
+            "valeur": "56 heures",
+            "phrase": "de présence par semaine, au plus, pour le personnel de maison."
+          },
+          "texte": "La famille qui t’emploie n’a pas à tenir de registre. Garde donc une preuve écrite de ta paie, même un message. Avant 16 ans, personne ne peut être employé.",
+          "lien": ["Ce que gagne une personne employée de maison", "/metiers?metier=menage#ton-metier"],
+          "mots": "servante nounou gens de maison domestique employée",
+          "debut": "2026-04",
+          "sources": ["duree", "registre", "maternite"]
+        }
+      ]
+    }
+  ]
+}

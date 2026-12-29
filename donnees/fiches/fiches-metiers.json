@@ -1,0 +1,867 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "grille": {
+      "nom": "ErooambaHub, salaires de l’État en 2026",
+      "adresse": "https://erooamba.com/posts/grille-salaires-fonction-publique-cote-ivoire-par-corps-2026",
+      "date": "2026-12-28"
+    },
+    "agefop": {
+      "nom": "I am Beezy, l’AGEFOP et ses formations",
+      "adresse": "https://blog.iambeezy.app/fr/formation-soudure-cote-divoire-centres-certification-cqm-2026/",
+      "date": "2026-12-28"
+    },
+    "plomb": {
+      "nom": "I am Beezy, devenir plombier",
+      "adresse": "https://blog.iambeezy.app/fr/emploi-plombier-cote-ivoire-offres-salaire-formation-2026/",
+      "date": "2026-12"
+    },
+    "inst": {
+      "nom": "Guide du fonctionnaire, l’instituteur",
+      "adresse": "https://guidedufonctionnaire.com/salaire-dun-instituteur-en-cote-divoire/",
+      "date": "2026"
+    },
+    "ens": {
+      "nom": "Les Afriques, le salaire des enseignants",
+      "adresse": "https://lesafriques.com/2026/12/salaire-enseignant-cote-divoire-2026/",
+      "date": "2026-12"
+    },
+    "inf": {
+      "nom": "Guide du fonctionnaire, l’infirmier",
+      "adresse": "https://guidedufonctionnaire.com/salaire-dun-infirmier-en-cote-divoire/",
+      "date": "2026"
+    },
+    "sage": {
+      "nom": "Guide du fonctionnaire, la sage-femme",
+      "adresse": "https://guidedufonctionnaire.com/salaire-dune-sage-femme-en-cote-divoire/",
+      "date": "2026"
+    },
+    "pol": {
+      "nom": "Guide du fonctionnaire, le policier",
+      "adresse": "https://guidedufonctionnaire.com/salaire-dun-policier-en-cote-divoire/",
+      "date": "2026"
+    },
+    "gen": {
+      "nom": "Guide du fonctionnaire, le gendarme",
+      "adresse": "https://guidedufonctionnaire.com/salaire-dun-gendarme-en-cote-divoire/",
+      "date": "2026"
+    },
+    "dou": {
+      "nom": "Guide du fonctionnaire, le douanier",
+      "adresse": "https://guidedufonctionnaire.com/salaire-dun-douanier-en-cote-divoire/",
+      "date": "2026"
+    },
+    "eau": {
+      "nom": "Guide du fonctionnaire, les Eaux et Forêts",
+      "adresse": "https://guidedufonctionnaire.com/salaire-dun-agent-des-eaux-et-forets-en-cote-divoire/",
+      "date": "2026"
+    },
+    "gre": {
+      "nom": "Guide du fonctionnaire, le greffier",
+      "adresse": "https://guidedufonctionnaire.com/salaire-dun-greffier-en-cote-divoire/",
+      "date": "2026"
+    },
+    "adj": {
+      "nom": "Guide du fonctionnaire, l’adjoint administratif",
+      "adresse": "https://guidedufonctionnaire.com/salaire-de-ladjoint-administratif-en-cote-divoire-grade-c1/",
+      "date": "2026"
+    },
+    "bur": {
+      "nom": "Guide du fonctionnaire, l’agent de bureau",
+      "adresse": "https://guidedufonctionnaire.com/salaire-de-lagent-de-bureau-en-cote-divoire/",
+      "date": "2026"
+    },
+    "cafop": {
+      "nom": "Koaci, le concours du CAFOP",
+      "adresse": "https://www.koaci.com/article/2026/04/13/cote-divoire/societe/cote-divoire-concours-direct-dentree-dans-les-cafop-session-2026-67803-candidats-en-lice_195774.html",
+      "date": "2026-04-13"
+    },
+    "police": {
+      "nom": "Guide du fonctionnaire, le concours de police",
+      "adresse": "https://guidedufonctionnaire.com/concours-police-cote-divoire/",
+      "date": "2026-12"
+    },
+    "eaux": {
+      "nom": "Koaci, le concours des Eaux et Forêts",
+      "adresse": "https://www.koaci.com/index.php/article/2026/03/17/cote-divoire/societe/cote-divoire-lancement-du-concours-direct-de-recrutement-des-eleves-sous-officiers-des-eaux-et-forets-tous-les-details_195126.html",
+      "date": "2026-03-17"
+    },
+    "infas": {
+      "nom": "Koaci, le concours de l’INFAS",
+      "adresse": "https://www.koaci.com/article/2026/08/18/cote-divoire/sante/cote-divoire-161917-candidats-a-lassaut-des-epreuves-ecrites-du-concours-de-linfas-session-2026_199665.html",
+      "date": "2026-08-18"
+    },
+    "bts": {
+      "nom": "ErooambaHub, le BTS de 2026",
+      "adresse": "https://erooamba.com/posts/orientation-bts-cote-ivoire-2026-2027-filieres-ecoles",
+      "date": "2026"
+    },
+    "uf": {
+      "nom": "ErooambaHub, guide de l’université de Cocody",
+      "adresse": "https://erooamba.com/posts/universite-felix-houphouet-boigny-ufhb-cocody-2026",
+      "date": "2026-12"
+    },
+    "infj": {
+      "nom": "AIP, les concours de l’INFJ",
+      "adresse": "https://www.aip.ci/cote-divoire-aip-les-inscriptions-aux-concours-dacces-2027-de-linfj-ouvertes-jusquau-31-mars/",
+      "date": "2026-03-05"
+    },
+    "vigile": {
+      "nom": "Koaci, la paie des agents de sécurité",
+      "adresse": "https://www.koaci.com/article/2023/11/29/cote-divoire/societe/cote-divoire-le-salaire-net-dun-agent-de-la-securite-privee-oscillerait-entre-90000-fcfa-et-100000-fcfa_174020.html",
+      "date": "2023-11-29"
+    },
+    "pcompta": {
+      "nom": "Paylab, enquête en ligne, comptable débutant",
+      "adresse": "https://www.paylab.com/ci/salaires/economie-finance-comptabilite/comptable-junior?lang=fr",
+      "date": "2026"
+    },
+    "pdev": {
+      "nom": "Paylab, enquête en ligne, développeur",
+      "adresse": "https://www.paylab.com/ci/salaryinfo/information-technology/frontend-developer?lang=en",
+      "date": "2026"
+    },
+    "pback": {
+      "nom": "Paylab, enquête en ligne, développeur serveur",
+      "adresse": "https://www.paylab.com/ci/salaryinfo/information-technology/backend-developer?lang=en",
+      "date": "2026"
+    },
+    "pgc": {
+      "nom": "Paylab, enquête en ligne, ingénieur civil",
+      "adresse": "https://www.paylab.com/ci/salaryinfo/construction-real-estate/civil-engineer",
+      "date": "2026"
+    },
+    "pinfo": {
+      "nom": "Paylab, enquête en ligne, informatique",
+      "adresse": "https://ivorycoast.paylab.com/salaires/technologie-de-l-information",
+      "date": "2026"
+    },
+    "pcaisse": {
+      "nom": "Paylab, enquête en ligne, caissier",
+      "adresse": "https://ivorycoast.paylab.com/en/salaryinfo/commerce/cashier",
+      "date": "2026"
+    },
+    "gend": {
+      "nom": "AllAfrica, le concours de la gendarmerie",
+      "adresse": "https://fr.allafrica.com/stories/202603290088.html",
+      "date": "2026-03-29"
+    },
+    "inphb": {
+      "nom": "YOP L-FRII, le concours de l’INP-HB",
+      "adresse": "https://yop.l-frii.com/formations/cote-divoire-concours-ingenieur-inp-hb-session-2026/",
+      "date": "2026-02"
+    },
+    "smig": {
+      "nom": "Décret n° 2022-986, le SMIG",
+      "adresse": "https://loidici.biz/2023/07/15/la-revalorisation-du-salaire-minimum-interprofessionel-garanti-en-abrege-smig-2/bon-a-savoir/44677/naty/",
+      "date": "2022-12-21"
+    },
+    "duree": {
+      "nom": "Décret n° 2024-898, la durée du travail",
+      "adresse": "https://loidici.biz/2026/01/08/la-duree-du-travail-en-vigueur/lois-article-par-article/codes/le-code-du-travail/75129/naty/",
+      "date": "2024-10-16"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "fiches": [
+    {
+      "id": "instituteur",
+      "nom": "Instituteur, institutrice",
+      "phrase": "Apprend à lire, écrire et compter aux enfants du primaire.",
+      "groupe": "ecole",
+      "mots": "instituteur institutrice maître maîtresse école primaire enseignant cafop",
+      "faits": [
+        {
+          "valeur": "276 000 F environ",
+          "detail": "net par mois au début, grade B3"
+        },
+        {
+          "valeur": "Le BEPC, puis le CAFOP",
+          "detail": "un concours, puis la formation"
+        },
+        {
+          "valeur": "Une école primaire",
+          "detail": "dans tout le pays : l’État choisit le poste"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "La suite de la carrière",
+          "lignes": [
+            ["Après plus de vingt ans", "406 000 F environ"]
+          ],
+          "sources": ["inst"]
+        },
+        {
+          "titre": "Le concours",
+          "texte": "67 803 candidats pour 7 000 places en 2026.",
+          "sources": ["cafop"]
+        }
+      ],
+      "sources": ["inst", "cafop"]
+    },
+    {
+      "id": "prof-college",
+      "nom": "Professeur de collège",
+      "phrase": "Enseigne une ou deux matières, de la sixième à la troisième.",
+      "groupe": "ecole",
+      "mots": "professeur prof collège enseignant matière",
+      "faits": [
+        {
+          "valeur": "322 000 F environ",
+          "detail": "net par mois au début, estimation pour Abidjan, grade A3"
+        },
+        {
+          "valeur": "Des études supérieures",
+          "detail": "la catégorie A commence là ; l’avis du concours dit le diplôme"
+        },
+        {
+          "valeur": "Un collège public",
+          "detail": "ou un collège privé, qui fixe sa paie"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "À savoir",
+          "texte": "Un enseignant commence plus haut qu’un autre agent du même grade : environ 92 200 F de plus par mois, sur le seul salaire de base."
+        }
+      ],
+      "sources": ["grille"]
+    },
+    {
+      "id": "prof-lycee",
+      "nom": "Professeur de lycée",
+      "phrase": "Prépare les élèves au bac, dans sa matière.",
+      "groupe": "ecole",
+      "mots": "professeur prof lycée enseignant bac",
+      "faits": [
+        {
+          "valeur": "350 000 F environ",
+          "detail": "net par mois au début, estimation pour Abidjan, grade A4"
+        },
+        {
+          "valeur": "Des études supérieures",
+          "detail": "la catégorie A commence là ; l’avis du concours dit le diplôme"
+        },
+        {
+          "valeur": "Un lycée",
+          "detail": "public ou privé"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "La suite de la carrière",
+          "lignes": [
+            ["Salaire de base au début", "310 498 F brut"],
+            ["Tout en haut de la grille des enseignants", "696 869 F brut"]
+          ],
+          "sources": ["ens"]
+        }
+      ],
+      "sources": ["grille"]
+    },
+    {
+      "id": "infirmier",
+      "nom": "Infirmier, infirmière",
+      "phrase": "Donne les soins, fait les piqûres et suit les malades.",
+      "groupe": "soigner",
+      "mots": "infirmier infirmière soins hôpital infas santé",
+      "faits": [
+        {
+          "valeur": "280 000 F environ",
+          "detail": "net par mois au début, estimation pour Abidjan, grade B3"
+        },
+        {
+          "valeur": "Le bac, puis l’INFAS",
+          "detail": "par concours"
+        },
+        {
+          "valeur": "Hôpital, centre de santé, clinique",
+          "detail": "en ville comme au village"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Deux chiffres",
+          "texte": "Un guide donne 294 306 F brut au début. Dans le privé, la paie se discute et change beaucoup.",
+          "sources": ["inf"]
+        },
+        {
+          "titre": "Le concours",
+          "texte": "161 917 candidats aux concours de l’INFAS en 2026, tous métiers réunis.",
+          "sources": ["infas"]
+        }
+      ],
+      "sources": ["grille", "infas"]
+    },
+    {
+      "id": "sage-femme",
+      "nom": "Sage-femme",
+      "phrase": "Suit les grossesses et aide les femmes à accoucher.",
+      "groupe": "soigner",
+      "mots": "sage-femme accouchement maternité grossesse infas santé",
+      "faits": [
+        {
+          "valeur": "280 000 F environ",
+          "detail": "net par mois au début, estimation pour Abidjan, grade B3"
+        },
+        {
+          "valeur": "Le bac, puis l’INFAS",
+          "detail": "par concours"
+        },
+        {
+          "valeur": "Une maternité, un centre de santé",
+          "detail": "public ou privé"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce qui a changé",
+          "texte": "En 2013, un syndicat dénonçait une paie de 98 000 F pour le même grade.",
+          "sources": ["sage"]
+        }
+      ],
+      "sources": ["grille", "infas"]
+    },
+    {
+      "id": "medecin",
+      "nom": "Médecin",
+      "phrase": "Examine, trouve la maladie et choisit le traitement.",
+      "groupe": "soigner",
+      "mots": "médecin docteur hôpital clinique santé généraliste spécialiste",
+      "faits": [
+        {
+          "valeur": "488 000 F environ",
+          "detail": "net par mois au début, estimation pour Abidjan, dans le public"
+        },
+        {
+          "valeur": "Sept ans après le bac",
+          "detail": "et plus pour une spécialité"
+        },
+        {
+          "valeur": "Hôpital, clinique, cabinet",
+          "detail": "le public demande un concours"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Avec une spécialité",
+          "texte": "Environ 607 000 F net par mois au début, dans le public.",
+          "sources": ["grille"]
+        }
+      ],
+      "sources": ["grille", "uf"]
+    },
+    {
+      "id": "policier",
+      "nom": "Policier, policière",
+      "phrase": "Protège les gens, fait les contrôles et les enquêtes.",
+      "groupe": "uniforme",
+      "mots": "policier policière police commissariat corps habillé sous-officier",
+      "faits": [
+        {
+          "valeur": "199 000 F environ",
+          "detail": "net par mois au début, pour un sous-officier"
+        },
+        {
+          "valeur": "Le BEPC, puis l’école de police",
+          "detail": "par concours"
+        },
+        {
+          "valeur": "Un commissariat",
+          "detail": "dans tout le pays"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "La suite de la carrière",
+          "lignes": [
+            ["Sous-officier, avec l’ancienneté", "300 000 à 450 000 F"],
+            ["Officier confirmé, primes comprises", "500 000 à 800 000 F"]
+          ],
+          "sources": ["pol"]
+        }
+      ],
+      "sources": ["pol", "police"]
+    },
+    {
+      "id": "gendarme",
+      "nom": "Gendarme",
+      "phrase": "Un militaire qui garde les villages et les routes.",
+      "groupe": "uniforme",
+      "mots": "gendarme gendarmerie brigade militaire corps habillé",
+      "faits": [
+        {
+          "valeur": "180 000 à 240 000 F",
+          "detail": "net par mois au début, pour un sous-officier"
+        },
+        {
+          "valeur": "Le BEPC, puis l’école de gendarmerie",
+          "detail": "par concours"
+        },
+        {
+          "valeur": "Une brigade",
+          "detail": "dans tout le pays"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "La suite de la carrière",
+          "lignes": [
+            ["Officier, au début", "plus de 350 000 F net"]
+          ],
+          "sources": ["gen"]
+        }
+      ],
+      "sources": ["gen", "gend"]
+    },
+    {
+      "id": "douanier",
+      "nom": "Agent des douanes",
+      "phrase": "Contrôle ce qui entre et ce qui sort du pays.",
+      "groupe": "uniforme",
+      "mots": "douanier douane frontière port inspecteur contrôleur corps habillé",
+      "faits": [
+        {
+          "valeur": "200 000 à 280 000 F",
+          "detail": "par mois au début, pour un agent de constatation"
+        },
+        {
+          "valeur": "Le BEPC ou le bac",
+          "detail": "selon le grade, par concours"
+        },
+        {
+          "valeur": "Port, aéroport, frontière",
+          "detail": "et sur les grandes routes"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "La suite de la carrière",
+          "lignes": [
+            ["Contrôleur", "350 000 à 500 000 F"],
+            ["Inspecteur, primes comprises", "600 000 à 900 000 F"]
+          ],
+          "sources": ["dou"]
+        },
+        {
+          "titre": "À savoir",
+          "texte": "Une grande part vient des primes : elles changent d’un poste à l’autre."
+        }
+      ],
+      "sources": ["dou"]
+    },
+    {
+      "id": "eaux-et-forets-agent",
+      "nom": "Agent des Eaux et Forêts",
+      "phrase": "Surveille les forêts, les animaux et les cours d’eau.",
+      "groupe": "uniforme",
+      "mots": "forêt eaux et forêts garde forestier corps habillé braconnage",
+      "faits": [
+        {
+          "valeur": "300 000 à 375 000 F",
+          "detail": "net par mois au début : la fourchette des corps proches, selon un guide"
+        },
+        {
+          "valeur": "Le BEPC ou le bac",
+          "detail": "par concours"
+        },
+        {
+          "valeur": "Forêts classées, parcs, routes",
+          "detail": "dans tout le pays"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les places en 2026",
+          "lignes": [
+            ["Sous-officiers, avec le BEPC", "750"],
+            ["Officiers, avec le bac", "150"]
+          ],
+          "sources": ["eau"]
+        }
+      ],
+      "sources": ["eau", "eaux"],
+      "fiabilite": "D"
+    },
+    {
+      "id": "greffier",
+      "nom": "Greffier, greffière",
+      "phrase": "Écrit ce qui se passe au tribunal et garde les dossiers.",
+      "groupe": "bureau",
+      "mots": "greffier greffière tribunal justice greffe jugement",
+      "faits": [
+        {
+          "valeur": "430 000 F environ",
+          "detail": "net par mois au début, selon des milieux de concours"
+        },
+        {
+          "valeur": "Un bac + 2",
+          "detail": "puis l’école de la justice, par concours"
+        },
+        {
+          "valeur": "Un tribunal",
+          "detail": "dans les grandes villes"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Pour monter",
+          "texte": "Avec une licence, on peut passer le concours d’attaché des greffes.",
+          "sources": ["gre"]
+        }
+      ],
+      "sources": ["gre", "infj"],
+      "fiabilite": "D"
+    },
+    {
+      "id": "adjoint-administratif",
+      "nom": "Adjoint administratif",
+      "phrase": "Tient les dossiers et le courrier d’un service de l’État.",
+      "groupe": "bureau",
+      "mots": "secrétaire bureau administration mairie ministère adjoint",
+      "faits": [
+        {
+          "valeur": "173 000 F environ",
+          "detail": "net par mois au début, estimation pour Abidjan, grade C1"
+        },
+        {
+          "valeur": "Le BEPC",
+          "detail": "ou parfois un CAP, par concours"
+        },
+        {
+          "valeur": "Ministère, préfecture, école",
+          "detail": "dans tout le pays"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Juste en dessous",
+          "texte": "Un agent de bureau, grade D1, commence à 169 769 F selon un guide.",
+          "sources": ["bur"]
+        }
+      ],
+      "sources": ["grille", "adj"]
+    },
+    {
+      "id": "attache-administratif",
+      "nom": "Attaché administratif",
+      "phrase": "Gère un service, un budget ou une équipe dans l’administration.",
+      "groupe": "bureau",
+      "mots": "attaché administration cadre fonctionnaire ministère",
+      "faits": [
+        {
+          "valeur": "246 000 F environ",
+          "detail": "net par mois au début, estimation pour Abidjan, grade A3"
+        },
+        {
+          "valeur": "Des études supérieures",
+          "detail": "puis un concours"
+        },
+        {
+          "valeur": "Un service de l’État",
+          "detail": "ministère, préfecture ou établissement public"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Un grade au-dessus",
+          "texte": "Un cadre A4 commence à 267 000 F environ.",
+          "sources": ["grille"]
+        }
+      ],
+      "sources": ["grille"]
+    },
+    {
+      "id": "comptable",
+      "nom": "Comptable",
+      "phrase": "Note ce qui entre et ce qui sort, et prépare les déclarations.",
+      "groupe": "bureau",
+      "mots": "comptable comptabilité finance factures bts bureau",
+      "faits": [
+        {
+          "valeur": "111 671 à 386 840 F",
+          "detail": "huit personnes sur dix, brut par mois, d’après une enquête en ligne, au début"
+        },
+        {
+          "valeur": "Deux ans, le BTS",
+          "detail": "finance et comptabilité"
+        },
+        {
+          "valeur": "Dans toute entreprise",
+          "detail": "ou un cabinet de comptables"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "À savoir",
+          "texte": "Beaucoup de diplômés chaque année, donc beaucoup de monde pour chaque poste.",
+          "sources": ["bts"]
+        }
+      ],
+      "sources": ["pcompta", "bts"],
+      "fiabilite": "D"
+    },
+    {
+      "id": "developpeur-web",
+      "nom": "Développeur, développeuse",
+      "phrase": "Écrit les sites et les applications que tu utilises.",
+      "groupe": "technique",
+      "mots": "développeur développeuse informatique programmeur code application site web",
+      "faits": [
+        {
+          "valeur": "147 136 à 644 660 F",
+          "detail": "huit personnes sur dix, brut par mois, d’après une enquête en ligne"
+        },
+        {
+          "valeur": "Deux ans, le BTS",
+          "detail": "ou une licence, puis un master"
+        },
+        {
+          "valeur": "Banque, télécom, agence",
+          "detail": "ou à son compte, depuis chez soi"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Côté serveur",
+          "texte": "De 145 015 à 752 270 F pour la même enquête.",
+          "sources": ["pback"]
+        },
+        {
+          "titre": "À savoir",
+          "texte": "Moins de vingt personnes ont répondu à l’enquête : lis ces chiffres comme un ordre de grandeur.",
+          "sources": ["pdev"]
+        }
+      ],
+      "sources": ["pdev", "bts"],
+      "fiabilite": "D"
+    },
+    {
+      "id": "technicien-informatique",
+      "nom": "Technicien informatique",
+      "phrase": "Installe, dépanne et entretient les ordinateurs et le réseau.",
+      "groupe": "technique",
+      "mots": "technicien informatique dépannage ordinateur réseau maintenance",
+      "faits": [
+        {
+          "valeur": "194 096 à 865 909 F",
+          "detail": "huit personnes sur dix, brut par mois, d’après une enquête en ligne"
+        },
+        {
+          "valeur": "3 à 9 mois, ou un BTS",
+          "detail": "la formation courte se fait à l’AGEFOP"
+        },
+        {
+          "valeur": "Entreprise, école, boutique",
+          "detail": "ou à son compte"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "L’assistance par téléphone",
+          "texte": "De 230 179 à 772 536 F pour la même enquête.",
+          "sources": ["pinfo"]
+        }
+      ],
+      "sources": ["pinfo", "agefop", "bts"],
+      "fiabilite": "D"
+    },
+    {
+      "id": "ingenieur-genie-civil",
+      "nom": "Ingénieur en génie civil",
+      "phrase": "Calcule et dirige la construction des routes, des ponts, des immeubles.",
+      "groupe": "technique",
+      "mots": "ingénieur génie civil btp chantier route pont bâtiment",
+      "faits": [
+        {
+          "valeur": "315 802 à 1 477 887 F",
+          "detail": "huit personnes sur dix, brut par mois, d’après une enquête en ligne"
+        },
+        {
+          "valeur": "Une école d’ingénieurs",
+          "detail": "après une prépa, un DTS ou une licence"
+        },
+        {
+          "valeur": "Entreprise de BTP, bureau d’études",
+          "detail": "ou ministère"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Après cinq ans",
+          "texte": "1 017 537 F brut par mois en moyenne, selon la même enquête.",
+          "sources": ["pgc"]
+        }
+      ],
+      "sources": ["pgc", "inphb"],
+      "fiabilite": "D"
+    },
+    {
+      "id": "electricien",
+      "nom": "Électricien, électricienne",
+      "phrase": "Tire les câbles, pose les prises et répare les pannes.",
+      "groupe": "mains",
+      "mots": "électricien électricienne électricité bâtiment courant câble prise",
+      "faits": [
+        null,
+        {
+          "valeur": "3 à 9 mois",
+          "detail": "une formation courte à l’AGEFOP"
+        },
+        {
+          "valeur": "Chantier, usine, maison",
+          "detail": "ou à son compte"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Déjà dans le métier",
+          "texte": "Avec trois ans d’expérience, tu peux faire reconnaître ce que tu sais, sans reprendre l’école.",
+          "sources": ["agefop"]
+        }
+      ],
+      "sources": ["agefop"]
+    },
+    {
+      "id": "soudeur",
+      "nom": "Soudeur, soudeuse",
+      "phrase": "Assemble le métal : portails, grilles, charpentes, machines.",
+      "groupe": "mains",
+      "mots": "soudeur soudeuse soudure métal portail ferronnier atelier",
+      "faits": [
+        null,
+        {
+          "valeur": "Apprenti chez un patron",
+          "detail": "jusqu’à vingt-quatre mois avec un contrat d’apprentissage"
+        },
+        {
+          "valeur": "Atelier, chantier, usine",
+          "detail": "ou à son compte"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Le papier à demander",
+          "texte": "Le CQM, créé en 2024, reconnaît les apprentis formés chez un maître artisan.",
+          "sources": ["agefop"]
+        },
+        {
+          "titre": "Attention",
+          "texte": "Une attestation d’un centre privé ne vaut pas ce certificat. Demande avant de payer.",
+          "sources": ["agefop"]
+        }
+      ],
+      "sources": ["agefop"]
+    },
+    {
+      "id": "plombier",
+      "nom": "Plombier, plombière",
+      "phrase": "Pose les tuyaux, les robinets, et répare les fuites.",
+      "groupe": "mains",
+      "mots": "plombier plombière plomberie eau robinet fuite tuyau",
+      "faits": [
+        null,
+        {
+          "valeur": "3 à 6 mois",
+          "detail": "un apprentissage de l’Agence Emploi Jeunes, de 18 à 40 ans, sans diplôme"
+        },
+        {
+          "valeur": "Chantier, maison, entreprise",
+          "detail": "ou à son compte"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Pendant l’apprentissage",
+          "texte": "30 000 F par mois, versés par l’Agence Emploi Jeunes.",
+          "sources": ["plomb"]
+        }
+      ],
+      "sources": ["plomb"]
+    },
+    {
+      "id": "froid-et-climatisation",
+      "nom": "Frigoriste",
+      "phrase": "Installe et répare les climatiseurs, les frigos et les congélateurs.",
+      "groupe": "mains",
+      "mots": "frigoriste froid climatisation climatiseur split frigo congélateur",
+      "faits": [
+        null,
+        {
+          "valeur": "6 mois, 300 heures",
+          "detail": "à l’AGEFOP, dès la classe de cinquième"
+        },
+        {
+          "valeur": "Chez les gens, hôtel, usine",
+          "detail": "ou à son compte"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Le prix",
+          "texte": "Sur devis : l’AGEFOP ne le publie pas.",
+          "sources": ["agefop"]
+        }
+      ],
+      "sources": ["agefop"]
+    },
+    {
+      "id": "caissier",
+      "nom": "Caissier, caissière",
+      "phrase": "Encaisse les clients dans un magasin ou une station.",
+      "groupe": "service",
+      "mots": "caissier caissière caisse supermarché magasin encaisser",
+      "faits": [
+        {
+          "valeur": "66 486 à 312 997 F",
+          "detail": "huit personnes sur dix, brut par mois, d’après une enquête en ligne"
+        },
+        null,
+        {
+          "valeur": "Supermarché, station, restaurant",
+          "detail": "surtout dans les grandes villes"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Le bas de la fourchette",
+          "texte": "Il est sous le salaire minimum, 75 000 F. Pour un temps plein, c’est interdit.",
+          "sources": ["pcaisse", "smig"]
+        }
+      ],
+      "sources": ["pcaisse"],
+      "fiabilite": "D"
+    },
+    {
+      "id": "agent-de-securite",
+      "nom": "Agent de sécurité",
+      "phrase": "Garde une banque, un magasin, un immeuble ou un chantier.",
+      "groupe": "service",
+      "mots": "vigile gardien gardiennage sécurité agent surveillance",
+      "faits": [
+        {
+          "valeur": "90 000 à 100 000 F",
+          "detail": "net par mois au début, selon le patronat, en 2023"
+        },
+        null,
+        {
+          "valeur": "Banque, magasin, résidence",
+          "detail": "par une société de gardiennage"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les heures",
+          "texte": "Jusqu’à 56 heures de présence par semaine sont permises pour le gardiennage.",
+          "sources": ["duree"]
+        }
+      ],
+      "sources": ["vigile"],
+      "debut": "2023-11"
+    }
+  ]
+}

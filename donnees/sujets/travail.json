@@ -1,0 +1,70 @@
+{
+  "debut": "2019",
+  "fin": null,
+  "sources": {
+    "ene": {
+      "nom": "I am Beezy, l’enquête emploi de 2019",
+      "adresse": "https://blog.iambeezy.app/fr/salaire-moyen-cote-ivoire-par-metier-grille-2026/",
+      "date": "2026-12-28"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["Femmes et hommes", "les chiffres viennent de l’enquête emploi de 2019, repris par un site. Le SMIG est passé à 75 000 F en 2023 : ces salaires ont sûrement bougé depuis."]
+  ],
+  "parties": [
+    {
+      "id": "hommes-et-femmes",
+      "titre": "Ce qu’on gagne vraiment",
+      "blocs": [
+        {
+          "id": "hommes-femmes",
+          "titre": "Femmes et hommes",
+          "gros": {
+            "valeur": "78 541 F",
+            "phrase": "par mois en moyenne pour une femme salariée, en 2019."
+          },
+          "parts": {
+            "titre": "Salaire moyen par mois",
+            "unite": "F",
+            "lignes": [
+              ["Hommes", 128016],
+              ["Ensemble", 107748],
+              ["Femmes", 78541]
+            ]
+          },
+          "calcul": {
+            "phrase": "Pour 100 F gagnés par un homme, une femme en gagne {r}.",
+            "compte": "78541 / 128016 * 100"
+          },
+          "mots": "salaire moyen femme homme écart inégalité",
+          "debut": "2019",
+          "sources": ["ene"]
+        },
+        {
+          "id": "sous-le-smig",
+          "titre": "Payés moins que le minimum",
+          "gros": {
+            "valeur": "35,6 %",
+            "phrase": "des salariés touchaient moins que le SMIG en 2019. Il était alors de 60 000 F."
+          },
+          "parts": {
+            "titre": "Salariés sous le SMIG",
+            "unite": "%",
+            "max": 100,
+            "lignes": [
+              ["2016", 43.8],
+              ["2019", 35.6]
+            ]
+          },
+          "lien": ["Ce que dit la loi", "/droits-au-travail"],
+          "mots": "smig sous-payé salaire minimum",
+          "debut": "2019",
+          "sources": ["ene"]
+        }
+      ]
+    }
+  ]
+}

@@ -16,8 +16,8 @@ export const FAMILLES = [
   { id: 'sante-ecole', nom: 'Santé et école', pages: ['sante', 'pharmacies', 'soins', 'maladies', 'avoir-un-enfant', 'rester-en-forme', 'education', 'etudes', 'concours'] },
   { id: 'argent-courses', nom: 'Argent et courses', pages: ['prix', 'cout-de-la-vie', 'smig', 'manger', 'plats', 'supermarches', 'banques'] },
   { id: 'maison-trajets', nom: 'Maison et trajets', pages: ['logement', 'eau-et-courant', 'quartier', 'transport', 'temps-de-trajet', 'telephone'] },
-  { id: 'travail-economie', nom: 'Travail et économie', pages: ['travail', 'metiers', 'entreprises', 'agriculture', 'commerce-exterieur', 'economie'] },
-  { id: 'papiers-droits', nom: 'Papiers et droits', pages: ['demarches', 'elections', 'qui-fait-quoi', 'securite', 'numeros-utiles'] },
+  { id: 'travail-economie', nom: 'Travail et économie', pages: ['travail', 'fiches-metiers', 'metiers', 'entreprises', 'agriculture', 'commerce-exterieur', 'economie'] },
+  { id: 'papiers-droits', nom: 'Papiers et droits', pages: ['demarches', 'droits-au-travail', 'elections', 'qui-fait-quoi', 'securite', 'numeros-utiles'] },
   { id: 'culture-sorties', nom: 'Culture et sorties', pages: ['musique', 'sport'] },
   { id: 'pays-habitants', nom: 'Pays et habitants', pages: ['population', 'peuples', 'famille', 'traditions', 'nature', 'villes'] },
 ] as const satisfies readonly { id: string; nom: string; pages: readonly string[] }[];
@@ -192,6 +192,22 @@ export const PRATIQUES: readonly PagePratique[] = [
     mots: 'travail emploi chômage chômeurs métiers boulot salaire salaires paie smig fonctionnaires informel',
     detail: 'Emploi, chômage, salaires du public et du privé',
     charger: () => import('../pages/Travail/Travail'),
+  },
+  {
+    id: 'fiches-metiers',
+    nom: 'Métiers',
+    chemin: '/les-metiers',
+    mots: 'métier métiers fiche paie salaire instituteur professeur infirmier sage-femme médecin policier gendarme douanier greffier comptable développeur informatique ingénieur électricien soudeur plombier frigoriste caissier vigile apprentissage',
+    detail: 'Ce qu’on fait, les études, la paie',
+    charger: enDonnees('fiches-metiers'),
+  },
+  {
+    id: 'droits-au-travail',
+    nom: 'Droits au travail',
+    chemin: '/droits-au-travail',
+    mots: 'droit droits travail contrat cdd cdi essai heures supplémentaires congé maternité préavis licenciement renvoi inspection salaire impayé patron employeur',
+    detail: 'Contrat, heures, congés, préavis, recours',
+    charger: enDonnees('droits-au-travail'),
   },
   {
     id: 'metiers',

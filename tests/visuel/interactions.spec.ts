@@ -67,7 +67,7 @@ test('sans animation si le visiteur le demande', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-  await expect(page.getByRole('group', { name: /santé et école 4.119, argent et courses 957.*papiers et droits 5 pages.*pays et habitants/i })).toBeVisible();
+  await expect(page.getByRole('group', { name: /santé et école 4.119, argent et courses 957.*papiers et droits \d+ pages.*pays et habitants/i })).toBeVisible();
   await expect(page.locator('article').last()).toHaveCSS('opacity', '1');
 });
 

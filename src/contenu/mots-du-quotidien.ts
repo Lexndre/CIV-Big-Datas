@@ -60,6 +60,8 @@ export const MOTS_DU_QUOTIDIEN: readonly (readonly [lien: string, quoi: string, 
   ['/travail#salaires', 'Combien gagne un fonctionnaire', 'fonctionnaire, prof, professeur, instituteur, enseignant, combien gagne'],
   ['/travail#ta-paie', 'Ce qu’on retire de ta paie', 'bulletin de paie, salaire net, salaire brut, cnps, retenue'],
   ['/metiers', 'Les métiers de la débrouille', 'débrouille, petit boulot, gagner argent, se débrouiller, jeton, djossi, cabine, vendeuse, apprenti'],
+  ['/les-metiers', 'Un métier par fiche : la paie et les études', 'métier, quel métier faire, comptable, électricien, soudeur, vigile'],
+  ['/droits-au-travail', 'Tes droits face à ton patron', 'droit du travail, contrat de travail, congé payé, licenciement, préavis, patron ne paie pas, viré, inspection du travail, heure supplémentaire'],
   ['/entreprises', 'Créer et faire tourner une entreprise', 'entreprise, créer une entreprise, business, ouvrir un commerce, boutique, registre de commerce, patente'],
   ['/agriculture', 'Le prix du cacao et des autres cultures', 'cacao, prix du cacao, bord champ, café, anacarde, hévéa, coton, champ, plantation, planteur'],
   // Papiers et droits
