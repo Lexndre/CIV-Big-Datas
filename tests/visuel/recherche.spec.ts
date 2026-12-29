@@ -111,12 +111,14 @@ test('avant de taper, douze besoins ; une faute de frappe se corrige', async ({ 
   await expect(boite.getByRole('link', { name: /^Le palu,/ })).toBeVisible();
 });
 
-test('chaque mot de tous les jours mène à un endroit qui existe', async ({ page }) => {
-  test.setTimeout(40_000);
-  const liens = MOTS_DU_QUOTIDIEN.map(([lien]) => lien.split('#'));
-  for (const chemin of new Set(liens.map(([c]) => c!))) {
-    await page.goto(chemin);
-    await page.getByRole('heading', { level: 1 }).waitFor();
-    for (const [c, ancre] of liens) if (ancre && c === chemin && c !== '/demarches') await expect(page.locator(`[id="${ancre}"]`), `${chemin}#${ancre}`).toBeAttached();
-  }
-});
+// Une cinquantaine de pages : en trois parts, qui passent en même temps.
+for (const part of [0, 1, 2])
+  test(`chaque mot de tous les jours mène à un endroit qui existe (${part + 1} sur 3)`, async ({ page }) => {
+    test.setTimeout(40_000);
+    const liens = MOTS_DU_QUOTIDIEN.map(([lien]) => lien.split('#'));
+    for (const chemin of [...new Set(liens.map(([c]) => c!))].filter((_, i) => i % 3 === part)) {
+      await page.goto(chemin);
+      await page.getByRole('heading', { level: 1 }).waitFor();
+      for (const [c, ancre] of liens) if (ancre && c === chemin && c !== '/demarches') await expect(page.locator(`[id="${ancre}"]`), `${chemin}#${ancre}`).toBeAttached();
+    }
+  });

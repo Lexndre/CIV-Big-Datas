@@ -1,0 +1,186 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "plainte": {
+      "nom": "Erooamba, où porter plainte",
+      "adresse": "https://erooamba.com/posts/ou-porter-plainte-cote-ivoire-guichets-2026",
+      "date": "2026"
+    },
+    "arret": {
+      "nom": "AIP, interpellation, arrestation et perquisition",
+      "adresse": "https://www.aip.ci/aip-fact-checking-interpellation-arrestation-et-perquisition-en-cote-divoire-que-dit-la-loi-et-dans-quels-cas-la-force-peut-elle-etre-utilisee/",
+      "date": "2026-08-19"
+    },
+    "succ": {
+      "nom": "AIP, le ministère de la Justice sur la succession",
+      "adresse": "https://www.aip.ci/cote-divoire-aip-droit-a-la-succession-le-ministere-de-la-justice-detaille-les-regles-et-procedures/",
+      "date": "2026-03-10"
+    },
+    "epoux": {
+      "nom": "Loidici, la part de l’époux survivant",
+      "adresse": "https://loidici.biz/?p=26388",
+      "date": "2022"
+    },
+    "egal": {
+      "nom": "Loidici, filles et garçons héritent pareil",
+      "adresse": "https://loidici.biz/2022/09/05/est-ce-les-seuls-enfants-de-sexe-masculin-qui-succedent-a-leurs-pere-et-mere/application-loidici/domaine-civil/26387/naty/",
+      "date": "2022-09-05"
+    },
+    "nat": {
+      "nom": "Erooamba, devenir ivoirien",
+      "adresse": "https://erooamba.com/posts/naturalisation-cote-ivoire-nationalite-ivoirienne-2026",
+      "date": "2026"
+    },
+    "gare": {
+      "nom": "KOACI, les voitures mal garées",
+      "adresse": "https://www.koaci.com/article/2026/02/27/cote-divoire/societe/cote-divoire-operation-de-remorquage-de-vehicules-pour-stationnements-anarchiques-amende-comprise-entre-120-000-et-300-000-fcfa_194725.html",
+      "date": "2026-02-27"
+    },
+    "bouake": {
+      "nom": "KOACI, la rentrée de la Cour d’appel de Bouaké",
+      "adresse": "https://www.koaci.com/article/2026/11/10/cote-divoire/justice/cote-divoire-bouake-la-cour-dappel-lance-son-annee-avec-9-nouveaux-magistrats-et-un-bilan-en-hausse_202461.html",
+      "date": "2026-11-10"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "page": {
+    "titre": "J’ai un problème, que faire ?",
+    "phrase": "Choisis ton problème : le premier geste, qui aller voir, et le délai.",
+    "voisines": ["justice", "droits-au-travail", "numeros-utiles"]
+  },
+  "methode": [
+    ["Les lois", "nous lisons des pages qui les expliquent, pas le Journal officiel. Une loi change : vérifie avant d’agir, et demande conseil à un avocat pour une vraie affaire."],
+    ["L’héritage", "les parts viennent du ministère de la Justice, en mars 2026. Elles valent sans testament. La coutume suit parfois d’autres règles, mais c’est la loi que le juge applique."],
+    ["Ce qui manque", "l’amende pour un tas d’ordures ou pour avoir uriné dans la rue : des gens sont verbalisés, mais aucun texte lu ne donne le prix. Et la pension d’un enfant après une séparation."],
+    ["Les fiches", "elles disent le chemin écrit dans la loi. Tu l’as déjà suivi ? Dis-nous comment ça s’est vraiment passé."]
+  ],
+  "parties": [
+    {
+      "id": "guichet",
+      "titre": "À qui le dire",
+      "blocs": [
+        {
+          "id": "bon-guichet",
+          "titre": "Le bon guichet, selon le problème",
+          "lignes": [
+            ["Vol, coups, escroquerie", "la police ou la gendarmerie"],
+            ["Arnaque au téléphone", "la PLCC, au 100"],
+            ["Ton patron", "l’inspection du travail"],
+            ["Un bureau de l’État, la mairie", "le Médiateur, 800 00 920"],
+            ["Le réseau, l’argent mobile", "ton opérateur, puis l’ARTCI"],
+            ["Un prix abusif", "le ministère du Commerce"]
+          ],
+          "texte": "Se tromper de porte fait perdre des mois. Le Médiateur est gratuit : il ne juge pas, il débloque.",
+          "mots": "où porter plainte se plaindre médiateur de la république artci réclamation",
+          "large": true,
+          "sources": ["plainte"]
+        },
+        {
+          "id": "porter-plainte",
+          "titre": "Porter plainte",
+          "etapes": ["Garde les preuves : messages, reçus, photos, noms des témoins.", "Va au commissariat ou à la gendarmerie, et demande une copie.", "Tu peux aussi écrire directement au procureur du tribunal. Une simple lettre suffit.", "S’il classe ta plainte, il doit te prévenir."],
+          "mots": "plainte porter plainte procureur commissariat gendarmerie lettre",
+          "sources": ["plainte"]
+        }
+      ]
+    },
+    {
+      "id": "police",
+      "titre": "Face à la police",
+      "blocs": [
+        {
+          "id": "garde-a-vue",
+          "titre": "Combien de temps on peut te garder",
+          "gros": {
+            "valeur": "48 heures",
+            "phrase": "de garde à vue au plus. Le procureur peut en ajouter 48."
+          },
+          "lignes": [
+            ["Ça commence", "à l’heure où on t’arrête"],
+            ["On doit te dire", "la durée et ce qu’on te reproche"],
+            ["Avant le jugement", "tu es présumé innocent"]
+          ],
+          "texte": "Certains crimes suivent d’autres règles.",
+          "mots": "garde à vue arrêté arrestation police violon commissariat durée",
+          "sources": ["arret"]
+        },
+        {
+          "id": "perquisition",
+          "titre": "Fouiller ta maison",
+          "gros": {
+            "valeur": "4 h à 21 h",
+            "phrase": "l’heure normale pour commencer une fouille."
+          },
+          "texte": "Tu dois être là, ou quelqu’un que tu choisis, ou deux témoins. La nuit, c’est possible pour certaines affaires, avec l’accord écrit du juge ou du procureur.",
+          "mots": "perquisition fouille maison domicile police nuit",
+          "sources": ["arret"]
+        },
+        {
+          "id": "voleur",
+          "titre": "Tu attrapes un voleur",
+          "gros": {
+            "valeur": "10 à 20 ans",
+            "phrase": "de prison pour qui torture quelqu’un, même un voleur."
+          },
+          "texte": "La loi te permet deux gestes : le retenir, et le conduire à la police. Rien d’autre. Frapper, déshabiller ou brûler sont des crimes ou des délits.",
+          "mots": "voleur attraper justice populaire lynchage frapper",
+          "sources": ["plainte"]
+        }
+      ]
+    },
+    {
+      "id": "regles",
+      "titre": "Ce que dit la loi",
+      "blocs": [
+        {
+          "id": "heritage",
+          "titre": "Qui hérite, sans testament",
+          "parts": {
+            "titre": "Part de l’héritage",
+            "unite": "%",
+            "max": 100,
+            "lignes": [
+              ["Les enfants, à partager", 75],
+              ["Le mari ou la femme", 25]
+            ]
+          },
+          "texte": "Fille ou garçon, né du mariage ou non : même part. Marié en communauté de biens, l’époux garde d’abord sa moitié. Avec des enfants, les frères et sœurs du défunt n’ont rien.",
+          "fiabilite": "B",
+          "mots": "héritage hériter succession enfants veuve frère part testament",
+          "sources": ["succ", "epoux", "egal"]
+        },
+        {
+          "id": "amendes",
+          "titre": "Ce que coûte une faute",
+          "lignes": [
+            ["Voiture mal garée, remorquée", "120 000 à 300 000 F"],
+            ["Frapper sans blesser gravement", "50 000 à 500 000 F, et la prison"],
+            ["Montrer une vidéo intime", "3 à 6 millions F, et 2 à 5 ans"],
+            ["Se faire passer pour un autre en ligne", "5 à 10 millions F, et 1 à 5 ans"],
+            ["Manquer de respect à la justice", "50 000 à 500 000 F, et la prison"]
+          ],
+          "texte": "Se tromper sur la loi n’est pas une excuse. L’amende du bruit est sur la page du quartier.",
+          "lien": ["L’amende du bruit", "/quartier#bruit"],
+          "mots": "amende contravention peine stationnement fourrière sanction combien",
+          "sources": ["plainte", "gare", "bouake"]
+        },
+        {
+          "id": "devenir-ivoirien",
+          "titre": "Devenir ivoirien",
+          "lignes": [
+            ["Vivre ici sans interruption", "5 ans avant la demande"],
+            ["Si tu es né ici", "2 ans"],
+            ["Âge", "18 ans"],
+            ["Marié à un Ivoirien ou une Ivoirienne", "une déclaration"]
+          ],
+          "texte": "C’est l’État qui décide, par décret, après une enquête. Ce n’est jamais un droit.",
+          "mots": "naturalisation devenir ivoirien étranger décret",
+          "sources": ["nat"]
+        }
+      ]
+    }
+  ]
+}

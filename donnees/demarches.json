@@ -897,5 +897,516 @@
         "verifie_le": null
       }
     ]
+  },
+  {
+    "id": "mariage-civil",
+    "nom": "Mariage civil",
+    "mots": "mairie époux se marier",
+    "cas": [
+      {
+        "id": "mariage-dossier",
+        "nom": "Se marier à la mairie",
+        "pieces": [
+          {
+            "texte": "Un acte de naissance de chacun, de moins de 3 mois, « en vue de mariage »",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Un certificat de résidence de chacun, de moins de 6 mois",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "La pièce d'identité des époux et des deux témoins",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Une photo de chacun",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "L'acte de décès du premier époux",
+            "si": "Veuf ou veuve",
+            "vers": null
+          },
+          {
+            "texte": "Un acte de naissance avec la mention du divorce",
+            "si": "Divorcé",
+            "vers": null
+          }
+        ],
+        "montant": 100000,
+        "detail_montant": "À Cocody, du mercredi au samedi. Chaque mairie a son prix.",
+        "delai": "30 à 10 jours avant le mariage",
+        "lieu": "À la mairie où habite l'un des deux",
+        "etapes": [
+          "Choisis la date avec la mairie, longtemps avant.",
+          "Dépose le dossier complet, 10 jours avant au plus tard.",
+          "Choisissez ensemble : biens en commun, ou séparés.",
+          "Le jour même, tu repars avec le livret de famille."
+        ],
+        "service": null,
+        "remarque": "Seul le mariage à la mairie compte devant la loi. La dot et la mosquée ou l'église ne le remplacent pas.",
+        "sources": [
+          {
+            "nom": "Service Public, le dossier de mariage",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/280/1",
+            "date": null
+          },
+          {
+            "nom": "Service Public, le mariage à la mairie de Cocody",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/278/1",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      },
+      {
+        "id": "mariage-acte",
+        "nom": "Une copie de l'acte",
+        "pieces": [
+          {
+            "texte": "Les noms, la date et la mairie du mariage",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Ta pièce d'identité",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 2500,
+        "detail_montant": null,
+        "delai": "48 heures",
+        "lieu": "À la mairie du mariage",
+        "etapes": [
+          "Va à l'état civil de la mairie du mariage.",
+          "Paie, puis reviens chercher la copie."
+        ],
+        "service": null,
+        "remarque": null,
+        "sources": [
+          {
+            "nom": "Service Public, copies intégrales de naissance, de décès et de mariage",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/277/1",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      },
+      {
+        "id": "livret-perdu",
+        "nom": "Livret de famille perdu",
+        "pieces": [
+          {
+            "texte": "La copie de l'acte de mariage, ou ses références",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Le certificat de perte donné par la police",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 5500,
+        "detail_montant": null,
+        "delai": null,
+        "lieu": "À la mairie du mariage",
+        "etapes": [
+          "Déclare la perte à la police.",
+          "Va à la mairie du mariage avec les deux papiers."
+        ],
+        "service": null,
+        "remarque": null,
+        "sources": [
+          {
+            "nom": "Service Public, duplicata du livret de famille",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/276/1",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      }
+    ]
+  },
+  {
+    "id": "acte-deces",
+    "nom": "Acte de décès",
+    "mots": "mort deuil enterrement mairie décès",
+    "cas": [
+      {
+        "id": "deces-copie",
+        "nom": "Une copie",
+        "pieces": [
+          {
+            "texte": "Le nom du défunt, la date et le lieu du décès",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Ta pièce d'identité",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 2500,
+        "detail_montant": null,
+        "delai": "48 heures",
+        "lieu": "À la mairie du lieu du décès",
+        "etapes": [
+          "Va à l'état civil de la mairie.",
+          "Paie, puis reviens chercher la copie."
+        ],
+        "service": null,
+        "remarque": null,
+        "sources": [
+          {
+            "nom": "Service Public, copies intégrales de naissance, de décès et de mariage",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/277/1",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      },
+      {
+        "id": "deces-declarer",
+        "nom": "Déclarer un décès",
+        "pieces": [
+          {
+            "texte": "Le procès-verbal de constatation du décès",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Une pièce du défunt : carte d'identité, passeport ou acte de naissance",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Ta pièce d'identité",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "La copie de l'acte de mariage",
+            "si": "Le défunt était marié",
+            "vers": null
+          }
+        ],
+        "montant": null,
+        "detail_montant": null,
+        "delai": "15 jours après le décès, au plus",
+        "lieu": "À la mairie du lieu du décès",
+        "etapes": [
+          "Demande le constat à l'hôpital, ou à un médecin si c'est à la maison.",
+          "Va à la mairie du lieu du décès avant 15 jours.",
+          "Demande plusieurs copies : banque, CNPS et tribunal en veulent une."
+        ],
+        "service": null,
+        "remarque": "Sans acte de décès, on ne peut ni hériter, ni toucher une pension.",
+        "sources": [
+          {
+            "nom": "Service Public, déclarer un décès",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/279/1",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      }
+    ]
+  },
+  {
+    "id": "casier-judiciaire",
+    "nom": "Casier judiciaire",
+    "mots": "casier tribunal bulletin concours emploi e-justice",
+    "cas": [
+      {
+        "id": "casier",
+        "nom": "Le demander en ligne",
+        "pieces": [
+          {
+            "texte": "Ton acte de naissance",
+            "si": null,
+            "vers": "acte-copie"
+          },
+          {
+            "texte": "Ta pièce d'identité",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Un numéro de téléphone pour payer",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 3000,
+        "detail_montant": "À partir de 2 500 F, plus 500 F de frais. Certaines demandes vont jusqu'à 10 000 F.",
+        "delai": "72 heures, le plus souvent",
+        "lieu": "Sur e-justice.ci. Les tribunaux n'en font plus au guichet",
+        "etapes": [
+          "Ouvre e-justice.ci et choisis le casier judiciaire.",
+          "Remplis la demande et joins tes papiers.",
+          "Paie avec l'argent mobile.",
+          "Télécharge le papier quand il est prêt."
+        ],
+        "service": {
+          "nom": "e-justice.ci",
+          "adresse": "https://e-justice.ci"
+        },
+        "remarque": "Ne le demande pas trop tôt : un concours veut souvent un casier récent.",
+        "sources": [
+          {
+            "nom": "Erooamba, les tarifs d’e-Justice",
+            "adresse": "https://erooamba.com/posts/ou-porter-plainte-cote-ivoire-guichets-2026",
+            "date": "2026"
+          },
+          {
+            "nom": "KOACI, tous les tribunaux sur e-Justice",
+            "adresse": "https://www.koaci.com/article/2026/06/29/cote-divoire/justice/cote-divoire-depuis-divo-jean-sansan-kambile-officialise-lintegration-des-11-dernieres-juridictions-a-e-justice-et-boucle-la-numerisation-des-tpi_198089.html",
+            "date": "2026-06-29"
+          },
+          {
+            "nom": "Fraternité Matin, les délais d’e-Justice",
+            "adresse": "https://www.fratmat.info/article/2641413/societe/e-justiceci-la-cote-divoire-connecte-16-nouvelles-juridictions-et-accelere-sa-revolution-digitale",
+            "date": "2026-04-20"
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      }
+    ]
+  },
+  {
+    "id": "carte-grise",
+    "nom": "Carte grise",
+    "mots": "voiture moto véhicule immatriculation vente mutation",
+    "cas": [
+      {
+        "id": "grise-achat",
+        "nom": "Voiture d'occasion achetée",
+        "pieces": [
+          {
+            "texte": "La carte grise du vendeur, l'original et une copie",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Ta pièce d'identité",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Le contrat de vente légalisé",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "La vignette et la visite technique, encore valables",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 20000,
+        "detail_montant": "Moins de 8 chevaux. De 8 à 15 : 25 000 F. À partir de 16 : 30 000 F. Moto : 10 000 F.",
+        "delai": "1 jour",
+        "lieu": "Dans un centre de gestion intégrée (CGI)",
+        "etapes": [
+          "Signez le contrat de vente, puis faites légaliser les signatures.",
+          "Vérifie que la carte grise porte le nom du vendeur.",
+          "Dépose le dossier au centre, et paie."
+        ],
+        "service": null,
+        "remarque": "Le vendeur n'est pas le nom écrit sur la carte ? Il faut un papier du tribunal. N'achète pas sans lui.",
+        "sources": [
+          {
+            "nom": "Service Public, changer le propriétaire d'un véhicule",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/74/24",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      },
+      {
+        "id": "grise-perdue",
+        "nom": "Perdue ou abîmée",
+        "pieces": [
+          {
+            "texte": "La déclaration de perte ou de vol, ou la carte abîmée",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Ta pièce d'identité",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "La vignette et la visite technique, encore valables",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 20000,
+        "detail_montant": "Moins de 8 chevaux. De 8 à 15 : 25 000 F. À partir de 16 : 30 000 F. Moto : 10 000 F.",
+        "delai": "1 jour",
+        "lieu": "Dans un centre de gestion intégrée (CGI)",
+        "etapes": [
+          "Déclare la perte à la police.",
+          "Va au centre avec le dossier, et paie."
+        ],
+        "service": null,
+        "remarque": null,
+        "sources": [
+          {
+            "nom": "Service Public, duplicata de la carte grise",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/154/24",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      }
+    ]
+  },
+  {
+    "id": "signature",
+    "nom": "Copie certifiée et signature",
+    "mots": "légaliser légalisation certifier copie conforme timbre diplôme",
+    "cas": [
+      {
+        "id": "copie-certifiee",
+        "nom": "Certifier une copie",
+        "pieces": [
+          {
+            "texte": "L'original",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "La photocopie",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Ta pièce d'identité, ou celle d'un parent",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 500,
+        "detail_montant": "Pour chaque copie.",
+        "delai": null,
+        "lieu": "Dans toute mairie",
+        "etapes": [
+          "Fais tes photocopies avant d'y aller.",
+          "Montre l'original avec les copies.",
+          "Paie pour chaque copie."
+        ],
+        "service": null,
+        "remarque": null,
+        "sources": [
+          {
+            "nom": "Service Public, certifier un document",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/273/1",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      },
+      {
+        "id": "signature-legalisee",
+        "nom": "Légaliser une signature",
+        "pieces": [
+          {
+            "texte": "Ta pièce d'identité",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Le document, écrit en français",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 500,
+        "detail_montant": "Pour chaque copie.",
+        "delai": null,
+        "lieu": "Dans toute mairie",
+        "etapes": [
+          "Apporte le document. Mieux vaut signer devant l'agent.",
+          "Paie le timbre pour chaque copie."
+        ],
+        "service": null,
+        "remarque": null,
+        "sources": [
+          {
+            "nom": "Service Public, demander une légalisation",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/274/1",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      },
+      {
+        "id": "vie-entretien",
+        "nom": "Certificat de vie et entretien",
+        "pieces": [
+          {
+            "texte": "La copie de ta pièce d'identité",
+            "si": null,
+            "vers": null
+          },
+          {
+            "texte": "Les actes de naissance des enfants, de moins de 3 mois",
+            "si": null,
+            "vers": null
+          }
+        ],
+        "montant": 1000,
+        "detail_montant": null,
+        "delai": "48 heures",
+        "lieu": "À la mairie",
+        "etapes": [
+          "Va à l'état civil avec les papiers des enfants.",
+          "Paie, puis reviens chercher le certificat."
+        ],
+        "service": null,
+        "remarque": null,
+        "sources": [
+          {
+            "nom": "Service Public, certificat de vie et entretien",
+            "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/289/1",
+            "date": null
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      }
+    ]
   }
 ]

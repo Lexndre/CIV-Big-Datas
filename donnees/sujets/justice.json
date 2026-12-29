@@ -1,0 +1,244 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "divo": {
+      "nom": "KOACI, tous les tribunaux sur e-Justice",
+      "adresse": "https://www.koaci.com/article/2026/06/29/cote-divoire/justice/cote-divoire-depuis-divo-jean-sansan-kambile-officialise-lintegration-des-11-dernieres-juridictions-a-e-justice-et-boucle-la-numerisation-des-tpi_198089.html",
+      "date": "2026-06-29"
+    },
+    "plainte": {
+      "nom": "Erooamba, où porter plainte",
+      "adresse": "https://erooamba.com/posts/ou-porter-plainte-cote-ivoire-guichets-2026",
+      "date": "2026"
+    },
+    "assist": {
+      "nom": "KOACI, l’assistance judiciaire",
+      "adresse": "https://www.koaci.com/article/2019/04/27/cote-divoire/societe/cote-divoire-voici-comment-beneficier-dune-assistance-judiciaire_130291.html",
+      "date": "2019-04-27"
+    },
+    "frat": {
+      "nom": "Fraternité Matin, e-Justice",
+      "adresse": "https://www.fratmat.info/article/2641413/societe/e-justiceci-la-cote-divoire-connecte-16-nouvelles-juridictions-et-accelere-sa-revolution-digitale",
+      "date": "2026-04-20"
+    },
+    "agents": {
+      "nom": "Fraternité Matin, les agents d’affaires interdits",
+      "adresse": "https://www.fratmat.info/article/2644157",
+      "date": "2026-08-27"
+    },
+    "bouake": {
+      "nom": "KOACI, la rentrée de la Cour d’appel de Bouaké",
+      "adresse": "https://www.koaci.com/article/2026/11/10/cote-divoire/justice/cote-divoire-bouake-la-cour-dappel-lance-son-annee-avec-9-nouveaux-magistrats-et-un-bilan-en-hausse_202461.html",
+      "date": "2026-11-10"
+    },
+    "avocat": {
+      "nom": "Loidici, pourquoi un avocat",
+      "adresse": "https://loidici.biz/2026/07/01/pourquoi-un-avocat/sujets-traites/77548/naty/",
+      "date": "2026-07-01"
+    },
+    "notaire": {
+      "nom": "Loidici, pourquoi un notaire",
+      "adresse": "https://loidici.biz/2026/07/01/pourquoi-un-notaire/cotemilieubas-03/77537/naty/",
+      "date": "2026-07-01"
+    },
+    "insider": {
+      "nom": "Prison Insider, la Côte d’Ivoire en 2025",
+      "adresse": "https://www.prison-insider.com/fichepays/cote-d-ivoire-2025",
+      "date": "2025"
+    },
+    "obs": {
+      "nom": "KOACI, l’observatoire des prisons",
+      "adresse": "https://www.koaci.com/article/2026/04/13/cote-divoire/justice/cote-divoire-prisons-ivoiriennes-un-observatoire-national-en-preparation-pour-surveiller-les-lieux-de-detentions-et-renforcer-les-droits-des-detenus_195804.html",
+      "date": "2026-04-13"
+    },
+    "yakro": {
+      "nom": "Connection ivoirienne, la surpopulation des prisons",
+      "adresse": "https://connectionivoirienne.net/2026/05/13/yamoussoukro-le-garde-des-sceaux-sansan-kambile-interpelle-les-responsables-judiciaires-sur-la-surpopulation-carcerale/",
+      "date": "2026-05-13"
+    },
+    "grace": {
+      "nom": "KOACI, la grâce d’août 2026",
+      "adresse": "https://www.koaci.com/article/2026/08/06/cote-divoire/politique/cote-divoire-fete-nationale-alassane-ouattara-accorde-la-grace-a-4-661-detenus-et-appelle-les-ivoiriens-a-lunite-pour-batir-une-grande-cote-divoire_199328.html",
+      "date": "2026-08-06"
+    },
+    "grace25": {
+      "nom": "Afrique-sur7, la grâce de décembre 2025",
+      "adresse": "https://www.afrique-sur7.fr/cote-divoire-alassane-ouattara-accorde-la-grace-presidentielle-a-4-656-detenus",
+      "date": "2025-12-31"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "page": {
+    "titre": "Comment marche la justice ?",
+    "phrase": "Le bon tribunal, un avocat sans payer, et les prisons en chiffres.",
+    "voisines": ["droits", "securite", "qui-fait-quoi"]
+  },
+  "methode": [
+    ["Les prisons", "deux sources à chaque fois. Prison Insider compte 27 149 détenus en 2025, et le ministère plus de 28 000 en avril 2026."],
+    ["La part qui attend", "Prison Insider écrit plus d’un tiers, des observateurs près de la moitié. Le ministère n’a pas donné de part."],
+    ["Ce qui manque", "le nombre de juges, la durée d’une affaire et ce que coûte un avocat, un notaire ou un huissier. L’annuaire du ministère en donne une partie : nous ne l’avons pas encore ouvert."]
+  ],
+  "parties": [
+    {
+      "id": "aller",
+      "titre": "Aller au tribunal",
+      "blocs": [
+        {
+          "id": "tribunaux",
+          "titre": "Trente-neuf tribunaux",
+          "gros": {
+            "valeur": "39",
+            "phrase": "tribunaux de première instance. C’est là que commence presque toute affaire."
+          },
+          "texte": "Pas d’accord avec le jugement ? Une Cour d’appel peut tout réexaminer.",
+          "mots": "tribunal palais de justice juge procureur tpi combien",
+          "sources": ["divo"]
+        },
+        {
+          "id": "aide-judiciaire",
+          "titre": "Un avocat sans payer",
+          "gros": {
+            "valeur": "Gratuit",
+            "phrase": "l’assistance judiciaire, pour qui n’a pas les moyens."
+          },
+          "etapes": ["Demande un certificat d’imposition ou de non-imposition aux impôts.", "Écris au bureau de l’assistance judiciaire de ton tribunal.", "Joins la décision que tu contestes, si tu en as une.", "Le bureau répond. S’il accepte, tu ne paies ni l’avocat, ni les frais."],
+          "texte": "Accusé d’un crime, ou mineur sans avocat ? Elle est automatique.",
+          "mots": "avocat gratuit assistance judiciaire aide pauvre commis d’office",
+          "sources": ["assist"]
+        },
+        {
+          "id": "en-ligne",
+          "titre": "Les papiers du tribunal, en ligne",
+          "gros": {
+            "valeur": "2 millions",
+            "phrase": "d’actes donnés sur e-justice.ci, de janvier 2025 à avril 2026."
+          },
+          "lignes": [
+            ["Demandes traitées en moins de 72 heures", "près de 80 %"],
+            ["Temps d’attente gagné", "57 %"]
+          ],
+          "texte": "Le certificat de nationalité et le casier judiciaire ne se demandent plus que là, dans tout le pays.",
+          "lien": ["Le casier judiciaire, pas à pas", "/demarches#casier"],
+          "mots": "e-justice casier judiciaire certificat de nationalité en ligne",
+          "sources": ["frat", "divo"]
+        },
+        {
+          "id": "commerce",
+          "titre": "Entre commerçants",
+          "lignes": [
+            ["D’abord", "essayer de s’entendre, par écrit"],
+            ["Le tribunal juge en", "3 mois, 4 au plus"],
+            ["Jusqu’à 25 millions F", "pas d’appel possible"]
+          ],
+          "texte": "Sans preuve que tu as cherché un accord, le tribunal de commerce refuse ton dossier.",
+          "lien": ["Un client ne me paie pas", "/droits/commercant"],
+          "mots": "tribunal de commerce litige commercial entreprise conciliation",
+          "sources": ["plainte"]
+        }
+      ]
+    },
+    {
+      "id": "gens",
+      "titre": "Les gens de justice",
+      "blocs": [
+        {
+          "id": "qui-fait-quoi",
+          "titre": "Avocat, notaire, huissier",
+          "lignes": [
+            ["L’avocat", "te conseille et te défend devant le juge"],
+            ["Le notaire", "écrit les actes qui font foi : maison, héritage, société"],
+            ["L’huissier", "constate, remet les papiers du tribunal, fait appliquer"]
+          ],
+          "texte": "Nous n’avons trouvé aucun tarif publié. Demande toujours le prix par écrit avant de commencer.",
+          "mots": "avocat notaire huissier commissaire de justice honoraires prix tarif",
+          "sources": ["avocat", "notaire"]
+        },
+        {
+          "id": "faux-conseils",
+          "titre": "Vérifie celui qui t’aide",
+          "gros": {
+            "valeur": "près de 500",
+            "phrase": "agents d’affaires judiciaires interdits de travailler en août 2026."
+          },
+          "texte": "Ils n’avaient pas d’assurance, ou pas prouvé leur installation. Avant de payer, demande la carte ou l’arrêté de nomination.",
+          "mots": "agent d’affaires judiciaire démarcheur faux avocat interdit",
+          "sources": ["agents"]
+        },
+        {
+          "id": "cour-bouake",
+          "titre": "Une année à la Cour de Bouaké",
+          "gros": {
+            "valeur": "1 387",
+            "phrase": "décisions rendues en 2025-2026."
+          },
+          "parts": {
+            "titre": "Affaires de l’année",
+            "unite": "affaires",
+            "lignes": [
+              ["Entrées", 1522],
+              ["Jugées", 1387]
+            ]
+          },
+          "calcul": {
+            "phrase": "Soit {r} affaires jugées pour 100 qui arrivent.",
+            "compte": "1387 * 100 / 1522"
+          },
+          "mots": "cour d’appel bouaké décisions affaires jugées délai",
+          "sources": ["bouake"]
+        }
+      ]
+    },
+    {
+      "id": "prisons",
+      "titre": "Les prisons",
+      "blocs": [
+        {
+          "id": "detenus",
+          "titre": "Trois personnes pour une place",
+          "gros": {
+            "valeur": "27 149",
+            "phrase": "personnes en prison en 2025, dans 41 prisons."
+          },
+          "lignes": [
+            ["Pour 100 places", "297 personnes"],
+            ["Avril 2026, d’après le ministre", "plus de 28 000"]
+          ],
+          "texte": "L’État dit construire de nouvelles prisons, et vouloir le bracelet électronique.",
+          "fiabilite": "B",
+          "mots": "prison maca détenus prisonniers surpopulation places pôle pénitentiaire",
+          "sources": ["insider", "obs"]
+        },
+        {
+          "id": "attente",
+          "titre": "En prison sans jugement",
+          "gros": {
+            "valeur": "un tiers à la moitié",
+            "phrase": "des détenus attendent encore leur jugement."
+          },
+          "lignes": [
+            ["Maximum pour un délit", "18 mois"],
+            ["Maximum pour un crime", "24 mois"]
+          ],
+          "texte": "Le ministre reconnaît que ces délais sont parfois dépassés.",
+          "fiabilite": "B",
+          "mots": "détention préventive attente jugement prévenu durée",
+          "sources": ["insider", "yakro", "obs"]
+        },
+        {
+          "id": "graces",
+          "titre": "Les grâces, deux fois en huit mois",
+          "lignes": [
+            ["Décembre 2025", "4 656 détenus"],
+            ["Août 2026", "4 661 détenus"]
+          ],
+          "texte": "Une partie sort tout de suite, l’autre voit sa peine raccourcie. Ce sont des petites peines.",
+          "mots": "grâce présidentielle libération remise de peine",
+          "sources": ["grace", "grace25"]
+        }
+      ]
+    }
+  ]
+}

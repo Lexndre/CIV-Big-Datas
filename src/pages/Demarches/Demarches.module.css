@@ -65,6 +65,11 @@
   border-bottom: 0;
 }
 
+/* Deux rangées : la première est trop loin de la fiche. */
+.papiers article:nth-child(-n + 5) .papier[aria-current]::before {
+  display: none;
+}
+
 .feuille {
   margin-top: 26px;
   background: var(--blanc);
@@ -298,7 +303,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .papiers article:last-child {
+  .papiers article:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 

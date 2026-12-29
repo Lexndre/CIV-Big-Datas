@@ -52,6 +52,8 @@ export function PageSujet({ id, titre, phrase, sommaire = [], choix, voisines, m
   const lecture = ouvrirSujet(id);
   const enDonnees = lecture && use(lecture);
   const tousLesMots = [...mots, ...(enDonnees?.mots ?? [])];
+  const liste = fiches && <ListeFiches serie={fiches[0]} fiches={fiches[1]} />;
+  const dAbord = fiches?.[0].dAbord;
   return (
     <Cadre pleinEcran>
       <title>{`${SUJETS.find((s) => s.id === id)!.nom} · ${NOM_SITE}`}</title>
@@ -72,13 +74,14 @@ export function PageSujet({ id, titre, phrase, sommaire = [], choix, voisines, m
               </p>
             )}
           </div>
+          {dAbord && <div className={styles.dAbord}>{liste}</div>}
           {children}
           {enDonnees && <PartiesEnDonnees parties={enDonnees.parties} />}
         </div>
 
         <div className={communs.fond}>
           {aPart}
-          {fiches && <ListeFiches serie={fiches[0]} fiches={fiches[1]} />}
+          {!dAbord && liste}
           <nav className={`${communs.section} ${styles.voisines}`} aria-label="À voir aussi">
             <h2>À voir aussi</h2>
             <ul>

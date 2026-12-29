@@ -1,0 +1,225 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "le360": {
+      "nom": "Le360, les visas Schengen en 2025",
+      "adresse": "https://afrique.le360.ma/societe/visas-schengen-2025-pour-lafrique-demandes-massives-refus-considerables-disparites-regionales-letat_CJRBNLIUGVE27EFDO3KRITDQ2E/",
+      "date": "2026"
+    },
+    "visa": {
+      "nom": "Erooamba, le visa pour la France",
+      "adresse": "https://erooamba.com/posts/visa-france-cote-ivoire-vfs-global-tarifs-2026",
+      "date": "2026"
+    },
+    "campus": {
+      "nom": "Erooamba, la procédure Campus France",
+      "adresse": "https://erooamba.com/posts/campus-france-cote-ivoire-2026-2027-procedure-calendrier-frais",
+      "date": "2026"
+    },
+    "dias": {
+      "nom": "KOACI, les Ivoiriens de l’extérieur",
+      "adresse": "https://www.koaci.com/article/2026/06/03/cote-divoire/economie/cote-divoire-la-diaspora-ivoirienne-comprend-plus-de-115-million-de-personnes-vivant-dans-plus-de-140-pays-a-travers-le-monde-tout-sur-leurs-transferts-financiers_197171.html",
+      "date": "2026-06-03"
+    },
+    "pays": {
+      "nom": "Immigrant Invest, pays sans visa",
+      "adresse": "https://immigrantinvest.com/fr/passport-index/cote-divoire/visa-free-countries/",
+      "date": "2026-12-28"
+    },
+    "henley": {
+      "nom": "Afrique-sur7, les passeports d’Afrique",
+      "adresse": "https://www.afrique-sur7.fr/passeports-africains-les-plus-puissants",
+      "date": "2026-10"
+    },
+    "diplo": {
+      "nom": "Ministère français des Affaires étrangères, relations avec la Côte d’Ivoire",
+      "adresse": "https://www.diplomatie.gouv.fr/fr/information-par-pays/cote-d-ivoire/relations-bilaterales",
+      "date": null
+    },
+    "envois": {
+      "nom": "Afrique-sur7, l’argent envoyé en 2025",
+      "adresse": "https://www.afrique-sur7.fr/diaspora-ivoirienne-pres-de-938-milliards-fcfa-envoyes-vers-la-cote-divoire-en-2025",
+      "date": "2026"
+    },
+    "retour": {
+      "nom": "KOACI, les retours depuis le Niger et la Libye",
+      "adresse": "https://www.koaci.com/article/2026/08/14/cote-divoire/societe/cote-divoire-250-migrants-ivoiriens-rapatries-cette-semaine-depuis-le-niger-et-la-libye_199566.html",
+      "date": "2026-08-14"
+    },
+    "piege": {
+      "nom": "Africanews, un réseau de faux emplois au Canada",
+      "adresse": "https://www.africanews.com/2025/04/22/police-rescue-33-west-africans-from-a-human-trafficking-scam-in-ivory-coast",
+      "date": "2025-04-22"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "page": {
+    "titre": "Partir à l’étranger",
+    "phrase": "Le visa, les études, le travail, et les pièges à éviter.",
+    "voisines": ["demarches", "etudes", "travail"]
+  },
+  "methode": [
+    ["Les pays sans visa", "deux sites, deux comptes : 56 destinations pour l’un, 38 sans visa et 14 avec un visa à l’arrivée pour l’autre. Ils ne comptent pas l’autorisation en ligne de la même façon. Noté D."],
+    ["Les étudiants en France", "la page du ministère français n’est pas datée."],
+    ["Les refus", "le nombre de demandes déposées en Côte d’Ivoire, pour toute l’Europe. Une personne peut demander plusieurs fois."],
+    ["L’argent envoyé", "le compte du ministère. Il ne voit pas l’argent donné de la main à la main."]
+  ],
+  "parties": [
+    {
+      "id": "visas",
+      "titre": "Le visa",
+      "blocs": [
+        {
+          "id": "sans-visa",
+          "titre": "Où aller sans visa",
+          "gros": {
+            "valeur": "56",
+            "phrase": "destinations sans visa à demander avant le départ, en octobre 2026."
+          },
+          "lignes": [
+            ["Tout près", "Bénin, Burkina Faso, Guinée, Liberia, Mali, Togo"],
+            ["En Afrique de l’Ouest", "Cap-Vert, Guinée-Bissau, Niger, Nigeria, Sierra Leone"],
+            ["Plus loin", "Congo, Maurice, Barbade"],
+            ["Visa à l’arrivée", "Madagascar, Tanzanie, Éthiopie, Maldives"]
+          ],
+          "texte": "Les listes changent d’un site à l’autre. Appelle l’ambassade avant d’acheter le billet.",
+          "fiabilite": "D",
+          "mots": "pays sans visa passeport voyager où aller liste cedeao",
+          "large": true,
+          "sources": ["pays", "henley"]
+        },
+        {
+          "id": "refus",
+          "titre": "Un dossier sur trois refusé",
+          "gros": {
+            "valeur": "25 969",
+            "phrase": "refus pour l’Europe (visa Schengen) en 2025."
+          },
+          "parts": {
+            "titre": "Demandes de 2025",
+            "unite": "demandes",
+            "lignes": [
+              ["Déposées", 81886],
+              ["Refusées", 25969]
+            ]
+          },
+          "calcul": {
+            "phrase": "Soit {r} refus pour 100 demandes.",
+            "compte": "25969 * 100 / 81886"
+          },
+          "mots": "visa refusé refus schengen europe france combien",
+          "sources": ["le360"]
+        },
+        {
+          "id": "prix-visa",
+          "titre": "Ce que coûte un visa pour la France",
+          "lignes": [
+            ["Visa court, jusqu’à 90 jours", "90 €"],
+            ["Visa long", "99 €"],
+            ["En plus, le centre VFS", "19 000 F"],
+            ["Réponse, visa court", "10 à 15 jours"],
+            ["Réponse, visa long", "un mois au moins"]
+          ],
+          "texte": "Un refus ne rembourse rien. Il n’y a qu’un centre dans le pays, à Abidjan, Zone 3, et on y va sur rendez-vous.",
+          "mots": "prix visa france vfs global coût consulat schengen rendez-vous",
+          "sources": ["visa"]
+        }
+      ]
+    },
+    {
+      "id": "etudier",
+      "titre": "Étudier ailleurs",
+      "blocs": [
+        {
+          "id": "etudiants",
+          "titre": "La France d’abord",
+          "gros": {
+            "valeur": "10 725",
+            "phrase": "Ivoiriens étudient en France. C’est le premier pays où ils partent."
+          },
+          "texte": "C’est moitié plus qu’il y a cinq ans. Nous n’avons pas trouvé le nombre pour le Maroc, la Tunisie, le Sénégal ou le Canada.",
+          "mots": "étudiants étranger france maroc canada combien partir étudier",
+          "sources": ["diplo"]
+        },
+        {
+          "id": "campus",
+          "titre": "S’inscrire dans une fac française",
+          "lignes": [
+            ["1er octobre", "la plateforme Études en France ouvre"],
+            ["Avant mi-décembre", "dossier pour la première année"],
+            ["Avant fin janvier", "dossier pour la suite, jusqu’au master"],
+            ["Décembre à mars", "l’entretien, 20 minutes"],
+            ["31 mai", "dernier jour pour accepter une place"],
+            ["Juin à août", "le visa"]
+          ],
+          "texte": "Un dossier en retard n’est pas lu, pour aucune raison.",
+          "mots": "campus france études en france inscription calendrier dap entretien",
+          "sources": ["campus"]
+        },
+        {
+          "id": "cout-etudes",
+          "titre": "L’argent qu’il faut montrer",
+          "lignes": [
+            ["Dossier Campus France", "80 000 F, jamais rendus"],
+            ["À prouver chaque mois", "877,50 €"],
+            ["Pour vivre là-bas, par mois", "600 à 800 €"]
+          ],
+          "texte": "La somme à prouver a monté en août 2026.",
+          "mots": "coût études france budget ressources garant bourse",
+          "sources": ["campus", "visa"]
+        }
+      ]
+    },
+    {
+      "id": "dehors",
+      "titre": "Vivre et travailler ailleurs",
+      "blocs": [
+        {
+          "id": "diaspora",
+          "titre": "Ceux qui sont partis",
+          "gros": {
+            "valeur": "938 milliards F",
+            "phrase": "envoyés au pays en 2025, par 1,15 million d’Ivoiriens dans 140 pays."
+          },
+          "parts": {
+            "titre": "Argent envoyé",
+            "unite": "milliards F",
+            "lignes": [
+              ["2008", 99.5],
+              ["2019", 190],
+              ["2023", 640],
+              ["2024", 840],
+              ["2025", 938]
+            ]
+          },
+          "texte": "Six à sept francs sur dix aident la famille.",
+          "mots": "diaspora ivoiriens de l’extérieur argent envoyé transferts",
+          "sources": ["dias", "envois"]
+        },
+        {
+          "id": "fausse-offre",
+          "titre": "Une offre trop belle ?",
+          "etapes": ["Vérifie que l’entreprise existe, dans le pays où elle est.", "Ne paie jamais pour avoir un emploi.", "Demande un contrat écrit avant de partir.", "Garde ton passeport sur toi. Méfie-toi de qui veut le garder.", "Laisse l’adresse et le numéro à quelqu’un d’ici."],
+          "texte": "En 2025, la police a libéré 33 personnes à Abidjan. On leur avait promis un emploi au Canada : elles avaient payé, puis devaient piéger d’autres gens.",
+          "mots": "travail à l’étranger faux emploi dubaï liban contrat traite piège embauche",
+          "sources": ["piege"]
+        },
+        {
+          "id": "retours",
+          "titre": "Rentrer, avec de l’aide",
+          "lignes": [
+            ["Tunisie, 25 février 2026", "145 personnes"],
+            ["Niger, 9 février 2026", "149 personnes"],
+            ["Niger et Libye, août 2026", "plus de 250 personnes"]
+          ],
+          "texte": "L’Organisation internationale pour les migrations paie le vol, puis suit la personne jusqu’à 18 mois. Demande au consulat, ou à son bureau dans le pays où tu es.",
+          "mots": "retour volontaire oim rapatriement migrant libye tunisie niger algérie",
+          "sources": ["retour"]
+        }
+      ]
+    }
+  ]
+}

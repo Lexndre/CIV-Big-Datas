@@ -6,6 +6,14 @@ import { PageSujet } from './PageSujet';
 
 const Fiches = ({ id, serie }: { id: string; serie: Serie }) => <Contenu id={id} fiches={[serie, use(ouvrirSerie(serie))]} />;
 
+/** Le sommaire suit l'ordre de la page. */
+function sommaireDe(parties: readonly { id: string; titre: string }[], serie?: Serie) {
+  const blocs = parties.map((p) => [p.id, p.titre] as const);
+  if (!serie) return blocs;
+  const liste = [serie.ancre, serie.nom] as const;
+  return serie.dAbord ? [liste, ...blocs] : [...blocs, liste];
+}
+
 function Contenu({ id, fiches }: { id: string; fiches?: Parameters<typeof PageSujet>[0]['fiches'] }) {
   const { page, parties } = use(ouvrirSujet(id)!);
   const { titre, phrase, voisines } = page!;
@@ -14,7 +22,7 @@ function Contenu({ id, fiches }: { id: string; fiches?: Parameters<typeof PageSu
       id={id}
       titre={propre(titre)}
       phrase={propre(phrase)}
-      sommaire={[...parties.map((p) => [p.id, p.titre] as const), ...(fiches ? [[fiches[0].ancre, fiches[0].nom] as const] : [])].slice(0, 6)}
+      sommaire={sommaireDe(parties, fiches?.[0]).slice(0, 6)}
       voisines={voisines}
       methode={null}
       sources={[]}

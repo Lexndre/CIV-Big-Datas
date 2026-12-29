@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { rassembler } from '../../src/domaines/catalogue';
+import { ouvrirSerie, SERIES } from '../../src/domaines/fiches';
 import { francs } from '../../src/domaines/outils';
 import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
 
@@ -29,6 +30,14 @@ it('le total du permis est la somme de ses deux frais', async () => {
   expect(enregistrement! + edition!).toBe(permis.montant);
 });
 
+it('dix papiers au moins, et dix problèmes', async () => {
+  expect((await charger('demarches')).length).toBeGreaterThanOrEqual(10);
+  const problemes = await ouvrirSerie(SERIES.find((s) => s.id === 'problemes')!);
+  expect(problemes.length).toBeGreaterThanOrEqual(10);
+  // Chaque fiche dit quoi faire, dans l'ordre.
+  for (const p of problemes) expect(p.blocs.some((b) => (b.etapes?.length ?? 0) >= 3), p.id).toBe(true);
+});
+
 it('un prix inconnu n’est pas gratuit', () => {
   expect([francs(null), francs(0), francs(40000)]).toEqual(['n.d.', 'Gratuit', '40\u00a0000\u00a0F']);
 });
@@ -41,7 +50,9 @@ it('la recherche et le catalogue mènent au bon cas', async () => {
   expect(premier('carte perdue')).toBe('/demarches#cni-perdue');
   expect(premier('extrait de naissance')).toBe('/demarches#acte-copie');
   expect(premier('permis')).toBe('/demarches#permis-premier');
+  expect(premier('casier judiciaire')).toBe('/demarches#casier');
+  expect(premier('livret de famille')).toBe('/demarches#livret-perdu');
   const tarifs = (await rassembler()).filter((d) => d.id.startsWith('demarche-'));
-  expect(tarifs).toHaveLength(16);
+  expect(tarifs).toHaveLength(27);
   expect(tarifs.find((t) => t.lien === '/demarches#passeport-premier')?.valeur).toBe('40\u00a0000\u00a0F');
 });

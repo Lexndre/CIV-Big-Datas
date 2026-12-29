@@ -29,3 +29,9 @@
   font-size: 20px;
   font-weight: 600;
 }
+
+/* La liste des fiches, posée avant les blocs : la page donne déjà ses marges. */
+.dAbord > section {
+  max-width: none;
+  padding: 20px 0 8px;
+}

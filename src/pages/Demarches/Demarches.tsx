@@ -17,7 +17,7 @@ import styles from './Demarches.module.css';
 import { Naissances } from './Naissances';
 
 /** Une couleur par papier, dans l'ordre des données. Texte blanc, contraste d'au moins 4,5:1. */
-const FONDS = ['#0f7a4c', '#7a3f94', '#b8350f', '#1f57a4', '#2b1a2e'];
+const FONDS = ['#0f7a4c', '#7a3f94', '#b8350f', '#1f57a4', '#2b1a2e', '#8f2a4a', '#3d4a5c', '#8a4b12', '#14666b', '#5b4a1f'];
 
 let lecture: Promise<[Demarche[], ViePublique]> | null = null;
 const lire = () => (lecture ??= Promise.all([charger('demarches'), charger('vie-publique')]));

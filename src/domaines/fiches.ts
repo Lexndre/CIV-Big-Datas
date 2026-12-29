@@ -49,6 +49,8 @@ export interface Serie {
   faits: readonly [string, string, string];
   /** Le filtre de la liste, gardé dans l'adresse. */
   filtre: { nom: string; parametre: string; groupes: readonly { id: string; nom: string }[] };
+  /** On vient sur la page pour ses fiches : la liste passe avant les blocs. */
+  dAbord?: true;
   /** Ce que tape quelqu'un qui cherche toute la série. */
   mots: string;
   /** Les fiches qui viennent d'un autre fichier. Les autres sont dans `donnees/fiches/<id>.json`. */
@@ -168,6 +170,29 @@ export const SERIES: readonly Serie[] = [
       ],
     },
     mots: 'maladie maladies symptômes signes soigner',
+  },
+  {
+    id: 'problemes',
+    nom: 'Un problème, une fiche',
+    tous: 'Tous les problèmes',
+    page: 'droits',
+    chemin: '/droits',
+    ancre: 'fiches',
+    dAbord: true,
+    faits: ['Le premier geste', 'Qui aller voir', 'Le délai'],
+    filtre: {
+      nom: 'Une sorte de problème',
+      parametre: 'sorte',
+      groupes: [
+        { id: 'maison', nom: 'La maison' },
+        { id: 'travail', nom: 'Le travail' },
+        { id: 'argent', nom: 'L’argent' },
+        { id: 'police', nom: 'Vol et police' },
+        { id: 'famille', nom: 'La famille' },
+        { id: 'bureaux', nom: 'Bureaux et journaux' },
+      ],
+    },
+    mots: 'problème problèmes que faire recours litige aide',
   },
   {
     id: 'concours',

@@ -554,7 +554,7 @@ Voici, partie par partie, les chiffres que le site montrera. La page « Toutes l
 | 3.6 | Bourses et chambres données, pour 100 demandes | université | à chercher |
 | 3.7 | Élèves de l'enseignement technique | métier, région, sexe | **153 099** (2024-2025) |
 | 3.8 | Places et candidats à chaque concours | concours, par an | à chercher |
-| 3.9 | Ivoiriens qui étudient à l'étranger | pays d'accueil | à chercher |
+| 3.9 | Ivoiriens qui étudient à l'étranger | pays d'accueil | **10 725** en France ; ailleurs, à chercher |
 | 3.11 | Adultes qui savent lire et écrire | région, sexe, âge | **48,9 %** (2021) |
 | 3.12 | Élèves par classe au primaire | région, public et privé | **47** (district d'Abidjan) |
 | 3.12 | Écoles primaires avec des toilettes | pays, région | **61,9 %** |
@@ -762,12 +762,12 @@ Voici, partie par partie, les chiffres que le site montrera. La page « Toutes l
 | 13.1 | Prix d'une copie d'acte de naissance | mairie, poste | **2 500 F** |
 | 13.2 | Jours attendus pour de vrai, argent donné en plus | papier, commune | à relever |
 | 13.3 | Étrangers naturalisés par an | pays d'origine | à chercher |
-| 13.4 | Demandes de visa refusées | pays demandé, par an | à chercher |
-| 13.7 | Affaires jugées par an et durée moyenne | tribunal, sorte d'affaire | à chercher |
+| 13.4 | Demandes de visa refusées | pays demandé, par an | **25 969** sur 81 886 (Schengen, 2025) |
+| 13.7 | Affaires jugées par an et durée moyenne | tribunal, sorte d'affaire | **1 387** (Cour d'appel de Bouaké, 2025-2026) ; durée à chercher |
 | 13.7 | Habitants par juge | tribunal, région | à calculer |
 | 13.8 | Prix d'un avocat, d'un notaire, d'un huissier | acte | à chercher |
 | 13.8 | Personnes qui ont eu l'aide judiciaire gratuite | par an, tribunal | à chercher |
-| 13.9 | Détenus, et part qui attend son jugement | prison, sexe | à chercher |
+| 13.9 | Détenus, et part qui attend son jugement | prison, sexe | **27 149** (2025) ; un tiers à la moitié, selon la source |
 | 13.11 | Montant de chaque amende | route, bruit, ordures | **10 000 à 50 000 F** (bruit, la nuit) |
 
 **14. Vie publique**
@@ -1585,6 +1585,8 @@ Puis le **chantier 38**, la grande relecture, et le **chantier 17**, la mise en 
 
 **Ton rôle** : raconter comment ça se passe vraiment au guichet.  
 **Fini quand** : dix papiers et dix problèmes ont leur fiche, avec les étapes et les délais.
+
+**Fait le 29 décembre 2026** : « Papiers » passe de cinq à dix papiers, avec le mariage civil, le décès, le casier judiciaire, la carte grise et la copie certifiée. « Tes droits » ouvre sur dix-sept problèmes, chacun avec le premier geste, qui aller voir et le délai. « Justice » montre les tribunaux, l'avocat gratuit et les prisons ; « Partir à l'étranger », les visas, les études et les pièges. Sur les prisons, les sources ne disent pas le même nombre : la page le dit. À relire avant la mise en ligne définitive : les prisons, et le prix de la carte grise, que « Voiture, moto et permis » donne autrement. Il manque le nombre de juges, la durée d'une affaire, le prix d'un avocat, d'un notaire ou d'un huissier, les naturalisés par an, et ce qui se passe vraiment au guichet.
 
 ### Chantier 28 : protéger son argent
 

@@ -1,0 +1,582 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "plainte": {
+      "nom": "Erooamba, où porter plainte",
+      "adresse": "https://erooamba.com/posts/ou-porter-plainte-cote-ivoire-guichets-2026",
+      "date": "2026"
+    },
+    "arret": {
+      "nom": "AIP, interpellation, arrestation et perquisition",
+      "adresse": "https://www.aip.ci/aip-fact-checking-interpellation-arrestation-et-perquisition-en-cote-divoire-que-dit-la-loi-et-dans-quels-cas-la-force-peut-elle-etre-utilisee/",
+      "date": "2026-08-19"
+    },
+    "succ": {
+      "nom": "AIP, le ministère de la Justice sur la succession",
+      "adresse": "https://www.aip.ci/cote-divoire-aip-droit-a-la-succession-le-ministere-de-la-justice-detaille-les-regles-et-procedures/",
+      "date": "2026-03-10"
+    },
+    "heredite": {
+      "nom": "Loidici, l’acte d’hérédité",
+      "adresse": "https://loidici.biz/2018/09/28/lacte-dheredite-ou-lacte-de-notoriete/culture-juridique/droit/pieces-administratives/8054/naty/",
+      "date": "2018-09-28"
+    },
+    "qualite": {
+      "nom": "Loidici, la loi sur les successions, chapitre 3",
+      "adresse": "https://loidici.biz/2019/08/16/chapitre-3-des-ordres-de-succession-entre-les-heritiers-2019/lois-article-par-article/droit-de-la-famille/droit-des-successions/15622/naty/",
+      "date": "2019-06-26"
+    },
+    "bail": {
+      "nom": "Service Public, le bail d’habitation",
+      "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/3/432/28",
+      "date": null
+    },
+    "bail2": {
+      "nom": "GuidePratiques.ci, louer à Abidjan",
+      "adresse": "https://guidepratiques.ci/guides/louer-appartement-abidjan",
+      "date": "2026-12-22"
+    },
+    "eau": {
+      "nom": "Loidici, l’eau de pluie du voisin",
+      "adresse": "https://loidici.biz/2026/07/03/un-voisin-a-t-il-le-droit-de-faire-couler-les-eaux-pluviales-sur-un-autre-terrain/reposes-aux-questions/77668/naty/",
+      "date": "2026-07-03"
+    },
+    "arbre": {
+      "nom": "Loidici, les arbres et la limite",
+      "adresse": "https://loidici.biz/2026/07/03/peut-on-planter-nimporte-quel-arbre-dans-sa-propriete/reposes-aux-questions/77666/naty/",
+      "date": "2026-07-03"
+    },
+    "perdu": {
+      "nom": "Erooamba, les pièces perdues",
+      "adresse": "https://erooamba.com/posts/piece-perdue-cote-ivoire-duplicata-cni-passeport-permis-2026",
+      "date": "2026"
+    },
+    "litige": {
+      "nom": "Code du travail, différends individuels",
+      "adresse": "https://loidici.biz/2018/08/26/chapitre-premier-differends-individuels/",
+      "date": "2015-07-20"
+    },
+    "prescription": {
+      "nom": "Code du travail, prescription du salaire",
+      "adresse": "https://loidici.biz/2018/08/26/chapitre-3-privileges-garanties-et-prescription-du-salaire-2015/",
+      "date": "2015-07-20"
+    },
+    "rupture": {
+      "nom": "Code du travail, rupture du contrat",
+      "adresse": "https://loidici.biz/2018/08/26/chapitre-8-rupture-du-contrat-de-travail/",
+      "date": "2015-07-20"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "fiches": [
+    {
+      "id": "dehors",
+      "nom": "On veut me mettre dehors",
+      "phrase": "Personne ne peut te chasser de chez toi sans un juge.",
+      "groupe": "maison",
+      "mots": "expulsion expulser propriétaire bailleur loyer impayé cadenas porte virer de la maison",
+      "faits": [
+        {
+          "valeur": "Ne pars pas, garde tes reçus"
+        },
+        {
+          "valeur": "Le tribunal"
+        },
+        {
+          "valeur": "Pas avant la décision du juge"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Rassemble ton contrat et tous tes reçus de loyer.", "Si tu dois de l’argent, propose un calendrier par écrit.", "Reçois la convocation et va à l’audience. Absent, le juge décide sans t’entendre.", "Porte coupé, eau coupée, affaires dehors sans jugement ? Porte plainte."]
+        },
+        {
+          "titre": "Bon à savoir",
+          "texte": "Un loyer en retard permet au propriétaire d’aller au tribunal. Il ne lui permet pas de changer la serrure."
+        }
+      ],
+      "sources": ["bail", "bail2"]
+    },
+    {
+      "id": "loyer-monte",
+      "nom": "Mon loyer monte d’un coup",
+      "phrase": "Un propriétaire ne peut pas augmenter quand il veut.",
+      "groupe": "maison",
+      "mots": "loyer augmentation augmenter hausse propriétaire",
+      "faits": [
+        {
+          "valeur": "Demande la hausse par écrit"
+        },
+        {
+          "valeur": "Le propriétaire, puis le tribunal"
+        },
+        {
+          "valeur": "3 ans",
+          "detail": "entre deux hausses"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Regarde la date de ton contrat et de la dernière hausse.", "Réponds par écrit, et continue à payer l’ancien loyer.", "Pas d’accord ? Le juge du tribunal tranche."]
+        }
+      ],
+      "sources": ["bail", "bail2"]
+    },
+    {
+      "id": "caution",
+      "nom": "On ne me rend pas ma caution",
+      "phrase": "La caution doit revenir après l’état des lieux de sortie.",
+      "groupe": "maison",
+      "mots": "caution rembourser garantie départ appartement état des lieux",
+      "faits": [
+        {
+          "valeur": "Fais un état des lieux, avec des photos"
+        },
+        {
+          "valeur": "Le propriétaire, puis le tribunal"
+        },
+        {
+          "valeur": "30 jours",
+          "detail": "après ton départ"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Fais l’état des lieux avec le propriétaire, et signez tous les deux.", "Donne ta nouvelle adresse et ton numéro.", "Après le délai, écris-lui et garde une copie.", "Sans réponse, va au tribunal avec ton contrat et tes photos."]
+        },
+        {
+          "titre": "Il peut garder",
+          "texte": "Seulement ce qui répare un dégât que tu as fait, avec une facture."
+        }
+      ],
+      "sources": ["bail", "bail2"]
+    },
+    {
+      "id": "voisin",
+      "nom": "L’eau ou l’arbre du voisin",
+      "phrase": "Son toit ne doit pas couler chez toi, et son arbre a une distance à garder.",
+      "groupe": "maison",
+      "mots": "voisin eau pluie toit gouttière arbre mur mitoyen dispute terrain",
+      "faits": [
+        {
+          "valeur": "Parle-lui, avec l’article de loi"
+        },
+        {
+          "valeur": "Le chef de quartier, puis le tribunal"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que dit la loi",
+          "lignes": [
+            ["L’eau de son toit", "chez lui ou dans la rue"],
+            ["Un grand arbre", "à 2 mètres de la limite"],
+            ["Ses branches chez toi", "il doit les couper"],
+            ["Ses racines chez toi", "tu peux les couper"]
+          ]
+        },
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Montre le problème à ton voisin, un jour calme.", "Prenez un témoin : un ancien, le chef de quartier.", "Fais des photos à chaque pluie.", "Rien ne change ? Le tribunal peut l’obliger."]
+        }
+      ],
+      "sources": ["eau", "arbre"]
+    },
+    {
+      "id": "salaire",
+      "nom": "Mon patron ne me paie pas",
+      "phrase": "Un salaire en retard se réclame, même sans contrat écrit.",
+      "groupe": "travail",
+      "mots": "patron salaire paie impayé travail pas payé inspection",
+      "faits": [
+        {
+          "valeur": "Écris les jours travaillés et les sommes dues"
+        },
+        {
+          "valeur": "L’inspection du travail"
+        },
+        {
+          "valeur": "2 ans",
+          "detail": "pour réclamer"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Garde tes preuves : bulletins, messages, dépôts, témoins.", "Demande ta paie par écrit.", "Va à l’inspection du travail. Elle appelle ton patron pour trouver un accord.", "Pas d’accord ? Le tribunal du travail prend la suite."]
+        },
+        {
+          "titre": "Obligatoire",
+          "texte": "Le tribunal du travail refuse un dossier qui n’est pas passé par l’inspection."
+        }
+      ],
+      "sources": ["plainte", "litige", "prescription"]
+    },
+    {
+      "id": "renvoye",
+      "nom": "On me renvoie sans raison",
+      "phrase": "Ton patron doit écrire pourquoi il te renvoie.",
+      "groupe": "travail",
+      "mots": "renvoyé viré licencié licenciement abusif patron travail",
+      "faits": [
+        {
+          "valeur": "Demande la raison par écrit"
+        },
+        {
+          "valeur": "L’inspection du travail"
+        },
+        {
+          "valeur": "2 ans",
+          "detail": "pour réclamer tes salaires"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Ne signe rien le jour même.", "Demande la lettre, le certificat de travail et le solde.", "Va à l’inspection du travail avec ton contrat et tes bulletins.", "Sans accord, l’affaire part au tribunal du travail."]
+        }
+      ],
+      "sources": ["plainte", "litige", "rupture", "prescription"]
+    },
+    {
+      "id": "vole",
+      "nom": "On m’a volé",
+      "phrase": "Déclare-le vite, même si tu crois qu’on ne trouvera rien.",
+      "groupe": "police",
+      "mots": "volé vol voleur sac téléphone perdu déclaration de perte",
+      "faits": [
+        {
+          "valeur": "Bloque ta puce, ta carte et ton argent mobile"
+        },
+        {
+          "valeur": "La police ou la gendarmerie"
+        },
+        {
+          "valeur": "Le jour même"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Appelle ton opérateur et ta banque pour tout bloquer.", "Va au commissariat ou à la gendarmerie du lieu du vol.", "Fais noter tous les papiers perdus sur la même déclaration.", "Demande plusieurs copies : chaque guichet en garde une."],
+          "sources": ["perdu"]
+        },
+        {
+          "titre": "Une astuce",
+          "texte": "Garde une photo de tes papiers dans ta boîte mail. Le numéro de ta carte d’identité te sera demandé pour la refaire.",
+          "sources": ["perdu"]
+        }
+      ],
+      "sources": ["plainte", "perdu"]
+    },
+    {
+      "id": "arnaque",
+      "nom": "On m’a arnaqué au téléphone",
+      "phrase": "Tu n’es jamais seul : un seul réseau avait fait 503 victimes.",
+      "groupe": "police",
+      "mots": "arnaque arnaqué escroquerie brouteur argent mobile lien cadeau faux code plcc",
+      "faits": [
+        {
+          "valeur": "Garde les messages et les numéros"
+        },
+        {
+          "valeur": "La PLCC, au 100"
+        },
+        {
+          "valeur": "Tout de suite"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Appelle ton opérateur pour bloquer la somme.", "Garde les SMS, les captures et le numéro de chaque envoi.", "Appelle la PLCC au 100, ou au 27 22 48 97 77.", "Change ton code, et préviens tes contacts."]
+        },
+        {
+          "titre": "Un cas réel",
+          "lignes": [
+            ["Plaintes contre un seul réseau", "503"],
+            ["Argent perdu", "231 millions F"]
+          ]
+        }
+      ],
+      "sources": ["plainte"]
+    },
+    {
+      "id": "video",
+      "nom": "On menace de montrer mes photos",
+      "phrase": "Celui qui menace est puni. Toi, tu n’as rien fait de mal.",
+      "groupe": "police",
+      "mots": "chantage photo vidéo intime nue menace ex publier sextorsion",
+      "faits": [
+        {
+          "valeur": "Ne paie pas, et garde tout"
+        },
+        {
+          "valeur": "La PLCC, au 100"
+        },
+        {
+          "valeur": "Tout de suite"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Fais des captures : le nom du compte, la date, les menaces.", "N’envoie ni argent ni autre photo.", "Signale le compte sur le réseau, et appelle la PLCC.", "Parles-en à quelqu’un de confiance."]
+        },
+        {
+          "titre": "Ce que dit la loi",
+          "lignes": [
+            ["Prison", "2 à 5 ans"],
+            ["Si c’est l’ex ou l’époux", "le double"]
+          ]
+        },
+        {
+          "titre": "Tu avais accepté d’être filmé ?",
+          "texte": "Cela ne change rien : accepter d’être filmé n’est pas accepter d’être montré."
+        }
+      ],
+      "sources": ["plainte"]
+    },
+    {
+      "id": "proche-arrete",
+      "nom": "Un proche est arrêté",
+      "phrase": "Cherche où il est, l’heure de son arrestation, et la raison.",
+      "groupe": "police",
+      "mots": "arrêté arrestation garde à vue prison commissariat police famille frère",
+      "faits": [
+        {
+          "valeur": "Note l’heure de l’arrestation"
+        },
+        {
+          "valeur": "Le commissariat, puis le procureur"
+        },
+        {
+          "valeur": "48 heures",
+          "detail": "renouvelables une fois"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Demande dans quel commissariat ou quelle brigade il est.", "Demande ce qu’on lui reproche, calmement.", "Appelle un avocat, ou demande l’aide judiciaire au tribunal.", "Après 48 heures, demande s’il a été prolongé et par qui."]
+        },
+        {
+          "titre": "Bon à savoir",
+          "texte": "Être arrêté ne veut pas dire être coupable. C’est au juge de le dire."
+        }
+      ],
+      "sources": ["arret"],
+      "fiabilite": "C"
+    },
+    {
+      "id": "heritage",
+      "nom": "On veut prendre notre héritage",
+      "phrase": "Les enfants et l’époux passent avant les oncles et les tantes.",
+      "groupe": "famille",
+      "mots": "héritage oncle tante famille défunt père mort veuve maison terrain succession",
+      "faits": [
+        {
+          "valeur": "Demande le jugement d’hérédité"
+        },
+        {
+          "valeur": "Le tribunal du dernier domicile"
+        },
+        {
+          "valeur": "5 ans",
+          "detail": "pour accepter ou refuser"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Prends l’acte de décès à la mairie.", "Demande au tribunal le jugement qui dit qui sont les héritiers. L’imprimé s’achète au greffe.", "Joins l’acte de mariage, les actes de naissance et les pièces des témoins.", "Fais la liste des biens et des dettes avant de partager.", "Sans accord, le juge partage."],
+          "sources": ["heredite", "qualite"]
+        },
+        {
+          "titre": "Attention",
+          "texte": "Accepter un héritage, c’est aussi accepter ses dettes. On peut l’accepter sous bénéfice d’inventaire, ou y renoncer.",
+          "sources": ["succ"]
+        }
+      ],
+      "sources": ["succ", "heredite", "qualite"],
+      "fiabilite": "B"
+    },
+    {
+      "id": "operateur",
+      "nom": "Mon opérateur a pris mon crédit",
+      "phrase": "Réclame d’abord chez lui, et garde le numéro du dossier.",
+      "groupe": "argent",
+      "mots": "opérateur crédit forfait connexion orange mtn moov réseau réclamation artci",
+      "faits": [
+        {
+          "valeur": "Réclame, et note la référence"
+        },
+        {
+          "valeur": "L’opérateur, puis l’ARTCI"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Appelle le service client ou va en agence.", "Note le numéro que porte ta réclamation.", "Pas de réponse, ou une mauvaise ? Écris à l’ARTCI, sur consommateurs.artci.ci."]
+        },
+        {
+          "titre": "Sans la référence",
+          "texte": "L’ARTCI ne peut pas ouvrir ton dossier."
+        }
+      ],
+      "sources": ["plainte"]
+    },
+    {
+      "id": "commercant",
+      "nom": "Un client ne me paie pas",
+      "phrase": "Entre commerçants, il faut d’abord essayer de s’entendre.",
+      "groupe": "argent",
+      "mots": "client dette facture impayé commerçant me doit argent tribunal de commerce",
+      "faits": [
+        {
+          "valeur": "Écris-lui, et garde la preuve"
+        },
+        {
+          "valeur": "Le tribunal de commerce"
+        },
+        {
+          "valeur": "3 mois",
+          "detail": "pour juger, 4 au plus"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Rassemble les bons, les factures et les messages.", "Propose un accord par écrit. C’est obligatoire.", "Sans accord, saisis le tribunal de commerce, au 27 22 51 05 49."]
+        },
+        {
+          "titre": "Bon à savoir",
+          "texte": "Sous 25 millions F, on ne peut pas faire appel. Tu n’es pas commerçant ? Tu peux choisir le tribunal ordinaire."
+        }
+      ],
+      "sources": ["plainte"]
+    },
+    {
+      "id": "prix",
+      "nom": "On me vend trop cher",
+      "phrase": "Le prix doit être affiché, et la facture donnée.",
+      "groupe": "argent",
+      "mots": "prix abusif trop cher vendeur commerçant facture affichage vie chère",
+      "faits": [
+        {
+          "valeur": "Garde le ticket et prends une photo du prix"
+        },
+        {
+          "valeur": "Le ministère du Commerce"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Demande une facture. Le vendeur ne peut pas la refuser.", "Compare avec le prix officiel, s’il y en a un.", "Signale-le au ministère du Commerce : une brigade contrôle les magasins."]
+        },
+        {
+          "titre": "Ce que la brigade a trouvé",
+          "lignes": [
+            ["Magasins visités", "2 445"],
+            ["En faute", "1 758"]
+          ]
+        }
+      ],
+      "sources": ["plainte"]
+    },
+    {
+      "id": "bureau",
+      "nom": "Un bureau de l’État me bloque",
+      "phrase": "Le Médiateur de la République aide gratuitement.",
+      "groupe": "bureaux",
+      "mots": "mairie administration dossier bloqué fonctionnaire refus préfecture médiateur corruption",
+      "faits": [
+        {
+          "valeur": "Écris au bureau, et garde une copie"
+        },
+        {
+          "valeur": "Le Médiateur, au 800 00 920"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Demande par écrit ce qui manque à ton dossier.", "Note le nom du service et la date de chaque visite.", "Appelle le Médiateur, écris sur mediateur.ci, ou va dans une délégation."]
+        },
+        {
+          "titre": "Où le trouver",
+          "lignes": [
+            ["Délégations dans le pays", "16"],
+            ["Siège", "Yamoussoukro"],
+            ["À Abidjan", "Cocody, boulevard de l’Université"]
+          ]
+        }
+      ],
+      "sources": ["plainte"]
+    },
+    {
+      "id": "journal",
+      "nom": "Un journal parle mal de moi",
+      "phrase": "Tu as droit à une réponse, au même endroit, sans payer.",
+      "groupe": "bureaux",
+      "mots": "journal site article diffamation mensonge droit de réponse presse haca anp",
+      "faits": [
+        {
+          "valeur": "Écris ta réponse au journal"
+        },
+        {
+          "valeur": "Le journal, puis l’ANP"
+        },
+        {
+          "valeur": "24 heures",
+          "detail": "pour un site, 3 jours pour un quotidien"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Garde une copie de l’article, avec sa date.", "Écris une réponse pas plus longue que lui : 200 lignes au plus.", "Envoie-la avec une preuve de réception.", "Refus ? Saisis l’ANP pour un journal ou un site, la HACA pour la radio et la télé."]
+        }
+      ],
+      "sources": ["plainte"]
+    },
+    {
+      "id": "avocat",
+      "nom": "Mon avocat travaille mal",
+      "phrase": "Écris au Bâtonnier : c’est lui qui enquête.",
+      "groupe": "bureaux",
+      "mots": "avocat maître bâtonnier plainte honoraires argent dossier",
+      "faits": [
+        {
+          "valeur": "Écris ce que tu lui reproches"
+        },
+        {
+          "valeur": "Le Bâtonnier du barreau"
+        },
+        {
+          "valeur": "1 mois",
+          "detail": "pour te dire la décision"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce que tu peux faire",
+          "etapes": ["Demande d’abord à ton avocat où en est ton dossier, par écrit.", "Rassemble tes reçus.", "Écris au Bâtonnier. Il enquête, puis classe ou envoie l’affaire au conseil de discipline."]
+        }
+      ],
+      "sources": ["plainte"]
+    }
+  ]
+}
