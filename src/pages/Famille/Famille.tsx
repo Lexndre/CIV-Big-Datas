@@ -1,9 +1,6 @@
 import { use, useState } from 'react';
 import { Link } from 'react-router';
-import { Cadre } from '../../app/Cadre';
-import { useAncre } from '../../app/useAncre';
 import { useParametre } from '../../app/useParametre';
-import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { CoutDeLaVie, Famille as Donnees, PrixOfficiels } from '../../data/types';
@@ -12,16 +9,13 @@ import { ECOLES, entre, fete, milliards, parHabitant, plusieurs, rentree, RYTHME
 import { enPart, francs, nombre } from '../../domaines/outils';
 import { CHEMIN_QUESTIONS } from '../../domaines/registre';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
-import { Contribuer } from '../Accueil/Contribuer';
-import { Entete } from '../Accueil/Entete';
 import { Champ } from '../Champ';
 import { Choix, Faits } from '../Culture/Faits';
-import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
 import { NotreCalcul } from '../NotreCalcul';
+import { PageSujet } from '../PageSujet';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
-import communs from '../pratique.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { lireNombre } from '../Quantite';
@@ -299,83 +293,72 @@ const Parle = () => (
 export default function Famille() {
   const matiere = use(lire());
   const { famille, ecole, smig } = matiere;
-  useAncre();
   return (
-    <Cadre pleinEcran>
-      <title>{`Famille et solidarité · ${NOM_SITE}`}</title>
-      <Entete />
-      <main>
-        <div className={communs.ouverture}>
-          <div className={communs.accroche}>
-            <h1>Famille et solidarité</h1>
-            <p>Ce qu'on se donne, ce qu'on se prête, et ce que coûtent les grands jours.</p>
-            <p className={population.sauts}>
-              <a href="#tontine">La tontine</a>
-              <a href="#aide">L'aide</a>
-              <a href="#mariage">Le mariage</a>
-              <a href="#rentree">La rentrée</a>
-              <a href="#funerailles">Les funérailles</a>
-            </p>
-          </div>
-          <div className={prix.caisses}>
-            <LaTontine {...matiere} />
-            <FaisTaTontine />
-          </div>
-          <div className={prix.caisses}>
-            <Aide {...matiere} />
-            <Diaspora {...matiere} />
-            <CoupDur {...matiere} />
-          </div>
-          <div className={prix.caisses}>
-            <Mariage {...matiere} />
-          </div>
-          <div className={prix.caisses}>
-            <Rentree {...matiere} />
-            <div className={styles.pile}>
-              <Funerailles {...matiere} />
-              <Bapteme {...matiere} />
-            </div>
-          </div>
-          <div className={prix.caisses}>
-            <Pertes {...matiere} />
-            <Parle />
-          </div>
+    <PageSujet
+      id="famille"
+      titre={`Comment on s'entraide, et combien coûtent les grands jours${INSECABLE}?`}
+      phrase="Ce qu'on se donne, ce qu'on se prête, et ce que coûtent les grands jours."
+      sommaire={[
+        ['tontine', 'La tontine'],
+        ['aide', "L'aide"],
+        ['mariage', 'Le mariage'],
+        ['rentree', 'La rentrée'],
+        ['funerailles', 'Les funérailles'],
+      ]}
+      voisines={['education', 'cout-de-la-vie', 'traditions']}
+      methode={
+        <>
+          <p>
+            <b>La tontine et l'aide</b>{INSECABLE}: l'enquête Findex de la Banque mondiale. Elle interroge environ {nombre(famille.tontine.personnes)} personnes de 15 ans et plus dans tout le pays. Elle compte les tontines et l'argent confié à quelqu'un hors de la famille. Un petit écart entre deux années peut être du hasard.
+          </p>
+          <p>
+            <b>Fais ta tontine</b>{INSECABLE}: la mise de chacun, fois le nombre de personnes. Chaque tour sert une personne, la mise de la personne servie est comptée dedans. Par mois{INSECABLE}: 30 jours, ou 52 semaines partagées en 12. Tes chiffres restent sur ton téléphone.
+          </p>
+          <p>
+            <b>L'argent de la diaspora</b>{INSECABLE}: les chiffres donnés par le ministère. D'autres organismes trouvent plus ou moins. Par habitant, nous partageons entre les {nombre(matiere.habitants)} habitants du recensement de 2021.
+          </p>
+          <p>
+            <b>Le mariage</b>{INSECABLE}: les mairies ont été appelées par un journal fin 2023. Les prix de la fête viennent d'une agence qui vend ce service{INSECABLE}: ils peuvent pousser vers le haut. Beaucoup de familles font autrement, dans une cour et avec les tantes à la cuisine.
+          </p>
+          <p>
+            <b>La rentrée</b>{INSECABLE}: une seule valeur par ligne. Les livres sont les huit manuels de 6e et de 5e. Dans le privé, il s'agit d'un enfant placé par l'État. Un enfant inscrit par ses parents paie toute la scolarité, bien plus chère.
+          </p>
+          <p>
+            <b>Les funérailles</b>{INSECABLE}: trois histoires racontées à des journalistes, pas une moyenne. Le prix de la morgue est celui d'une seule famille.
+          </p>
+          <p>
+            <b>Les tontines perdues</b>{INSECABLE}: l'étude a cherché des victimes. Elle ne dit pas combien de tontines tournent mal.
+          </p>
+          <p>
+            <b>Ce qui vient</b>{INSECABLE}: nos propres chiffres, avec le questionnaire «{INSECABLE}La famille{INSECABLE}».
+          </p>
+        </>
+      }
+      sources={sourcesDeLaFamille(famille, ecole, smig)}
+    >
+      <div className={prix.caisses}>
+        <LaTontine {...matiere} />
+        <FaisTaTontine />
+      </div>
+      <div className={prix.caisses}>
+        <Aide {...matiere} />
+        <Diaspora {...matiere} />
+        <CoupDur {...matiere} />
+      </div>
+      <div className={prix.caisses}>
+        <Mariage {...matiere} />
+      </div>
+      <div className={prix.caisses}>
+        <Rentree {...matiere} />
+        <div className={styles.pile}>
+          <Funerailles {...matiere} />
+          <Bapteme {...matiere} />
         </div>
-
-        <div className={communs.fond}>
-          <section id="methode" className={communs.section}>
-            <h2>Méthode et sources</h2>
-            <div className={communs.explications}>
-              <p>
-                <b>La tontine et l'aide</b>{INSECABLE}: l'enquête Findex de la Banque mondiale. Elle interroge environ {nombre(famille.tontine.personnes)} personnes de 15 ans et plus dans tout le pays. Elle compte les tontines et l'argent confié à quelqu'un hors de la famille. Un petit écart entre deux années peut être du hasard.
-              </p>
-              <p>
-                <b>Fais ta tontine</b>{INSECABLE}: la mise de chacun, fois le nombre de personnes. Chaque tour sert une personne, la mise de la personne servie est comptée dedans. Par mois{INSECABLE}: 30 jours, ou 52 semaines partagées en 12. Tes chiffres restent sur ton téléphone.
-              </p>
-              <p>
-                <b>L'argent de la diaspora</b>{INSECABLE}: les chiffres donnés par le ministère. D'autres organismes trouvent plus ou moins. Par habitant, nous partageons entre les {nombre(matiere.habitants)} habitants du recensement de 2021.
-              </p>
-              <p>
-                <b>Le mariage</b>{INSECABLE}: les mairies ont été appelées par un journal fin 2023. Les prix de la fête viennent d'une agence qui vend ce service{INSECABLE}: ils peuvent pousser vers le haut. Beaucoup de familles font autrement, dans une cour et avec les tantes à la cuisine.
-              </p>
-              <p>
-                <b>La rentrée</b>{INSECABLE}: une seule valeur par ligne. Les livres sont les huit manuels de 6e et de 5e. Dans le privé, il s'agit d'un enfant placé par l'État. Un enfant inscrit par ses parents paie toute la scolarité, bien plus chère.
-              </p>
-              <p>
-                <b>Les funérailles</b>{INSECABLE}: trois histoires racontées à des journalistes, pas une moyenne. Le prix de la morgue est celui d'une seule famille.
-              </p>
-              <p>
-                <b>Les tontines perdues</b>{INSECABLE}: l'étude a cherché des victimes. Elle ne dit pas combien de tontines tournent mal.
-              </p>
-              <p>
-                <b>Ce qui vient</b>{INSECABLE}: nos propres chiffres, avec le questionnaire «{INSECABLE}La famille{INSECABLE}».
-              </p>
-            </div>
-            <ListeSources sources={sourcesDeLaFamille(famille, ecole, smig)} />
-          </section>
-        </div>
-        <Contribuer />
-      </main>
-    </Cadre>
+      </div>
+      <div className={prix.caisses}>
+        <Pertes {...matiere} />
+        <Parle />
+      </div>
+    </PageSujet>
   );
 }

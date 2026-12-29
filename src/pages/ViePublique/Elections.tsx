@@ -10,7 +10,6 @@ import culture from '../Culture/Culture.module.css';
 import { Choix, Faits } from '../Culture/Faits';
 import famille from '../Famille/Famille.module.css';
 import marche from '../Marche/Marche.module.css';
-import { Mots } from '../Mots';
 import { NotreCalcul } from '../NotreCalcul';
 import { PageSujet, Partie, Rangee } from '../PageSujet';
 import { Parts } from '../Parts';
@@ -251,6 +250,7 @@ export default function Elections() {
         ['mots', 'Les mots compliqués'],
       ]}
       voisines={['qui-fait-quoi', 'demarches', 'population']}
+      mots={MOTS}
       methode={
         <>
           <p>
@@ -294,9 +294,6 @@ export default function Elections() {
           <Organisation {...vie} />
         </Rangee>
       </Partie>
-      <Rangee>
-        <Mots mots={MOTS} fond="#b8350f" />
-      </Rangee>
     </PageSujet>
   );
 }

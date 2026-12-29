@@ -34,6 +34,8 @@ test("l'argent de l'État par personne, et un lien vers une année", async ({ pa
   await expect(etat).toContainText(/Impôts reçus\s*n\.d\./);
   await etat.getByLabel('Année du budget').fill('2025');
   await expect(etat).toContainText(/Impôts reçus\s*715\sF/);
+  // Le deuxième regard sur le budget s'ouvre d'un bouton, ou par un lien vers lui.
+  await page.getByRole('button', { name: 'Ta part, chaque jour' }).click();
   await expect(page.locator('#budget-par-jour')).toContainText(/Rembourser la dette\s*404\sF/);
 });
 
@@ -122,4 +124,13 @@ test('je convertis un prix en heures de travail', async ({ page }) => {
   await page.locator('#terrain').getByRole('button', { name: '500 m²' }).click();
   await expect(page.locator('#terrain')).toContainText(/Plateau\s*278\sans/);
   expect(new URL(page.url()).search).toBe('');
+});
+
+test('un lien vers un mot ouvre les explications repliées', async ({ page }) => {
+  await page.goto('/economie#mot-inflation');
+  await expect(page.locator('#mot-inflation')).toBeVisible();
+  await page.goto('/economie');
+  await expect(page.locator('#mot-inflation')).toBeHidden();
+  await page.getByRole('link', { name: 'Les mots compliqués' }).click();
+  await expect(page.locator('#mot-inflation')).toBeVisible();
 });

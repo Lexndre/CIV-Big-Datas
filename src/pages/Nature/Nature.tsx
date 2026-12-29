@@ -1,30 +1,23 @@
 import { use } from 'react';
 import { Link } from 'react-router';
-import { Cadre } from '../../app/Cadre';
-import { useAncre } from '../../app/useAncre';
 import { useParametre } from '../../app/useParametre';
-import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { Nature as Donnees } from '../../data/types';
-import { MESURES, MOIS, MOTS, TERRES, centCarres, degres, derniereAnnee, km2, lireAnnee, millimetres, moyenne, partPerdue, resumer, surface, type Mesure } from '../../domaines/nature';
+import { centCarres, degres, derniereAnnee, km2, lireAnnee, MESURES, millimetres, MOIS, MOTS, moyenne, partPerdue, resumer, surface, TERRES, type Mesure } from '../../domaines/nature';
 import { enPart, nombre, somme } from '../../domaines/outils';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Courbe } from '../../ui/Courbe';
-import { Contribuer } from '../Accueil/Contribuer';
-import { Entete } from '../Accueil/Entete';
+import { anneesRondes, useAnnee } from '../annees';
 import culture from '../Culture/Culture.module.css';
 import { Choix, Faits } from '../Culture/Faits';
-import economie from '../Economie/Economie.module.css';
-import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
+import { PageSujet } from '../PageSujet';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { Quantite } from '../Quantite';
-import { anneesRondes, useAnnee } from '../annees';
-import communs from '../pratique.module.css';
 import { sourcesDeLaNature } from '../sources';
 import styles from './Nature.module.css';
 
@@ -337,108 +330,82 @@ function Orages({ orages, climat }: Donnees) {
   );
 }
 
-const Mots = () => (
-  <Bloc3D id="mots" fond="#8f2a4a" encre="#ffffff" flex="1 1 100%" rang={0}>
-    <h2>Les mots compliqués</h2>
-    <dl className={economie.mots}>
-      {MOTS.map((m) => (
-        <div key={m.id} id={m.id}>
-          <dt>{m.nom}</dt>
-          <dd>{m.texte}</dd>
-        </div>
-      ))}
-    </dl>
-  </Bloc3D>
-);
 
 export default function Nature() {
   const nature = use(lire());
   const [foret] = useParametre('foret');
-  useAncre();
   return (
-    <Cadre pleinEcran>
-      <title>{`Nature et climat · ${NOM_SITE}`}</title>
-      <Entete />
-      <main>
-        <div className={communs.ouverture}>
-          <div className={communs.accroche}>
-            <h1>Nature et climat</h1>
-            <p>La pluie, la chaleur, la forêt, les bêtes et les fleuves.</p>
-            <p className={population.sauts}>
-              <a href="#annees">La chaleur et l'air</a>
-              <a href="#vert">La forêt et les parcs</a>
-              <a href="#eau">L'eau</a>
-              <a href="#mots">Les mots compliqués</a>
-            </p>
-          </div>
-          <div className={prix.caisses}>
-            <Mois {...nature} />
-          </div>
-          <div className={prix.caisses}>
-            <Annees nature={nature} />
-          </div>
-          <section id="vert" className={population.evolution}>
-            <h2>La forêt et les parcs</h2>
-            <div className={prix.caisses}>
-              <Foret key={foret} {...nature} depart={foret} />
-            </div>
-            <div className={prix.caisses}>
-              <Sol {...nature} />
-            </div>
-            <div className={prix.caisses}>
-              <Parcs {...nature} />
-            </div>
-            <div className={prix.caisses}>
-              <Animaux {...nature} />
-              <Arbres {...nature} />
-            </div>
-          </section>
-          <section id="eau" className={population.evolution}>
-            <h2>L'eau</h2>
-            <div className={prix.caisses}>
-              <Fleuves {...nature} />
-              <Orages {...nature} />
-            </div>
-            <div className={prix.caisses}>
-              <Mots />
-            </div>
-          </section>
+    <PageSujet
+      id="nature"
+      titre={`La pluie, la chaleur, la forêt${INSECABLE}: où en est-on${INSECABLE}?`}
+      phrase={'La pluie, la chaleur, la forêt, les bêtes et les fleuves.'}
+      sommaire={[
+        ['annees', "La chaleur et l'air"],
+        ['vert', 'La forêt et les parcs'],
+        ['eau', "L'eau"],
+        ['mots', 'Les mots compliqués'],
+      ]}
+      voisines={['agriculture', 'eau-et-courant', 'population']}
+      mots={MOTS}
+      methode={
+        <>
+          <p>
+            <b>Le temps ville par ville</b>{INSECABLE}: la NASA l'estime par satellite. Ce sont des moyennes de 2001 à 2020, pas une prévision. Les vieux relevés au sol donnent plus de pluie, surtout à Abidjan. Les saisons, elles, sont les mêmes.
+          </p>
+          <p>
+            <b>La chaleur depuis 1901</b>{INSECABLE}: une moyenne de tout le pays, faite avec les stations météo. Il y en avait peu au début, donc les plus vieilles années sont moins sûres.
+          </p>
+          <p>
+            <b>L'air</b>{INSECABLE}: une estimation pour tout le pays. Près d'une grande route ou d'une décharge, l'air est bien plus sale. Le vent du désert compte aussi.
+          </p>
+          <p>
+            <b>Deux chiffres pour la forêt</b>{INSECABLE}: la FAO estime chaque année et trouve plus de forêt. L'État a envoyé des équipes sur le terrain de 2019 à 2021 et n'en a compté que {km2(nature.foret.inventaire.surface)}. Les deux disent la même chose{INSECABLE}: elle recule vite.
+          </p>
+          <p>
+            <b>Les cent carrés</b>{INSECABLE}: les surfaces viennent de l'inventaire de l'État. Nous avons réuni ses 27 sortes de terres en 7 familles, puis arrondi au carré.
+          </p>
+          <p>
+            <b>Les parcs</b>{INSECABLE}: les surfaces changent selon les documents. Taï a été agrandi en 2018. Azagny, le Banco et les îles Ehotilé ont deux chiffres proches{INSECABLE}: nous gardons celui de l'UICN.
+          </p>
+          <p>
+            <b>Les fleuves</b>{INSECABLE}: les sources ne sont pas d'accord. Le Bandama fait 800 ou 1{INSECABLE}050 km, la Comoé 759 ou 813 km. D'où la note D.
+          </p>
+          <p>
+            <b>Ce qui manque</b>{INSECABLE}: les relevés de la SODEXAM, l'air de chaque ville, l'érosion de la côte, les déchets et l'orpaillage. Tu as un document{INSECABLE}? Dis-le-nous.
+          </p>
+        </>
+      }
+      sources={sourcesDeLaNature(nature)}
+    >
+      <div className={prix.caisses}>
+        <Mois {...nature} />
+      </div>
+      <div className={prix.caisses}>
+        <Annees nature={nature} />
+      </div>
+      <section id="vert" className={population.evolution}>
+        <h2>La forêt et les parcs</h2>
+        <div className={prix.caisses}>
+          <Foret key={foret} {...nature} depart={foret} />
         </div>
-
-        <div className={communs.fond}>
-          <section id="methode" className={communs.section}>
-            <h2>Méthode et sources</h2>
-            <div className={communs.explications}>
-              <p>
-                <b>Le temps ville par ville</b>{INSECABLE}: la NASA l'estime par satellite. Ce sont des moyennes de 2001 à 2020, pas une prévision. Les vieux relevés au sol donnent plus de pluie, surtout à Abidjan. Les saisons, elles, sont les mêmes.
-              </p>
-              <p>
-                <b>La chaleur depuis 1901</b>{INSECABLE}: une moyenne de tout le pays, faite avec les stations météo. Il y en avait peu au début, donc les plus vieilles années sont moins sûres.
-              </p>
-              <p>
-                <b>L'air</b>{INSECABLE}: une estimation pour tout le pays. Près d'une grande route ou d'une décharge, l'air est bien plus sale. Le vent du désert compte aussi.
-              </p>
-              <p>
-                <b>Deux chiffres pour la forêt</b>{INSECABLE}: la FAO estime chaque année et trouve plus de forêt. L'État a envoyé des équipes sur le terrain de 2019 à 2021 et n'en a compté que {km2(nature.foret.inventaire.surface)}. Les deux disent la même chose{INSECABLE}: elle recule vite.
-              </p>
-              <p>
-                <b>Les cent carrés</b>{INSECABLE}: les surfaces viennent de l'inventaire de l'État. Nous avons réuni ses 27 sortes de terres en 7 familles, puis arrondi au carré.
-              </p>
-              <p>
-                <b>Les parcs</b>{INSECABLE}: les surfaces changent selon les documents. Taï a été agrandi en 2018. Azagny, le Banco et les îles Ehotilé ont deux chiffres proches{INSECABLE}: nous gardons celui de l'UICN.
-              </p>
-              <p>
-                <b>Les fleuves</b>{INSECABLE}: les sources ne sont pas d'accord. Le Bandama fait 800 ou 1{INSECABLE}050 km, la Comoé 759 ou 813 km. D'où la note D.
-              </p>
-              <p>
-                <b>Ce qui manque</b>{INSECABLE}: les relevés de la SODEXAM, l'air de chaque ville, l'érosion de la côte, les déchets et l'orpaillage. Tu as un document{INSECABLE}? Dis-le-nous. Projet indépendant, sans lien avec les services cités.
-              </p>
-            </div>
-            <ListeSources sources={sourcesDeLaNature(nature)} />
-          </section>
+        <div className={prix.caisses}>
+          <Sol {...nature} />
         </div>
-        <Contribuer />
-      </main>
-    </Cadre>
+        <div className={prix.caisses}>
+          <Parcs {...nature} />
+        </div>
+        <div className={prix.caisses}>
+          <Animaux {...nature} />
+          <Arbres {...nature} />
+        </div>
+      </section>
+      <section id="eau" className={population.evolution}>
+        <h2>L'eau</h2>
+        <div className={prix.caisses}>
+          <Fleuves {...nature} />
+          <Orages {...nature} />
+        </div>
+      </section>
+    </PageSujet>
   );
 }

@@ -13,7 +13,6 @@ import { Lignes, useAnnee } from '../annees';
 import economie from '../Economie/Economie.module.css';
 import education from '../Education/Education.module.css';
 import marche from '../Marche/Marche.module.css';
-import { Mots } from '../Mots';
 import { PageSujet, Partie, Rangee } from '../PageSujet';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
@@ -231,6 +230,7 @@ export default function Travail() {
         ['mots', 'Les mots compliqués'],
       ]}
       voisines={['entreprises', 'metiers', 'smig']}
+      mots={motsDeLaPage('/travail', '/travail', MOTS)}
       methode={
         <>
           <p>
@@ -278,9 +278,6 @@ export default function Travail() {
         </Rangee>
         <LaPaie {...travail} />
       </Partie>
-      <Rangee>
-        <Mots mots={motsDeLaPage('/travail', '/travail', MOTS)} fond="#6d3a83" />
-      </Rangee>
     </PageSujet>
   );
 }

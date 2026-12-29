@@ -1,31 +1,25 @@
 import { use, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { Cadre } from '../../app/Cadre';
-import { useAncre } from '../../app/useAncre';
 import { useParametre } from '../../app/useParametre';
-import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { Agriculture as Donnees, Culture, IdCulture } from '../../data/types';
-import { LU_DANS_LA_PRESSE, MOTS, PORTRAITS, anneeDe, parMois, prixDuKilo, record } from '../../domaines/agriculture';
+import { anneeDe, LU_DANS_LA_PRESSE, MOTS, parMois, PORTRAITS, prixDuKilo, record } from '../../domaines/agriculture';
 import { echelle, enPart, francs, nombre, rang } from '../../domaines/outils';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
 import { Courbe } from '../../ui/Courbe';
 import { Marque } from '../../ui/Marque';
-import { Contribuer } from '../Accueil/Contribuer';
-import { Entete } from '../Accueil/Entete';
+import { anneesRondes, Lignes, useAnnee } from '../annees';
 import economie from '../Economie/Economie.module.css';
 import education from '../Education/Education.module.css';
-import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
 import { NotreCalcul } from '../NotreCalcul';
+import { PageSujet } from '../PageSujet';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
-import { Quantite, lireNombre } from '../Quantite';
-import { Lignes, anneesRondes, useAnnee } from '../annees';
-import communs from '../pratique.module.css';
+import { lireNombre, Quantite } from '../Quantite';
 import { sourcesDeLAgriculture } from '../sources';
 import travail from '../Travail/Travail.module.css';
 import styles from './Agriculture.module.css';
@@ -302,19 +296,6 @@ function Filieres({ cultures, filieres }: Donnees) {
   );
 }
 
-const Mots = () => (
-  <Bloc3D id="mots" fond="#8f2a4a" encre="#ffffff" flex="1 1 100%" rang={0}>
-    <h2>Les mots compliqués</h2>
-    <dl className={economie.mots}>
-      {MOTS.map((m) => (
-        <div key={m.id} id={m.id}>
-          <dt>{m.nom}</dt>
-          <dd>{m.texte.replaceAll(/ ([:%])/g, `${INSECABLE}$1`)}</dd>
-        </div>
-      ))}
-    </dl>
-  </Bloc3D>
-);
 
 export default function Agriculture() {
   const donnees = use(lire());
@@ -324,89 +305,76 @@ export default function Agriculture() {
   const culture = cultures.find((c) => c.id === params.get('culture')) ?? cultures[0]!;
   // L'année et la campagne choisies n'existent pas forcément pour une autre culture.
   const choisir = (id: string) => setParams({ culture: id }, { replace: true, preventScrollReset: true });
-  useAncre();
   return (
-    <Cadre pleinEcran>
-      <title>{`Agriculture · ${NOM_SITE}`}</title>
-      <Entete />
-      <main>
-        <div className={communs.ouverture}>
-          <div className={communs.accroche}>
-            <h1>Les champs</h1>
-            <p>Le cacao, le café, l'anacarde, l'hévéa et le coton.</p>
-            <p className={population.sauts}>
-              <a href="#par-culture">Culture par culture</a>
-              <a href="#planteur">Ce qui reste au planteur</a>
-              <a href="#betes">Élevage et pêche</a>
-              <a href="#mots">Les mots compliqués</a>
-            </p>
-          </div>
-          <div className={prix.caisses}>
-            <Prix {...donnees} culture={culture} choisir={choisir} />
-            <Recolte {...donnees} culture={culture} choisir={choisir} />
-          </div>
-          <section id="par-culture" className={population.evolution}>
-            <h2>Culture par culture</h2>
-            <div className={prix.caisses}>
-              <Fiche {...donnees} culture={culture} choisir={choisir} />
-            </div>
-            <div className={prix.caisses}>
-              <Recoltes key={`${culture.id}-${annee}`} culture={culture} depart={annee} />
-              <PrixPasses culture={culture} />
-            </div>
-          </section>
-          <div className={prix.caisses}>
-            <Filieres {...donnees} />
-          </div>
-          <div className={prix.caisses}>
-            <Planteur {...donnees} />
-          </div>
-          <Betes {...donnees} />
-          <div className={prix.caisses}>
-            <Mots />
-          </div>
+    <PageSujet
+      id="agriculture"
+      titre={`Que rapportent les champs${INSECABLE}?`}
+      phrase="Le cacao, le café, l'anacarde, l'hévéa et le coton."
+      sommaire={[
+        ['par-culture', 'Culture par culture'],
+        ['planteur', 'Ce qui reste au planteur'],
+        ['betes', 'Élevage et pêche'],
+        ['mots', 'Les mots compliqués'],
+      ]}
+      voisines={['commerce-exterieur', 'nature', 'prix']}
+      mots={MOTS}
+      methode={
+        <>
+          <p>
+            <b>Les récoltes</b>{INSECABLE}: les séries de la FAO, l'agence de l'ONU pour l'agriculture, de 1961 à 2024. Pour l'anacarde et le coton, les bilans annoncés dans le pays ajoutent les années suivantes. Le ministère publie presque les mêmes chiffres, avec un écart de 6{INSECABLE}% au plus depuis 2015.
+          </p>
+          <p>
+            <b>Ce qui reste au planteur</b>{INSECABLE}: une étude d'INADES-Formation, menée en 2025 dans {donnees.planteur.plantations} plantations de {donnees.planteur.departements} départements. C'est peu, et la saison était mauvaise. Le coût change selon la valeur qu'on donne à une journée de travail.
+          </p>
+          <p>
+            <b>L'élevage et la pêche</b>{INSECABLE}: les chiffres du ministère, sur le portail de l'économie. Personne ne compte les bêtes une par une{INSECABLE}: ce sont des estimations, d'où leur hausse très régulière. Selon les sources, le pays pêche entre 12 et 20 poissons sur 100 qu'il mange. Les récoltes par région{INSECABLE}: n.d.
+          </p>
+          <p>
+            <b>L'hévéa</b>{INSECABLE}: les chiffres du ministère, depuis 2015 seulement. Pour 2025, ceux des planteurs, lus dans la presse. L'APROMAC arrondit la même année à deux millions de tonnes.
+          </p>
+          <p>
+            <b>L'année du coton</b>{INSECABLE}: il est semé une année et récolté jusqu'au début de la suivante. La récolte 2025-2026 est rangée en 2026.
+          </p>
+          <p>
+            <b>Les prix</b>{INSECABLE}: ce sont des minimums annoncés par l'État, relevés dans ses communiqués et dans la presse. Sur le terrain, un acheteur peut payer plus, ou payer moins alors que c'est interdit.
+          </p>
+          <p>
+            <b>Le cacao en 2012-2013</b>{INSECABLE}: la presse de l'époque écrit 725{INSECABLE}F, le ministre a parlé de 700{INSECABLE}F en 2026. Nous gardons le premier.
+          </p>
+          <p>
+            <b>Le prix de l'hévéa</b>{INSECABLE}: il change chaque mois. Le planteur touche moins si son caoutchouc contient beaucoup d'eau.
+          </p>
+          <p>
+            <b>La place dans le monde</b>{INSECABLE}: calculée avec les chiffres de la FAO pour 2024. Pour l'hévéa, c'est la presse qui donne le rang et la part de 2025.
+          </p>
+          <p>
+            <b>Ce qui manque</b>{INSECABLE}: ce que le planteur garde une fois ses frais payés, les récoltes par région et le prix de l'hévéa avant 2026.
+          </p>
+        </>
+      }
+      sources={sourcesDeLAgriculture(donnees)}
+    >
+      <div className={prix.caisses}>
+        <Prix {...donnees} culture={culture} choisir={choisir} />
+        <Recolte {...donnees} culture={culture} choisir={choisir} />
+      </div>
+      <section id="par-culture" className={population.evolution}>
+        <h2>Culture par culture</h2>
+        <div className={prix.caisses}>
+          <Fiche {...donnees} culture={culture} choisir={choisir} />
         </div>
-
-        <div className={communs.fond}>
-          <section id="methode" className={communs.section}>
-            <h2>Méthode et sources</h2>
-            <div className={communs.explications}>
-              <p>
-                <b>Les récoltes</b>{INSECABLE}: les séries de la FAO, l'agence de l'ONU pour l'agriculture, de 1961 à 2024. Pour l'anacarde et le coton, les bilans annoncés dans le pays ajoutent les années suivantes. Le ministère publie presque les mêmes chiffres, avec un écart de 6{INSECABLE}% au plus depuis 2015.
-              </p>
-              <p>
-                <b>Ce qui reste au planteur</b>{INSECABLE}: une étude d'INADES-Formation, menée en 2025 dans {donnees.planteur.plantations} plantations de {donnees.planteur.departements} départements. C'est peu, et la saison était mauvaise. Le coût change selon la valeur qu'on donne à une journée de travail.
-              </p>
-              <p>
-                <b>L'élevage et la pêche</b>{INSECABLE}: les chiffres du ministère, sur le portail de l'économie. Personne ne compte les bêtes une par une{INSECABLE}: ce sont des estimations, d'où leur hausse très régulière. Selon les sources, le pays pêche entre 12 et 20 poissons sur 100 qu'il mange. Les récoltes par région{INSECABLE}: n.d.
-              </p>
-              <p>
-                <b>L'hévéa</b>{INSECABLE}: les chiffres du ministère, depuis 2015 seulement. Pour 2025, ceux des planteurs, lus dans la presse. L'APROMAC arrondit la même année à deux millions de tonnes.
-              </p>
-              <p>
-                <b>L'année du coton</b>{INSECABLE}: il est semé une année et récolté jusqu'au début de la suivante. La récolte 2025-2026 est rangée en 2026.
-              </p>
-              <p>
-                <b>Les prix</b>{INSECABLE}: ce sont des minimums annoncés par l'État, relevés dans ses communiqués et dans la presse. Sur le terrain, un acheteur peut payer plus, ou payer moins alors que c'est interdit.
-              </p>
-              <p>
-                <b>Le cacao en 2012-2013</b>{INSECABLE}: la presse de l'époque écrit 725{INSECABLE}F, le ministre a parlé de 700{INSECABLE}F en 2026. Nous gardons le premier.
-              </p>
-              <p>
-                <b>Le prix de l'hévéa</b>{INSECABLE}: il change chaque mois. Le planteur touche moins si son caoutchouc contient beaucoup d'eau.
-              </p>
-              <p>
-                <b>La place dans le monde</b>{INSECABLE}: calculée avec les chiffres de la FAO pour 2024. Pour l'hévéa, c'est la presse qui donne le rang et la part de 2025.
-              </p>
-              <p>
-                <b>Ce qui manque</b>{INSECABLE}: ce que le planteur garde une fois ses frais payés, les récoltes par région et le prix de l'hévéa avant 2026. Projet indépendant, sans lien avec les services cités.
-              </p>
-            </div>
-            <ListeSources sources={sourcesDeLAgriculture(donnees)} />
-          </section>
+        <div className={prix.caisses}>
+          <Recoltes key={`${culture.id}-${annee}`} culture={culture} depart={annee} />
+          <PrixPasses culture={culture} />
         </div>
-        <Contribuer />
-      </main>
-    </Cadre>
+      </section>
+      <div className={prix.caisses}>
+        <Filieres {...donnees} />
+      </div>
+      <div className={prix.caisses}>
+        <Planteur {...donnees} />
+      </div>
+      <Betes {...donnees} />
+    </PageSujet>
   );
 }

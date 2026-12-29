@@ -1472,7 +1472,7 @@ Puis le **chantier 38**, la grande relecture, et le **chantier 17**, la mise en 
 
 ### Chantier 19 : les fiches et les chemins
 
-1. Le modèle de page du point 5, appliqué aux pages existantes.
+1. Le modèle de page du point 5, appliqué aux pages existantes. **Fait le 29 décembre 2026** : huit pages de plus ont pris le modèle, chacune avec une question pour titre et trois pages voisines. Les mots compliqués et la méthode se replient partout ; les chiffres et les sources, jamais. « Économie » passe de 16 blocs à 12 : deux regards sur la même chose partagent une place. « Coût de la vie » passe de 19 à 11 : les petits blocs proches sont réunis, et le crédit de téléphone est rentré sur « Téléphone ». Un test refuse plus de douze blocs ou de dix écrans. Une page dépasse encore, « Se déplacer » (14 blocs) : elle se range au chantier 26.
 2. Le modèle de fiche, essayé sur les 15 métiers et les 16 plats déjà là.
 3. La recherche avec les mots de tous les jours, et les douze besoins.
 4. « Chez toi » : on choisit sa commune ou sa région une fois.

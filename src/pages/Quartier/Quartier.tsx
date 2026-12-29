@@ -1,9 +1,6 @@
 import { use } from 'react';
 import { Link } from 'react-router';
-import { Cadre } from '../../app/Cadre';
-import { useAncre } from '../../app/useAncre';
 import { useParametre } from '../../app/useParametre';
-import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { APied, Logement, NosCoupures, Quartier as Donnees, Releves } from '../../data/types';
@@ -12,15 +9,12 @@ import { CIBLES, debit, marcher, MOTS, nosCoupures, ordures, parLePlusLoin, preu
 import { CHEMIN_COUPURES, CHEMIN_QUESTIONS } from '../../domaines/registre';
 import { deCommune, duree } from '../../domaines/trajets';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
-import { Contribuer } from '../Accueil/Contribuer';
-import { Entete } from '../Accueil/Entete';
 import { Choix, Faits } from '../Culture/Faits';
-import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
 import { NotreCalcul } from '../NotreCalcul';
+import { PageSujet } from '../PageSujet';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
-import communs from '../pratique.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { sourcesDuQuartier } from '../sources';
@@ -245,81 +239,65 @@ const Lumiere = ({ quartier: { lumiere } }: Matiere) => (
 export default function Quartier() {
   const matiere = use(lire());
   const { quartier, aPied, regles } = matiere;
-  useAncre();
   return (
-    <Cadre pleinEcran>
-      <title>{`Mon quartier · ${NOM_SITE}`}</title>
-      <Entete />
-      <main>
-        <div className={communs.ouverture}>
-          <div className={communs.accroche}>
-            <h1>Mon quartier</h1>
-            <p>Ce qui change la vie de tous les jours, au coin de la rue.</p>
-            <p className={population.sauts}>
-              <a href="#par-commune">Commune par commune</a>
-              <a href="#notre-carnet">Les coupures</a>
-              <a href="#pluie">La pluie</a>
-              <a href="#bruit">Le bruit</a>
-              <a href="#reseau">Le réseau</a>
-              <Link to={CHEMIN_COUPURES}>Ton carnet</Link>
-            </p>
-          </div>
-          <div className={prix.caisses}>
-            <DeChezToi {...matiere} />
-          </div>
-          <div className={prix.caisses}>
-            <ParCommune {...matiere} />
-          </div>
-          <div className={prix.caisses}>
-            <NotreCarnet {...matiere} />
-          </div>
-          <div className={prix.caisses}>
-            <Pluie {...matiere} />
-            <Bruit {...matiere} />
-          </div>
-          <div className={prix.caisses}>
-            <Reseau {...matiere} />
-            <Lumiere {...matiere} />
-            <Ordures {...matiere} />
-          </div>
-        </div>
-
-        <div className={communs.fond}>
-          <section id="methode" className={communs.section}>
-            <h2>Méthode et sources</h2>
-            <div className={communs.explications}>
-              <p>
-                <b>À pied</b>{INSECABLE}: nous suivons les rues d'OpenStreetMap, sans les voies rapides, jusqu'au lieu le plus proche. Nous comptons {nombre(aPied.metres_par_minute)} mètres par minute, soit 4,5 km à l'heure. Avec un enfant ou une charge, c'est plus long.
-              </p>
-              <p>
-                <b>Un quartier, une commune</b>{INSECABLE}: un quartier part de son centre. Pour une commune, nous partons de chaque rue{INSECABLE}: la moitié est plus près, l'autre plus loin.
-              </p>
-              <p>
-                <b>Ce que la carte ne sait pas</b>{INSECABLE}: elle connaît {nombre(aPied.lieux.ecole)} écoles, {nombre(aPied.lieux.college)} collèges et lycées, {nombre(aPied.lieux.pharmacie)} pharmacies, {nombre(aPied.lieux.sante)} lieux de soins, {nombre(aPied.lieux.marche)} marchés et {nombre(aPied.lieux.arret)} arrêts dans le district. Il en manque. Un vrai trajet peut être plus court que le nôtre.
-              </p>
-              <p>
-                <b>Le courant</b>{INSECABLE}: une moyenne pour tout le pays, donnée par CI-Énergies.
-              </p>
-              <p>
-                <b>Quand l'eau monte</b>{INSECABLE}: nous comptons les lignes de la liste du District. Sa page de résumé oublie Koumassi, dont les {quartier.pluie.communes[0]!.sites} endroits sont pourtant dans le document. Nous les avons remis.
-              </p>
-              <p>
-                <b>Les ordures par personne</b>{INSECABLE}: les tonnes d'un jour, partagées entre les {nombre(matiere.habitants)} habitants du recensement de 2021. Elles comptent aussi les marchés et les commerces.
-              </p>
-              <p>
-                <b>Notre carnet</b>{INSECABLE}: nous publierons une commune avec {regles.coupures.carnets} carnets tenus au moins {regles.coupures.jours} jours, et la vitesse d'internet avec {regles.coupures.vitesses} mesures. Un carnet sans coupure compte aussi.
-              </p>
-              {MOTS.map((m) => (
-                <p key={m.id} id={m.id}>
-                  <b>{m.nom}</b>{INSECABLE}: {m.texte}
-                </p>
-              ))}
-            </div>
-            <ListeSources sources={sourcesDuQuartier(quartier, aPied, matiere.courant)} />
-          </section>
-        </div>
-        <Contribuer />
-      </main>
-    </Cadre>
+    <PageSujet
+      id="quartier"
+      titre={`Qu'est-ce qu'il y a près de chez toi${INSECABLE}?`}
+      phrase={'Ce qui change la vie de tous les jours, au coin de la rue.'}
+      sommaire={[
+        ['par-commune', 'Commune par commune'],
+        ['notre-carnet', 'Les coupures'],
+        ['pluie', 'La pluie'],
+        ['bruit', 'Le bruit'],
+        ['reseau', 'Le réseau'],
+      ]}
+      voisines={['securite', 'eau-et-courant', 'transport']}
+      mots={MOTS}
+      methode={
+        <>
+          <p>
+            <b>À pied</b>{INSECABLE}: nous suivons les rues d'OpenStreetMap, sans les voies rapides, jusqu'au lieu le plus proche. Nous comptons {nombre(aPied.metres_par_minute)} mètres par minute, soit 4,5 km à l'heure. Avec un enfant ou une charge, c'est plus long.
+          </p>
+          <p>
+            <b>Un quartier, une commune</b>{INSECABLE}: un quartier part de son centre. Pour une commune, nous partons de chaque rue{INSECABLE}: la moitié est plus près, l'autre plus loin.
+          </p>
+          <p>
+            <b>Ce que la carte ne sait pas</b>{INSECABLE}: elle connaît {nombre(aPied.lieux.ecole)} écoles, {nombre(aPied.lieux.college)} collèges et lycées, {nombre(aPied.lieux.pharmacie)} pharmacies, {nombre(aPied.lieux.sante)} lieux de soins, {nombre(aPied.lieux.marche)} marchés et {nombre(aPied.lieux.arret)} arrêts dans le district. Il en manque. Un vrai trajet peut être plus court que le nôtre.
+          </p>
+          <p>
+            <b>Le courant</b>{INSECABLE}: une moyenne pour tout le pays, donnée par CI-Énergies.
+          </p>
+          <p>
+            <b>Quand l'eau monte</b>{INSECABLE}: nous comptons les lignes de la liste du District. Sa page de résumé oublie Koumassi, dont les {quartier.pluie.communes[0]!.sites} endroits sont pourtant dans le document. Nous les avons remis.
+          </p>
+          <p>
+            <b>Les ordures par personne</b>{INSECABLE}: les tonnes d'un jour, partagées entre les {nombre(matiere.habitants)} habitants du recensement de 2021. Elles comptent aussi les marchés et les commerces.
+          </p>
+          <p>
+            <b>Notre carnet</b>{INSECABLE}: nous publierons une commune avec {regles.coupures.carnets} carnets tenus au moins {regles.coupures.jours} jours, et la vitesse d'internet avec {regles.coupures.vitesses} mesures. Un carnet sans coupure compte aussi.
+          </p>
+        </>
+      }
+      sources={sourcesDuQuartier(quartier, aPied, matiere.courant)}
+    >
+      <div className={prix.caisses}>
+        <DeChezToi {...matiere} />
+      </div>
+      <div className={prix.caisses}>
+        <ParCommune {...matiere} />
+      </div>
+      <div className={prix.caisses}>
+        <NotreCarnet {...matiere} />
+      </div>
+      <div className={prix.caisses}>
+        <Pluie {...matiere} />
+        <Bruit {...matiere} />
+      </div>
+      <div className={prix.caisses}>
+        <Reseau {...matiere} />
+        <Lumiere {...matiere} />
+        <Ordures {...matiere} />
+      </div>
+    </PageSujet>
   );
 }

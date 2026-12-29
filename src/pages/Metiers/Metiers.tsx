@@ -1,29 +1,23 @@
 import { use, useState } from 'react';
 import { Link } from 'react-router';
-import { Cadre } from '../../app/Cadre';
-import { useAncre } from '../../app/useAncre';
 import { useParametre } from '../../app/useParametre';
-import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { BudgetDuMois, Metier, Parole, PrixOfficiels, SeLancer as Lancement, Travail } from '../../data/types';
 import { preuveDuCalcul } from '../../domaines/calculs';
-import { SORTES, UNITES, auRecensement, compter, estPaye, moisDe, montantDe, parHeure, parSorte, parole, sommeDe } from '../../domaines/metiers';
+import { auRecensement, compter, estPaye, moisDe, montantDe, parHeure, parole, parSorte, sommeDe, SORTES, UNITES } from '../../domaines/metiers';
 import { francs, nombre } from '../../domaines/outils';
-import { gainParHeure } from '../../domaines/temps';
 import { CHEMIN_QUESTIONS } from '../../domaines/registre';
+import { gainParHeure } from '../../domaines/temps';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
-import { Contribuer } from '../Accueil/Contribuer';
-import { Entete } from '../Accueil/Entete';
 import { Choix, Faits } from '../Culture/Faits';
-import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
+import { PageSujet } from '../PageSujet';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
-import { Quantite, lireNombre } from '../Quantite';
-import communs from '../pratique.module.css';
+import { lireNombre, Quantite } from '../Quantite';
 import { sourcesDesMetiers } from '../sources';
 import styles from './Metiers.module.css';
 
@@ -332,86 +326,73 @@ function CoteACote({ metiers, minimum, budget }: Matiere) {
 export default function Metiers() {
   const matiere = use(lire());
   const { metiers, travail, minimum, lancer, smig } = matiere;
-  useAncre();
   return (
-    <Cadre pleinEcran>
-      <title>{`Métiers de la débrouille · ${NOM_SITE}`}</title>
-      <Entete />
-      <main>
-        <div className={communs.ouverture}>
-          <div className={communs.accroche}>
-            <h1>La débrouille</h1>
-            <p>{metiers.length === 15 ? 'Quinze' : metiers.length} métiers, et ce qu'on sait de leurs journées.</p>
-            <p className={population.sauts}>
-              <a href="#face-au-smig">À côté du SMIG</a>
-              <a href="#ton-compte">Fais ton compte</a>
-              <a href="#cote-a-cote">Côte à côte</a>
-              <Link to={CHEMIN_QUESTIONS}>Parler de ton métier</Link>
-              <Link to="/travail">Le travail</Link>
-            </p>
-          </div>
-          <div className={prix.caisses}>
-            <TonMetier {...matiere} />
-          </div>
-          <div className={prix.caisses}>
-            <FaceAuSmig {...matiere} />
-            <SeLancer {...matiere} />
-          </div>
-          <div className={prix.caisses}>
-            <TonCompte />
-            <DansLePays {...matiere} />
-          </div>
-          <div className={prix.caisses}>
-            <CoteACote {...matiere} />
-          </div>
-        </div>
-
-        <div className={communs.fond}>
-          <section id="methode" className={communs.section}>
-            <h2>Méthode et sources</h2>
-            <div className={communs.explications}>
-              <p>
-                <b>Les {metiers.length} métiers</b>{INSECABLE}: nous les avons choisis parce qu'on les croise tous les jours et qu'on peut s'y mettre sans diplôme. La liste peut changer.
-              </p>
-              <p>
-                <b>Ce qu'on en a écrit</b>{INSECABLE}: des reportages et trois études. Le plus souvent, une personne raconte sa journée à un journaliste. Personne n'a vérifié ses comptes, et son voisin peut gagner moitié moins ou deux fois plus. Nous donnons le lieu et l'année, jamais le nom.
-              </p>
-              <p>
-                <b>Rentrer, rester</b>{INSECABLE}: vendre pour 20 000 F ne veut pas dire gagner 20 000 F. Nous rangeons chaque chiffre selon ce que dit la source. Ne compare pas une colonne avec l'autre.
-              </p>
-              <p>
-                <b>Ce qui sort</b>{INSECABLE}: seulement les dépenses que quelqu'un a chiffrées. Il en manque{INSECABLE}: l'huile, le sac, le repas de midi. «{INSECABLE}n.d.{INSECABLE}» veut dire que personne ne l'a publié, pas que c'est gratuit.
-              </p>
-              <p>
-                <b>Un mois, à côté du SMIG</b>{INSECABLE}: nous prenons ce qui reste ou la paie d'un jour, fois les jours de travail, fois 52 semaines partagées en 12, au millier. Quand la somme se partage, nous donnons la part d'une personne. Les chiffres notés D n'y sont pas, ni la paie à la pièce. Le SMIG et les fonctionnaires sont en brut, avec un salaire tous les mois. Dans la débrouille, une panne ou une maladie, et la journée est perdue.
-              </p>
-              <p>
-                <b>Pour se lancer</b>{INSECABLE}: un seul achat à la fois, jamais tout ce qu'il faut. Le local, le stock et les papiers manquent presque toujours. Les prix en ligne sont ceux du jour où nous les avons lus.
-              </p>
-              <p>
-                <b>Pour apprendre</b>{INSECABLE}: chez un patron, c'est lui qui décide quand c'est fini. L'examen de l'État existe depuis 2025.
-              </p>
-              <p>
-                <b>Pour une heure</b>{INSECABLE}: nous partageons ce qui reste entre les heures, à la dizaine de francs. Nous le faisons seulement quand la même personne donne les deux.
-              </p>
-              <p>
-                <b>Fais ton compte</b>{INSECABLE}: ce qui rentre moins tout ce qui sort. Une case vide compte pour zéro. Un mois, c'est 52 semaines partagées en 12, arrondi à la centaine. Tes chiffres restent sur ton téléphone et s'effacent quand tu quittes la page.
-              </p>
-              <p>
-                <b>La note</b>{INSECABLE}: C pour une seule source récente, D si elle est vieille ou si le chiffre étonne. Aucun de ces métiers n'a mieux pour le moment.
-              </p>
-              <p>
-                <b>Dans le pays</b>{INSECABLE}: le recensement des entreprises de 2024, fait par l'ANStat. Il ne publie que ses dix activités les plus courantes. {metiers.filter((m) => m.activite).length} correspondent à un métier de cette page.
-              </p>
-              <p>
-                <b>Ce qui vient</b>{INSECABLE}: nos propres chiffres, avec le questionnaire «{INSECABLE}Ton métier{INSECABLE}». Il demande ce qui reste un jour normal, les heures, l'argent du départ et le temps pour apprendre. À moins de {minimum} réponses pour un métier, nous ne publions rien.
-              </p>
-            </div>
-            <ListeSources sources={sourcesDesMetiers(metiers, travail, lancer, smig)} />
-          </section>
-        </div>
-        <Contribuer />
-      </main>
-    </Cadre>
+    <PageSujet
+      id="metiers"
+      titre={`La débrouille, ça rapporte combien${INSECABLE}?`}
+      phrase={<>{metiers.length === 15 ? 'Quinze' : metiers.length} métiers, et ce qu'on sait de leurs journées.</>}
+      sommaire={[
+        ['face-au-smig', 'À côté du SMIG'],
+        ['ton-compte', 'Fais ton compte'],
+        ['cote-a-cote', 'Côte à côte'],
+      ]}
+      voisines={['travail', 'smig', 'entreprises']}
+      methode={
+        <>
+          <p>
+            <b>Les {metiers.length} métiers</b>{INSECABLE}: nous les avons choisis parce qu'on les croise tous les jours et qu'on peut s'y mettre sans diplôme. La liste peut changer.
+          </p>
+          <p>
+            <b>Ce qu'on en a écrit</b>{INSECABLE}: des reportages et trois études. Le plus souvent, une personne raconte sa journée à un journaliste. Personne n'a vérifié ses comptes, et son voisin peut gagner moitié moins ou deux fois plus. Nous donnons le lieu et l'année, jamais le nom.
+          </p>
+          <p>
+            <b>Rentrer, rester</b>{INSECABLE}: vendre pour 20 000 F ne veut pas dire gagner 20 000 F. Nous rangeons chaque chiffre selon ce que dit la source. Ne compare pas une colonne avec l'autre.
+          </p>
+          <p>
+            <b>Ce qui sort</b>{INSECABLE}: seulement les dépenses que quelqu'un a chiffrées. Il en manque{INSECABLE}: l'huile, le sac, le repas de midi. «{INSECABLE}n.d.{INSECABLE}» veut dire que personne ne l'a publié, pas que c'est gratuit.
+          </p>
+          <p>
+            <b>Un mois, à côté du SMIG</b>{INSECABLE}: nous prenons ce qui reste ou la paie d'un jour, fois les jours de travail, fois 52 semaines partagées en 12, au millier. Quand la somme se partage, nous donnons la part d'une personne. Les chiffres notés D n'y sont pas, ni la paie à la pièce. Le SMIG et les fonctionnaires sont en brut, avec un salaire tous les mois. Dans la débrouille, une panne ou une maladie, et la journée est perdue.
+          </p>
+          <p>
+            <b>Pour se lancer</b>{INSECABLE}: un seul achat à la fois, jamais tout ce qu'il faut. Le local, le stock et les papiers manquent presque toujours. Les prix en ligne sont ceux du jour où nous les avons lus.
+          </p>
+          <p>
+            <b>Pour apprendre</b>{INSECABLE}: chez un patron, c'est lui qui décide quand c'est fini. L'examen de l'État existe depuis 2025.
+          </p>
+          <p>
+            <b>Pour une heure</b>{INSECABLE}: nous partageons ce qui reste entre les heures, à la dizaine de francs. Nous le faisons seulement quand la même personne donne les deux.
+          </p>
+          <p>
+            <b>Fais ton compte</b>{INSECABLE}: ce qui rentre moins tout ce qui sort. Une case vide compte pour zéro. Un mois, c'est 52 semaines partagées en 12, arrondi à la centaine. Tes chiffres restent sur ton téléphone et s'effacent quand tu quittes la page.
+          </p>
+          <p>
+            <b>La note</b>{INSECABLE}: C pour une seule source récente, D si elle est vieille ou si le chiffre étonne. Aucun de ces métiers n'a mieux pour le moment.
+          </p>
+          <p>
+            <b>Dans le pays</b>{INSECABLE}: le recensement des entreprises de 2024, fait par l'ANStat. Il ne publie que ses dix activités les plus courantes. {metiers.filter((m) => m.activite).length} correspondent à un métier de cette page.
+          </p>
+          <p>
+            <b>Ce qui vient</b>{INSECABLE}: nos propres chiffres, avec le questionnaire «{INSECABLE}Ton métier{INSECABLE}». Il demande ce qui reste un jour normal, les heures, l'argent du départ et le temps pour apprendre. À moins de {minimum} réponses pour un métier, nous ne publions rien.
+          </p>
+        </>
+      }
+      sources={sourcesDesMetiers(metiers, travail, lancer, smig)}
+    >
+      <div className={prix.caisses}>
+        <TonMetier {...matiere} />
+      </div>
+      <div className={prix.caisses}>
+        <FaceAuSmig {...matiere} />
+        <SeLancer {...matiere} />
+      </div>
+      <div className={prix.caisses}>
+        <TonCompte />
+        <DansLePays {...matiere} />
+      </div>
+      <div className={prix.caisses}>
+        <CoteACote {...matiere} />
+      </div>
+    </PageSujet>
   );
 }

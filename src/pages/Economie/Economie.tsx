@@ -13,7 +13,6 @@ import { Courbe } from '../../ui/Courbe';
 import { Lignes, useAnnee } from '../annees';
 import education from '../Education/Education.module.css';
 import marche from '../Marche/Marche.module.css';
-import { Mots } from '../Mots';
 import { PageSujet, Partie, Rangee } from '../PageSujet';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
@@ -21,6 +20,7 @@ import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { lireNombre, Quantite } from '../Quantite';
 import { sourcesDeLEconomieEtDesCalculs } from '../sources';
+import { Vues } from '../Vues';
 import styles from './Economie.module.css';
 import { Jour } from './Jour';
 import { BudgetParJour, Chrono, EtatParPersonne, Journee, Parcours, Partage } from './ParPersonne';
@@ -303,6 +303,7 @@ export default function Economie() {
         ['mots', 'Les mots compliqués'],
       ]}
       voisines={['commerce-exterieur', 'entreprises', 'agriculture']}
+      mots={[...MOTS, ...MOTS_DES_CALCULS]}
       methode={
         <>
           <p>
@@ -382,22 +383,21 @@ export default function Economie() {
       </Partie>
       <Jour key={jadis} {...bases} depart={jadis} />
       <Partie id="argent-etat" titre="L'argent de l'État">
-        <Rangee>
-          <Etat key={budget} {...donnees} depart={budget} />
-        </Rangee>
-        <Rangee>
-          <Budget {...donnees} />
-        </Rangee>
-        <Rangee>
-          <EtatParPersonne key={etat} {...bases} depart={etat} />
-        </Rangee>
-        <Rangee>
-          <BudgetParJour {...bases} />
-        </Rangee>
+        <Vues
+          nom="Comment compter l'argent de l'État"
+          vues={[
+            { id: 'etat', nom: 'Tout le pays, en milliards', contenu: <Etat key={budget} {...donnees} depart={budget} /> },
+            { id: 'etat-par-personne', nom: 'Une part par habitant', contenu: <EtatParPersonne key={etat} {...bases} depart={etat} /> },
+          ]}
+        />
+        <Vues
+          nom="Comment lire le budget"
+          vues={[
+            { id: 'budget', nom: `Le budget ${donnees.budget.annee}, sur 100${INSECABLE}F`, contenu: <Budget {...donnees} /> },
+            { id: 'budget-par-jour', nom: 'Ta part, chaque jour', contenu: <BudgetParJour {...bases} /> },
+          ]}
+        />
       </Partie>
-      <Rangee>
-        <Mots mots={[...MOTS, ...MOTS_DES_CALCULS]} />
-      </Rangee>
     </PageSujet>
   );
 }

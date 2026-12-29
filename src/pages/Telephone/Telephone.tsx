@@ -1,32 +1,25 @@
 import { use, useState } from 'react';
 import { Link } from 'react-router';
-import { Cadre } from '../../app/Cadre';
-import { useAncre } from '../../app/useAncre';
 import { useParametre } from '../../app/useParametre';
-import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { Telephone as Donnees } from '../../data/types';
 import { derniereAnnee } from '../../domaines/nature';
 import { enPart, francs, nombre } from '../../domaines/outils';
-import { DUREES, MESURES, MOTS, QUESTIONS, comptesEcrits, duree as heures, forfaitsDe, frais, gros, jours, meilleur, parMois, resumerService, signe, volume, type Duree, type Mesure } from '../../domaines/telephone';
+import { comptesEcrits, duree as heures, DUREES, forfaitsDe, frais, gros, jours, meilleur, MESURES, MOTS, parMois, QUESTIONS, resumerService, signe, volume, type Duree, type Mesure } from '../../domaines/telephone';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Courbe } from '../../ui/Courbe';
-import { Contribuer } from '../Accueil/Contribuer';
-import { Entete } from '../Accueil/Entete';
+import { useAnnee } from '../annees';
 import culture from '../Culture/Culture.module.css';
 import { Choix, Faits } from '../Culture/Faits';
-import economie from '../Economie/Economie.module.css';
-import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
 import { NotreCalcul } from '../NotreCalcul';
+import { PageSujet } from '../PageSujet';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
-import { Quantite, lireNombre } from '../Quantite';
-import { useAnnee } from '../annees';
-import communs from '../pratique.module.css';
+import { lireNombre, Quantite } from '../Quantite';
 import { sourcesDuTelephone } from '../sources';
 import styles from './Telephone.module.css';
 
@@ -400,115 +393,89 @@ const Reseaux = ({ reseaux }: Donnees) => (
   </Bloc3D>
 );
 
-const Mots = () => (
-  <Bloc3D id="mots" fond="#8f2a4a" encre="#ffffff" flex="1 1 100%" rang={0}>
-    <h2>Les mots compliqués</h2>
-    <dl className={economie.mots}>
-      {MOTS.map((m) => (
-        <div key={m.id} id={m.id}>
-          <dt>{m.nom}</dt>
-          <dd>{m.texte}</dd>
-        </div>
-      ))}
-    </dl>
-  </Bloc3D>
-);
 
 export default function Telephone() {
   const telephone = use(lire());
-  useAncre();
   return (
-    <Cadre pleinEcran>
-      <title>{`Téléphone et internet · ${NOM_SITE}`}</title>
-      <Entete />
-      <main>
-        <div className={communs.ouverture}>
-          <div className={communs.accroche}>
-            <h1>Téléphone et internet</h1>
-            <p>Qui est connecté, avec qui, et à quel prix.</p>
-            <p className={population.sauts}>
-              <a href="#prix">Les prix</a>
-              <a href="#reseau">Le réseau</a>
-              <a href="#habitudes">Les habitudes</a>
-              <a href="#mots">Les mots compliqués</a>
-            </p>
-          </div>
-          <div className={prix.caisses}>
-            <Operateurs {...telephone} />
-          </div>
-          <div className={prix.caisses}>
-            <Gens {...telephone} />
-          </div>
-          <div className={prix.caisses}>
-            <Annees telephone={telephone} />
-          </div>
-          <section id="prix" className={population.evolution}>
-            <h2>Les prix</h2>
-            <div className={prix.caisses}>
-              <Forfaits {...telephone} />
-            </div>
-            <div className={prix.caisses}>
-              <Transferts {...telephone} />
-              <Comptes {...telephone} />
-            </div>
-          </section>
-          <section id="reseau" className={population.evolution}>
-            <h2>Le réseau</h2>
-            <div className={prix.caisses}>
-              <Couverture {...telephone} />
-              <Cables {...telephone} />
-            </div>
-            <div className={prix.caisses}>
-              <CinqG {...telephone} />
-              <Numeros {...telephone} />
-            </div>
-          </section>
-          <section id="habitudes" className={population.evolution}>
-            <h2>Les habitudes</h2>
-            <div className={prix.caisses}>
-              <Usages {...telephone} />
-              <Reseaux {...telephone} />
-            </div>
-            <div className={prix.caisses}>
-              <Mots />
-            </div>
-          </section>
+    <PageSujet
+      id="telephone"
+      titre={`Qui est connecté, et à quel prix${INSECABLE}?`}
+      phrase={'Qui est connecté, avec qui, et à quel prix.'}
+      sommaire={[
+        ['prix', 'Les prix'],
+        ['reseau', 'Le réseau'],
+        ['habitudes', 'Les habitudes'],
+        ['mots', 'Les mots compliqués'],
+      ]}
+      voisines={['banques', 'cout-de-la-vie', 'quartier']}
+      mots={MOTS}
+      methode={
+        <>
+          <p>
+            <b>Les clients</b>{INSECABLE}: ce sont les chiffres que les opérateurs déclarent à l'ARTCI, le gendarme des télécoms. Elle en vérifie encore certains, dont ceux d'Orange.
+          </p>
+          <p>
+            <b>Des lignes, pas des gens</b>{INSECABLE}: beaucoup de personnes ont deux ou trois puces. Voilà pourquoi il y a plus de lignes que d'habitants.
+          </p>
+          <p>
+            <b>Wave</b>{INSECABLE}: ses comptes ouverts viennent de l'entreprise. Un compte ouvert ne sert pas toujours, donc on ne les ajoute pas aux comptes actifs des autres.
+          </p>
+          <p>
+            <b>Les gens en ligne</b>{INSECABLE}: le grand saut de 2015 vient surtout d'une nouvelle façon de compter, pas d'une ruée en un an.
+          </p>
+          <p>
+            <b>Femmes et hommes</b>{INSECABLE}: l'enquête date de 2021. Les smartphones ont sûrement progressé depuis.
+          </p>
+          <p>
+            <b>Les forfaits</b>{INSECABLE}: recopiés sur les sites des opérateurs. Nous laissons de côté les offres de nuit, de vidéo et de réseaux sociaux. La page de MTN semble ancienne, d'où la note D. Vérifie toujours avant de payer.
+          </p>
+          <p>
+            <b>L'argent mobile</b>{INSECABLE}: pour MTN, on lit tantôt 0{INSECABLE}%, tantôt 1{INSECABLE}%. Nous écrivons n.d. en attendant. Orange et Moov prennent aussi un timbre de 100{INSECABLE}F sur les dépôts à partir de 5{INSECABLE}000{INSECABLE}F environ.
+          </p>
+          <p>
+            <b>Ce qui manque</b>{INSECABLE}: le réseau commune par commune, les pannes, le prix de la fibre, TikTok et WhatsApp. Tu as un document{INSECABLE}? Dis-le-nous.
+          </p>
+        </>
+      }
+      sources={sourcesDuTelephone(telephone)}
+    >
+      <div className={prix.caisses}>
+        <Operateurs {...telephone} />
+      </div>
+      <div className={prix.caisses}>
+        <Gens {...telephone} />
+      </div>
+      <div className={prix.caisses}>
+        <Annees telephone={telephone} />
+      </div>
+      <section id="prix" className={population.evolution}>
+        <h2>Les prix</h2>
+        <div className={prix.caisses}>
+          <Forfaits {...telephone} />
         </div>
-
-        <div className={communs.fond}>
-          <section id="methode" className={communs.section}>
-            <h2>Méthode et sources</h2>
-            <div className={communs.explications}>
-              <p>
-                <b>Les clients</b>{INSECABLE}: ce sont les chiffres que les opérateurs déclarent à l'ARTCI, le gendarme des télécoms. Elle en vérifie encore certains, dont ceux d'Orange.
-              </p>
-              <p>
-                <b>Des lignes, pas des gens</b>{INSECABLE}: beaucoup de personnes ont deux ou trois puces. Voilà pourquoi il y a plus de lignes que d'habitants.
-              </p>
-              <p>
-                <b>Wave</b>{INSECABLE}: ses comptes ouverts viennent de l'entreprise. Un compte ouvert ne sert pas toujours, donc on ne les ajoute pas aux comptes actifs des autres.
-              </p>
-              <p>
-                <b>Les gens en ligne</b>{INSECABLE}: le grand saut de 2015 vient surtout d'une nouvelle façon de compter, pas d'une ruée en un an.
-              </p>
-              <p>
-                <b>Femmes et hommes</b>{INSECABLE}: l'enquête date de 2021. Les smartphones ont sûrement progressé depuis.
-              </p>
-              <p>
-                <b>Les forfaits</b>{INSECABLE}: recopiés sur les sites des opérateurs. Nous laissons de côté les offres de nuit, de vidéo et de réseaux sociaux. La page de MTN semble ancienne, d'où la note D. Vérifie toujours avant de payer.
-              </p>
-              <p>
-                <b>L'argent mobile</b>{INSECABLE}: pour MTN, on lit tantôt 0{INSECABLE}%, tantôt 1{INSECABLE}%. Nous écrivons n.d. en attendant. Orange et Moov prennent aussi un timbre de 100{INSECABLE}F sur les dépôts à partir de 5{INSECABLE}000{INSECABLE}F environ.
-              </p>
-              <p>
-                <b>Ce qui manque</b>{INSECABLE}: le réseau commune par commune, les pannes, le prix de la fibre, TikTok et WhatsApp. Tu as un document{INSECABLE}? Dis-le-nous. Projet indépendant, sans lien avec les entreprises citées.
-              </p>
-            </div>
-            <ListeSources sources={sourcesDuTelephone(telephone)} />
-          </section>
+        <div className={prix.caisses}>
+          <Transferts {...telephone} />
+          <Comptes {...telephone} />
         </div>
-        <Contribuer />
-      </main>
-    </Cadre>
+      </section>
+      <section id="reseau" className={population.evolution}>
+        <h2>Le réseau</h2>
+        <div className={prix.caisses}>
+          <Couverture {...telephone} />
+          <Cables {...telephone} />
+        </div>
+        <div className={prix.caisses}>
+          <CinqG {...telephone} />
+          <Numeros {...telephone} />
+        </div>
+      </section>
+      <section id="habitudes" className={population.evolution}>
+        <h2>Les habitudes</h2>
+        <div className={prix.caisses}>
+          <Usages {...telephone} />
+          <Reseaux {...telephone} />
+        </div>
+      </section>
+    </PageSujet>
   );
 }

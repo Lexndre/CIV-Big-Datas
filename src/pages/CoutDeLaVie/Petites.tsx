@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
 import { INSECABLE } from '../../contenu/format';
 import { preuveDuCalcul } from '../../domaines/calculs';
 import { auKilo, laCouche, moisEnClair, petitesDepenses, preuveDesPetites, robinetOuSachet, telephoneDuMois, type BasesDuCout, type Habitudes, type Plat } from '../../domaines/cout';
@@ -49,7 +48,7 @@ function PetitAPetit({ bases }: { bases: BasesDuCout }) {
         </p>
         <Parts titre="Les petites dépenses du mois" lignes={lignes.map((l) => ({ nom: l.nom, part: l.cout }))} max={Math.max(...lignes.map((l) => l.cout), 1)} ecrire={ou0} />
       </div>
-      <NotreCalcul p={preuveDesPetites(bases)}>Les quantités sont nos exemples{INSECABLE}: mets les tiennes. Un mois compte 30 jours.</NotreCalcul>
+      <NotreCalcul p={preuveDesPetites(bases)}>Les quantités sont nos exemples{INSECABLE}: mets les tiennes. Le téléphone est une moyenne par ligne. Un mois compte 30 jours.</NotreCalcul>
     </Bloc3D>
   );
 }
@@ -83,23 +82,21 @@ function Menage({ bases }: { bases: BasesDuCout }) {
   const { menage } = bases.cout;
   const articles = [...menage.savons, menage.lessive].map((a) => ({ ...a, kilo: auKilo(a) }));
   return (
-    <Bloc3D id="menage" fond="#6d3a83" encre="#ffffff" flex="1.2 1 340px" rang={3}>
-      <h2>Le savon et la lessive, au kilo</h2>
+    <div id="menage">
+      <h3>Le savon et la lessive, au kilo</h3>
       <p className={styles.sous}>Au supermarché, sans les promotions</p>
       <Parts titre="Le prix au kilo" lignes={articles.map((a) => ({ nom: `${a.nom}, ${a.grammes}${INSECABLE}g à ${francs(a.prix)}`, part: a.kilo }))} max={Math.max(...articles.map((a) => a.kilo))} ecrire={francs} />
       <NotreCalcul p={preuveDuCalcul(menage)}>Le prix ÷ le poids. Prix de {moisEnClair(menage.savons.at(-1)!.date)} à {moisEnClair(menage.debut)}.</NotreCalcul>
-    </Bloc3D>
+    </div>
   );
 }
-
-const COUCHES_PAR_JOUR = 5;
 
 function Bebe({ bases }: { bases: BasesDuCout }) {
   const { couches } = bases.cout;
   const unites = couches.liste.map(laCouche);
   return (
-    <Bloc3D id="bebe" fond="#8f2a4a" encre="#ffffff" flex="1 1 320px" rang={4}>
-      <h2>Une couche, combien{INSECABLE}?</h2>
+    <div id="bebe">
+      <h3>Une couche, combien{INSECABLE}?</h3>
       <Faits
         lignes={[
           ...couches.liste.map((c) => [
@@ -115,33 +112,22 @@ function Bebe({ bases }: { bases: BasesDuCout }) {
         ]}
       />
       <NotreCalcul p={preuveDuCalcul(couches)}>Le paquet ÷ le nombre de couches, sans les promotions. Cinq par jour, c'est notre exemple.</NotreCalcul>
-    </Bloc3D>
+    </div>
   );
 }
 
-function Credit({ bases }: { bases: BasesDuCout }) {
-  const { telephone } = bases;
-  const mois = telephoneDuMois(bases);
-  const petit = telephone.forfaits.flatMap((o) => o.liste.map((f) => ({ ...f, nom: o.nom }))).toSorted((a, b) => a.prix - b.prix)[0]!;
-  return (
-    <Bloc3D id="credit" fond="#1f57a4" encre="#ffffff" flex="1 1 300px" rang={5}>
-      <h2>Le crédit de téléphone</h2>
-      <p className={styles.grand}>
-        <strong>{francs(mois)}</strong> par mois et par ligne
-      </p>
-      <Faits
-        lignes={[
-          ['Par jour', francs(Math.round(mois / 30))],
-          [`Le plus petit forfait internet, ${petit.nom}`, francs(petit.prix)],
-        ]}
-      />
-      <p>
-        C'est une moyenne, hors taxes. <Link to="/telephone#forfaits" className={styles.vers}>Compare les forfaits</Link>
-      </p>
-      <NotreCalcul p={telephone.usages}>L'argent encaissé par le mobile, de juillet à septembre 2026, ÷ 3 mois ÷ le nombre de lignes.</NotreCalcul>
-    </Bloc3D>
-  );
-}
+/** Plusieurs petits blocs réunis : chacun garde son ancre. */
+const AuSupermarche = ({ bases }: { bases: BasesDuCout }) => (
+  <Bloc3D id="supermarche" fond="#6d3a83" encre="#ffffff" flex="1 1 100%" rang={3}>
+    <h2>Savon, lessive et couches</h2>
+    <div className={styles.volets}>
+      <Menage bases={bases} />
+      <Bebe bases={bases} />
+    </div>
+  </Bloc3D>
+);
+
+const COUCHES_PAR_JOUR = 5;
 
 export const Petites = ({ bases, liste }: { bases: BasesDuCout; liste: readonly Plat[] }) => (
   <section id="petites" className={population.evolution}>
@@ -154,9 +140,7 @@ export const Petites = ({ bases, liste }: { bases: BasesDuCout; liste: readonly 
       <Produits id="courses" titre="Quatre achats de tous les jours" liste={liste} rang={2} />
     </div>
     <div className={prix.caisses}>
-      <Menage bases={bases} />
-      <Bebe bases={bases} />
-      <Credit bases={bases} />
+      <AuSupermarche bases={bases} />
     </div>
   </section>
 );

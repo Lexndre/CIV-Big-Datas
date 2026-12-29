@@ -51,6 +51,22 @@ for (const largeur of [360, 768])
       }
     });
 
+/** Les pages encore trop pleines, et le chantier qui les coupera. */
+const TROP_PLEINES: Record<string, number> = { '/transport': 14 };
+
+for (const { chemin } of PRATIQUES)
+  test(`${chemin} : douze blocs et dix écrans au plus`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(chemin);
+    await page.getByRole('heading', { level: 1 }).waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.locator('main article').count()).toBeLessThanOrEqual(TROP_PLEINES[chemin] ?? 12);
+    // Les écrans se comptent jusqu'au dernier bloc : la liste des sources vient après.
+    const bas = await page.locator('main article').evaluateAll((blocs) => Math.max(...blocs.map((b) => b.getBoundingClientRect().bottom + scrollY)));
+    expect(bas / 800).toBeLessThanOrEqual(10);
+  });
+
 // Trois colonnes ou une seule : jamais deux et un trou.
 test("l'argent de l'État tient sur une rangée, ou sur trois", async ({ page }) => {
   await page.goto('/economie');

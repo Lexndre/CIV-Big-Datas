@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { INSECABLE } from '../../contenu/format';
 import { preuveDuCalcul } from '../../domaines/calculs';
-import { SALONS_MIN, auMilieu, coupesParCommune, enTravail, entre, preuveDesServices, repas, type BasesDuCout, type Plat } from '../../domaines/cout';
+import { auMilieu, coupesParCommune, enTravail, entre, preuveDesServices, repas, SALONS_MIN, type BasesDuCout, type Plat } from '../../domaines/cout';
 import { aCommune, enPart, francs } from '../../domaines/outils';
 import { Bloc3D } from '../../ui/Bloc3D';
 import smig from '../Calculs/Smig.module.css';
@@ -62,8 +62,8 @@ function Coupe({ bases }: { bases: BasesDuCout }) {
   const { coupes } = bases.cout;
   const tous = auMilieu(coupes.salons);
   return (
-    <Bloc3D id="coupe-homme" fond="#1f57a4" encre="#ffffff" flex="1 1 340px" rang={1}>
-      <h2>La coupe homme</h2>
+    <div id="coupe-homme">
+      <h3>La coupe homme</h3>
       <p className={styles.grand}>
         <strong>{francs(tous.milieu!)}</strong> le prix du milieu, à Abidjan
       </p>
@@ -80,7 +80,7 @@ function Coupe({ bases }: { bases: BasesDuCout }) {
         ]}
       />
       <NotreCalcul p={preuveDuCalcul(coupes)}>Le prix du centre, entre {tous.salons} salons qui affichent leurs prix en ligne.</NotreCalcul>
-    </Bloc3D>
+    </div>
   );
 }
 
@@ -89,8 +89,8 @@ function Nattes({ bases }: { bases: BasesDuCout }) {
   const nattes = auMilieu(tresses.nattes);
   const meches = auMilieu(tresses.meches);
   return (
-    <Bloc3D id="nattes" fond="#f5b32a" encre="#2b1a2e" flex="1 1 300px" rang={3}>
-      <h2>Nattes ou tresses{INSECABLE}?</h2>
+    <div id="nattes">
+      <h3>Nattes ou tresses{INSECABLE}?</h3>
       <Faits
         lignes={[
           [<>Nattes simples<small>Prix du milieu, {nattes.salons} salons</small></>, francs(nattes.milieu!)],
@@ -100,15 +100,26 @@ function Nattes({ bases }: { bases: BasesDuCout }) {
         ]}
       />
       <NotreCalcul p={preuveDuCalcul(tresses)}>Demande si les mèches sont comprises{INSECABLE}: les salons ne le disent pas toujours.</NotreCalcul>
-    </Bloc3D>
+    </div>
   );
 }
+
+/** Plusieurs petits blocs réunis : chacun garde son ancre. */
+const ChezLeCoiffeur = ({ bases }: { bases: BasesDuCout }) => (
+  <Bloc3D id="salons" fond="#1f57a4" encre="#ffffff" flex="1 1 100%" rang={3}>
+    <h2>Chez le coiffeur</h2>
+    <div className={styles.volets}>
+      <Coupe bases={bases} />
+      <Nattes bases={bases} />
+    </div>
+  </Bloc3D>
+);
 
 function Couturier({ bases }: { bases: BasesDuCout }) {
   const { couturier: c } = bases.cout;
   return (
-    <Bloc3D id="couturier" fond="#0f7a4c" encre="#ffffff" flex="1 1 300px" rang={4}>
-      <h2>Chez un couturier, {aCommune(c.lieu)}</h2>
+    <div id="couturier">
+      <h3>Chez un couturier, {aCommune(c.lieu)}</h3>
       <Faits
         lignes={[
           [<>Une chemise<small>Tissu compris</small></>, entre(c.chemise)],
@@ -118,54 +129,63 @@ function Couturier({ bases }: { bases: BasesDuCout }) {
       />
       <p>Un seul couturier, qui coud d'avance et vend au marché. Sur mesure, le prix change.</p>
       <Preuve p={c} />
-    </Bloc3D>
+    </div>
   );
 }
 
 function Reparation({ bases }: { bases: BasesDuCout }) {
   const { reparation: r } = bases.cout;
   return (
-    <Bloc3D id="reparation" fond="#6d3a83" encre="#ffffff" flex="1 1 340px" rang={5}>
-      <h2>Réparer un téléphone</h2>
+    <div id="reparation">
+      <h3>Réparer un téléphone</h3>
       <p className={styles.sous}>La pièce la moins chère, sans la pose</p>
       <Parts titre="Le prix de départ des pièces" lignes={r.pieces.map((x) => ({ nom: x.nom, part: x.prix }))} max={Math.max(...r.pieces.map((x) => x.prix))} ecrire={(n) => `dès ${francs(n)}`} />
       <p>
         Le prix dépend du modèle. Un seul réparateur, {aCommune(r.lieu)}. Il vient chercher le téléphone et le ramène pour {francs(r.domicile)}.
       </p>
       <Preuve p={r} />
-    </Bloc3D>
+    </div>
   );
 }
 
 function Plombier({ bases }: { bases: BasesDuCout }) {
   const { plombier: p } = bases.cout;
   return (
-    <Bloc3D id="plombier" fond="#1b6f80" encre="#ffffff" flex="1 1 340px" rang={6}>
-      <h2>Appeler un plombier</h2>
+    <div id="plombier">
+      <h3>Appeler un plombier</h3>
       <Faits lignes={p.travaux.map((t) => [t.nom, entre(t.montant)] as const)} />
       <p>Le déplacement est souvent payé en plus. Demande le prix total avant de dire oui.</p>
       <Preuve p={p} />
-    </Bloc3D>
+    </div>
   );
 }
+
+/** Plusieurs petits blocs réunis : chacun garde son ancre. */
+const Travaux = ({ bases }: { bases: BasesDuCout }) => (
+  <Bloc3D id="travaux" fond="#1b6f80" encre="#ffffff" flex="1 1 100%" rang={3}>
+    <h2>Faire coudre, faire réparer</h2>
+    <div className={styles.volets}>
+      <Couturier bases={bases} />
+      <Reparation bases={bases} />
+      <Plombier bases={bases} />
+    </div>
+  </Bloc3D>
+);
 
 export const Services = ({ bases, liste }: { bases: BasesDuCout; liste: readonly Plat[] }) => (
   <section id="services" className={population.evolution}>
     <h2>Les services</h2>
     <div className={prix.caisses}>
       <Annee bases={bases} />
-      <Coupe bases={bases} />
+    </div>
+    <div className={prix.caisses}>
+      <ChezLeCoiffeur bases={bases} />
     </div>
     <div className={prix.caisses}>
       <Produits id="demandes" titre={`Six services, combien${INSECABLE}?`} liste={liste} rang={2} />
     </div>
     <div className={prix.caisses}>
-      <Nattes bases={bases} />
-      <Couturier bases={bases} />
-    </div>
-    <div className={prix.caisses}>
-      <Reparation bases={bases} />
-      <Plombier bases={bases} />
+      <Travaux bases={bases} />
     </div>
   </section>
 );

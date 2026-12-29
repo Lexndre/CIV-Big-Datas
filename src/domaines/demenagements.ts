@@ -29,7 +29,7 @@ const DEMENAGEMENTS: Readonly<Record<string, Demenagement>> = {
   '/education': { vers: '/education', blocs: { '/etudes': ['apres', 'universite', 'technique', 'bourse-scolaire', 'lire'] }, ancres: { apres: 'universite' } },
   '/prix-officiels': { vers: '/prix', blocs: { '/eau-et-courant': ['electricite', 'eau'], '/smig': ['smig'] }, ancres: { electricite: 'facture-courant', eau: 'facture-eau', smig: 'montant' } },
   '/prix-du-marche': { vers: '/prix' },
-  '/cout-de-la-vie': { vers: '/cout-de-la-vie', blocs: { '/manger': ['dehors', 'mois', 'garba', 'plats', 'poisson', 'universite', 'indice', 'suivi', 'lire'], '/etudes': ['bourse'], '/famille': ['rentree'] }, ancres: { dehors: 'mois' } },
+  '/cout-de-la-vie': { vers: '/cout-de-la-vie', blocs: { '/manger': ['dehors', 'mois', 'garba', 'plats', 'poisson', 'universite', 'indice', 'suivi', 'lire'], '/etudes': ['bourse'], '/famille': ['rentree'], '/telephone': ['credit'] }, ancres: { dehors: 'mois', credit: 'usages' } },
   '/calculs': {
     vers: '/smig',
     blocs: { '/economie': ['journee', 'chrono', 'parcours', 'partage', 'une-journee', 'jour', 'rythmes', 'par-personne', 'jadis', 'argent-etat', 'etat', 'budget', 'mots', 'mot-*'] },
@@ -39,6 +39,7 @@ const DEMENAGEMENTS: Readonly<Record<string, Demenagement>> = {
   '/logement': {
     vers: '/logement',
     blocs: { '/eau-et-courant': ['electricite', 'courant', 'barrages', 'appareils', 'eau', 'robinet', 'corvee', 'evolution', 'mot-kilowattheure', 'mot-watt', 'mot-delestage', 'mot-metre-cube', 'mot-branchement', 'mot-source-protegee'] },
+    ancres: { electricite: 'courant', eau: 'robinet', louer: 'loyers' },
   },
   '/transport': { vers: '/transport', blocs: { '/temps-de-trajet': ['temps', 'ta-route', 'yopougon', 'autour', 'quatrieme-pont', 'attente', 'attentes-vues', 'dix-trajets'] }, ancres: { temps: 'ta-route' } },
   '/travail': {

@@ -10,7 +10,6 @@ import { Bloc3D } from '../../ui/Bloc3D';
 import { useAnnee } from '../annees';
 import economie from '../Economie/Economie.module.css';
 import marche from '../Marche/Marche.module.css';
-import { Mots } from '../Mots';
 import { PageSujet, Rangee } from '../PageSujet';
 import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
@@ -222,6 +221,7 @@ export default function Traditions() {
         ['mots', 'Les mots compliqués'],
       ]}
       voisines={['peuples', 'musique', 'nature']}
+      mots={motsDeLaPage('/traditions', '/culture', MOTS)}
       methode={
         <>
           <p>
@@ -261,9 +261,6 @@ export default function Traditions() {
       </Rangee>
       <Rangee>
         <Dates {...culture} />
-      </Rangee>
-      <Rangee>
-        <Mots mots={motsDeLaPage('/traditions', '/culture', MOTS)} fond="#8f2a4a" />
       </Rangee>
     </PageSujet>
   );

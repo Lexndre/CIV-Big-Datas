@@ -1,0 +1,9 @@
+.vues {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vues + .vues {
+  margin-top: 26px;
+}

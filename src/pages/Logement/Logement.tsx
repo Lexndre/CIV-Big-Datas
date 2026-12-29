@@ -10,7 +10,6 @@ import { Bloc3D } from '../../ui/Bloc3D';
 import culture from '../Culture/Culture.module.css';
 import { Choix, Faits } from '../Culture/Faits';
 import marche from '../Marche/Marche.module.css';
-import { Mots } from '../Mots';
 import { PageSujet, Partie, Rangee } from '../PageSujet';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
@@ -223,6 +222,7 @@ export default function Logement() {
         ['mots', 'Les mots compliqués'],
       ]}
       voisines={['eau-et-courant', 'quartier', 'smig']}
+      mots={motsDeLaPage('/logement', '/logement', MOTS)}
       methode={
         <>
           <p>
@@ -264,9 +264,6 @@ export default function Logement() {
           <Manque {...logement} />
         </Rangee>
       </Partie>
-      <Rangee>
-        <Mots mots={motsDeLaPage('/logement', '/logement', MOTS)} fond="#8f2a4a" />
-      </Rangee>
     </PageSujet>
   );
 }

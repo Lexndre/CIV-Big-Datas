@@ -7,10 +7,12 @@ import { SUJETS } from '../domaines/registre';
 import { Contribuer } from './Accueil/Contribuer';
 import { Entete } from './Accueil/Entete';
 import { ListeSources } from './ListeSources';
+import { Mots, type Mot } from './Mots';
 import styles from './PageSujet.module.css';
 import population from './Population/Population.module.css';
 import communs from './pratique.module.css';
 import prix from './Prix/Prix.module.css';
+import { Repli } from './Repli';
 
 /** Des blocs côte à côte. */
 export const Rangee = ({ children, className }: { children: ReactNode; className?: string }) => <div className={[prix.caisses, className].filter(Boolean).join(' ')}>{children}</div>;
@@ -36,6 +38,8 @@ interface Props {
   choix?: ReactNode;
   /** Trois pages voisines, par leur identifiant. */
   voisines: readonly [string, string, string];
+  /** Les mots compliqués de la page, repliés. */
+  mots?: readonly Mot[];
   /** Les paragraphes de « Méthode et sources ». */
   methode: ReactNode;
   sources: Parameters<typeof ListeSources>[0]['sources'];
@@ -45,7 +49,7 @@ interface Props {
 }
 
 /** Le modèle commun : le titre, le sommaire, les blocs, les pages voisines, la méthode. Une page n'écrit que son contenu. */
-export function PageSujet({ id, titre, phrase, sommaire = [], choix, voisines, methode, sources, aPart, children }: Props) {
+export function PageSujet({ id, titre, phrase, sommaire = [], choix, voisines, mots = [], methode, sources, aPart, children }: Props) {
   useAncre();
   return (
     <Cadre pleinEcran>
@@ -88,12 +92,22 @@ export function PageSujet({ id, titre, phrase, sommaire = [], choix, voisines, m
               })}
             </ul>
           </nav>
+          {mots.length > 0 && (
+            <section id="mots" className={communs.section}>
+              <h2>Les mots compliqués</h2>
+              <Repli resume={mots.map((m) => m.nom).join(', ')}>
+                <Mots mots={mots} />
+              </Repli>
+            </section>
+          )}
           <section id="methode" className={communs.section}>
             <h2>Méthode et sources</h2>
-            <div className={communs.explications}>
-              {methode}
-              <p>Projet indépendant, sans lien avec les services ni les entreprises cités.</p>
-            </div>
+            <Repli resume="Comment on a compté, et ce qui manque encore">
+              <div className={communs.explications}>
+                {methode}
+                <p>Projet indépendant, sans lien avec les services ni les entreprises cités.</p>
+              </div>
+            </Repli>
             <ListeSources sources={sources} />
           </section>
         </div>

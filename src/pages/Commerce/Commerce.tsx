@@ -1,30 +1,24 @@
 import { use, useState, type CSSProperties } from 'react';
 import { useSearchParams } from 'react-router';
-import { Cadre } from '../../app/Cadre';
-import { useAncre } from '../../app/useAncre';
 import { useParametre } from '../../app/useParametre';
-import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { CommerceExterieur as Donnees, ProduitEchange, Sens } from '../../data/types';
-import { MOTS, ecart, enOrdre, milliards, nomDuProduit, resteDe } from '../../domaines/commerce';
+import { ecart, enOrdre, milliards, MOTS, nomDuProduit, resteDe } from '../../domaines/commerce';
 import { echelle, enPart, nombre } from '../../domaines/outils';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Courbe } from '../../ui/Courbe';
-import { Contribuer } from '../Accueil/Contribuer';
-import { Entete } from '../Accueil/Entete';
 import agriculture from '../Agriculture/Agriculture.module.css';
+import { anneesRondes, Lignes, useAnnee } from '../annees';
 import economie from '../Economie/Economie.module.css';
 import education from '../Education/Education.module.css';
-import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
+import { PageSujet } from '../PageSujet';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
-import { Quantite, lireNombre } from '../Quantite';
-import { Lignes, anneesRondes, useAnnee } from '../annees';
-import communs from '../pratique.module.css';
+import { lireNombre, Quantite } from '../Quantite';
 import { sourcesDuCommerce } from '../sources';
 import travail from '../Travail/Travail.module.css';
 import styles from './Commerce.module.css';
@@ -311,19 +305,6 @@ function Pays(donnees: Donnees) {
   );
 }
 
-const Mots = () => (
-  <Bloc3D id="mots" fond="#8f2a4a" encre="#ffffff" flex="1 1 100%" rang={0}>
-    <h2>Les mots compliqués</h2>
-    <dl className={economie.mots}>
-      {MOTS.map((m) => (
-        <div key={m.id} id={m.id}>
-          <dt>{m.nom}</dt>
-          <dd>{m.texte.replaceAll(/ ([:%»])/g, `${INSECABLE}$1`).replaceAll('« ', `«${INSECABLE}`)}</dd>
-        </div>
-      ))}
-    </dl>
-  </Bloc3D>
-);
 
 export default function Commerce() {
   const donnees = use(lire());
@@ -343,85 +324,72 @@ export default function Commerce() {
       },
       { replace: true, preventScrollReset: true },
     );
-  useAncre();
   const choix = { ...donnees, sens, produit, choisir };
   return (
-    <Cadre pleinEcran>
-      <title>{`Commerce extérieur · ${NOM_SITE}`}</title>
-      <Entete />
-      <main>
-        <div className={communs.ouverture}>
-          <div className={communs.accroche}>
-            <h1>Vendre et acheter</h1>
-            <p>Ce que le pays échange avec le reste du monde.</p>
-            <p className={population.sauts}>
-              <a href="#par-produit">Produit par produit</a>
-              <a href="#par-pays">Pays par pays</a>
-              <a href="#mots">Les mots compliqués</a>
-            </p>
-          </div>
-          <div className={prix.caisses}>
-            <Balance key={annee} {...donnees} depart={annee} />
-            <Somme {...donnees} />
-          </div>
-          <section id="par-produit" className={population.evolution}>
-            <h2>Produit par produit</h2>
-            <div className={prix.caisses}>
-              <Produits {...choix} />
-            </div>
-            <div className={prix.caisses}>
-              <Histoire key={`${sens}-${produit.id}-${en}`} {...choix} depart={en} />
-              <Partenaires {...choix} />
-            </div>
-          </section>
-          <section id="par-pays" className={population.evolution}>
-            <h2>Pays par pays</h2>
-            <div className={prix.caisses}>
-              <Classement {...donnees} />
-            </div>
-            <div className={prix.caisses}>
-              <Pays {...donnees} />
-            </div>
-          </section>
-          <div className={prix.caisses}>
-            <Mots />
-          </div>
+    <PageSujet
+      id="commerce-exterieur"
+      titre={`Que vend le pays, et à qui${INSECABLE}?`}
+      phrase={'Ce que le pays échange avec le reste du monde.'}
+      sommaire={[
+        ['par-produit', 'Produit par produit'],
+        ['par-pays', 'Pays par pays'],
+        ['mots', 'Les mots compliqués'],
+      ]}
+      voisines={['economie', 'agriculture', 'entreprises']}
+      mots={MOTS}
+      methode={
+        <>
+          <p>
+            <b>Depuis 2015</b>{INSECABLE}: les déclarations que la douane ivoirienne envoie aux Nations unies. Elles sont en dollars. Nous les passons en francs avec le prix moyen du dollar de chaque année. Le résultat suit celui du ministère, à 5{INSECABLE}% près.
+          </p>
+          <p>
+            <b>De 1960 à 2014</b>{INSECABLE}: les totaux de l'Organisation mondiale du commerce, passés en francs de la même façon.
+          </p>
+          <p>
+            <b>Deux comptes pour 2025</b>{INSECABLE}: une note de la douane, sortie en novembre 2026, compte 16{INSECABLE}612 milliards de ventes et 11{INSECABLE}267 d'achats. Un autre bilan, repris par la presse, compte 17{INSECABLE}137 et 11{INSECABLE}400. Nos chiffres sont proches du second.
+          </p>
+          <p>
+            <b>L'année 2023</b>{INSECABLE}: les ventes et les achats étaient presque égaux. Selon le compte, le pays perd un peu ou gagne un peu. Le ministère et la douane trouvent un petit gain.
+          </p>
+          <p>
+            <b>Les francs de l'époque</b>{INSECABLE}: les montants ne sont pas corrigés de la hausse des prix. Un milliard de 1960 achetait bien plus qu'un milliard d'aujourd'hui.
+          </p>
+          <p>
+            <b>Les produits</b>{INSECABLE}: nous avons regroupé les codes de la douane sous des noms simples. L'or comprend un peu de bijoux, et la noix de cajou un peu de noix de coco.
+          </p>
+          <p>
+            <b>Les pays</b>{INSECABLE}: celui que la douane note. Un pays peut acheter pour revendre ailleurs{INSECABLE}: le cacao vendu aux Pays-Bas est souvent mangé dans un autre pays.
+          </p>
+          <p>
+            <b>Ce qui manque</b>{INSECABLE}: les services (transport, tourisme, banque), ce qui passe la frontière sans être déclaré et les quantités en tonnes.
+          </p>
+        </>
+      }
+      sources={sourcesDuCommerce(donnees)}
+    >
+      <div className={prix.caisses}>
+        <Balance key={annee} {...donnees} depart={annee} />
+        <Somme {...donnees} />
+      </div>
+      <section id="par-produit" className={population.evolution}>
+        <h2>Produit par produit</h2>
+        <div className={prix.caisses}>
+          <Produits {...choix} />
         </div>
-
-        <div className={communs.fond}>
-          <section id="methode" className={communs.section}>
-            <h2>Méthode et sources</h2>
-            <div className={communs.explications}>
-              <p>
-                <b>Depuis 2015</b>{INSECABLE}: les déclarations que la douane ivoirienne envoie aux Nations unies. Elles sont en dollars. Nous les passons en francs avec le prix moyen du dollar de chaque année. Le résultat suit celui du ministère, à 5{INSECABLE}% près.
-              </p>
-              <p>
-                <b>De 1960 à 2014</b>{INSECABLE}: les totaux de l'Organisation mondiale du commerce, passés en francs de la même façon.
-              </p>
-              <p>
-                <b>Deux comptes pour 2025</b>{INSECABLE}: une note de la douane, sortie en novembre 2026, compte 16{INSECABLE}612 milliards de ventes et 11{INSECABLE}267 d'achats. Un autre bilan, repris par la presse, compte 17{INSECABLE}137 et 11{INSECABLE}400. Nos chiffres sont proches du second.
-              </p>
-              <p>
-                <b>L'année 2023</b>{INSECABLE}: les ventes et les achats étaient presque égaux. Selon le compte, le pays perd un peu ou gagne un peu. Le ministère et la douane trouvent un petit gain.
-              </p>
-              <p>
-                <b>Les francs de l'époque</b>{INSECABLE}: les montants ne sont pas corrigés de la hausse des prix. Un milliard de 1960 achetait bien plus qu'un milliard d'aujourd'hui.
-              </p>
-              <p>
-                <b>Les produits</b>{INSECABLE}: nous avons regroupé les codes de la douane sous des noms simples. L'or comprend un peu de bijoux, et la noix de cajou un peu de noix de coco.
-              </p>
-              <p>
-                <b>Les pays</b>{INSECABLE}: celui que la douane note. Un pays peut acheter pour revendre ailleurs{INSECABLE}: le cacao vendu aux Pays-Bas est souvent mangé dans un autre pays.
-              </p>
-              <p>
-                <b>Ce qui manque</b>{INSECABLE}: les services (transport, tourisme, banque), ce qui passe la frontière sans être déclaré et les quantités en tonnes. Projet indépendant, sans lien avec les services cités.
-              </p>
-            </div>
-            <ListeSources sources={sourcesDuCommerce(donnees)} />
-          </section>
+        <div className={prix.caisses}>
+          <Histoire key={`${sens}-${produit.id}-${en}`} {...choix} depart={en} />
+          <Partenaires {...choix} />
         </div>
-        <Contribuer />
-      </main>
-    </Cadre>
+      </section>
+      <section id="par-pays" className={population.evolution}>
+        <h2>Pays par pays</h2>
+        <div className={prix.caisses}>
+          <Classement {...donnees} />
+        </div>
+        <div className={prix.caisses}>
+          <Pays {...donnees} />
+        </div>
+      </section>
+    </PageSujet>
   );
 }

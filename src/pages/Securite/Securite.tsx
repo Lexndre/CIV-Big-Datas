@@ -1,8 +1,5 @@
 import { use } from 'react';
 import { Link } from 'react-router';
-import { Cadre } from '../../app/Cadre';
-import { useAncre } from '../../app/useAncre';
-import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { NumeroUtile, Securite as Donnees } from '../../data/types';
@@ -10,18 +7,15 @@ import { enPart, nombre } from '../../domaines/outils';
 import { CHEMIN_QUESTIONS } from '../../domaines/registre';
 import { estSentiEnDanger, heuresEntre, parJour } from '../../domaines/securite';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
-import { Contribuer } from '../Accueil/Contribuer';
-import { Entete } from '../Accueil/Entete';
 import { Faits } from '../Culture/Faits';
 import famille from '../Famille/Famille.module.css';
-import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
 import { NotreCalcul } from '../NotreCalcul';
+import { PageSujet } from '../PageSujet';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
-import communs from '../pratique.module.css';
 import { sourcesDeLaSecurite } from '../sources';
 import styles from './Securite.module.css';
 
@@ -159,72 +153,61 @@ const Parle = () => (
 
 export default function Securite() {
   const { s, urgences } = use(lire());
-  useAncre();
   return (
-    <Cadre pleinEcran>
-      <title>{`Sécurité et secours · ${NOM_SITE}`}</title>
-      <Entete />
-      <main>
-        <div className={communs.ouverture}>
-          <div className={communs.accroche}>
-            <h1>Sécurité et secours</h1>
-            <p>Les accidents de la route, le danger que les gens ressentent, et qui appeler.</p>
-            <p className={population.sauts}>
-              <a href="#route">La route</a>
-              <a href="#danger">Le quartier</a>
-              <a href="#recours">Vers qui aller</a>
-              <a href="#urgences">Qui appeler</a>
-              <a href="#pays">Le pays</a>
-            </p>
-          </div>
-          <div className={prix.caisses}>
-            <Route s={s} />
-            <div className={famille.pile}>
-              <Motos s={s} />
-              <Recents s={s} />
-            </div>
-          </div>
-          <div className={prix.caisses}>
-            <Danger s={s} />
-            <div className={famille.pile}>
-              <Recours s={s} />
-              <Urgences urgences={urgences} />
-            </div>
-          </div>
-          <div className={prix.caisses}>
-            <LePays s={s} />
-            <Parle />
-          </div>
+    <PageSujet
+      id="securite"
+      titre={`Où est le danger, et qui appeler${INSECABLE}?`}
+      phrase={'Les accidents de la route, le danger que les gens ressentent, et qui appeler.'}
+      sommaire={[
+        ['route', 'La route'],
+        ['danger', 'Le quartier'],
+        ['recours', 'Vers qui aller'],
+        ['urgences', 'Qui appeler'],
+        ['pays', 'Le pays'],
+      ]}
+      voisines={['numeros-utiles', 'quartier', 'qui-fait-quoi']}
+      methode={
+        <>
+          <p>
+            <b>Les accidents</b>{INSECABLE}: les chiffres de l'Office de sécurité routière et du ministère, repris par la presse. Les totaux varient d'un article à l'autre, de 12{INSECABLE}000 à près de 15{INSECABLE}000 accidents, et de 1{INSECABLE}200 à 1{INSECABLE}300 morts. 2024 est un nombre arrondi.
+          </p>
+          <p>
+            <b>En 2026</b>{INSECABLE}: des bilans provisoires. Ils ne comptent pas tous la même chose, donc ne compare pas les deux périodes.
+          </p>
+          <p>
+            <b>Les motos</b>{INSECABLE}: les morts dans les accidents où il y avait une moto. Ce ne sont pas toujours des motards.
+          </p>
+          <p>
+            <b>Se sentir en danger</b>{INSECABLE}: Afrobarometer a interrogé {nombre(s.danger.personnes)} adultes en janvier 2024. C'est un ressenti, pas un nombre d'agressions. Celui-là n'est pas publié. L'écart avec le vrai chiffre peut aller jusqu'à 3 points.
+          </p>
+          <p>
+            <b>L'indice</b>{INSECABLE}: donné par la gendarmerie et le Conseil national de sécurité, sans la méthode.
+          </p>
+          <p>
+            <b>Ce qu'on ne montre pas</b>{INSECABLE}: aucun endroit précis présenté comme dangereux, et rien sur l'organisation de la police.
+          </p>
+        </>
+      }
+      sources={sourcesDeLaSecurite(s)}
+    >
+      <div className={prix.caisses}>
+        <Route s={s} />
+        <div className={famille.pile}>
+          <Motos s={s} />
+          <Recents s={s} />
         </div>
-
-        <div className={communs.fond}>
-          <section id="methode" className={communs.section}>
-            <h2>Méthode et sources</h2>
-            <div className={communs.explications}>
-              <p>
-                <b>Les accidents</b>{INSECABLE}: les chiffres de l'Office de sécurité routière et du ministère, repris par la presse. Les totaux varient d'un article à l'autre, de 12{INSECABLE}000 à près de 15{INSECABLE}000 accidents, et de 1{INSECABLE}200 à 1{INSECABLE}300 morts. 2024 est un nombre arrondi.
-              </p>
-              <p>
-                <b>En 2026</b>{INSECABLE}: des bilans provisoires. Ils ne comptent pas tous la même chose, donc ne compare pas les deux périodes.
-              </p>
-              <p>
-                <b>Les motos</b>{INSECABLE}: les morts dans les accidents où il y avait une moto. Ce ne sont pas toujours des motards.
-              </p>
-              <p>
-                <b>Se sentir en danger</b>{INSECABLE}: Afrobarometer a interrogé {nombre(s.danger.personnes)} adultes en janvier 2024. C'est un ressenti, pas un nombre d'agressions. Celui-là n'est pas publié. L'écart avec le vrai chiffre peut aller jusqu'à 3 points.
-              </p>
-              <p>
-                <b>L'indice</b>{INSECABLE}: donné par la gendarmerie et le Conseil national de sécurité, sans la méthode.
-              </p>
-              <p>
-                <b>Ce qu'on ne montre pas</b>{INSECABLE}: aucun endroit précis présenté comme dangereux, et rien sur l'organisation de la police.
-              </p>
-            </div>
-            <ListeSources sources={sourcesDeLaSecurite(s)} />
-          </section>
+      </div>
+      <div className={prix.caisses}>
+        <Danger s={s} />
+        <div className={famille.pile}>
+          <Recours s={s} />
+          <Urgences urgences={urgences} />
         </div>
-        <Contribuer />
-      </main>
-    </Cadre>
+      </div>
+      <div className={prix.caisses}>
+        <LePays s={s} />
+        <Parle />
+      </div>
+    </PageSujet>
   );
 }

@@ -129,25 +129,3 @@
 .parts h3 + p {
   margin: 0;
 }
-
-.mots {
-  margin: 14px 0 0;
-  columns: 3 260px;
-  column-gap: 36px;
-}
-
-.mots > div {
-  padding: 10px 0 12px;
-  border-top: 1px solid rgb(255 255 255 / 35%);
-  break-inside: avoid;
-}
-
-.mots dt {
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.mots dd {
-  margin: 2px 0 0;
-  line-height: 1.4;
-}

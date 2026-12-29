@@ -16,6 +16,7 @@ import { NotreCalcul } from '../NotreCalcul';
 import population from '../Population/Population.module.css';
 import prix from '../Prix/Prix.module.css';
 import { Quantite } from '../Quantite';
+import { Vues } from '../Vues';
 
 const DEPUIS = { id: 'minuit', nom: 'Depuis minuit' } as const;
 const CHOIX = [...PAS, DEPUIS];
@@ -156,9 +157,13 @@ export function Jour({ depart, ...bases }: BasesDuJour & { depart: string | null
   return (
     <section id="une-journee" className={population.evolution}>
       <h2>Le pays en une journée</h2>
-      <div className={prix.caisses}>
-        <Compteurs {...bases} />
-      </div>
+      <Vues
+        nom="Quelle époque"
+        vues={[
+          { id: 'jour', nom: "Aujourd'hui", contenu: <Compteurs {...bases} /> },
+          { id: 'jadis', nom: 'Autrefois', contenu: <Jadis {...bases} depart={depart} /> },
+        ]}
+      />
       <div className={prix.caisses}>
         <Rythmes {...bases} />
         <Bloc3D id="par-personne" fond="#6d3a83" encre="#ffffff" flex="1 1 300px" rang={2}>
@@ -167,9 +172,6 @@ export function Jour({ depart, ...bases }: BasesDuJour & { depart: string | null
           <Faits lignes={parPersonne(bases).map((x) => [x.nom, x.valeur])} />
           <NotreCalcul p={preuveParPersonne(bases)}>Le total du jour ÷ les habitants de {bases.economie.annees.liste.at(-1)!.annee}, bébés compris.</NotreCalcul>
         </Bloc3D>
-      </div>
-      <div className={prix.caisses}>
-        <Jadis {...bases} depart={depart} />
       </div>
     </section>
   );

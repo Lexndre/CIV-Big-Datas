@@ -8,7 +8,6 @@ import { motsDeLaPage } from '../../domaines/demenagements';
 import { nombre, somme } from '../../domaines/outils';
 import { Bloc3D } from '../../ui/Bloc3D';
 import marche from '../Marche/Marche.module.css';
-import { Mots } from '../Mots';
 import { PageSujet, Rangee } from '../PageSujet';
 import { Parts } from '../Parts';
 import { Preuve } from '../Preuve';
@@ -213,6 +212,7 @@ export default function Sport() {
         ['mots', 'Les mots compliqués'],
       ]}
       voisines={['traditions', 'musique', 'villes']}
+      mots={motsDeLaPage('/sport', '/culture', MOTS)}
       methode={
         <>
           <p>
@@ -244,9 +244,6 @@ export default function Sport() {
       <Rangee>
         <Sports {...culture} />
         <Stades {...culture} />
-      </Rangee>
-      <Rangee>
-        <Mots mots={motsDeLaPage('/sport', '/culture', MOTS)} fond="#8f2a4a" />
       </Rangee>
     </PageSujet>
   );

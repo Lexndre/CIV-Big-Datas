@@ -15,7 +15,6 @@ import { useAnnee } from '../annees';
 import culture from '../Culture/Culture.module.css';
 import { Choix, Faits } from '../Culture/Faits';
 import marche from '../Marche/Marche.module.css';
-import { Mots } from '../Mots';
 import { PageSujet, Rangee } from '../PageSujet';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
@@ -269,6 +268,7 @@ export default function EauEtCourant() {
         ['mots', 'Les mots compliqués'],
       ]}
       voisines={['logement', 'quartier', 'prix']}
+      mots={motsDeLaPage('/eau-et-courant', '/logement', MOTS)}
       methode={
         <>
           <p>
@@ -318,9 +318,6 @@ export default function EauEtCourant() {
       </Rangee>
       <Rangee>
         <Evolution logement={logement} />
-      </Rangee>
-      <Rangee>
-        <Mots mots={motsDeLaPage('/eau-et-courant', '/logement', MOTS)} fond="#8f2a4a" />
       </Rangee>
     </PageSujet>
   );
