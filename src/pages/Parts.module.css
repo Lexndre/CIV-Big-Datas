@@ -48,3 +48,11 @@
 .repere i i {
   background: #ffffff;
 }
+
+/* Une fourchette de prix ne tient pas à côté du nom : elle passe dessous. */
+@media (max-width: 480px) {
+  .longue b {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}

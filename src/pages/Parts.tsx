@@ -14,7 +14,7 @@ interface PartsProps {
 export const Parts = ({ titre, lignes, max, ecrire }: PartsProps) => (
   <ol className={styles.parts} aria-label={titre}>
     {lignes.map((p) => (
-      <li key={p.nom} className={p.repere ? styles.repere : undefined}>
+      <li key={p.nom} className={`${p.repere ? styles.repere : ''} ${(p.valeur?.length ?? 0) > 12 ? styles.longue : ''}`.trim() || undefined}>
         <span>
           {p.nom}
           {p.detail && <small>{p.detail}</small>}

@@ -2,6 +2,7 @@
 import { INSECABLE } from '../contenu/format';
 import type { CommuneALouer, FoyersDunLieu, Logement, PreuvePrix, PrixOfficiels, TerrainsDunLieu } from '../data/types';
 import type { ChiffreDePage } from './catalogue';
+import { entre } from './famille';
 import { enPart, francs, nombre } from './outils';
 import { derniereAnnee } from './nature';
 import { gros } from './telephone';
@@ -72,7 +73,7 @@ export type Mesure = (typeof MESURES)[number];
 export const litresParJour = ({ facture, clients }: Logement['robinet']['zones'][number]): number => (facture * 1000) / clients / 365;
 
 export function listeLogement(l: Logement): ChiffreDePage[] {
-  const { foyers, statut, manque, loyers, bail, terrains, courant, barrages, appareils, robinet, branchement, corvee, evolution } = l;
+  const { foyers, statut, manque, loyers, bail, terrains, courant, barrages, appareils, robinet, branchement, corvee, evolution, ailleurs, ciment, compteurs } = l;
   const donnee = (id: string, nom: string, valeur: string, detail: string, mots: string, lien: string, date: string, preuve: PreuvePrix, sorte: ChiffreDePage['sorte'] = 'Petite donnée'): ChiffreDePage => ({ id: `logement-${id}`, nom, valeur, detail, mots, lien, sorte, date, preuve });
   const elec = (id: string, nom: string, valeur: string, detail: string, date = courant.debut) => donnee(id, nom, valeur, detail, 'électricité courant énergie cie', '#courant', date, courant, 'Chiffre clé');
   return [
@@ -96,6 +97,9 @@ export function listeLogement(l: Logement): ChiffreDePage[] {
     ...robinet.zones.map((z) => donnee(`robinet-${z.id}`, `Clients de la SODECI, ${z.nom}`, nombre(z.clients), `fin 2025. L'eau vendue\u00a0: ${gros(z.facture)}${INSECABLE}m³ dans l'année`, 'eau potable robinet abonnés', `?zone=${z.id}#robinet`, robinet.debut, robinet, z.id === 'pays' ? 'Chiffre clé' : 'Petite donnée')),
     donnee('branchement', "Branchement à l'eau, avec compteur", francs(branchement.normal), `branchement aidé\u00a0: ${francs(branchement.social)}, sous conditions`, 'sodeci compteur robinet prix', '#corvee', branchement.debut, branchement, 'Prix relevé'),
     ...corvee.qui.map((q) => donnee(`corvee-${q.nom}`, `${q.nom} va chercher l'eau`, enPart(q.part), "des habitants qui n'ont pas l'eau chez eux", 'corvée puits pompe', '#corvee', corvee.debut, corvee)),
+    ...ailleurs.villes.flatMap((v) => (v.loyer ? [donnee(`loyer-${v.id}`, `Loyer à ${v.nom}, deux pièces`, entre(v.loyer), "par mois, estimation d'un guide", 'louer location maison appartement', '#ailleurs', ailleurs.debut, ailleurs, 'Estimation')] : [])),
+    ...ciment.villes.map((v) => donnee(`ciment-${v.id}`, `Sac de ciment, ${v.nom}`, francs(v.sac), `${ciment.kilos} kg, le plus haut prix permis`, 'construire matériaux chantier maçon cpj', `?ville=${v.id}#ciment`, ciment.debut, ciment, 'Tarif officiel')),
+    donnee('compteurs', "Clients qui peuvent payer leur courant d'avance", `plus de ${compteurs.prepayes} sur 100`, 'en 2022, avec un compteur intelligent', 'électricité cie prépayé compteur recharge', '#courant', compteurs.debut, compteurs),
     ...MESURES.map((m) => {
       const annee = derniereAnnee(evolution[m.id]);
       return donnee(`mesure-${m.id}`, `${m.nom}, ${annee}`, enPart(evolution[m.id].valeurs.at(-1)!), m.unite.replace('% de', 'de'), 'électricité eau potable assainissement gaz accès taux', `?mesure=${m.id}#evolution`, String(annee), evolution[m.id], 'Chiffre clé');

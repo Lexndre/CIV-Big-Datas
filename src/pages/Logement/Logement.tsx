@@ -29,6 +29,7 @@ import telephone from '../Telephone/Telephone.module.css';
 import { useAnnee } from '../annees';
 import communs from '../pratique.module.css';
 import { sourcesDuLogement } from '../sources';
+import { Ailleurs } from './Ailleurs';
 import styles from './Logement.module.css';
 
 let lecture: Promise<[Donnees, PrixOfficiels]> | null = null;
@@ -220,7 +221,7 @@ function Terrains({ terrains }: Donnees) {
   );
 }
 
-const Courant = ({ courant }: Donnees) => (
+const Courant = ({ courant, compteurs }: Donnees) => (
   <Bloc3D id="courant" fond="#b8350f" encre="#ffffff" flex="1.3 1 440px" rang={0}>
     <h2>D'où vient le courant{INSECABLE}?</h2>
     <p className={marche.resume}>
@@ -260,10 +261,17 @@ const Courant = ({ courant }: Donnees) => (
             <small>dans le monde{INSECABLE}: {nombre(courant.par_habitant_monde)}</small>
           </>,
         ],
+        [
+          "Peuvent payer d'avance, en 2022",
+          <>
+            plus de {compteurs.prepayes}{INSECABLE}%
+            <small>{nombre(compteurs.a_distance / 1e6, 1)} millions de compteurs lus à distance</small>
+          </>,
+        ],
       ]}
     />
     <p>Une localité reliée, ce n'est pas toute la localité branchée.</p>
-    <Preuve p={courant} />
+    <Preuve p={{ ...courant, sources: [...courant.sources, ...compteurs.sources] }} />
   </Bloc3D>
 );
 
@@ -479,6 +487,7 @@ export default function Logement() {
               <Bail {...logement} />
               <Terrains {...logement} />
             </div>
+            <Ailleurs {...logement} />
           </section>
           <section id="electricite" className={population.evolution}>
             <h2>Le courant</h2>
@@ -514,6 +523,12 @@ export default function Logement() {
               </p>
               <p>
                 <b>Les loyers</b>{INSECABLE}: aucun chiffre officiel n'existe. Ces fourchettes viennent d'un guide qui a lu les annonces. D'autres sites donnent plus, surtout à Marcory Zone 4 et à Angré. Elles sont notées D.
+              </p>
+              <p>
+                <b>Hors d'Abidjan</b>{INSECABLE}: un seul guide, sans dire combien d'annonces il a lues. Pour San-Pédro et Man, il ne donne pas de prix pour un deux-pièces. Noté D.
+              </p>
+              <p>
+                <b>Le ciment</b>{INSECABLE}: la liste des prix maxima du ministère du Commerce, ville par ville. Un autre guide lit une limite plus haute à Abidjan, autour de 5{INSECABLE}300{INSECABLE}F. Nous suivons le tableau officiel. Le sable, le fer et les briques{INSECABLE}: n.d.
               </p>
               <p>
                 <b>Les terrains</b>{INSECABLE}: les prix sont ceux qu'estime une agence, sans la zone industrielle de Yopougon. La valeur pour les impôts est celle de l'administration, pour 2024 à 2026. Fais toujours vérifier les papiers avant de payer.

@@ -17,6 +17,7 @@ import { Entete } from '../Accueil/Entete';
 import culture from '../Culture/Culture.module.css';
 import { Choix, Faits } from '../Culture/Faits';
 import economie from '../Economie/Economie.module.css';
+import famille from '../Famille/Famille.module.css';
 import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
 import { NotreCalcul } from '../NotreCalcul';
@@ -142,6 +143,40 @@ function Participation(vie: Donnees) {
   );
 }
 
+const ORDRES = [
+  { id: 'venus', nom: 'Ceux qui ont voté' },
+  { id: 'premier', nom: 'Le score du premier' },
+] as const;
+
+function Departements({ departements: d }: Donnees) {
+  const [demande, choisir] = useParametre('departements');
+  const ordre = ORDRES.find((o) => o.id === demande) ?? ORDRES[0];
+  const lignes = d.liste.toSorted((a, b) => b[ordre.id] - a[ordre.id]).map((l) => ({ nom: l.nom, detail: l.region, part: l[ordre.id] }));
+  const moitie = Math.ceil(lignes.length / 2);
+  const [haut, bas] = [lignes[0]!, lignes.at(-1)!];
+  return (
+    <Bloc3D id="departements" fond="#1b6f80" encre="#ffffff" flex="1 1 100%" rang={0}>
+      <h2>D'un département à l'autre, en 2025</h2>
+      <Choix nom="Que comparer" options={ORDRES} choisi={ordre.id} choisir={choisir} />
+      <p className={marche.resume} aria-live="polite">
+        {ordre.id === 'venus' ? 'Sur 100 inscrits, combien ont voté' : 'Sur 100 voix, combien pour le candidat arrivé en tête'}
+        {INSECABLE}: {nombre(haut.part)} à {haut.nom}, {nombre(bas.part)} à {bas.nom}.
+      </p>
+      <div className={famille.deux}>
+        {[lignes.slice(0, moitie), lignes.slice(moitie)].map((moities, i) => (
+          <div key={i}>
+            <Parts titre={`${ordre.nom}, ${i ? 'la suite' : 'les plus hauts'}`} lignes={moities} max={100} ecrire={(n) => nombre(n, 1)} />
+          </div>
+        ))}
+      </div>
+      <p>
+        {d.liste.length} départements sur 111{INSECABLE}: ceux dont l'annonce donnait les deux chiffres. Les autres{INSECABLE}: n.d.
+      </p>
+      <Preuve p={d} />
+    </Bloc3D>
+  );
+}
+
 const Electeurs = ({ electeurs }: Donnees) => (
   <Bloc3D id="electeurs" fond="#8f2a4a" encre="#ffffff" flex="1 1 360px" rang={1}>
     <h2>La liste électorale</h2>
@@ -205,7 +240,7 @@ const Organisation = ({ organisation }: Donnees) => (
         ['La mise à jour de la liste', 'suspendue pour le moment'],
       ]}
     />
-    <p>C'est un projet de loi. Le gouvernement l'a adopté le 16 décembre 2026. Le Parlement doit encore le voter.</p>
+    <p>C'est un projet de loi. Le gouvernement l'a adopté le 16 décembre 2026. Le Parlement doit encore le voter. Au même moment, les députés ont confirmé la fin de la CEI. Le droit de vote, l'âge et les conditions pour être candidat ne changent pas.</p>
     <Preuve p={organisation} />
   </Bloc3D>
 );
@@ -433,6 +468,9 @@ export default function ViePublique() {
               <Electeurs {...vie} />
             </div>
             <div className={prix.caisses}>
+              <Departements {...vie} />
+            </div>
+            <div className={prix.caisses}>
               <Age {...vie} />
               <Organisation {...vie} />
             </div>
@@ -476,6 +514,9 @@ export default function ViePublique() {
                 <b>Les présidentielles</b>{INSECABLE}: les résultats sont lus sur Wikipédia, qui reprend les chiffres officiels. Celui de 2025 est recoupé dans la presse. Nous calculons la participation nous-mêmes. «{INSECABLE}Qui vient voter{INSECABLE}» commence en 1990, avec le retour de plusieurs partis. Pour 2020, «{INSECABLE}le reste{INSECABLE}» n'est pas expliqué par la source.
               </p>
               <p>
+                <b>D'un département à l'autre</b>{INSECABLE}: les premiers résultats lus par la CEI les 26 et 27 octobre 2025, repris par l'Agence ivoirienne de presse. Ils sont provisoires, et le score à Dikodougou est une estimation de l'agence. Ces {vie.departements.liste.length} départements ne représentent pas tout le pays, où la moitié des inscrits a voté.
+              </p>
+              <p>
                 <b>L'Assemblée</b>{INSECABLE}: nous comptons les sièges au lendemain du vote, puis après les votes refaits pour 2025. Pour 2011, une autre source donne 125 sièges au RDR et 8 à l'UDPCI. Des élus changent ensuite de parti.
               </p>
               <p>
@@ -488,7 +529,7 @@ export default function ViePublique() {
                 <b>Les classements</b>{INSECABLE}: la note de corruption vient de Transparency International, celle de la presse de Reporters sans frontières. Elles reposent surtout sur des avis d'experts et de journalistes.
               </p>
               <p>
-                <b>Ce qui manque</b>{INSECABLE}: les résultats par région et par commune, l'âge des électeurs, la participation aux législatives de 1995, les actes de naissance depuis 2016. Tu as un document{INSECABLE}? Dis-le-nous. Projet indépendant, sans lien avec un parti.
+                <b>Ce qui manque</b>{INSECABLE}: les résultats des autres départements et des communes, l'âge des électeurs, la participation aux législatives de 1995, les actes de naissance depuis 2016. Tu as un document{INSECABLE}? Dis-le-nous. Projet indépendant, sans lien avec un parti.
               </p>
             </div>
             <ListeSources sources={sourcesDeLaViePublique(vie)} />

@@ -509,5 +509,263 @@
     "praticiens": 12000,
     "especes": 1500,
     "decrites": 71
+  },
+  "palu_enfants": {
+    "debut": "2021",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Enquête santé 2021, rapport",
+        "adresse": "https://www.dhsprogram.com/pubs/pdf/SR280/SR280.pdf",
+        "date": "2021"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "pays": 26,
+    "ville": 13,
+    "village": 37,
+    "districts": [
+      {
+        "nom": "Zanzan",
+        "part": 44
+      },
+      {
+        "nom": "Sassandra-Marahoué",
+        "part": 41
+      },
+      {
+        "nom": "Woroba",
+        "part": 40
+      },
+      {
+        "nom": "Montagnes",
+        "part": 38
+      },
+      {
+        "nom": "Bas-Sassandra",
+        "part": 36
+      },
+      {
+        "nom": "Lacs",
+        "part": 32
+      },
+      {
+        "nom": "Denguélé",
+        "part": 30
+      },
+      {
+        "nom": "Lagunes",
+        "part": 28
+      },
+      {
+        "nom": "Gôh-Djiboua",
+        "part": 21
+      },
+      {
+        "nom": "Savanes",
+        "part": 20
+      },
+      {
+        "nom": "Vallée du Bandama",
+        "part": 19
+      },
+      {
+        "nom": "Comoé",
+        "part": 13
+      },
+      {
+        "nom": "Yamoussoukro",
+        "part": 9
+      },
+      {
+        "nom": "Abidjan",
+        "part": 1
+      }
+    ]
+  },
+  "palu_pays": {
+    "debut": "2025",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "allAfrica, le palu en 2025",
+        "adresse": "https://fr.allafrica.com/stories/202604270359.html",
+        "date": "2026-04-27"
+      },
+      {
+        "nom": "Afrik.com, le palu en trois ans",
+        "adresse": "https://www.afrik.com/paludisme-la-cote-d-ivoire-reduit-de-90-les-deces-en-trois-ans-un-cas-a-part-en-afrique",
+        "date": "2026-04"
+      },
+      {
+        "nom": "APA News, les morts du palu",
+        "adresse": "https://fr.apanews.net/?p=317260",
+        "date": "2026"
+      }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "cas": 231,
+    "consultations": 30,
+    "morts": {
+      "avant": 1534,
+      "apres": 125
+    },
+    "autre_bilan": 1027,
+    "moustiquaires": {
+      "avant": 68,
+      "apres": 81
+    }
+  },
+  "vaccins": {
+    "debut": "2021",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Enquête santé 2021, rapport",
+        "adresse": "https://www.dhsprogram.com/pubs/pdf/SR280/SR280.pdf",
+        "date": "2021"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "base": 36,
+    "aucun": 9,
+    "complet": 19,
+    "annees": [
+      {
+        "annee": 1994,
+        "part": 37
+      },
+      {
+        "annee": 1998,
+        "part": 51
+      },
+      {
+        "annee": 2011,
+        "part": 51
+      },
+      {
+        "annee": 2021,
+        "part": 36
+      }
+    ],
+    "districts": [
+      {
+        "nom": "Yamoussoukro",
+        "part": 34
+      },
+      {
+        "nom": "Zanzan",
+        "part": 31
+      },
+      {
+        "nom": "Bas-Sassandra",
+        "part": 26
+      },
+      {
+        "nom": "Vallée du Bandama",
+        "part": 23
+      },
+      {
+        "nom": "Comoé",
+        "part": 23
+      },
+      {
+        "nom": "Gôh-Djiboua",
+        "part": 22
+      },
+      {
+        "nom": "Lacs",
+        "part": 20
+      },
+      {
+        "nom": "Savanes",
+        "part": 19
+      },
+      {
+        "nom": "Montagnes",
+        "part": 17
+      },
+      {
+        "nom": "Abidjan",
+        "part": 15
+      },
+      {
+        "nom": "Woroba",
+        "part": 13
+      },
+      {
+        "nom": "Sassandra-Marahoué",
+        "part": 13
+      },
+      {
+        "nom": "Lagunes",
+        "part": 12
+      },
+      {
+        "nom": "Denguélé",
+        "part": 9
+      }
+    ]
+  },
+  "vaccin_palu": {
+    "debut": "2025-07-15",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Fraternité Matin, le vaccin contre le palu",
+        "adresse": "https://www.fratmat.info/article/2635651/societe/lutte-contre-le-paludisme-la-vaccination-antipaludique-couvre-les-113-districts-sanitaires",
+        "date": "2025-07"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "mois": [
+      6,
+      8,
+      9,
+      15
+    ],
+    "districts": 113
+  },
+  "cmu": {
+    "debut": "2026-12",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Le360 Afrique, la CMU en décembre 2026",
+        "adresse": "https://afrique.le360.ma/societe/cote-divoire-84-de-la-population-inscrite-a-la-couverture-maladie-universelle_EDXQL64TRVGO7DUYTTPY5ACD6U/",
+        "date": "2026-12-14"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "inscrits": 27428257,
+    "part": 84,
+    "soignes": 1682143,
+    "depuis": 2019
+  },
+  "garde": {
+    "debut": "2026-12-26",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "AnnuaireCI, pharmacies de garde",
+        "adresse": "https://annuaireci.com/pharmacies-de-garde/daloa/",
+        "date": "2026-12-26"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "debut_semaine": "samedi",
+    "fin_semaine": "vendredi"
   }
 }

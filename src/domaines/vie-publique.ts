@@ -88,7 +88,7 @@ export function hemicycle({ total, sieges }: Assemblee): { x: number; y: number;
 export const peutVoter = (naissance: number, annee: number, age: number): 'oui' | 'anniversaire' | 'non' => (annee - naissance > age ? 'oui' : annee - naissance === age ? 'anniversaire' : 'non');
 
 export function listeViePublique(v: ViePublique): ChiffreDePage[] {
-  const { presidentielles, assemblee, participation, electeurs, inscription, locaux, qui, confiance, femmes, corruption, presse, naissances } = v;
+  const { presidentielles, assemblee, participation, electeurs, inscription, locaux, qui, confiance, femmes, corruption, presse, naissances, departements } = v;
   const donnee = (id: string, nom: string, valeur: string, detail: string, mots: string, lien: string, date: string, preuve: PreuvePrix, sorte: ChiffreDePage['sorte'] = 'Petite donnée'): ChiffreDePage => ({ id: `vie-${id}`, nom, valeur, detail, mots, lien, sorte, date, preuve });
   const partiDe = (id: Parti) => PARTIS.find((p) => p.id === id)!.nom;
   const derniere = derniereAnnee(femmes);
@@ -99,6 +99,7 @@ export function listeViePublique(v: ViePublique): ChiffreDePage[] {
     ]),
     ...assemblee.annees.flatMap((a) => a.sieges.filter((s) => s.parti !== 'vide').map((s) => donnee(`assemblee-${a.annee}-${s.parti}`, `${partiDe(s.parti)}, sièges à l'Assemblée en ${a.annee}`, `${s.sieges} siège${s.sieges > 1 ? 's' : ''}`, `sur ${a.total}`, 'députés législatives élection assemblée nationale parti', `?assemblee=${a.annee}#assemblee`, String(a.annee), assemblee))),
     ...VOTES.slice(1).flatMap((t) => lignesDeParticipation(v, t.id).flatMap((l) => (l.part === null ? [] : [donnee(`participation-${t.id}-${l.nom}`, `Participation, ${t.id === 'legislatives' ? 'législatives de ' : t.id === 'referendums' ? 'référendum, ' : ''}${l.nom}`, enPart(l.part), 'des inscrits ont voté', `élection vote votants abstention ${t.nom}`, `?sorte=${t.id}#participation`, /\d{4}/.exec(l.nom)![0], participation)]))),
+    ...departements.liste.map((d) => donnee(`departement-${d.nom.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')}`, `Participation à ${d.nom}, présidentielle de 2025`, `${nombre(d.venus, 1)}${INSECABLE}%`, `région ${d.region}, premiers résultats annoncés`, 'élection président vote votants département région', '#departements', '2025', departements)),
     donnee('inscrits', 'Inscrits sur la liste électorale', nombre(electeurs.inscrits), `${nombre(electeurs.femmes)} femmes et ${nombre(electeurs.hommes)} hommes, en juin 2025`, 'électeurs vote élection cei', '#electeurs', electeurs.debut, electeurs, 'Chiffre clé'),
     donnee('bureaux', 'Bureaux de vote', nombre(electeurs.bureaux), `dans ${nombre(electeurs.lieux)} lieux de vote`, 'élection électeurs', '#electeurs', electeurs.debut, electeurs),
     donnee('age', "L'âge pour voter", `${inscription.age} ans`, `avec une de ces pièces\u00a0: ${inscription.pieces.map(minuscule).join(', ')}`, "s'inscrire liste électorale inscription papiers pièces", '#age', inscription.debut, inscription),

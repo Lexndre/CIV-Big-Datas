@@ -1727,5 +1727,203 @@
     "texte": "Une musique pour danser, arrivée à Abidjan vers 2002. Pendant le couvre-feu, on dansait en plein jour."
    }
   ]
+ },
+ "cinema": {
+  "debut": "2024",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Adweknow, les entrées en salle",
+    "adresse": "https://adweknow.com/?p=27131",
+    "date": "2025-07-09"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "salles": 15,
+  "places": 3712,
+  "entrees": 390000,
+  "entrees_avant": 395000,
+  "recettes": 1.5,
+  "billet": 3900,
+  "billet_avant": 2500,
+  "films": 199,
+  "ivoiriens": 15,
+  "genres": [
+   {
+    "nom": "Pour les enfants",
+    "part": 29
+   },
+   {
+    "nom": "Horreur",
+    "part": 16
+   },
+   {
+    "nom": "Action",
+    "part": 13
+   },
+   {
+    "nom": "Comédie",
+    "part": 9
+   }
+  ],
+  "origines": [
+   {
+    "nom": "Films américains",
+    "part": 82
+   },
+   {
+    "nom": "Films ivoiriens",
+    "part": 6
+   }
+  ]
+ },
+ "nouchi": {
+  "debut": "2018",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Congrès mondial de linguistique française, le nouchi",
+    "adresse": "https://www.shs-conferences.org/articles/shsconf/pdf/2018/07/shsconf_cmlf2018_13002.pdf",
+    "date": "2018"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "trace": 1977,
+  "mots": [
+   {
+    "nom": "gaou",
+    "sens": "quelqu'un de naïf"
+   },
+   {
+    "nom": "on dit quoi ?",
+    "sens": "comment vas-tu, quoi de neuf"
+   },
+   {
+    "nom": "choco",
+    "sens": "branché, à la mode"
+   },
+   {
+    "nom": "vieux père",
+    "sens": "un aîné, un ancien du métier"
+   },
+   {
+    "nom": "gnaga",
+    "sens": "la force, la bagarre"
+   },
+   {
+    "nom": "digba",
+    "sens": "gros et musclé"
+   }
+  ]
+ },
+ "noms": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, Abidjan",
+    "adresse": "https://fr.wikipedia.org/wiki/Abidjan",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Abobo",
+    "adresse": "https://fr.wikipedia.org/wiki/Abobo",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Adjamé",
+    "adresse": "https://fr.wikipedia.org/wiki/Adjam%C3%A9",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Attécoubé",
+    "adresse": "https://fr.wikipedia.org/wiki/Att%C3%A9coub%C3%A9",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Yopougon",
+    "adresse": "https://fr.wikipedia.org/wiki/Yopougon",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Cocody",
+    "adresse": "https://fr.wikipedia.org/wiki/Cocody",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Port-Bouët",
+    "adresse": "https://fr.wikipedia.org/wiki/Port-Bou%C3%ABt",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Treichville",
+    "adresse": "https://fr.wikipedia.org/wiki/Treichville",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Bingerville",
+    "adresse": "https://fr.wikipedia.org/wiki/Bingerville",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "D",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "lieux": [
+   {
+    "id": "abidjan",
+    "nom": "Abidjan",
+    "texte": "On raconte qu'un étranger demanda le nom du lieu. Un homme répondit en ébrié qu'il revenait de couper des feuilles."
+   },
+   {
+    "id": "yopougon",
+    "nom": "Yopougon",
+    "texte": "En ébrié, « le champ de Yopou »."
+   },
+   {
+    "id": "abobo",
+    "nom": "Abobo",
+    "texte": "Du mot ébrié « a bor bor », qui parle d'une grande quantité."
+   },
+   {
+    "id": "adjame",
+    "nom": "Adjamé",
+    "texte": "En tchaman, la langue des Ébriés, « la rencontre » ou « le centre »."
+   },
+   {
+    "id": "attecoube",
+    "nom": "Attécoubé",
+    "texte": "« Le village en bas »."
+   },
+   {
+    "id": "treichville",
+    "nom": "Treichville",
+    "texte": "Avant 1934, c'était Anoumabo. La colonie lui a donné le nom d'un explorateur français."
+   },
+   {
+    "id": "port-bouet",
+    "nom": "Port-Bouët",
+    "texte": "Le nom d'un commandant français, venu signer des traités avec les chefs de la côte en 1837."
+   },
+   {
+    "id": "bingerville",
+    "nom": "Bingerville",
+    "texte": "Le nom d'un gouverneur français."
+   },
+   {
+    "id": "blockhaus",
+    "nom": "Blockhaus, à Cocody",
+    "texte": "Le nom du fort français bâti à côté."
+   },
+   {
+    "id": "angre",
+    "nom": "Angré, à Cocody",
+    "texte": "Le nom d'un planteur. Le quartier a poussé sur sa plantation."
+   }
+  ]
  }
 }

@@ -1604,5 +1604,211 @@
     null
    ]
   }
+ },
+ "ailleurs": {
+  "debut": "2026",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "OpenShores, la ville la moins chère",
+    "adresse": "https://www.openshores.co/blog/ville-la-moins-chere-de-cote-divoire",
+    "date": "2026"
+   }
+  ],
+  "fiabilite": "D",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "villes": [
+   {
+    "id": "bouake",
+    "nom": "Bouaké",
+    "loyer": [
+     60000,
+     150000
+    ]
+   },
+   {
+    "id": "yamoussoukro",
+    "nom": "Yamoussoukro",
+    "loyer": [
+     55000,
+     140000
+    ]
+   },
+   {
+    "id": "daloa",
+    "nom": "Daloa",
+    "loyer": [
+     40000,
+     100000
+    ]
+   },
+   {
+    "id": "korhogo",
+    "nom": "Korhogo",
+    "loyer": [
+     40000,
+     100000
+    ]
+   },
+   {
+    "id": "san-pedro",
+    "nom": "San-Pédro",
+    "loyer": null
+   },
+   {
+    "id": "man",
+    "nom": "Man",
+    "loyer": null
+   }
+  ]
+ },
+ "ciment": {
+  "debut": "2026-12-28",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Ministère du Commerce, prix maxima du ciment",
+    "adresse": "https://prixplafonds.gouv.ci//uploads/docs/PRIX_MAXXIMA_ciment1.pdf",
+    "date": null
+   },
+   {
+    "nom": "I am Beezy, le ciment à Abidjan",
+    "adresse": "https://blog.iambeezy.app/fr/prix-ciment-abidjan-sac-50kg-moins-cher/",
+    "date": "2026-12-28"
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "kilos": 50,
+  "villes": [
+   {
+    "id": "abidjan",
+    "nom": "Abidjan",
+    "sac": 4850
+   },
+   {
+    "id": "san-pedro",
+    "nom": "San-Pédro",
+    "sac": 4850
+   },
+   {
+    "id": "soubre",
+    "nom": "Soubré",
+    "sac": 4850
+   },
+   {
+    "id": "divo",
+    "nom": "Divo",
+    "sac": 4900
+   },
+   {
+    "id": "abengourou",
+    "nom": "Abengourou",
+    "sac": 4900
+   },
+   {
+    "id": "gagnoa",
+    "nom": "Gagnoa",
+    "sac": 4950
+   },
+   {
+    "id": "yamoussoukro",
+    "nom": "Yamoussoukro",
+    "sac": 4950
+   },
+   {
+    "id": "daloa",
+    "nom": "Daloa",
+    "sac": 5000
+   },
+   {
+    "id": "bouafle",
+    "nom": "Bouaflé",
+    "sac": 5050
+   },
+   {
+    "id": "bouake",
+    "nom": "Bouaké",
+    "sac": 5100
+   },
+   {
+    "id": "duekoue",
+    "nom": "Duékoué",
+    "sac": 5100
+   },
+   {
+    "id": "guiglo",
+    "nom": "Guiglo",
+    "sac": 5150
+   },
+   {
+    "id": "man",
+    "nom": "Man",
+    "sac": 5200
+   },
+   {
+    "id": "seguela",
+    "nom": "Séguéla",
+    "sac": 5200
+   },
+   {
+    "id": "bondoukou",
+    "nom": "Bondoukou",
+    "sac": 5200
+   },
+   {
+    "id": "touba",
+    "nom": "Touba",
+    "sac": 5400
+   },
+   {
+    "id": "korhogo",
+    "nom": "Korhogo",
+    "sac": 5450
+   },
+   {
+    "id": "bouna",
+    "nom": "Bouna",
+    "sac": 5450
+   },
+   {
+    "id": "boundiali",
+    "nom": "Boundiali",
+    "sac": 5500
+   },
+   {
+    "id": "odienne",
+    "nom": "Odienné",
+    "sac": 5600
+   },
+   {
+    "id": "minignan",
+    "nom": "Minignan",
+    "sac": 5800
+   }
+  ]
+ },
+ "compteurs": {
+  "debut": "2022-09",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "KOACI, les compteurs de la CIE",
+    "adresse": "https://www.koaci.com/article/2022/09/24/cote-divoire/societe/cote-divoire-journee-de-linnovation-cie-100-des-compteurs-intelligents-telegerees-dici-2025-a-abidjan_163404.html",
+    "date": "2022-09-24"
+   },
+   {
+    "nom": "OSIRIS, les compteurs intelligents",
+    "adresse": "https://www.osiris.sn/La-Compagnie-ivoirienne-d.html",
+    "date": "2022-10-03"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "a_distance": 2800000,
+  "prepayes": 58
  }
 }

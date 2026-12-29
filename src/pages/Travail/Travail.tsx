@@ -26,6 +26,7 @@ import { Quantite, lireNombre } from '../Quantite';
 import { Lignes, useAnnee } from '../annees';
 import communs from '../pratique.module.css';
 import { sourcesDuTravail } from '../sources';
+import { LaPaie } from './Paie';
 import styles from './Travail.module.css';
 
 type Smig = PrixOfficiels['smig'];
@@ -178,7 +179,7 @@ function Salaires({ salaires, smig }: Donnees & { smig: Smig }) {
         Un fonctionnaire gagne {francs(salaires.moyen)} en moyenne. La moitié gagne moins de {francs(salaires.median)}.
       </p>
       <Parts titre="Salaires par mois" lignes={lignes} max={lignes[0]!.part} ecrire={francs} />
-      <p>Les salaires du privé ne sont pas encore publiés.</p>
+      <p>L'État ne publie pas les salaires du privé. Des estimations sont plus bas.</p>
       <Preuve p={salaires} />
     </Bloc3D>
   );
@@ -457,6 +458,7 @@ export default function Travail() {
               <Salaires {...travail} smig={smig} />
               <TonSalaire {...travail} smig={smig} />
             </div>
+            <LaPaie {...travail} />
           </section>
           <section id="les-entreprises" className={population.evolution}>
             <h2>Les entreprises</h2>
@@ -504,6 +506,12 @@ export default function Travail() {
               </p>
               <p>
                 <b>Les entreprises créées</b>{INSECABLE}: les bilans du CEPICI, le guichet où l'on enregistre une entreprise, lus dans la presse. Pour 2025, d'autres journaux écrivent {travail.creations.autres_bilans.map((n) => nombre(n)).join(' ou ')}. Pour 2024, nous n'avons pas de chiffre sûr. La fiche garde la note D.
+              </p>
+              <p>
+                <b>Le privé</b>{INSECABLE}: un article de presse de juin 2026 donne ces fourchettes sans dire combien de salaires il a vus. Elles sont notées D. Prends-les pour situer un secteur, pas pour demander un salaire précis.
+              </p>
+              <p>
+                <b>Ce qu'on retire de ta paie</b>{INSECABLE}: la retraite et l'assurance maladie. Le patron paie en plus sa part de retraite, les allocations des familles, la maternité et les accidents du travail. Ces trois dernières se calculent sur 70{INSECABLE}000{INSECABLE}F au plus.
               </p>
               <p>
                 <b>Ce qui manque</b>{INSECABLE}: les salaires du privé, que l'ANStat annonce pour un prochain bulletin, et les salaires par métier. Projet indépendant, sans lien avec les services cités.

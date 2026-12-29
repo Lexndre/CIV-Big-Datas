@@ -34,6 +34,7 @@ import { listePart } from './part-du-trajet';
 import { listeTrajets, nosAttentes, nosTemps } from './trajets';
 import { listeTransport } from './transport';
 import { listeMetiers } from './metiers';
+import { listeGrandesVilles } from './grandes-villes';
 import { listeSecurite } from './securite';
 import { listeSeSoigner } from './se-soigner';
 import { listeFamille } from './famille';
@@ -67,6 +68,7 @@ export const RELEVES = 'Nos relevés';
 export const FAMILLE = 'Famille et solidarité';
 export const SOINS = 'Se soigner';
 export const SECURITE = 'Sécurité et secours';
+export const METROPOLES = 'Grandes villes';
 export const COUT = 'Coût de la vie';
 export const QUARTIER = 'Mon quartier';
 
@@ -103,7 +105,7 @@ function marquer(d: Donnee): Donnee {
 
 /** Réunit toutes les données du site, de la plus grande à la plus insignifiante. */
 export async function rassembler(): Promise<Donnee[]> {
-  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, cout, anous, fiche, { regles }, pays, abidjan, communes, regions, villes, temps, nosTrajets, { metiers }, securite, soins, famille, quartier, aPied, ...domaines] = await Promise.all([
+  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, cout, anous, fiche, { regles }, pays, abidjan, communes, regions, villes, temps, nosTrajets, { metiers }, metropoles, securite, soins, famille, quartier, aPied, ...domaines] = await Promise.all([
     charger('petites-donnees'),
     charger('numeros-utiles'),
     charger('demarches'),
@@ -135,6 +137,7 @@ export async function rassembler(): Promise<Donnee[]> {
     charger('temps-de-trajet'),
     charger('nos-trajets'),
     charger('metiers'),
+    charger('grandes-villes'),
     charger('securite'),
     charger('se-soigner'),
     charger('famille'),
@@ -234,6 +237,7 @@ export async function rassembler(): Promise<Donnee[]> {
   const duFAMILLE = listeFamille({ famille, ecole: cout.ecole }).map(dePage(FAMILLE, '/famille'));
   const duSOINS = listeSeSoigner(soins).map(dePage(SOINS, '/se-soigner'));
   const duSECURITE = listeSecurite(securite).map(dePage(SECURITE, '/securite'));
+  const duMETROPOLES = listeGrandesVilles(metropoles).map(dePage(METROPOLES, '/grandes-villes'));
   const debrouille = listeMetiers(metiers).map(dePage(METIERS, '/metiers'));
   const champs = listeAgriculture(agriculture).map(dePage(AGRICULTURE, '/agriculture'));
   const echanges = listeCommerce(commerce).map(dePage(COMMERCE, '/commerce-exterieur'));
@@ -318,7 +322,7 @@ export async function rassembler(): Promise<Donnee[]> {
     );
     return { petites: contenu.petites.map(fait('Petite donnée')), chiffres: contenu.chiffres.map(fait('Chiffre clé')), points };
   });
-  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...durees, ...examens, ...argent, ...emplois, ...debrouille, ...duSECURITE, ...duSOINS, ...duFAMILLE, ...voisinage, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...reseau, ...maison, ...votes, ...calculs, ...quotidien, ...preleves, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)].map(marquer);
+  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...durees, ...examens, ...argent, ...emplois, ...debrouille, ...duMETROPOLES, ...duSECURITE, ...duSOINS, ...duFAMILLE, ...voisinage, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...reseau, ...maison, ...votes, ...calculs, ...quotidien, ...preleves, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)].map(marquer);
 }
 
 export const listeCatalogue = (donnees: readonly Donnee[]): Liste => ({

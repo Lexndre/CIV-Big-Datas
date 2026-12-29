@@ -1,0 +1,161 @@
+{
+  "villes": [
+    {
+      "id": "san-pedro",
+      "nom": "San-Pédro",
+      "region": "san-pedro",
+      "accroche": "Le port du cacao",
+      "texte": "Le deuxième port du pays, après Abidjan. En 2025, il a vu passer plus de caoutchouc que de cacao et de café.",
+      "preuve": {
+        "debut": "2025",
+        "fin": null,
+        "sources": [
+          {
+            "nom": "Port autonome de San-Pédro, trafic de 2021 à 2025",
+            "adresse": "https://sanpedro-portci.com/wp-content/uploads/2026/07/Trfic_Site-PASP.pdf",
+            "date": "2026-07"
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      },
+      "faits": [
+        {
+          "id": "port",
+          "nom": "Passé par le port en 2025",
+          "valeur": "7 768 858 tonnes"
+        },
+        {
+          "id": "cacao",
+          "nom": "Cacao et café exportés",
+          "valeur": "732 665 tonnes"
+        },
+        {
+          "id": "caoutchouc",
+          "nom": "Caoutchouc exporté",
+          "valeur": "802 162 tonnes"
+        },
+        {
+          "id": "navires",
+          "nom": "Bateaux reçus",
+          "valeur": "388"
+        }
+      ]
+    },
+    {
+      "id": "korhogo",
+      "nom": "Korhogo",
+      "region": "poro",
+      "accroche": "La ville du coton",
+      "texte": "Son nom veut dire « héritage » en sénoufo. Autour, on cultive le coton, la mangue et l'anacarde.",
+      "preuve": {
+        "debut": "2026-12",
+        "fin": null,
+        "sources": [
+          {
+            "nom": "Wikipédia, Korhogo",
+            "adresse": "https://fr.wikipedia.org/wiki/Korhogo",
+            "date": "2026-12"
+          },
+          {
+            "nom": "ErooambaHub, universités 2026-2027",
+            "adresse": "https://erooamba.com/posts/frais-scolarite-universites-ecoles-cote-ivoire-2026-2027",
+            "date": "2026-08"
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      },
+      "faits": [
+        {
+          "id": "route",
+          "nom": "Depuis Abidjan, par la route",
+          "valeur": "635 km"
+        },
+        {
+          "id": "piste",
+          "nom": "Piste de l'aéroport",
+          "valeur": "2 100 m"
+        },
+        {
+          "id": "bacheliers",
+          "nom": "Nouveaux bacheliers envoyés à l'université",
+          "valeur": "4 476"
+        }
+      ]
+    },
+    {
+      "id": "daloa",
+      "nom": "Daloa",
+      "region": "haut-sassandra",
+      "accroche": "La grande ville du Centre-Ouest",
+      "texte": "On dit que son nom vient d'un chasseur de buffles.",
+      "preuve": {
+        "debut": "2026-12",
+        "fin": null,
+        "sources": [
+          {
+            "nom": "Wikipédia, Daloa",
+            "adresse": "https://fr.wikipedia.org/wiki/Daloa",
+            "date": "2026-12"
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      },
+      "faits": [
+        {
+          "id": "route",
+          "nom": "Depuis Abidjan, par la route",
+          "valeur": "383 km"
+        },
+        {
+          "id": "yamoussoukro",
+          "nom": "Depuis Yamoussoukro",
+          "valeur": "141 km"
+        }
+      ]
+    },
+    {
+      "id": "man",
+      "nom": "Man",
+      "region": "tonkpi",
+      "accroche": "La ville aux 18 montagnes",
+      "texte": "Des montagnes tout autour, une grande cascade à 5 km et des ponts de lianes dans la région.",
+      "preuve": {
+        "debut": "2026-12",
+        "fin": null,
+        "sources": [
+          {
+            "nom": "Wikipédia, Man",
+            "adresse": "https://fr.wikipedia.org/wiki/Man_(C%C3%B4te_d%27Ivoire)",
+            "date": "2026-12"
+          }
+        ],
+        "fiabilite": "C",
+        "collecte_le": "2026-12-29",
+        "verifie_le": null
+      },
+      "faits": [
+        {
+          "id": "dent",
+          "nom": "La Dent de Man, un sommet",
+          "valeur": "881 m"
+        },
+        {
+          "id": "bas",
+          "nom": "Le point le plus bas de la commune",
+          "valeur": "340 m"
+        },
+        {
+          "id": "haut",
+          "nom": "Le point le plus haut",
+          "valeur": "1 223 m"
+        }
+      ]
+    }
+  ]
+}

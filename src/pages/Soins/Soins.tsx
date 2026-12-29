@@ -25,6 +25,7 @@ import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import communs from '../pratique.module.css';
 import { sourcesDesSoins } from '../sources';
+import { Prevention } from './Prevention';
 
 let lecture: Promise<SeSoigner> | null = null;
 const lire = () => (lecture ??= charger('se-soigner'));
@@ -251,6 +252,7 @@ export default function Soins() {
               <a href="#accoucher">Accoucher</a>
               <a href="#attente">L'attente</a>
               <a href="#sans-docteur">Sans docteur</a>
+              <a href="#palu-enfants">Palu, CMU et vaccins</a>
             </p>
           </div>
           <div className={prix.caisses}>
@@ -275,6 +277,7 @@ export default function Soins() {
             <SansDocteur s={s} />
             <Parle />
           </div>
+          <Prevention s={s} />
         </div>
 
         <div className={communs.fond}>
@@ -298,6 +301,15 @@ export default function Soins() {
               </p>
               <p>
                 <b>Le trajet</b>{INSECABLE}: la réponse de femmes de 15 à 49 ans, avec leur moyen de transport habituel.
+              </p>
+              <p>
+                <b>Le palu des enfants et les vaccins</b>{INSECABLE}: l'enquête santé de 2021, district par district. Les vaccins de base protègent contre la tuberculose, la polio, la rougeole et trois autres maladies. «{INSECABLE}Tous les vaccins prévus{INSECABLE}» en compte davantage. Dans un petit district, peu d'enfants ont été vus{INSECABLE}: prends-le comme un ordre de grandeur.
+              </p>
+              <p>
+                <b>La CMU</b>{INSECABLE}: les inscrits sont comptés par l'État. En 2021, l'enquête santé trouvait 7 femmes et 10 hommes sur 100 avec une assurance.
+              </p>
+              <p>
+                <b>Les pharmacies de garde</b>{INSECABLE}: la liste change chaque semaine. Nous ne la recopions pas, elle serait vite fausse.
               </p>
               <p>
                 <b>Ce qui vient</b>{INSECABLE}: nos propres prix, commune par commune, avec le questionnaire «{INSECABLE}Te soigner{INSECABLE}».

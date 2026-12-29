@@ -58,7 +58,21 @@ export function prixDuKilo(culture: Culture): { prix: number; nom: string; avant
 /** Le rang et la part de l'hévéa sont publiés tels quels ; les autres, nous les calculons avec les récoltes de la FAO. */
 export const LU_DANS_LA_PRESSE: readonly string[] = ['hevea'];
 
-export function listeAgriculture({ cultures, filieres }: Agriculture): ChiffreDePage[] {
+/** Comment on partage la récolte avec celui qui travaille le champ. `part` : ce que garde le propriétaire. */
+export const PARTAGES = [
+  { id: 'famille', nom: 'En famille', part: 1 },
+  { id: 'tiers', nom: 'Un tiers au métayer', part: 2 / 3 },
+  { id: 'moitie', nom: 'La moitié au métayer', part: 1 / 2 },
+] as const;
+
+/** Un champ de cacao pendant un an : les kilos, la vente, et la part de celui à qui est la terre. */
+export function champDeCacao(hectares: number, prix: number, part: number, { rendement, jours }: Agriculture['planteur']) {
+  const kilos = hectares * rendement;
+  const vente = kilos * prix;
+  return { kilos, vente, garde: vente * part, metayer: vente * (1 - part), jours: hectares * jours };
+}
+
+export function listeAgriculture({ cultures, filieres, planteur, elevage, peche }: Agriculture): ChiffreDePage[] {
   const parCulture = cultures.map((culture) => {
     const { id, production, prix, monde, planteurs, transforme } = culture;
     const { de, kilo, mots: autres } = PORTRAITS[id];
@@ -80,5 +94,14 @@ export function listeAgriculture({ cultures, filieres }: Agriculture): ChiffreDe
     ];
     return { cles, points };
   });
-  return [...parCulture.flatMap((c) => c.cles), ...parCulture.flatMap((c) => c.points)];
+  const duPlanteur = { mots: 'cacao planteur revenu coût champ métayer abusa', lien: '#planteur', date: planteur.debut, preuve: planteur, sorte: 'Petite donnée' } as const;
+  const annee = elevage.debut_serie + elevage.especes[0]!.tetes.length - 1;
+  const autres: ChiffreDePage[] = [
+    ...planteur.couts.map((c, i): ChiffreDePage => ({ ...duPlanteur, id: `cout-cacao-${i}`, nom: 'Ce que coûte un kilo de cacao au planteur', valeur: francs(c.kilo), detail: `travail compris. ${c.nom}` })),
+    { ...duPlanteur, id: 'rendement-cacao', nom: 'Cacao récolté sur un hectare', valeur: `${nombre(planteur.rendement)} kilos`, detail: `par an, vu dans ${planteur.plantations} plantations` },
+    ...elevage.especes.map((e): ChiffreDePage => ({ id: `elevage-${e.id}`, nom: `${e.nom} dans le pays`, valeur: nombre(e.tetes.at(-1)!), detail: `têtes en ${annee}`, mots: 'élevage bétail animaux viande', lien: `?bete=${e.id}#elevage`, sorte: 'Chiffre clé', date: String(annee), preuve: elevage })),
+    ...peche.origines.map((o, i): ChiffreDePage => ({ id: `peche-${i}`, nom: `Poisson pêché, ${o.nom.toLowerCase()}`, valeur: `${nombre(o.tonnes)}${INSECABLE}tonnes`, detail: `en ${peche.debut}`, mots: 'pêche poisson pirogue bateau', lien: '#peche', sorte: 'Petite donnée', date: peche.debut, preuve: peche })),
+    { id: 'peche-elevage', nom: 'Poisson élevé dans le pays', valeur: `${nombre(peche.elevage_2024)}${INSECABLE}tonnes`, detail: `en 2024. C'était ${nombre(peche.elevage_2019)} en 2019`, mots: 'pêche poisson aquaculture tilapia étang', lien: '#peche', sorte: 'Petite donnée', date: '2024', preuve: peche },
+  ];
+  return [...parCulture.flatMap((c) => c.cles), ...autres, ...parCulture.flatMap((c) => c.points)];
 }

@@ -1,4 +1,5 @@
 import { preuveDuPib, type Bases } from '../domaines/calculs';
+import type { Matieres } from '../domaines/grandes-villes';
 import type { BasesDesVies } from '../domaines/vies';
 import type { BasesDuJour } from '../domaines/jour';
 import { preuveAPied } from '../domaines/quartier';
@@ -90,13 +91,16 @@ export const sourcesDuTransport = (t: Transport, { menages, yopougon, autour, po
     { quoi: "l'attente", sources: [...attente_bus.sources, ...attentes_vues.sources] },
   ]);
 
-export const sourcesDeLEducation = ({ anciennes, sessions, directions }: Education, { annees, lire }: Ecoles) =>
+export const sourcesDeLEducation = ({ anciennes, sessions, directions, universite, bourse_scolaire, technique }: Education, { annees, lire }: Ecoles) =>
   regrouperSources([
     { quoi: 'les examens depuis 2013', sources: sessions.sources },
     { quoi: 'les directions régionales', sources: directions.sources },
     { quoi: 'les écoles et les élèves', sources: annees.sources },
     { quoi: 'lire et écrire', sources: lire.sources },
     { quoi: 'les examens de 1960 à 2012', sources: anciennes.sources },
+    { quoi: "les frais et les bourses de l'université", sources: universite.sources },
+    { quoi: 'la bourse scolaire', sources: bourse_scolaire.sources },
+    { quoi: "l'enseignement technique", sources: technique.sources },
   ]);
 
 export const sourcesDesCalculs = ({ economie, travail, smig, budget, prix, marche, transport, logement, demarches, population, telephone, agriculture, commerce, nature, pays }: Bases & BasesDuTemps & BasesDuJour & { pays: { decoupage: Pays } }) =>
@@ -158,10 +162,12 @@ export const sourcesDesRegions = ({ pays, population, ecoles, education, travail
     { quoi: 'les prix au marché', sources: marche.bulletin.sources },
   ]);
 
-export const sourcesDuTravail = ({ emploi, metiers, salaires, entreprises, creations }: Travail, smig: PrixOfficiels['smig']) =>
+export const sourcesDuTravail = ({ emploi, metiers, salaires, entreprises, creations, prive, cotisations }: Travail, smig: PrixOfficiels['smig']) =>
   regrouperSources([
     { quoi: "l'emploi et le chômage", sources: emploi.sources },
     { quoi: 'le salaire des fonctionnaires', sources: salaires.sources },
+    { quoi: 'les salaires du privé', sources: prive.sources },
+    { quoi: 'les cotisations', sources: cotisations.sources },
     { quoi: 'le SMIG', sources: smig.sources },
     { quoi: 'les métiers depuis 1991', sources: metiers.sources },
     { quoi: 'les entreprises', sources: entreprises.sources },
@@ -206,6 +212,11 @@ export const sourcesDesSoins = (s: SeSoigner) =>
     { quoi: 'les antibiotiques sans ordonnance', sources: s.antibiotiques.sources },
     { quoi: 'les médicaments de la rue', sources: s.rue.sources },
     { quoi: 'les plantes', sources: s.plantes.sources },
+    { quoi: 'le palu des enfants et les vaccins', sources: s.vaccins.sources },
+    { quoi: 'le palu dans le pays', sources: s.palu_pays.sources },
+    { quoi: 'le vaccin contre le palu', sources: s.vaccin_palu.sources },
+    { quoi: 'les inscrits à la CMU', sources: s.cmu.sources },
+    { quoi: 'les pharmacies de garde', sources: s.garde.sources },
   ]);
 
 export const sourcesDeLaSecurite = (s: Securite) =>
@@ -218,13 +229,16 @@ export const sourcesDeLaSecurite = (s: Securite) =>
 
 const DE_LA_CULTURE = { cacao: 'du cacao', cafe: 'du café', anacarde: "de l'anacarde", hevea: "de l'hévéa", coton: 'du coton' } as const;
 
-export const sourcesDeLAgriculture = ({ cultures, filieres }: Agriculture) =>
+export const sourcesDeLAgriculture = ({ cultures, filieres, planteur, elevage, peche }: Agriculture) =>
   regrouperSources([
     ...cultures.flatMap(({ id, production, prix }) => [
       { quoi: `la récolte ${DE_LA_CULTURE[id]}`, sources: production.sources },
       { quoi: `le prix ${DE_LA_CULTURE[id]}`, sources: prix.sources },
     ]),
     { quoi: 'la place dans le monde, les planteurs et la part transformée', sources: filieres.sources },
+    { quoi: 'ce que coûte un kilo de cacao', sources: planteur.sources },
+    { quoi: "l'élevage", sources: elevage.sources },
+    { quoi: 'la pêche', sources: peche.sources },
   ]);
 
 export const sourcesDeLaPopulation = ({ pays, ages, regions, villes, croissance, reperes, annees, villes_seules, langues, prenoms, peuples, religions, nationalites }: Population) =>
@@ -251,7 +265,19 @@ export const sourcesDuCommerce = ({ annees, produits, pays }: CommerceExterieur)
     { quoi: 'les pays', sources: pays.sources },
   ]);
 
-const NOMS_CULTURE: Record<keyof VieCulturelle, string> = { feries: 'jours fériés', histoire: 'dates et capitales', can: "Coupe d'Afrique", mondial: 'Coupe du monde', championnat: 'champions de Côte d\'Ivoire', coupes: "coupes d'Afrique des clubs", medailles: 'médailles', autres: 'autres sports', stades: 'stades', patrimoine: 'patrimoine', fetes: 'fêtes et festivals', plats: 'plats', musiques: 'musiques' };
+export const sourcesDesGrandesVilles = ({ grandes, population, marche, transport, education, logement }: Omit<Matieres, 'pharmacies'>) =>
+  regrouperSources([
+    ...grandes.villes.map((v) => ({ quoi: v.nom, sources: v.preuve.sources })),
+    { quoi: 'les habitants', sources: population.villes.sources },
+    { quoi: 'la ville seule', sources: population.villes_seules.sources },
+    { quoi: 'les prix du marché', sources: marche.bulletin.sources },
+    { quoi: 'les cars', sources: [...transport.cars.sources, ...transport.cars_estimes.sources] },
+    { quoi: 'les examens', sources: education.directions.sources },
+    { quoi: 'les loyers', sources: logement.ailleurs.sources },
+    { quoi: 'le ciment', sources: logement.ciment.sources },
+  ]);
+
+const NOMS_CULTURE: Record<keyof VieCulturelle, string> = { feries: 'jours fériés', histoire: 'dates et capitales', can: "Coupe d'Afrique", mondial: 'Coupe du monde', championnat: 'champions de Côte d\'Ivoire', coupes: "coupes d'Afrique des clubs", medailles: 'médailles', autres: 'autres sports', stades: 'stades', patrimoine: 'patrimoine', fetes: 'fêtes et festivals', plats: 'plats', musiques: 'musiques', cinema: 'cinéma', nouchi: 'nouchi', noms: 'origine des noms' };
 
 export const sourcesDeLaCulture = (c: VieCulturelle) => regrouperSources((Object.keys(NOMS_CULTURE) as (keyof VieCulturelle)[]).map((k) => ({ quoi: NOMS_CULTURE[k], sources: c[k].sources })));
 
@@ -264,11 +290,11 @@ const NOMS_TELEPHONE: Record<Exclude<keyof Telephone, 'forfaits'>, string> = { o
 export const sourcesDuTelephone = (t: Telephone) =>
   regrouperSources([...(Object.keys(NOMS_TELEPHONE) as (keyof typeof NOMS_TELEPHONE)[]).map((k) => ({ quoi: NOMS_TELEPHONE[k], sources: t[k].sources })), ...t.forfaits.map((f) => ({ quoi: `forfaits ${f.nom}`, sources: f.sources }))]);
 
-const NOMS_LOGEMENT: Record<Exclude<keyof Logement, 'evolution'>, string> = { foyers: 'équipement des foyers', statut: 'propriétaires et locataires', manque: 'logements qui manquent', loyers: 'loyers', bail: 'règles du bail', terrains: 'prix des terrains', courant: 'électricité', barrages: 'barrages', appareils: 'puissance des appareils', robinet: 'eau du robinet', branchement: "branchement à l'eau", corvee: "corvée d'eau" };
+const NOMS_LOGEMENT: Record<Exclude<keyof Logement, 'evolution'>, string> = { foyers: 'équipement des foyers', statut: 'propriétaires et locataires', manque: 'logements qui manquent', loyers: 'loyers', bail: 'règles du bail', terrains: 'prix des terrains', courant: 'électricité', barrages: 'barrages', appareils: 'puissance des appareils', robinet: 'eau du robinet', branchement: "branchement à l'eau", corvee: "corvée d'eau", ailleurs: "loyers hors d'Abidjan", ciment: 'prix du ciment', compteurs: 'compteurs prépayés' };
 
 export const sourcesDuLogement = (l: Logement) =>
   regrouperSources([...(Object.keys(NOMS_LOGEMENT) as (keyof typeof NOMS_LOGEMENT)[]).map((k) => ({ quoi: NOMS_LOGEMENT[k], sources: l[k].sources })), ...Object.values(l.evolution).map((s) => ({ quoi: 'évolution', sources: s.sources }))]);
 
-const NOMS_VIE_PUBLIQUE: Record<keyof ViePublique, string> = { presidentielles: 'présidentielles', assemblee: "sièges à l'Assemblée", participation: 'participation', electeurs: 'liste électorale', inscription: "pièces pour s'inscrire", organisation: 'organisation des votes', prochains: 'prochains votes', locaux: 'communes, régions et Sénat', qui: 'qui fait quoi', confiance: 'confiance et libertés', femmes: "femmes à l'Assemblée", corruption: 'corruption', presse: 'liberté de la presse', naissances: 'naissances déclarées' };
+const NOMS_VIE_PUBLIQUE: Record<keyof ViePublique, string> = { presidentielles: 'présidentielles', assemblee: "sièges à l'Assemblée", participation: 'participation', electeurs: 'liste électorale', inscription: "pièces pour s'inscrire", organisation: 'organisation des votes', prochains: 'prochains votes', locaux: 'communes, régions et Sénat', qui: 'qui fait quoi', confiance: 'confiance et libertés', femmes: "femmes à l'Assemblée", corruption: 'corruption', presse: 'liberté de la presse', naissances: 'naissances déclarées', departements: 'votes par département' };
 
 export const sourcesDeLaViePublique = (v: ViePublique) => regrouperSources((Object.keys(NOMS_VIE_PUBLIQUE) as (keyof ViePublique)[]).map((k) => ({ quoi: NOMS_VIE_PUBLIQUE[k], sources: v[k].sources })));

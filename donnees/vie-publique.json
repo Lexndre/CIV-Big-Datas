@@ -795,6 +795,11 @@
     "nom": "Connection ivoirienne, la révision de la liste",
     "adresse": "https://connectionivoirienne.net/2026/10/31/cote-divoire-la-revision-de-la-liste-electorale-suspendue-a-lapres-cei/",
     "date": "2026-10-31"
+   },
+   {
+    "nom": "KOACI, l'Assemblée et la fin de la CEI",
+    "adresse": "https://www.koaci.com/article/2026/12/16/cote-divoire/politique/cote-divoire-fin-de-la-cei-les-deputes-ouvrent-la-voie-a-une-nouvelle-ere-electorale_203754.html",
+    "date": "2026-12-16"
    }
   ],
   "fiabilite": "C",
@@ -1306,5 +1311,127 @@
   ],
   "ville": 89.8,
   "village": 60.1
+ },
+ "departements": {
+  "debut": "2025-10-25",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Agence ivoirienne de presse, deuxième vague de résultats",
+    "adresse": "https://www.aip.ci/?p=272356",
+    "date": "2025-10-26"
+   },
+   {
+    "nom": "Agence ivoirienne de presse, quatrième vague",
+    "adresse": "https://www.aip.ci/?p=272379",
+    "date": "2025-10-26"
+   },
+   {
+    "nom": "Agence ivoirienne de presse, cinquième vague",
+    "adresse": "https://www.aip.ci/?p=272426",
+    "date": "2025-10-27"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "liste": [
+   {
+    "nom": "Sinématiali",
+    "region": "Poro",
+    "venus": 95.35,
+    "premier": 97.77
+   },
+   {
+    "nom": "Ferkessédougou",
+    "region": "Tchologo",
+    "venus": 94.62,
+    "premier": 98.13
+   },
+   {
+    "nom": "Ouangolodougou",
+    "region": "Tchologo",
+    "venus": 92.75,
+    "premier": 98.37
+   },
+   {
+    "nom": "Dikodougou",
+    "region": "Poro",
+    "venus": 91.9,
+    "premier": 99.04
+   },
+   {
+    "nom": "Niakaramadougou",
+    "region": "Hambol",
+    "venus": 85.27,
+    "premier": 96.12
+   },
+   {
+    "nom": "Dabakala",
+    "region": "Hambol",
+    "venus": 77.16,
+    "premier": 92.12
+   },
+   {
+    "nom": "Sandégué",
+    "region": "Gontougo",
+    "venus": 75.8,
+    "premier": 96.14
+   },
+   {
+    "nom": "Adiaké",
+    "region": "Sud-Comoé",
+    "venus": 70.78,
+    "premier": 89.13
+   },
+   {
+    "nom": "Nassian",
+    "region": "Bounkani",
+    "venus": 66.71,
+    "premier": 79.4
+   },
+   {
+    "nom": "Tanda",
+    "region": "Gontougo",
+    "venus": 65.22,
+    "premier": 85.63
+   },
+   {
+    "nom": "Katiola",
+    "region": "Hambol",
+    "venus": 63.03,
+    "premier": 85.25
+   },
+   {
+    "nom": "Arrah",
+    "region": "Moronou",
+    "venus": 53.38,
+    "premier": 78.48
+   },
+   {
+    "nom": "Transua",
+    "region": "Gontougo",
+    "venus": 52.68,
+    "premier": 82.1
+   },
+   {
+    "nom": "Tiapoum",
+    "region": "Sud-Comoé",
+    "venus": 49.35,
+    "premier": 87.62
+   },
+   {
+    "nom": "Botro",
+    "region": "Gbêkê",
+    "venus": 30.18,
+    "premier": 67.91
+   },
+   {
+    "nom": "Oumé",
+    "region": "Gôh",
+    "venus": 26.7,
+    "premier": 84.64
+   }
+  ]
  }
 }

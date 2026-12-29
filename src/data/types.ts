@@ -387,6 +387,10 @@ export interface VieCulturelle {
   fetes: PreuvePrix & { liste: { id: string; nom: string; ou: string; quand: string; texte: string; mots: string }[] };
   plats: PreuvePrix & { liste: { id: string; nom: string; base: 'manioc' | 'banane' | 'cereales' | 'sauces' | 'viandes'; texte: string }[] };
   musiques: PreuvePrix & { liste: { id: string; nom: string; quand: string; ou: string; texte: string }[] };
+  /** `recettes` : en milliards de francs. Les parts : des entrées, sur 100. */
+  cinema: PreuvePrix & { salles: number; places: number; entrees: number; entrees_avant: number; recettes: number; billet: number; billet_avant: number; films: number; ivoiriens: number; genres: Part[]; origines: Part[] };
+  nouchi: PreuvePrix & { trace: number; mots: { nom: string; sens: string }[] };
+  noms: PreuvePrix & { lieux: { id: string; nom: string; texte: string }[] };
 }
 
 /** Une valeur par année, à la suite. */
@@ -522,6 +526,11 @@ export interface Logement {
   /** `loin` : foyers sur 100 à plus de 30 minutes aller-retour. */
   corvee: PreuvePrix & { qui: { nom: string; part: number }[]; loin: number; loin_village: number; chez_soi: number };
   evolution: Record<'courant' | 'eau' | 'toilettes' | 'cuisine' | 'barrages', SerieDeVie>;
+  /** Un deux-pièces hors d'Abidjan, par mois. */
+  ailleurs: PreuvePrix & { villes: { id: string; nom: string; loyer: Intervalle | null }[] };
+  /** Le plus haut prix permis pour un sac. */
+  ciment: PreuvePrix & { kilos: number; villes: { id: string; nom: string; sac: number }[] };
+  compteurs: PreuvePrix & { a_distance: number; prepayes: number };
 }
 
 /** Une présidentielle, ou un de ses tours. `part` : % des suffrages exprimés. Jamais de nom de personne, seulement le parti. */
@@ -563,6 +572,8 @@ export interface ViePublique {
   /** `residence` en mois. */
   inscription: PreuvePrix & { age: number; residence: number; pieces: string[] };
   organisation: PreuvePrix & { dissolution: string; projet: string };
+  /** La présidentielle de 2025, dans les départements dont l'annonce donne les deux chiffres. `premier` : le score du candidat arrivé en tête. */
+  departements: PreuvePrix & { liste: { nom: string; region: string; venus: number; premier: number }[] };
   /** L'année attendue, tant qu'aucune date officielle n'est donnée. */
   prochains: PreuvePrix & { votes: { nom: string; annee: number }[] };
   locaux: PreuvePrix & { niveaux: NiveauLocal[] };
@@ -725,6 +736,10 @@ export interface Education {
   /** Reprend l'année qui suit `anciennes`, sans trou. */
   sessions: PreuvePrix & { liste: SessionExamens[] };
   directions: PreuvePrix & { annee: number; liste: { id: string; nom: string; cepe: Resultat; bepc: Resultat; bac: Resultat }[] };
+  /** Par an, en francs. `faculte` : ce que la faculté ajoute. `boursiers` : des étudiants sur 100. */
+  universite: PreuvePrix & { niveaux: { id: string; nom: string; inscription: number; bourse: number }[]; faculte: { nom: string; prix: Intervalle }[]; prive: Intervalle; boursiers: number };
+  bourse_scolaire: PreuvePrix & { montant: number };
+  technique: PreuvePrix & { etablissements: number; eleves: number; filles: number };
 }
 
 export interface EcolesNiveau {
@@ -927,6 +942,10 @@ export interface Travail {
     activites: { nom: string; entreprises: number; emplois: number; ventes_mois: number }[];
     obstacles: ParStatut<Part[]>;
   };
+  /** Des fourchettes de presse, en francs par mois. */
+  prive: PreuvePrix & { secteurs: { nom: string; debutant: Intervalle; confirme: Intervalle }[] };
+  /** En % du salaire brut. `plafond` : au-delà, la retraite ne prend plus rien. `petit_plafond` : pour le reste de ce que paie le patron. */
+  cotisations: PreuvePrix & { salarie: number; patron: number; plafond: number; famille: number; maternite: number; accidents: Intervalle; petit_plafond: number; cmu: number; independant: number };
   creations: PreuvePrix & { liste: { annee: number; nombre: number }[]; /** Ce que d'autres journaux écrivent pour la dernière année. */ autres_bilans: number[] };
 }
 
@@ -959,6 +978,11 @@ export interface Agriculture {
   cultures: Culture[];
   /** D'où viennent `monde`, `planteurs` et `transforme`. */
   filieres: PreuvePrix;
+  /** Le cacao, vu dans des plantations. `rendement` : kilos par hectare et par an. `jours` : de travail par hectare et par an. `kilo` : ce qu'un kilo coûte, travail compris. */
+  planteur: PreuvePrix & { plantations: number; departements: number; rendement: number; jours: number; jours_famille: number; metayers: number; couts: { nom: string; kilo: number }[] };
+  /** `importe` : de la viande mangée, sur 100. `volaille` : ce que le pays produit de la volaille qu'il mange. */
+  elevage: PreuvePrix & { debut_serie: number; especes: { id: string; nom: string; tetes: number[] }[]; importe: number; volaille: Intervalle };
+  peche: PreuvePrix & { origines: { nom: string; tonnes: number }[]; elevage_2019: number; elevage_2024: number; couvert: number };
 }
 
 export type Sens = 'ventes' | 'achats';
@@ -1338,6 +1362,15 @@ export interface SeSoigner {
   /** En milliards de francs par an. */
   rue: PreuvePrix & { perte: number };
   plantes: PreuvePrix & { praticiens: number; especes: number; decrites: number };
+  /** Des enfants de 6 mois à 4 ans sur 100, au microscope. */
+  palu_enfants: PreuvePrix & { pays: number; ville: number; village: number; districts: Part[] };
+  /** `cas` : pour 1 000 habitants. `autre_bilan` : les morts de la même année, selon une autre annonce. */
+  palu_pays: PreuvePrix & { cas: number; consultations: number; morts: { avant: number; apres: number }; autre_bilan: number; moustiquaires: { avant: number; apres: number } };
+  /** Des enfants de 1 an sur 100. `annees` : les vaccins de base, enquête après enquête. */
+  vaccins: PreuvePrix & { base: number; aucun: number; complet: number; annees: { annee: number; part: number }[]; districts: Part[] };
+  vaccin_palu: PreuvePrix & { mois: number[]; districts: number };
+  cmu: PreuvePrix & { inscrits: number; part: number; soignes: number; depuis: number };
+  garde: PreuvePrix & { debut_semaine: string; fin_semaine: string };
 }
 
 export interface Securite {
@@ -1349,6 +1382,11 @@ export interface Securite {
   /** `a_pied` : les zones avec un poste de police ou de gendarmerie qu'on rejoint à pied, sur 100. */
   recours: PreuvePrix & { tous: { nom: string; part: number }[]; ville: number; village: number; a_pied: { pays: number; ville: number; village: number } };
   indice: PreuvePrix & { premier: { annee: number; valeur: number }; dernier: { annee: number; valeur: number } };
+}
+
+/** Ce que les autres fichiers ne disent pas de quatre grandes villes. */
+export interface GrandesVilles {
+  villes: { id: string; nom: string; region: string; accroche: string; texte: string; preuve: PreuvePrix; faits: { id: string; nom: string; valeur: string }[] }[];
 }
 
 export type Coupee = 'courant' | 'eau';
@@ -1392,6 +1430,7 @@ export interface Donnees {
   securite: Securite;
   'a-pied': APied;
   'nos-coupures': NosCoupures;
+  'grandes-villes': GrandesVilles;
   agriculture: Agriculture;
   'commerce-exterieur': CommerceExterieur;
   culture: VieCulturelle;

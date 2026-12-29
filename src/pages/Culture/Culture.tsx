@@ -23,6 +23,7 @@ import { useAnnee } from '../annees';
 import communs from '../pratique.module.css';
 import { sourcesDeLaCulture } from '../sources';
 import styles from './Culture.module.css';
+import { Ecrans } from './Ecrans';
 import { Choix, Faits } from './Faits';
 
 let lecture: Promise<Donnees> | null = null;
@@ -440,6 +441,7 @@ export default function Culture() {
             <p className={population.sauts}>
               <a href="#sport">Le sport</a>
               <a href="#traditions">Fêtes, plats et patrimoine</a>
+              <a href="#parler">Cinéma, nouchi et noms</a>
               <a href="#histoire">L'histoire</a>
               <a href="#mots">Les mots compliqués</a>
             </p>
@@ -478,6 +480,7 @@ export default function Culture() {
               <Musiques {...culture} />
             </div>
           </section>
+          <Ecrans {...culture} />
           <section id="histoire" className={population.evolution}>
             <h2>L'histoire</h2>
             <div className={prix.caisses}>
@@ -494,7 +497,13 @@ export default function Culture() {
             <h2>Méthode et sources</h2>
             <div className={communs.explications}>
               <p>
-                <b>Aucun nom de joueur, d'artiste ou de dirigeant</b>{INSECABLE}: c'est la règle du site. Les seuls noms de personnes sont ceux que portent des stades et des ponts.
+                <b>Aucun nom de joueur, d'artiste ou de dirigeant</b>{INSECABLE}: c'est la règle du site. Les seuls noms de personnes sont ceux que portent des stades, des ponts et des communes.
+              </p>
+              <p>
+                <b>Le cinéma</b>{INSECABLE}: le bilan de l'office national du cinéma pour {culture.cinema.debut}, repris par un site spécialisé. Les genres ne font pas cent, car il ne donne que les quatre premiers.
+              </p>
+              <p>
+                <b>Les noms</b>{INSECABLE}: ce sont des histoires racontées, et il en existe plusieurs pour un même lieu. Notées D. Corrige-nous si ta famille en connaît une autre.
               </p>
               <p>
                 <b>Les jours fériés</b>{INSECABLE}: la loi fixe quatorze jours. Quatre suivent la lune, et leur date n'est sûre que peu de temps avant. Nous donnons la date prévue, à trois jours près. L'État peut ajouter un jour, comme le 12 février 2024, après la victoire à la CAN.

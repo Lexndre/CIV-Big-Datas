@@ -21,6 +21,7 @@ import prix from '../Prix/Prix.module.css';
 import { Quantite, lireNombre } from '../Quantite';
 import communs from '../pratique.module.css';
 import { sourcesDeLEducation } from '../sources';
+import { Apres } from './Apres';
 import { Ecoles } from './Ecoles';
 import styles from './Education.module.css';
 
@@ -186,6 +187,7 @@ export default function Education() {
             <p className={population.sauts}>
               <a href="#ecoles">Écoles, élèves et enseignants</a>
               <a href="#region">Ta région</a>
+              <a href="#apres">Université et bourses</a>
             </p>
           </div>
           <div className={prix.caisses}>
@@ -195,6 +197,7 @@ export default function Education() {
             <Directions {...donnees} />
           </div>
           <Ecoles {...ecoles} depart={params.get('rentree')} />
+          <Apres {...donnees} />
         </div>
 
         <div className={communs.fond}>
@@ -233,6 +236,12 @@ export default function Education() {
               </p>
               <p>
                 <b>Aller jusqu'au CM2</b>{INSECABLE}: les nouveaux élèves de CM2 pour 100 enfants de 11{INSECABLE}ans. Le nombre d'enfants est estimé à partir du recensement de 2021{INSECABLE}: prends ce taux comme un ordre de grandeur, surtout dans une petite région.
+              </p>
+              <p>
+                <b>L'université</b>{INSECABLE}: les frais viennent d'un guide de 2026, qui suit le barème du ministère. La presse et un ancien barème donnent d'autres montants pour ceux que l'État n'a pas orientés, et pour les étrangers. Les bourses viennent d'un guide de 2025. Vérifie auprès de ton université avant de payer.
+              </p>
+              <p>
+                <b>Le technique</b>{INSECABLE}: l'annuaire du ministère pour 2024-2025, présenté en août 2026. Le détail par région n'est pas encore en ligne.
               </p>
               <p>
                 <b>Savoir lire et écrire</b>{INSECABLE}: d'après les recensements de 1988, 1998 et 2021. Projet indépendant, sans lien avec les services cités.

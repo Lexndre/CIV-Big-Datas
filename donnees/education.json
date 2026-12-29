@@ -747,5 +747,116 @@
     "fiabilite": "C",
     "collecte_le": "2026-12-25",
     "verifie_le": null
+  },
+  "universite": {
+    "debut": "2026",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "ErooambaHub, frais 2026-2027",
+        "adresse": "https://erooamba.com/posts/frais-scolarite-universites-ecoles-cote-ivoire-2026-2027",
+        "date": "2026-08"
+      },
+      {
+        "nom": "Le Grand Frère, les bourses",
+        "adresse": "https://legrandfrere.africa/guide-complet-des-bourses-detudes-en-cote-divoire-2025/",
+        "date": "2025-12"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "niveaux": [
+      {
+        "id": "licence",
+        "nom": "Licence 1 et 2",
+        "inscription": 30000,
+        "bourse": 240000
+      },
+      {
+        "id": "licence-3",
+        "nom": "Licence 3",
+        "inscription": 30000,
+        "bourse": 480000
+      },
+      {
+        "id": "master",
+        "nom": "Master 1",
+        "inscription": 60000,
+        "bourse": 480000
+      },
+      {
+        "id": "master-2",
+        "nom": "Master 2",
+        "inscription": 60000,
+        "bourse": 600000
+      },
+      {
+        "id": "doctorat",
+        "nom": "Doctorat",
+        "inscription": 90000,
+        "bourse": 600000
+      }
+    ],
+    "faculte": [
+      {
+        "nom": "Lettres, droit, économie",
+        "prix": [
+          6000,
+          10000
+        ]
+      },
+      {
+        "nom": "Sciences",
+        "prix": [
+          10000,
+          15000
+        ]
+      },
+      {
+        "nom": "Médecine, pharmacie",
+        "prix": [
+          15000,
+          25000
+        ]
+      }
+    ],
+    "prive": [
+      500000,
+      5000000
+    ],
+    "boursiers": 18
+  },
+  "bourse_scolaire": {
+    "debut": "2026-04-29",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "KOACI, la bourse scolaire",
+        "adresse": "https://www.koaci.com/article/2026/04/29/cote-divoire/societe/cote-divoire-bourse-scolaire-figee-a-36000-fcfa-le-gouvernement-brandit-ses-efforts-sociaux-pour-eteindre-la-polemique_196250.html",
+        "date": "2026-04-29"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "montant": 36000
+  },
+  "technique": {
+    "debut": "2024-2025",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "UNICEF, l'annuaire de l'enseignement technique",
+        "adresse": "https://www.unicef.org/cotedivoire/communiqu%C3%A9s-de-presse/de-nouvelles-donn%C3%A9es-pour-mieux-planifier-lenseignement-technique-et-la",
+        "date": "2026-08-28"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "etablissements": 691,
+    "eleves": 153099,
+    "filles": 72018
   }
 }

@@ -186,6 +186,7 @@ export default function Pays() {
                   Les quartiers de {v.nom}
                 </Link>
               ))}
+              <Link to="/grandes-villes">San-Pédro, Korhogo, Daloa et Man</Link>
             </div>
           </div>
         </div>

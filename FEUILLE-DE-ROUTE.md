@@ -377,14 +377,14 @@ Un sujet à la fois, dans l'ordre de ton choix :
 
 Une page à la fois, dans l'ordre de ton choix :
 
-1. Santé : paludisme, vaccination, couverture maladie, pharmacies de garde.
-2. Éducation : frais de scolarité, bourses, université, enseignement technique.
-3. Travail : salaires du privé, cotisations.
-4. Logement : loyers hors d'Abidjan, prix des matériaux, compteurs prépayés.
-5. Agriculture : récoltes par région, ce qui reste au planteur, élevage et pêche.
-6. Culture : musique, cinéma, nouchi, origine des noms de quartiers.
-7. Vie publique : résultats par région, nouveau code électoral.
-8. Grandes villes : San-Pédro, Korhogo, Daloa, Man.
+1. Santé : paludisme, vaccination, couverture maladie, pharmacies de garde. *Fait sur `/se-soigner` : le palu et les vaccins dans les 14 districts, les inscrits à la CMU et ceux qui s'en servent, le tour des pharmacies de garde.*
+2. Éducation : frais de scolarité, bourses, université, enseignement technique. *Fait sur `/education` : les frais et la bourse à chaque niveau, la bourse scolaire, les élèves du technique.*
+3. Travail : salaires du privé, cotisations. *Fait sur `/travail` : huit secteurs (estimations de presse, notées D) et un calcul de ce qu'on retire de la paie. Les salaires officiels du privé : n.d.*
+4. Logement : loyers hors d'Abidjan, prix des matériaux, compteurs prépayés. *Fait sur `/logement` : le loyer d'un deux-pièces dans quatre villes, le sac de ciment dans 21 villes. Le sable, le fer, les loyers de San-Pédro et de Man : n.d.*
+5. Agriculture : récoltes par région, ce qui reste au planteur, élevage et pêche. *Fait sur `/agriculture`, sauf les récoltes par région : n.d.*
+6. Culture : musique, cinéma, nouchi, origine des noms de quartiers. *Fait sur `/culture`. La musique y était déjà. Koumassi et Marcory : n.d.*
+7. Vie publique : résultats par région, nouveau code électoral. *Fait sur `/vie-publique` : 16 départements sur 111, avec les premiers résultats annoncés. Les autres : n.d.*
+8. Grandes villes : San-Pédro, Korhogo, Daloa, Man. *La page `/grandes-villes` est prête. Leur plan quartier par quartier reste à faire : il faut télécharger l'extrait d'OpenStreetMap de chaque ville.*
 
 **Ton rôle** : choisir l'ordre, aider à obtenir les documents absents d'internet.
 **Fini quand** : chaque page choisie a gagné au moins une information nouvelle et sourcée.

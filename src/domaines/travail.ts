@@ -1,9 +1,10 @@
 /** L'emploi, les salaires et les entreprises : une liste à plat pour la recherche et le catalogue, et les mots expliqués. */
 import { INSECABLE } from '../contenu/format';
-import type { RegionEntreprises, Travail } from '../data/types';
+import type { Intervalle, RegionEntreprises, Travail } from '../data/types';
 import type { ChiffreDePage } from './catalogue';
 import { taux } from './education';
 import { milliards } from './economie';
+import { entre } from './famille';
 import { francs, nombre } from './outils';
 
 export const METIERS = [
@@ -39,10 +40,18 @@ export function creationsParAn({ creations: { liste } }: Travail): { annee: numb
   return Array.from({ length: fin - debut + 1 }, (_, i) => ({ annee: debut + i, nombre: liste.find((c) => c.annee === debut + i)?.nombre ?? null }));
 }
 
+/** Ce qu'un salaire laisse avant l'impôt, et ce que le patron paie en plus. En francs par mois. */
+export function feuilleDePaie(brut: number, { salarie, patron, plafond, famille, maternite, accidents, petit_plafond, cmu }: Travail['cotisations']) {
+  const retraite = (Math.min(brut, plafond) * salarie) / 100;
+  const base = (Math.min(brut, plafond) * patron) / 100;
+  const enPlus = (accident: number) => base + cmu + (Math.min(brut, petit_plafond) * (famille + maternite + accident)) / 100;
+  return { retraite, cmu, reste: brut - retraite - cmu, patron: [enPlus(accidents[0]), enPlus(accidents[1])] as Intervalle };
+}
+
 const minuscule = (nom: string) => nom[0]!.toLowerCase() + nom.slice(1);
 
 export function listeTravail(travail: Travail): ChiffreDePage[] {
-  const { emploi, chomage, periodes, metiers, salaires, entreprises, creations } = travail;
+  const { emploi, chomage, periodes, metiers, salaires, entreprises, creations, prive, cotisations } = travail;
   const cle = 'Chiffre clé';
   const petite = 'Petite donnée';
   const deLEmploi = { lien: '#emploi', date: emploi.debut, preuve: emploi, mots: 'travailleurs métier' } as const;
@@ -68,6 +77,11 @@ export function listeTravail(travail: Travail): ChiffreDePage[] {
     { ...deLaPaie, id: 'fonctionnaires-dix-ans', nom: 'Fonctionnaire avec 10 ans de service', valeur: francs(salaires.dix_ans), detail: 'brut par mois en moyenne, primes comprises', sorte: petite },
     { ...deLaPaie, id: 'fonctionnaires-quinze-ans', nom: 'Fonctionnaire avec 15 ans de service', valeur: francs(salaires.quinze_ans), detail: 'brut par mois en moyenne, primes comprises', sorte: petite },
     ...salaires.categories.map((c): ChiffreDePage => ({ ...deLaPaie, id: `fonctionnaires-${c.nom}`, nom: `Fonctionnaire de catégorie ${c.nom}`, valeur: francs(c.montant), detail: 'brut par mois en moyenne', sorte: petite })),
+    ...prive.secteurs.flatMap((s, i): ChiffreDePage[] =>
+      (['debutant', 'confirme'] as const).map((k) => ({ id: `prive-${k}-${i}`, nom: `Salaire du privé, ${minuscule(s.nom)}`, valeur: entre(s[k]), detail: `par mois, ${k === 'debutant' ? 'en débutant' : "avec de l'expérience"}. Estimation de presse`, mots: 'salaires paie privé secteur gagner débutant', lien: '#prive', sorte: 'Estimation', date: prive.debut, preuve: prive })),
+    ),
+    { id: 'cotisation-salarie', nom: 'Retraite, ce qu’on retire de la paie', valeur: `${nombre(cotisations.salarie, 1)}${INSECABLE}%`, detail: `du salaire brut. Le patron ajoute ${nombre(cotisations.patron, 1)}${INSECABLE}%`, mots: 'cotisation cnps retraite paie net brut', lien: '#ta-paie', sorte: 'Tarif officiel', date: cotisations.debut, preuve: cotisations },
+    { id: 'cotisation-independant', nom: 'Cotisation de ceux qui sont à leur compte', valeur: `${cotisations.independant}${INSECABLE}%`, detail: 'du revenu déclaré, retraite et maladie', mots: 'cotisation cnps rsti indépendant artisan commerçant retraite', lien: '#ta-paie', sorte: 'Tarif officiel', date: cotisations.debut, preuve: cotisations },
     { ...duRecensement, id: 'entreprises', nom: 'Entreprises du pays', valeur: nombre(entreprises.total), detail: `dont ${nombre(entreprises.formelles)} formelles`, mots: 'sociétés nombre', lien: '#entreprises', sorte: cle },
     { ...duRecensement, id: 'ventes-formelles', nom: 'Ventes des entreprises formelles', valeur: milliards(entreprises.ventes.formelles), detail: `par an, contre ${milliards(entreprises.ventes.informelles)} pour les informelles`, mots: "chiffre d'affaires", lien: '#entreprises', sorte: petite },
     { ...duRecensement, id: 'dirigeantes', nom: 'Entreprises dirigées par une femme', valeur: taux(entreprises.femmes), detail: 'des entreprises du pays', mots: 'patronne', lien: '#entreprises', sorte: petite },

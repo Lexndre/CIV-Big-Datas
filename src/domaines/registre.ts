@@ -261,6 +261,16 @@ export const PRATIQUES: readonly PagePratique[] = [
     charger: () => import('../pages/Securite/Securite'),
   },
   {
+    id: 'metropoles',
+    famille: 'habitants-etat',
+    nom: 'Grandes villes',
+    chemin: '/grandes-villes',
+    mots: 'san-pédro korhogo daloa man ville port montagne coton cacao région',
+    detail: 'San-Pédro, Korhogo, Daloa et Man',
+    horsAccueil: true,
+    charger: () => import('../pages/GrandesVilles/GrandesVilles'),
+  },
+  {
     id: 'vie-publique',
     famille: 'habitants-etat',
     nom: 'Vie publique',

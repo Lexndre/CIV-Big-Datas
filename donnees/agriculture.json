@@ -285,5 +285,173 @@
     "fiabilite": "C",
     "collecte_le": "2026-12-25",
     "verifie_le": null
+  },
+  "planteur": {
+    "debut": "2025",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "INADES-Formation, les coûts du cacao",
+        "adresse": "https://www.inkota.de/sites/default/files/2026-05/RAPPORT-ETUDE-SUR-LES-COUTS-DE-PRODUCTION-DU-CACAO-EN-COTE-D-IVOIRE-VF-001_compressed-1%29.pdf",
+        "date": "2026-04"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "plantations": 125,
+    "departements": 13,
+    "rendement": 463,
+    "jours": 71,
+    "jours_famille": 55,
+    "couts": [
+      {
+        "nom": "Sa journée compte 3 000 F",
+        "kilo": 1322
+      },
+      {
+        "nom": "Sa journée compte 5 000 F",
+        "kilo": 1522
+      }
+    ],
+    "metayers": 16
+  },
+  "elevage": {
+    "debut": "2024",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Portail de l'économie, l'élevage",
+        "adresse": "https://www.economie-ivoirienne.ci/activites-sectorielles/elevage.html",
+        "date": "2025-10-21"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "debut_serie": 2015,
+    "especes": [
+      {
+        "id": "bovins",
+        "nom": "Bœufs",
+        "tetes": [
+          1611494,
+          1639287,
+          1667080,
+          1694873,
+          1722666,
+          1778252,
+          1806045,
+          1835661,
+          1865763,
+          1896358
+        ]
+      },
+      {
+        "id": "ovins",
+        "nom": "Moutons",
+        "tetes": [
+          1858551,
+          1939435,
+          2020319,
+          2101203,
+          2182087,
+          2343855,
+          2343855,
+          2437682,
+          2535285,
+          2636786
+        ]
+      },
+      {
+        "id": "caprins",
+        "nom": "Chèvres",
+        "tetes": [
+          1989848,
+          2323312,
+          2656776,
+          2990240,
+          3323704,
+          3990632,
+          3990632,
+          4354502,
+          4901055,
+          5447608
+        ]
+      },
+      {
+        "id": "porcins",
+        "nom": "Porcs",
+        "tetes": [
+          389733,
+          403797,
+          417861,
+          421330,
+          431389,
+          452278,
+          447429,
+          455626,
+          464006,
+          472572
+        ]
+      },
+      {
+        "id": "volailles",
+        "nom": "Volailles",
+        "tetes": [
+          57462084,
+          72641428,
+          71462754,
+          76397324,
+          84659606,
+          83822029,
+          100735721,
+          116042043,
+          129449117,
+          149174871
+        ]
+      }
+    ],
+    "importe": 51,
+    "volaille": [
+      95,
+      98
+    ]
+  },
+  "peche": {
+    "debut": "2023",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Portail de l'économie, la pêche",
+        "adresse": "https://economie-ivoirienne.ci/activites-sectorielles/peche-et-aquaculture.html",
+        "date": "2025-11-19"
+      },
+      {
+        "nom": "KOACI, les besoins en poisson",
+        "adresse": "https://www.koaci.com/article/2025/04/02/cote-divoire/societe/cote-divoire-ressources-animales-et-halieutiques-le-gouvernement-engage-les-acteurs-dans-latteinte-de-la-souverainete-alimentaire_185706.html",
+        "date": "2025-04"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "origines": [
+      {
+        "nom": "Les pirogues en mer",
+        "tonnes": 39904
+      },
+      {
+        "nom": "Les pirogues en lagune et en rivière",
+        "tonnes": 25926
+      },
+      {
+        "nom": "Les grands bateaux",
+        "tonnes": 17744
+      }
+    ],
+    "elevage_2019": 4500,
+    "elevage_2024": 9915,
+    "couvert": 12
   }
 }

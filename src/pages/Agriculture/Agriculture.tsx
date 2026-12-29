@@ -29,6 +29,7 @@ import communs from '../pratique.module.css';
 import { sourcesDeLAgriculture } from '../sources';
 import travail from '../Travail/Travail.module.css';
 import styles from './Agriculture.module.css';
+import { Betes, Planteur } from './Betes';
 
 let lecture: Promise<Donnees> | null = null;
 const lire = () => (lecture ??= charger('agriculture'));
@@ -335,6 +336,8 @@ export default function Agriculture() {
             <p>Le cacao, le café, l'anacarde, l'hévéa et le coton.</p>
             <p className={population.sauts}>
               <a href="#par-culture">Culture par culture</a>
+              <a href="#planteur">Ce qui reste au planteur</a>
+              <a href="#betes">Élevage et pêche</a>
               <a href="#mots">Les mots compliqués</a>
             </p>
           </div>
@@ -356,6 +359,10 @@ export default function Agriculture() {
             <Filieres {...donnees} />
           </div>
           <div className={prix.caisses}>
+            <Planteur {...donnees} />
+          </div>
+          <Betes {...donnees} />
+          <div className={prix.caisses}>
             <Mots />
           </div>
         </div>
@@ -366,6 +373,12 @@ export default function Agriculture() {
             <div className={communs.explications}>
               <p>
                 <b>Les récoltes</b>{INSECABLE}: les séries de la FAO, l'agence de l'ONU pour l'agriculture, de 1961 à 2024. Pour l'anacarde et le coton, les bilans annoncés dans le pays ajoutent les années suivantes. Le ministère publie presque les mêmes chiffres, avec un écart de 6{INSECABLE}% au plus depuis 2015.
+              </p>
+              <p>
+                <b>Ce qui reste au planteur</b>{INSECABLE}: une étude d'INADES-Formation, menée en 2025 dans {donnees.planteur.plantations} plantations de {donnees.planteur.departements} départements. C'est peu, et la saison était mauvaise. Le coût change selon la valeur qu'on donne à une journée de travail.
+              </p>
+              <p>
+                <b>L'élevage et la pêche</b>{INSECABLE}: les chiffres du ministère, sur le portail de l'économie. Personne ne compte les bêtes une par une{INSECABLE}: ce sont des estimations, d'où leur hausse très régulière. Selon les sources, le pays pêche entre 12 et 20 poissons sur 100 qu'il mange. Les récoltes par région{INSECABLE}: n.d.
               </p>
               <p>
                 <b>L'hévéa</b>{INSECABLE}: les chiffres du ministère, depuis 2015 seulement. Pour 2025, ceux des planteurs, lus dans la presse. L'APROMAC arrondit la même année à deux millions de tonnes.

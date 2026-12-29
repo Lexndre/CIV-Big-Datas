@@ -2,7 +2,7 @@
 import { INSECABLE } from '../contenu/format';
 import type { EditionCan, Parcours, PreuvePrix, VieCulturelle } from '../data/types';
 import type { ChiffreDePage } from './catalogue';
-import { nombre } from './outils';
+import { francs, nombre } from './outils';
 
 /** Les mots difficiles de la page, avec une phrase de tous les jours. */
 export const MOTS = [
@@ -125,7 +125,7 @@ const METAUX = { or: "Médaille d'or", argent: "Médaille d'argent", bronze: 'M�
 export const nomDuMetal = (m: keyof typeof METAUX): string => METAUX[m];
 
 export function listeCulture(culture: VieCulturelle): ChiffreDePage[] {
-  const { feries, histoire, can, mondial, championnat, coupes, medailles, autres, stades, patrimoine, fetes, plats, musiques } = culture;
+  const { feries, histoire, can, mondial, championnat, coupes, medailles, autres, stades, patrimoine, fetes, plats, musiques, cinema, nouchi, noms } = culture;
   const donnee = (id: string, nom: string, valeur: string, detail: string, mots: string, lien: string, date: string, preuve: PreuvePrix, sorte: ChiffreDePage['sorte'] = 'Petite donnée'): ChiffreDePage => ({ id, nom, valeur, detail: detail.replace(/\.$/, ''), mots, lien, sorte, date, preuve });
   const joues = can.editions.filter(joue);
   const titres = joues.filter((e) => e.resultat === 'champions');
@@ -141,6 +141,10 @@ export function listeCulture(culture: VieCulturelle): ChiffreDePage[] {
     ...fetes.liste.map((f) => donnee(`culture-fete-${f.id}`, f.nom, f.quand, `${f.ou}. ${f.texte}`, `fête festival culture ${f.mots} ${f.ou}`, `#${f.id}`, fetes.debut, fetes)),
     ...plats.liste.map((p) => donnee(`culture-plat-${p.id}`, p.nom, BASES.find((b) => b.id === p.base)!.nom, p.texte, 'plat cuisine recette manger nourriture', `?base=${p.base}#plats`, plats.debut, plats)),
     ...musiques.liste.map((m) => donnee(`culture-musique-${m.id}`, m.nom, m.quand, `${m.ou}. ${m.texte}`, 'musique danse chanson genre', '#musiques', musiques.debut, musiques)),
+    donnee('culture-cinema', 'Places de cinéma vendues', nombre(cinema.entrees), `en ${cinema.debut}, dans ${cinema.salles} salles`, 'cinéma film salle entrées spectateurs', '#cinema', cinema.debut, cinema, 'Chiffre clé'),
+    donnee('culture-billet', 'Prix moyen d’un billet de cinéma', francs(cinema.billet), `en ${cinema.debut}. L'année d'avant, ${francs(cinema.billet_avant)}`, 'cinéma film ticket', '#cinema', cinema.debut, cinema),
+    ...nouchi.mots.map((m, i) => donnee(`culture-nouchi-${i}`, `En nouchi, « ${m.nom} »`.replace('« ', `«${INSECABLE}`).replace(' »', `${INSECABLE}»`), m.sens, 'le parler des jeunes du pays', 'nouchi argot mot expression langue', '#nouchi', nouchi.debut, nouchi)),
+    ...noms.lieux.map((l) => donnee(`culture-nom-${l.id}`, `D'où vient le nom ${l.nom}`, l.texte, 'une origine racontée', 'nom origine étymologie signifie quartier commune ébrié', '#noms', noms.debut, noms)),
     ...histoire.dates.map((d) => donnee(`culture-date-${d.id}`, d.nom, d.quand, d.texte, 'histoire date', `?annee=${d.annee}#annee`, String(d.annee), histoire)),
     ...histoire.capitales.map((c, i) => donnee(`culture-capitale-${c.depuis}`, `Capitale, ${c.nom}`, `depuis ${c.depuis}`, histoire.capitales[i + 1] ? `jusqu'en ${histoire.capitales[i + 1]!.depuis}` : "la capitale d'aujourd'hui", 'histoire ancienne capitale', `?annee=${c.depuis}#annee`, String(c.depuis), histoire)),
     ...can.editions.map((e) => donnee(`culture-can-${e.annee}`, `Les Éléphants à la CAN ${e.annee}`, PARCOURS[e.resultat].long, e.finale ? `${e.ou}, finale ${direFinale(e.finale)}` : e.ou, "football foot coupe d'afrique des nations", `?can=${e.annee}#can`, String(e.finie), can)),

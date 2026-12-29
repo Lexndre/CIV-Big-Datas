@@ -367,5 +367,135 @@
       39.7,
       40.3
     ]
+  },
+  "prive": {
+    "debut": "2026-06",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Les Afriques, les salaires en 2026",
+        "adresse": "https://lesafriques.com/2026/06/salaire-moyen-cote-divoire-2026/",
+        "date": "2026-06"
+      }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "secteurs": [
+      {
+        "nom": "Pétrole et mines",
+        "debutant": [
+          300000,
+          600000
+        ],
+        "confirme": [
+          800000,
+          2500000
+        ]
+      },
+      {
+        "nom": "ONG internationales",
+        "debutant": [
+          350000,
+          700000
+        ],
+        "confirme": [
+          800000,
+          2500000
+        ]
+      },
+      {
+        "nom": "Banque et assurance",
+        "debutant": [
+          250000,
+          450000
+        ],
+        "confirme": [
+          600000,
+          2000000
+        ]
+      },
+      {
+        "nom": "Téléphone et numérique",
+        "debutant": [
+          200000,
+          400000
+        ],
+        "confirme": [
+          500000,
+          1200000
+        ]
+      },
+      {
+        "nom": "Bâtiment et immobilier",
+        "debutant": [
+          150000,
+          300000
+        ],
+        "confirme": [
+          400000,
+          900000
+        ]
+      },
+      {
+        "nom": "Hôpitaux privés",
+        "debutant": [
+          150000,
+          250000
+        ],
+        "confirme": [
+          350000,
+          700000
+        ]
+      },
+      {
+        "nom": "Usines de cacao et de café",
+        "debutant": [
+          120000,
+          200000
+        ],
+        "confirme": [
+          300000,
+          700000
+        ]
+      },
+      {
+        "nom": "Écoles privées",
+        "debutant": [
+          100000,
+          200000
+        ],
+        "confirme": [
+          250000,
+          450000
+        ]
+      }
+    ]
+  },
+  "cotisations": {
+    "debut": "2025-01-01",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Cleiss, cotisations en Côte d'Ivoire",
+        "adresse": "https://www.cleiss.fr/docs/cotisations/cotedivoire.html",
+        "date": "2025-01-01"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "salarie": 6.3,
+    "patron": 7.7,
+    "plafond": 3375000,
+    "famille": 5,
+    "maternite": 0.75,
+    "accidents": [
+      2,
+      5
+    ],
+    "petit_plafond": 70000,
+    "cmu": 500,
+    "independant": 12
   }
 }
