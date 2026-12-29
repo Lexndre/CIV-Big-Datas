@@ -15,9 +15,9 @@ import { Services } from './Services';
 
 let lecture: Promise<{ bases: BasesDesVies; petites: Plat[]; services: Plat[] }> | null = null;
 const lire = () =>
-  (lecture ??= Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('nos-releves'), charger('releves'), charger('telephone'), charger('transport'), charger('logement')]).then(([cout, budget, tarifs, marche, fiche, releves, { regles }, telephone, transport, logement]) => {
+  (lecture ??= Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('nos-releves'), charger('releves'), charger('telephone'), charger('transport'), charger('logement'), charger('education')]).then(([cout, budget, tarifs, marche, fiche, releves, { regles }, telephone, transport, logement, { universite }]) => {
     const anous = nosPrix(releves, fiche, regles, new Date().toISOString().slice(0, 10));
-    return { bases: { cout, budget, prix: tarifs, marche, telephone, transport, logement }, petites: plats(cout, fiche, anous, FAMILLE_PETITES), services: plats(cout, fiche, anous, FAMILLE_SERVICES) };
+    return { bases: { cout, budget, prix: tarifs, marche, telephone, transport, logement, universite }, petites: plats(cout, fiche, anous, FAMILLE_PETITES), services: plats(cout, fiche, anous, FAMILLE_SERVICES) };
   }));
 
 export default function CoutDeLaVie() {
@@ -60,7 +60,7 @@ export default function CoutDeLaVie() {
             <b>Le budget de chacun</b>{INSECABLE}: quatre exemples à Abidjan, pas des moyennes. Le loyer est le plus bas trouvé. Les enfants qui mangent à l'école à midi sont aussi comptés dans la marmite de la maison{INSECABLE}: le vrai total peut être un peu plus bas.
           </p>
           <p>
-            <b>Étudiant et retraité</b>{INSECABLE}: le prix de la chambre date de 2013, nous n'avons pas trouvé plus récent. Les 30{INSECABLE}000{INSECABLE}F d'inscription sont ceux de l'université virtuelle. Le petit déjeuner n'est pas compté. La part des retraités vient d'une étude de 2022, sur des chiffres de 2014.
+            <b>Étudiant et retraité</b>{INSECABLE}: le prix de la chambre date de 2013, nous n'avons pas trouvé plus récent. L'inscription est celle de l'université publique, sans les frais de la faculté. Le petit déjeuner n'est pas compté. La part des retraités vient d'une étude de 2022, sur des chiffres de 2014.
           </p>
         </>
       }

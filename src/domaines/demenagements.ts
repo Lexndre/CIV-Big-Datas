@@ -29,7 +29,7 @@ const DEMENAGEMENTS: Readonly<Record<string, Demenagement>> = {
   '/education': { vers: '/education', blocs: { '/etudes': ['apres', 'universite', 'technique', 'bourse-scolaire', 'lire'] }, ancres: { apres: 'universite' } },
   '/prix-officiels': { vers: '/prix', blocs: { '/eau-et-courant': ['electricite', 'eau'], '/smig': ['smig'] }, ancres: { electricite: 'facture-courant', eau: 'facture-eau', smig: 'montant' } },
   '/prix-du-marche': { vers: '/prix' },
-  '/cout-de-la-vie': { vers: '/cout-de-la-vie', blocs: { '/manger': ['dehors', 'mois', 'garba', 'plats', 'poisson', 'universite', 'indice', 'suivi', 'lire'], '/etudes': ['bourse'] }, ancres: { dehors: 'mois' } },
+  '/cout-de-la-vie': { vers: '/cout-de-la-vie', blocs: { '/manger': ['dehors', 'mois', 'garba', 'plats', 'poisson', 'universite', 'indice', 'suivi', 'lire'], '/etudes': ['bourse'], '/famille': ['rentree'] }, ancres: { dehors: 'mois' } },
   '/calculs': {
     vers: '/smig',
     blocs: { '/economie': ['journee', 'chrono', 'parcours', 'partage', 'une-journee', 'jour', 'rythmes', 'par-personne', 'jadis', 'argent-etat', 'etat', 'budget', 'mots', 'mot-*'] },
@@ -52,6 +52,7 @@ const DEMENAGEMENTS: Readonly<Record<string, Demenagement>> = {
     ancres: { pres: 'qui', gens: 'confiance' },
   },
   '/population': { vers: '/population', blocs: { '/peuples': ['cultures', 'langues', 'prenoms', 'peuples', 'religions', 'nationalites'] }, ancres: { cultures: 'langues' } },
+  '/quartier': { vers: '/quartier', blocs: { '/eau-et-courant': ['courant'] } },
   '/grandes-villes': { vers: '/villes' },
 };
 

@@ -6,9 +6,9 @@ import { useParametre } from '../../app/useParametre';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
-import type { APied, NosCoupures, Quartier as Donnees, Releves } from '../../data/types';
+import type { APied, Logement, NosCoupures, Quartier as Donnees, Releves } from '../../data/types';
 import { aCommune, francs, nombre, somme } from '../../domaines/outils';
-import { CIBLES, MOTS, debit, marcher, nosCoupures, ordures, parLePlusLoin, preuveAPied, semaineDEcole } from '../../domaines/quartier';
+import { CIBLES, debit, marcher, MOTS, nosCoupures, ordures, parLePlusLoin, preuveAPied, semaineDEcole } from '../../domaines/quartier';
 import { CHEMIN_COUPURES, CHEMIN_QUESTIONS } from '../../domaines/registre';
 import { deCommune, duree } from '../../domaines/trajets';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
@@ -16,13 +16,13 @@ import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
 import { Choix, Faits } from '../Culture/Faits';
 import { ListeSources } from '../ListeSources';
-import { NotreCalcul } from '../NotreCalcul';
 import marche from '../Marche/Marche.module.css';
+import { NotreCalcul } from '../NotreCalcul';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
+import communs from '../pratique.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
-import communs from '../pratique.module.css';
 import { sourcesDuQuartier } from '../sources';
 import styles from './Quartier.module.css';
 
@@ -32,11 +32,12 @@ interface Matiere {
   nos: NosCoupures;
   regles: Releves['regles'];
   habitants: number;
+  courant: Logement['courant'];
 }
 
 let lecture: Promise<Matiere> | null = null;
 const lire = () =>
-  (lecture ??= Promise.all([charger('quartier'), charger('a-pied'), charger('nos-coupures'), charger('releves'), charger('reperes')]).then(([quartier, aPied, nos, { regles }, { population: p }]) => ({ quartier, aPied, nos, regles, habitants: p.abidjan })));
+  (lecture ??= Promise.all([charger('quartier'), charger('a-pied'), charger('nos-coupures'), charger('releves'), charger('reperes'), charger('logement')]).then(([quartier, aPied, nos, { regles }, { population: p }, { courant }]) => ({ quartier, aPied, nos, regles, habitants: p.abidjan, courant })));
 
 function DeChezToi({ aPied }: Matiere) {
   const [voulue, choisirCommune] = useParametre('commune');
@@ -106,7 +107,7 @@ function ParCommune({ aPied }: Matiere) {
   const cible = CIBLES.find((c) => c.id === voulue) ?? CIBLES[0];
   const communes = aPied.communes.toSorted(parLePlusLoin(cible.id));
   return (
-    <Bloc3D id="par-commune" fond="#2b1a2e" encre="#ffffff" flex="1.5 1 460px" rang={0}>
+    <Bloc3D id="par-commune" fond="#2b1a2e" encre="#ffffff" flex="1 1 100%" rang={0}>
       <h2>Où marche-t-on le plus{INSECABLE}?</h2>
       <Choix nom="Jusqu'où" options={CIBLES.map((c) => ({ id: c.id, nom: c.court }))} choisi={cible.id} choisir={choisir} />
       <div className={styles.barres} aria-live="polite">
@@ -114,6 +115,7 @@ function ParCommune({ aPied }: Matiere) {
           titre={`${cible.nom}, minutes de marche`}
           lignes={communes.map((c) => ({ nom: c.nom, part: Math.min(c.milieu[cible.id], 90), valeur: marcher(c.milieu[cible.id]) }))}
           max={90}
+          colonnes
           ecrire={marcher}
         />
       </div>
@@ -123,32 +125,18 @@ function ParCommune({ aPied }: Matiere) {
   );
 }
 
-const Courant = ({ quartier: { courant } }: Matiere) => (
-  <Bloc3D id="courant" fond="#f5b32a" encre="#2b1a2e" flex="1 0 auto" rang={1}>
-    <h2>Le courant coupé</h2>
-    <div className={population.total}>
-      <GrosChiffre taille={64}>{`${nombre(courant.heures, 1)}${INSECABLE}heures`}</GrosChiffre>
-      <p className={prix.periode}>sans courant en {courant.debut}, pour un client moyen du pays.</p>
-    </div>
-    <Faits
-      lignes={[
-        [`En ${courant.avant.annee}`, `${courant.avant.heures}${INSECABLE}heures`],
-        [`Par mois, en ${courant.debut}`, duree((courant.heures / 12) * 60)],
-        [`Prévu pour ${courant.but.annee}`, `${courant.but.heures}${INSECABLE}heures`],
-        ['Quartier par quartier', 'n.d.'],
-      ]}
-    />
-    <p>Personne ne publie les coupures commune par commune. C'est ce que notre carnet va chercher.</p>
-    <Preuve p={courant} />
-  </Bloc3D>
-);
-
-function NotreCarnet({ nos, regles }: Matiere) {
+function NotreCarnet({ nos, regles, courant }: Matiere) {
   const { carnets, jours, vitesses } = regles.coupures;
   return (
-    <Bloc3D id="notre-carnet" fond="#b8350f" encre="#ffffff" flex="1 0 auto" rang={2}>
+    <Bloc3D id="notre-carnet" fond="#b8350f" encre="#ffffff" flex="1 1 100%" rang={0}>
       <h2>Notre carnet des coupures</h2>
-      <p>Une touche quand ça part, une touche quand ça revient. Trois communes pour commencer.</p>
+      <div className={population.total}>
+        <GrosChiffre taille={64}>{`${nombre(courant.coupures, 1)}${INSECABLE}heures`}</GrosChiffre>
+        <p className={prix.periode}>
+          sans courant en {courant.debut}, pour un client moyen du pays. <Link to="/eau-et-courant#courant" className={styles.vers}>Le courant du pays</Link>
+        </p>
+      </div>
+      <p>Et dans ta commune{INSECABLE}? Personne ne le publie. Notre carnet va le chercher{INSECABLE}: une touche quand ça part, une touche quand ça revient.</p>
       <ul className={styles.suivi}>
         {nosCoupures(nos, regles).map((c) => (
           <li key={c.commune}>
@@ -269,7 +257,7 @@ export default function Quartier() {
             <p>Ce qui change la vie de tous les jours, au coin de la rue.</p>
             <p className={population.sauts}>
               <a href="#par-commune">Commune par commune</a>
-              <a href="#courant">Le courant</a>
+              <a href="#notre-carnet">Les coupures</a>
               <a href="#pluie">La pluie</a>
               <a href="#bruit">Le bruit</a>
               <a href="#reseau">Le réseau</a>
@@ -281,10 +269,9 @@ export default function Quartier() {
           </div>
           <div className={prix.caisses}>
             <ParCommune {...matiere} />
-            <div className={styles.pile}>
-              <Courant {...matiere} />
-              <NotreCarnet {...matiere} />
-            </div>
+          </div>
+          <div className={prix.caisses}>
+            <NotreCarnet {...matiere} />
           </div>
           <div className={prix.caisses}>
             <Pluie {...matiere} />
@@ -311,7 +298,7 @@ export default function Quartier() {
                 <b>Ce que la carte ne sait pas</b>{INSECABLE}: elle connaît {nombre(aPied.lieux.ecole)} écoles, {nombre(aPied.lieux.college)} collèges et lycées, {nombre(aPied.lieux.pharmacie)} pharmacies, {nombre(aPied.lieux.sante)} lieux de soins, {nombre(aPied.lieux.marche)} marchés et {nombre(aPied.lieux.arret)} arrêts dans le district. Il en manque. Un vrai trajet peut être plus court que le nôtre.
               </p>
               <p>
-                <b>Le courant</b>{INSECABLE}: une moyenne pour tout le pays, donnée par CI-Énergies. Le chiffre par mois est l'année partagée en 12.
+                <b>Le courant</b>{INSECABLE}: une moyenne pour tout le pays, donnée par CI-Énergies.
               </p>
               <p>
                 <b>Quand l'eau monte</b>{INSECABLE}: nous comptons les lignes de la liste du District. Sa page de résumé oublie Koumassi, dont les {quartier.pluie.communes[0]!.sites} endroits sont pourtant dans le document. Nous les avons remis.
@@ -328,7 +315,7 @@ export default function Quartier() {
                 </p>
               ))}
             </div>
-            <ListeSources sources={sourcesDuQuartier(quartier, aPied)} />
+            <ListeSources sources={sourcesDuQuartier(quartier, aPied, matiere.courant)} />
           </section>
         </div>
         <Contribuer />

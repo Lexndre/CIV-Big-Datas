@@ -177,8 +177,6 @@ export function listeQuartier({ quartier: q, aPied }: BasesDuQuartier): ChiffreD
   const ligne = (id: string, nom: string, valeur: string, detail: string, mots: string, lien: string, preuve: PreuvePrix, sorte: ChiffreDePage['sorte'] = 'Petite donnée'): ChiffreDePage => ({ id, nom, valeur, detail, mots: `quartier ${mots}`, lien, sorte, date: preuve.debut, preuve });
   const marche = preuveAPied(aPied);
   return [
-    ligne('courant', 'Le courant coupé, en un an', `${nombre(q.courant.heures, 1)}${INSECABLE}heures`, `en moyenne, dans tout le pays, en ${q.courant.debut}. En ${q.courant.avant.annee}${INSECABLE}: ${q.courant.avant.heures} heures`, 'coupure électricité délestage cie panne', '#courant', q.courant),
-    ligne('courant-but', `Le courant coupé, prévu pour ${q.courant.but.annee}`, `${q.courant.but.heures}${INSECABLE}heures`, "par an, c'est l'objectif de l'État", 'coupure électricité délestage objectif', '#courant', q.courant),
     ligne('ordures', 'Les ordures à Abidjan, par jour', `${nombre(q.ordures.tonnes[0])} à ${nombre(q.ordures.tonnes[1])}${INSECABLE}tonnes`, "produites dans tout le district, d'après le ministre", 'poubelle déchets salubrité ramassage', '#ordures', q.ordures),
     ligne('pluie', 'Les endroits à risque quand il pleut', nombre(somme(q.pluie.communes, (c) => c.sites)), "à Abidjan, d'après la liste du District", 'inondation pluie eau monte glissement terrain', '#pluie', q.pluie),
     ...q.pluie.communes.map((c) => ligne(`pluie-${c.nom}`, `Endroits à risque quand il pleut, ${c.nom}`, nombre(c.sites), "inondation, terre qui glisse ou qui tombe, d'après le District", `inondation pluie eau monte ${c.nom}`, '#pluie', q.pluie)),

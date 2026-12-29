@@ -82,27 +82,6 @@ function Journees({ bases }: { bases: BasesDesVies }) {
   );
 }
 
-function Rentree({ bases }: { bases: BasesDesVies }) {
-  const { ecole } = bases.cout;
-  return (
-    <Bloc3D id="rentree" fond="#f5b32a" encre="#2b1a2e" flex="1 1 320px" rang={2}>
-      <h2>La rentrée, au collège public</h2>
-      <p className={styles.grand}>
-        <strong>{francs(rentree(bases))}</strong> en 6e ou en 5e
-      </p>
-      <Faits
-        lignes={[
-          ["L'inscription", francs(ecole.inscription)],
-          [<>Huit livres, loués<small>Achetés{INSECABLE}: au moins {francs(ecole.achat)}</small></>, francs(ecole.pret)],
-          ['Les fournitures', `environ${INSECABLE}${francs(ecole.fournitures)}`],
-          ['Une tenue kaki', francs(ecole.tenue)],
-        ]}
-      />
-      <NotreCalcul p={preuveDuCalcul(ecole)}>Les quatre ajoutés. Sans le sac ni les chaussures.</NotreCalcul>
-    </Bloc3D>
-  );
-}
-
 function Pension({ bases }: { bases: BasesDesVies }) {
   const { retraite, retraites } = bases.cout;
   return (
@@ -132,11 +111,13 @@ export const Budgets = ({ bases }: { bases: BasesDesVies }) => (
     </div>
     <div className={prix.caisses}>
       <Journees bases={bases} />
-      <Rentree bases={bases} />
       <Pension bases={bases} />
     </div>
     <p>
       Tu travailles au SMIG{INSECABLE}? <Link to="/smig" className={styles.vers}>Compte ce qui te reste à la fin du mois</Link>
+    </p>
+    <p>
+      Une rentrée en 6e, dans le public{INSECABLE}: {francs(rentree(bases))}. <Link to="/famille#rentree" className={styles.vers}>Compte la tienne</Link>
     </p>
   </section>
 );

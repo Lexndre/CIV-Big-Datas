@@ -655,6 +655,11 @@
   "fin": null,
   "sources": [
    {
+    "nom": "Sika Finance, les chantiers de CI-Énergies",
+    "adresse": "https://www.sikafinance.com/marches/cote-divoire-500-chantiers-engages-pour-ameliorer-la-qualite-de-la-fourniture-delectricite_66465",
+    "date": "2026-12"
+   },
+   {
     "nom": "CI-ENERGIES, chiffres clés 2025",
     "adresse": "https://www.cinergies.ci/chiffres-cles/",
     "date": null
@@ -703,6 +708,10 @@
   "puissance_2011": 1391,
   "coupures": 18.6,
   "coupures_2010": 56,
+  "coupures_but": {
+   "annee": 2030,
+   "heures": 12
+  },
   "par_habitant": 366,
   "par_habitant_monde": 3708
  },

@@ -1263,7 +1263,7 @@ Elle contient sept choses, dans cet ordre :
 | Les stades | **Sport** | « Villes » montre celui de la ville |
 | Les droits d'auteur | **Arts, mode et scène** | « Musique et cinéma » montre ceux de la musique |
 
-**Les doublons trouvés aujourd'hui** :
+**Les doublons trouvés le 29 décembre 2026, réunis le même jour** :
 
 | Chiffre | Où il est écrit | Ce qu'on fera |
 |---|---|---|
@@ -1272,7 +1272,7 @@ Elle contient sept choses, dans cet ordre :
 | Les habitants du pays, de Yopougon et du Plateau | Plusieurs fichiers | Un seul, celui des habitants |
 | La rentrée en 6e, 46 000 F | Un seul fichier, mais deux lignes dans « Toutes les données » | Une seule ligne |
 
-Ces chiffres sont les mêmes partout aujourd'hui. Mais une correction faite à un seul endroit les rendrait différents. On les réunira quand on reprendra le site, avec un contrôle automatique qui refuse un nouveau doublon.
+Une correction faite à un seul endroit les aurait rendus différents. Un contrôle automatique refuse maintenant un nouveau doublon.
 
 ### Point 5 : le modèle d'une page
 
@@ -1465,7 +1465,7 @@ Puis le **chantier 38**, la grande relecture, et le **chantier 17**, la mise en 
 1. Le nom StatsCi partout, l'accueil sans ses blocs de droite, et le nouvel espace sous « Ouvre les caisses ». **Fait le 29 décembre 2026** : le nom est changé partout, sauf dans la première version du site gardée en référence. L'espace « Et toi, dans tout ça ? » a l'âge, 31 questions (une par jour), cinq situations de trois chiffres et le compteur. Chaque chiffre recopié sur l'accueil est refait par un test à partir de `donnees/`. En attendant le menu B, une caisse ouvre sa famille dans le menu actuel. « Au lycée » est devenu « Collège ou lycée », car la rentrée et la bourse concernent aussi le collège.
 2. Le menu B : sept arrêts, le grand panneau, « Urgences » en haut, et la septième caisse. Toucher une caisse ouvre le panneau de sa famille. **Fait le 29 décembre 2026** : le panneau montre les pages ouvertes et quatre besoins ; « Tous les besoins » mène à une page des douze. Un besoin prend tout seul les nouvelles pages quand elles ouvrent. « Nos relevés » a quitté le menu : on y va par « Toutes les données » et « À propos ». L'essai avec trois à cinq personnes reste à faire ; s'il montre un mauvais nom, on le change ici.
 3. Les pages d'aujourd'hui à leur nouvelle place : quatre changent de nom, trois se joignent à une autre, dix se coupent. Les anciennes adresses continuent de marcher. **Fait le 29 décembre 2026** : 37 pages au menu, toutes remplies. Chaque ancien lien mène au bloc, là où il est parti ; les 6 082 données du catalogue sont toutes là. La recherche groupe les chiffres par page, et chaque page nomme ses propres sources. Un modèle commun pose le titre, le sommaire, trois pages voisines et la méthode. Deux pages dépassent encore douze blocs, « Économie » et « Coût de la vie » : elles se rangent au chantier 19.
-4. Une seule maison par information : les quatre doublons réunis, et le contrôle automatique.
+4. Une seule maison par information : les quatre doublons réunis, et le contrôle automatique. **Fait le 29 décembre 2026** : les habitants ne sont plus écrits que dans un fichier, les bourses et l'inscription dans celui de l'éducation, les coupures dans celui du logement. La rentrée n'a plus qu'une ligne. Le contrôle a trouvé un cinquième doublon, ce qu'on retire de la paie (6,3 % et 500 F) : réuni aussi. Neuf lignes en double sont parties de « Toutes les données ». En passant, une erreur corrigée : les 18 000 F de fournitures ne comptent pas le sac. Le calcul de la rentrée passera sur « École et examens » au chantier 23.
 
 **Ton rôle** : montrer la maquette B à trois à cinq personnes avant l'étape 2.  
 **Fini quand** : rien de ce qui est sur le site aujourd'hui n'a disparu, et le menu ne montre que des pages remplies.

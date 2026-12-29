@@ -544,6 +544,8 @@ export interface Logement {
     puissance_2011: number;
     coupures: number;
     coupures_2010: number;
+    /** Ce que l'État veut atteindre. */
+    coupures_but: { annee: number; heures: number };
     par_habitant: number;
     par_habitant_monde: number;
   };
@@ -725,6 +727,8 @@ export interface Population {
   regions: PreuvePrix & { liste: RegionPeuplee[] };
   /** Par sous-préfecture : la ville et ses villages, de la plus peuplée à la moins peuplée. */
   villes: PreuvePrix & { liste: { nom: string; region: string; habitants: number; en_2014: number }[] };
+  /** Les communes d'Abidjan qui ne sont pas dans `villes`. */
+  communes: PreuvePrix & { liste: { nom: string; habitants: number }[] };
   croissance: PreuvePrix & { recensements: { annee: number; habitants: number }[]; /** Scénario moyen. */ projections: { annee: number; habitants: number }[] };
   /** Mesurés aux recensements : une valeur par année de `annees`. */
   reperes: PreuvePrix & { annees: number[]; indicateurs: { id: string; nom: string; unite: string; valeurs: number[] }[] };
@@ -766,8 +770,8 @@ export interface Education {
   /** Reprend l'année qui suit `anciennes`, sans trou. */
   sessions: PreuvePrix & { liste: SessionExamens[] };
   directions: PreuvePrix & { annee: number; liste: { id: string; nom: string; cepe: Resultat; bepc: Resultat; bac: Resultat }[] };
-  /** Par an, en francs. `faculte` : ce que la faculté ajoute. `boursiers` : des étudiants sur 100. */
-  universite: PreuvePrix & { niveaux: { id: string; nom: string; inscription: number; bourse: number }[]; faculte: { nom: string; prix: Intervalle }[]; prive: Intervalle; boursiers: number };
+  /** Par an, en francs. `faculte` : ce que la faculté ajoute. `boursiers` : des étudiants sur 100. `secours` : pour ceux qui n'ont pas la bourse. */
+  universite: PreuvePrix & { secours: number; niveaux: { id: string; nom: string; inscription: number; bourse: number }[]; faculte: { nom: string; prix: Intervalle }[]; prive: Intervalle; boursiers: number };
   bourse_scolaire: PreuvePrix & { montant: number };
   technique: PreuvePrix & { etablissements: number; eleves: number; filles: number };
 }
@@ -1297,7 +1301,6 @@ export interface CoutDeLaVie {
   /** Au collège public. `pret` et `achat` : les huit livres de 6e et de 5e, loués ou achetés. */
   ecole: PreuvePrix & { inscription: number; pret: number; achat: number; fournitures: number; tenue: number };
   /** `inscription` par an, en licence dans le public. */
-  etudes: PreuvePrix & { bourses: { id: string; nom: string; par_an: number }[]; secours: number; inscription: number };
   chambre: PreuvePrix & { double: number; seule: number };
   /** La pension de la CNPS, par mois. `proportionnelle` : pour une carrière incomplète. */
   retraite: PreuvePrix & { minimum: number; avant: number; proportionnelle: number };
@@ -1320,8 +1323,6 @@ export interface APied {
 }
 
 export interface Quartier {
-  /** Le temps moyen sans courant, en heures par an, dans tout le pays. */
-  courant: PreuvePrix & { heures: number; avant: { annee: number; heures: number }; but: { annee: number; heures: number } };
   pluie: PreuvePrix & { communes: { nom: string; sites: number }[] };
   bruit: PreuvePrix & { depuis: string; plaintes: number; reclamations: number; contraventions: number; zones: { nom: string; plaintes: number }[]; amende: Record<'jour' | 'nuit', [number, number]> };
   ordures: PreuvePrix & { tonnes: [number, number] };

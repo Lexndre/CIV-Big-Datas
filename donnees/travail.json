@@ -485,7 +485,6 @@
     "fiabilite": "C",
     "collecte_le": "2026-12-29",
     "verifie_le": null,
-    "salarie": 6.3,
     "patron": 7.7,
     "plafond": 3375000,
     "famille": 5,
@@ -495,7 +494,6 @@
       5
     ],
     "petit_plafond": 70000,
-    "cmu": 500,
     "independant": 12
   }
 }

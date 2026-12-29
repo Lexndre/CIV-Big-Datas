@@ -63,7 +63,9 @@ const Courant = ({ courant, compteurs }: Donnees) => (
           'Les coupures, en un an',
           <>
             {nombre(courant.coupures, 1)} heures
-            <small>contre {courant.coupures_2010} heures en 2010</small>
+            <small>
+              contre {courant.coupures_2010} heures en 2010. Prévu pour {courant.coupures_but.annee}{INSECABLE}: {courant.coupures_but.heures} heures
+            </small>
           </>,
         ],
         [

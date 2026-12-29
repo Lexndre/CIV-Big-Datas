@@ -70,7 +70,7 @@ npx playwright install chromium
 | `donnees/villes/` | Une carte par grande ville et ses petites rues, écrites par `outils/ville.py` |
 | `donnees/pays.json` | Districts, départements et limites du pays, écrits par `outils/pays.py` |
 | `donnees/decret-1980.json` | Quartiers que le décret de 1980 donne à chaque commune |
-| `donnees/reperes.json` | Population et santé privée : nombres partagés par plusieurs pages |
+| `donnees/sante-privee.json` | Santé privée : lieux et personnel |
 | `donnees/petites-donnees.json` | Données isolées, sans domaine à elles |
 | `reference/`, `generateur/` | Maquette d'origine et code Python qui l'a dessinée |
 
@@ -80,6 +80,7 @@ L'hébergement doit renvoyer `index.html` pour toutes les adresses du site, car 
 
 Aucune donnée n'est trop petite. Tout ce qui suit apparaît aussi dans le catalogue, avec recherche et téléchargement.
 
+- **Un chiffre ne s'écrit qu'une fois.** Avant d'ajouter un nombre, cherche s'il est déjà dans `donnees/`. Une autre page le lit, elle ne le recopie pas : `src/data/chargement.ts` peut réunir deux fichiers. Les habitants sont dans `population.json`, les bourses dans `education.json`, le courant dans `logement.json`. `tests/unitaires/doublons.test.ts` refuse le même nombre, tiré de la même source, dans deux fichiers. Deux nombres égaux par hasard s'ajoutent à sa liste, avec une explication.
 - **Une donnée isolée :** ajoute une ligne à `donnees/petites-donnees.json` avec sa valeur, son texte, sa source, sa date et sa fiabilité. Un thème nouveau crée son propre filtre dans le catalogue.
 - **Une petite donnée tirée des listes :** ajoute une entrée à `petites` dans le fichier du domaine. Calcule-la depuis `donnees/` au lieu de l'écrire à la main.
 - **Une statistique :** ajoute une entrée à `statistiques`, avec sa forme (`barres`, `camembert`, `histogramme` ou `colonnes`), son interprétation et sa source. Le graphique, son tableau et ses points dans le catalogue suivent.

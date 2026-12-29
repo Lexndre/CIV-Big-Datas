@@ -8,7 +8,7 @@ import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { CoutDeLaVie, Famille as Donnees, PrixOfficiels } from '../../data/types';
 import { preuveDuCalcul } from '../../domaines/calculs';
-import { ECOLES, RYTHMES, entre, fete, milliards, parHabitant, plusieurs, rentree, tontine } from '../../domaines/famille';
+import { ECOLES, entre, fete, milliards, parHabitant, plusieurs, rentree, RYTHMES, tontine } from '../../domaines/famille';
 import { enPart, francs, nombre } from '../../domaines/outils';
 import { CHEMIN_QUESTIONS } from '../../domaines/registre';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
@@ -21,10 +21,10 @@ import marche from '../Marche/Marche.module.css';
 import { NotreCalcul } from '../NotreCalcul';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
+import communs from '../pratique.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { lireNombre } from '../Quantite';
-import communs from '../pratique.module.css';
 import { sourcesDeLaFamille } from '../sources';
 import styles from './Famille.module.css';
 
@@ -219,7 +219,7 @@ function Rentree({ famille, ecole, smig }: Matiere) {
           pour {combien || 0} enfant{combien > 1 && 's'}, soit {enPart((total * combien * 100) / smig.montant)} d'un SMIG.
         </p>
       </div>
-      <Faits lignes={[...lignes.map((l) => [l.nom, francs(l.prix)] as const), ['Chaussures, cotisations, cantine, transport', 'n.d.'] as const]} />
+      <Faits lignes={[...lignes.map((l) => [l.nom, francs(l.prix)] as const), ['Sac, chaussures, cotisations, cantine, transport', 'n.d.'] as const]} />
       <NotreCalcul p={preuveDuCalcul(ecole, ecolage, smig)}>
         {ou.id === 'prive' ? `L'enfant est placé là par l'État. L'école demande ${entre(ecolage.prix)}, souvent ${francs(ecolage.souvent)}.` : 'Un seul prix par ligne, vu en ligne ou dans la presse.'} Le primaire{INSECABLE}: n.d.
       </NotreCalcul>

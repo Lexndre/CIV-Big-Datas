@@ -27,7 +27,7 @@ const [population, economie, education, travail, metiers, cout, budget, prix, ma
   charger('logement'),
   rassembler(),
 ]);
-const bases = { cout, budget, prix, marche, telephone, transport, logement };
+const bases = { cout, budget, prix, marche, telephone, transport, logement, universite: education.universite };
 const net = (t: string) => t.replace(/[\u00a0\u202f]/g, ' ');
 const donnee = (id: string) => catalogue.find((d) => d.id === id)!;
 
@@ -68,7 +68,7 @@ describe('tu fais quoi en ce moment ?', () => {
   const bac = education.sessions.liste.at(-1)!;
   const licence = education.universite.niveaux[0]!;
   const etudiant = compte(vies(bases).find((v) => v.id === 'etudiant')!);
-  const bourse = bourseDuMois(cout.etudes.bourses[0]!.par_an);
+  const bourse = bourseDuMois(licence.bourse);
   const studio = personneSeule(logement.loyers.communes.find((c) => c.nom === 'Yopougon')!.studio[0]);
   const seul = mois(bases, studio);
   const smig = paie(bases, studio);

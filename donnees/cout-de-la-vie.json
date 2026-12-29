@@ -684,49 +684,6 @@
     "fournitures": 18000,
     "tenue": 12000
   },
-  "etudes": {
-    "debut": "2023-01",
-    "fin": null,
-    "sources": [
-      {
-        "nom": "Ministère, foire aux questions sur les bourses",
-        "adresse": "http://www.bourses.enseignement.gouv.ci/public/img/dossiers/DBFOIREAUXQUESTIONS.pdf",
-        "date": null
-      },
-      {
-        "nom": "Le Grand Frère, guide des bourses 2025",
-        "adresse": "https://legrandfrere.africa/guide-complet-des-bourses-detudes-en-cote-divoire-2025/",
-        "date": null
-      },
-      {
-        "nom": "Université virtuelle, frais d'inscription",
-        "adresse": "https://scolarite.uvci.online/main/public/frais_inscription",
-        "date": null
-      }
-    ],
-    "fiabilite": "C",
-    "collecte_le": "2026-12-28",
-    "verifie_le": null,
-    "bourses": [
-      {
-        "id": "l1",
-        "nom": "Licence 1 et 2",
-        "par_an": 240000
-      },
-      {
-        "id": "l3",
-        "nom": "Licence 3 et master 1",
-        "par_an": 480000
-      },
-      {
-        "id": "m2",
-        "nom": "Master 2 et doctorat",
-        "par_an": 600000
-      }
-    ],
-    "secours": 180000,
-    "inscription": 30000
-  },
   "chambre": {
     "debut": "2013-08-22",
     "fin": null,

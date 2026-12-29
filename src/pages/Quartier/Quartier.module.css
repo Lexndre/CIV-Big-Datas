@@ -44,11 +44,18 @@
   border-radius: var(--rayon);
 }
 
+.vers {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+}
+
 .suivi {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 24px;
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
@@ -69,14 +76,6 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-}
-
-.pile {
-  display: flex;
-  flex: 1 1 360px;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
 }
 
 @media (max-width: 900px) {

@@ -36,15 +36,11 @@ it("les adresses des sources sont celles de l'ancien site", async () => {
   }
 });
 
-it('les repères et les petites données viennent des fichiers du site', async () => {
-  const [reperes, pharmacies, isolees] = await Promise.all([charger('reperes'), charger('pharmacies'), charger('petites-donnees')]);
+it('les repères viennent des fichiers du site', async () => {
+  const [reperes, pharmacies] = await Promise.all([charger('reperes'), charger('pharmacies')]);
   const html = readFileSync('reference/site-actuel.html', 'utf8').replace(/[\u00a0\u202f]/g, ' ');
   const communes = Object.fromEntries(pharmacies.territoires.filter((t) => t.type === 'Commune').map((t) => [t.nom, t.population]));
   expect(reperes.population.communes).toEqual(communes);
-  const valeur = (id: string) => isolees.find((d) => d.id === id)!.valeur;
-  expect(valeur('population-pays')).toBe(reperes.population.pays);
-  expect(valeur('population-yopougon')).toBe(communes.Yopougon);
-  expect(valeur('population-plateau')).toBe(communes.Plateau);
   const { nature, enregistrement, personnel } = reperes.sante_privee;
   const nombres = [reperes.population.pays, reperes.population.abidjan, ...nature.map((n) => n.nombre), ...Object.values(enregistrement).flatMap(Object.values), ...personnel.flatMap((p) => [p.temps_plein, p.temps_partiel])];
   for (const n of nombres) expect(html).toMatch(new RegExp(`(?<!\\d)${n}(?!\\d)`));

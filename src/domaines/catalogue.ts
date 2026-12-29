@@ -237,7 +237,7 @@ export async function rassembler(): Promise<Donnee[]> {
   const maison = listeLogement(logement).map(dePage('/logement'));
   const votes = listeViePublique(viePublique).map(dePage('/vie-publique'));
   const calculs = [...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map(dePage('/calculs'));
-  const quotidien = [...listeCout({ cout, budget, prix, marche, telephone }), ...listeVies({ cout, budget, prix, marche, telephone, transport, logement }), ...listeIndice(suivre(anous, fiche, regles, 'garba', new Date().toISOString().slice(0, 10)))].map(dePage('/cout-de-la-vie'));
+  const quotidien = [...listeCout({ cout, budget, prix, marche, telephone }), ...listeVies({ cout, budget, prix, marche, telephone, transport, logement, universite: education.universite }), ...listeIndice(suivre(anous, fiche, regles, 'garba', new Date().toISOString().slice(0, 10)))].map(dePage('/cout-de-la-vie'));
   const preleves = listeNosPrix(nosPrix(anous, fiche, regles, new Date().toISOString().slice(0, 10))).map(dePage('/releves'));
   const deLaCarte = abidjan.faits.map((f): Donnee => ({
     id: `abidjan-${f.id}`,

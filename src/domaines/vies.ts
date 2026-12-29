@@ -1,6 +1,6 @@
 /** Le budget d'une journée et d'un mois : quatre vies, des dépenses que chacun peut changer. */
 import { INSECABLE } from '../contenu/format';
-import type { Logement, Transport } from '../data/types';
+import type { Education, Logement, Transport } from '../data/types';
 import { preuveDuCalcul } from './calculs';
 import type { ChiffreDePage } from './catalogue';
 import { auMilieu, savonType, telephoneDuMois, type BasesDuCout } from './cout';
@@ -11,6 +11,8 @@ import { depenses, habitudes, moinsCher, paie, preuveDuMois, type Foyer } from '
 export interface BasesDesVies extends BasesDuCout {
   transport: Transport;
   logement: Logement;
+  /** Les frais et les bourses : la maison est « Études et formation ». */
+  universite: Education['universite'];
 }
 
 export const JOURS_DU_MOIS = 30;
@@ -56,7 +58,8 @@ const foyer = (bases: BasesDesVies, personnes: number): Foyer => ({
 const foisPar = (n: number, un: string, plusieurs = `${un}s`) => `${n}${INSECABLE}${n > 1 ? plusieurs : un}`;
 
 export function vies(bases: BasesDesVies): Vie[] {
-  const { cout, transport } = bases;
+  const { cout, transport, universite } = bases;
+  const licence = universite.niveaux[0]!;
   const midi = cout.publies.find((p) => p.id === 'garba-2022')!.montant[0];
   const coupe = auMilieu(cout.coupes.salons).milieu!;
   const carte = transport.abonnements.formules.find((f) => f.id === 'eleve')!.montant;
@@ -99,9 +102,9 @@ export function vies(bases: BasesDesVies): Vie[] {
         appeler(1),
         laver(1, 1),
         coiffer(1),
-        { id: 'inscription', nom: "L'inscription", detail: 'Étalée sur douze mois', cout: cout.etudes.inscription / 12 },
+        { id: 'inscription', nom: "L'inscription", detail: 'Étalée sur douze mois', cout: licence.inscription / 12 },
       ],
-      recu: { nom: 'La bourse', montant: bourseDuMois(cout.etudes.bourses[0]!.par_an) },
+      recu: { nom: 'La bourse', montant: bourseDuMois(licence.bourse) },
     },
     {
       id: 'famille',
@@ -141,13 +144,13 @@ export function compte(vie: Vie, saisies: Readonly<Record<string, number | undef
 }
 
 export function preuveDeLaVie(bases: BasesDesVies, id: Vie['id']) {
-  const { cout, transport, telephone, budget } = bases;
+  const { cout, transport, telephone, budget, universite } = bases;
   const midi = cout.publies.find((p) => p.id === 'garba-2022')!;
   const ecole = [midi, transport.abonnements, cout.eau, cout.ecole, cout.coupes];
   return preuveDuCalcul(
     ...{
       eleve: ecole,
-      etudiant: [cout.chambre, cout.universite, transport.abonnements, cout.eau, telephone.usages, cout.menage, cout.coupes, cout.etudes],
+      etudiant: [cout.chambre, cout.universite, transport.abonnements, cout.eau, telephone.usages, cout.menage, cout.coupes, universite],
       famille: [preuveDuMois(bases), ...ecole, telephone.usages, cout.menage],
       age: [preuveDuMois(bases), telephone.usages, cout.menage, cout.coupes, budget.paie, cout.retraite],
     }[id],
@@ -156,7 +159,7 @@ export function preuveDeLaVie(bases: BasesDesVies, id: Vie['id']) {
 export const preuveDesVies = (bases: BasesDesVies) => preuveDuCalcul(...(['eleve', 'etudiant', 'famille', 'age'] as const).map((id) => preuveDeLaVie(bases, id)));
 
 export function listeVies(bases: BasesDesVies): ChiffreDePage[] {
-  const { ecole, etudes, retraite, chambre } = bases.cout;
+  const { retraite, chambre } = bases.cout;
   const mots = 'budget journée mois dépenses vivre';
   const plus: Record<Vie['id'], string> = { eleve: 'élève collège école enfant', etudiant: 'étudiant université fac bourse', famille: 'famille enfants foyer smig', age: 'personne âgée vieux retraité retraite pension' };
   return [
@@ -164,8 +167,6 @@ export function listeVies(bases: BasesDesVies): ChiffreDePage[] {
       const { mois, jour } = compte(v);
       return { id: `budget-${v.id}`, nom: `Le budget d'${v.nom[0]!.toLowerCase()}${v.nom.slice(1)}`, valeur: `${francs(arrondir(mois))} par mois`, detail: `soit ${francs(arrondir(jour))} par jour, à Abidjan, sans la santé ni les habits`, mots: `${mots} ${plus[v.id]}`, lien: '#budgets', sorte: 'Notre calcul', date: bases.marche.bulletin.fin, preuve: preuveDeLaVie(bases, v.id) };
     }),
-    { id: 'rentree', nom: 'La rentrée au collège public', valeur: francs(rentree(bases)), detail: 'inscription, livres loués, fournitures et tenue, en 6e ou en 5e', mots: `${mots} rentrée scolaire inscription manuels fournitures tenue kaki école`, lien: '#rentree', sorte: 'Notre calcul', date: ecole.debut, preuve: preuveDuCalcul(ecole) },
-    ...etudes.bourses.map((b): ChiffreDePage => ({ id: `bourse-${b.id}`, nom: `Bourse d'étudiant, ${b.nom}`, valeur: `${francs(bourseDuMois(b.par_an))} par mois`, detail: `${francs(b.par_an)} par an`, mots: `${mots} bourse étudiant université`, lien: '#bourse', sorte: 'Tarif officiel', date: etudes.debut, preuve: etudes })),
     { id: 'chambre-cite', nom: 'Une chambre en cité universitaire', valeur: `${francs(chambre.double)} par mois`, detail: `chambre à deux, à Abidjan ; ${francs(chambre.seule)} pour une chambre seule, prix de 2013`, mots: `${mots} étudiant crou logement cité u`, lien: '#bourse', sorte: 'Tarif officiel', date: chambre.debut, preuve: chambre },
     { id: 'pension-minimum', nom: 'La plus petite pension de la CNPS', valeur: `${francs(retraite.minimum)} par mois`, detail: `pour un salarié du privé à la retraite, contre ${francs(retraite.avant)} avant 2026`, mots: `${mots} retraite retraité vieux cnps`, lien: '#pension', sorte: 'Tarif officiel', date: retraite.debut, preuve: retraite },
   ];

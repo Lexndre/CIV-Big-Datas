@@ -50,7 +50,7 @@ export const sourcesDesReleves = (regles: Releves['regles'], bulletin: PrixMarch
     { quoi: 'les prix montrés en exemple', sources: bulletin.sources },
   ]);
 
-export const sourcesDuCout = ({ cout, budget, prix, marche, telephone, transport, logement }: BasesDesVies) =>
+export const sourcesDuCout = ({ cout, budget, prix, marche, telephone, transport, logement, universite }: BasesDesVies) =>
   regrouperSources([
     { quoi: 'le garba', sources: cout.publies.flatMap((p) => p.sources) },
     { quoi: "le repas à l'université", sources: cout.universite.sources },
@@ -65,7 +65,7 @@ export const sourcesDuCout = ({ cout, budget, prix, marche, telephone, transport
     { quoi: 'la réparation de téléphone', sources: cout.reparation.sources },
     { quoi: 'le plombier', sources: cout.plombier.sources },
     { quoi: 'la rentrée', sources: cout.ecole.sources },
-    { quoi: "la bourse et l'inscription", sources: cout.etudes.sources },
+    { quoi: "la bourse et l'inscription", sources: universite.sources },
     { quoi: 'la cité universitaire', sources: cout.chambre.sources },
     { quoi: 'la retraite', sources: [...cout.retraite.sources, ...cout.retraites.sources] },
     { quoi: 'le loyer', sources: logement.loyers.sources },
@@ -110,13 +110,12 @@ export const sourcesDeLEducation = ({ anciennes, sessions, directions }: Educati
     { quoi: 'les examens de 1960 à 2012', sources: anciennes.sources },
   ]);
 
-export const sourcesDesEtudes = ({ universite, bourse_scolaire, technique }: Education, { lire }: Ecoles, { etudes, chambre }: CoutDeLaVie) =>
+export const sourcesDesEtudes = ({ universite, bourse_scolaire, technique }: Education, { lire }: Ecoles, { chambre }: CoutDeLaVie) =>
   regrouperSources([
     { quoi: 'lire et écrire', sources: lire.sources },
     { quoi: "les frais et les bourses de l'université", sources: universite.sources },
     { quoi: 'la bourse scolaire', sources: bourse_scolaire.sources },
     { quoi: "l'enseignement technique", sources: technique.sources },
-    { quoi: 'la bourse, par mois', sources: etudes.sources },
     { quoi: 'la cité universitaire', sources: chambre.sources },
   ]);
 
@@ -197,10 +196,10 @@ export const sourcesDesEntreprises = ({ entreprises, creations }: Travail) =>
 export const sourcesDesMetiers = (metiers: readonly Metier[], { entreprises, salaires }: Travail, lancer: SeLancer, smig: PrixOfficiels['smig']) =>
   regrouperSources([...metiers.flatMap((m) => [...m.paroles, ...m.depenses, ...m.horaires, ...m.departs, ...m.apprentissages].map((p) => ({ quoi: m.nom.toLowerCase(), sources: p.sources }))), { quoi: 'les petits commerces du pays', sources: entreprises.sources }, { quoi: "l'apprentissage", sources: lancer.examen.sources }, { quoi: "l'argent du départ à Abidjan", sources: lancer.capital.sources }, { quoi: 'le SMIG', sources: smig.sources }, { quoi: 'les fonctionnaires', sources: salaires.sources }]);
 
-export const sourcesDuQuartier = (q: Quartier, aPied: APied) =>
+export const sourcesDuQuartier = (q: Quartier, aPied: APied, courant: Logement['courant']) =>
   regrouperSources([
     { quoi: 'les rues, les quartiers et les lieux', sources: preuveAPied(aPied).sources },
-    { quoi: 'les coupures de courant', sources: q.courant.sources },
+    { quoi: 'les coupures de courant', sources: courant.sources },
     { quoi: 'les endroits à risque', sources: q.pluie.sources },
     { quoi: 'le bruit', sources: q.bruit.sources },
     { quoi: 'les ordures', sources: q.ordures.sources },

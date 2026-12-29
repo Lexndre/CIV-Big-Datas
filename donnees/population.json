@@ -618,6 +618,28 @@
     "collecte_le": "2026-12-25",
     "verifie_le": null
   },
+  "communes": {
+    "liste": [
+      { "nom": "Cocody", "habitants": 692583 },
+      { "nom": "Yopougon", "habitants": 1571065 },
+      { "nom": "Abobo", "habitants": 1340083 },
+      { "nom": "Marcory", "habitants": 214061 },
+      { "nom": "Koumassi", "habitants": 412282 },
+      { "nom": "Adjamé", "habitants": 340892 },
+      { "nom": "Port-Bouët", "habitants": 618795 },
+      { "nom": "Treichville", "habitants": 106552 },
+      { "nom": "Plateau", "habitants": 7186 },
+      { "nom": "Attécoubé", "habitants": 313135 }
+    ],
+    "debut": "2021",
+    "fin": null,
+    "sources": [
+      { "nom": "Recensement 2021 (RGPH), repris par City Population", "adresse": "https://www.citypopulation.de/en/ivorycoast/abidjancity/", "date": null }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-23",
+    "verifie_le": null
+  },
   "croissance": {
     "recensements": [
       { "annee": 1975, "habitants": 6709600 },

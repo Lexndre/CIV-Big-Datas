@@ -1,0 +1,67 @@
+{
+ "source": "DEPPS et IQVIA, cartographie des établissements privés",
+ "date": "2023",
+ "nature": [
+  {
+   "nom": "Paramédicaux",
+   "nombre": 1231
+  },
+  {
+   "nom": "Socio-sanitaires",
+   "nombre": 571
+  },
+  {
+   "nom": "Médicaux",
+   "nombre": 565
+  },
+  {
+   "nom": "Pharmacies",
+   "nombre": 448
+  },
+  {
+   "nom": "Médecine traditionnelle",
+   "nombre": 355
+  },
+  {
+   "nom": "Diagnostic",
+   "nombre": 17
+  }
+ ],
+ "enregistrement": {
+  "tous": {
+   "oui": 1409,
+   "non": 1757
+  },
+  "medicaux": {
+   "oui": 372,
+   "non": 193
+  }
+ },
+ "personnel": [
+  {
+   "nom": "Spécialistes",
+   "temps_plein": 401,
+   "temps_partiel": 1090
+  },
+  {
+   "nom": "Généralistes",
+   "temps_plein": 250,
+   "temps_partiel": 414
+  },
+  {
+   "nom": "Infirmiers",
+   "temps_plein": 298,
+   "temps_partiel": 355
+  },
+  {
+   "nom": "Aides-soignants",
+   "temps_plein": 950,
+   "temps_partiel": 437
+  },
+  {
+   "nom": "Dentistes",
+   "temps_plein": 36,
+   "temps_partiel": 39
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 /** Famille et solidarité : la tontine, l'aide, les fêtes, les funérailles et la rentrée. */
 import { INSECABLE } from '../contenu/format';
 import type { CoutDeLaVie, Famille, Intervalle, PreuvePrix } from '../data/types';
+import { preuveDuCalcul } from './calculs';
 import type { ChiffreDePage } from './catalogue';
 import { enPart, francs, nombre } from './outils';
 
@@ -43,7 +44,7 @@ export function rentree(ecole: CoutDeLaVie['ecole'], { ecolage }: Pick<Famille, 
     { nom: "L'inscription en ligne", prix: ou === 'prive' ? ecolage.inscription : ecole.inscription },
     ...(ou === 'prive' ? [{ nom: "Ce que l'école demande", prix: ecolage.souvent }] : []),
     { nom: acheter ? 'Les huit livres, achetés' : 'Les huit livres, loués', prix: acheter ? ecole.achat : ecole.pret },
-    { nom: 'Les cahiers et le sac', prix: ecole.fournitures },
+    { nom: 'Les cahiers et les stylos', prix: ecole.fournitures },
     { nom: 'Une tenue', prix: ecole.tenue },
   ];
   return { lignes, total: lignes.reduce((t, l) => t + l.prix, 0) };
@@ -80,7 +81,7 @@ export function listeFamille({ famille: f, ecole }: BasesDeLaFamille): ChiffreDe
     ligne('funerailles', 'Des funérailles à Abidjan', `plus de ${francs(f.funerailles.familles[0])}`, `dans une famille, avant l'enterrement. Dans une autre : plus de ${francs(f.funerailles.familles[1])}`, 'obsèques décès mort enterrement veillée', '#funerailles', f.funerailles),
     ligne('funerailles-village', 'Des funérailles au village, au plus simple', `environ ${francs(f.village.minimum)}`, `${f.village.lieu}, en 2022. Le cercueil seul : ${entre(f.village.cercueil)}`, 'obsèques décès enterrement cercueil village', '#funerailles', f.village),
     ligne('ecolage', "Ce qu'un collège privé demande à un élève placé par l'État", entre(f.ecolage.prix), `à la rentrée 2026. Un an avant, environ ${francs(f.ecolage.avant)}`, 'rentrée école écolage scolarité affecté privé', '#rentree', f.ecolage, { sorte: 'Prix relevé' }),
-    ...ECOLES.map((e) => ligne(`rentree-${e.id}`, `Une rentrée en 6e, ${e.nom.toLowerCase()}`, francs(rentree(ecole, f, e.id, false).total), 'inscription, livres loués, cahiers et une tenue', 'rentrée école collège fournitures coût', `?ecole=${e.id}#rentree`, f.ecolage, { sorte: 'Notre calcul' })),
+    ...ECOLES.map((e) => ligne(`rentree-${e.id}`, `Une rentrée en 6e, ${e.nom.toLowerCase()}`, francs(rentree(ecole, f, e.id, false).total), 'inscription, livres loués, cahiers et une tenue, sans le sac', 'rentrée scolaire école collège manuels fournitures tenue kaki coût', `?ecole=${e.id}#rentree`, e.id === 'public' ? ecole : preuveDuCalcul(f.ecolage, ecole), { sorte: 'Notre calcul' })),
     ligne('inquietude-ecole', "S'inquiètent d'abord des frais d'école", enPart(f.inquietude.ecole), `${adultes}. La santé : ${enPart(f.inquietude.sante)}`, 'inquiétude argent école santé', '#coup-dur', f.inquietude),
   ];
 }

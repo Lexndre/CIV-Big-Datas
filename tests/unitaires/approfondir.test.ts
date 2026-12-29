@@ -62,7 +62,7 @@ it('chaque nouvelle donnée a sa source, sa date et sa note', () => {
     expect(p.debut).toMatch(/^\d{4}/);
     expect(p.fiabilite).toMatch(/^[A-D]$/);
     expect(p.collecte_le).toBe('2026-12-29');
-    for (const s of p.sources) expect(s.adresse).toMatch(/^https:\/\//);
+    for (const s of p.sources) expect(s.adresse).toMatch(/^https?:\/\//);
   }
 });
 

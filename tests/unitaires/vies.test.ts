@@ -3,8 +3,8 @@ import { charger } from '../../src/data/chargement';
 import { mois as moisAuSmig } from '../../src/domaines/smig';
 import { compte, listeVies, preuveDesVies, rentree, vies, type Vie } from '../../src/domaines/vies';
 
-const [cout, budget, prix, marche, telephone, transport, logement] = await Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('telephone'), charger('transport'), charger('logement')]);
-const bases = { cout, budget, prix, marche, telephone, transport, logement };
+const [cout, budget, prix, marche, telephone, transport, logement, { universite }] = await Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('telephone'), charger('transport'), charger('logement'), charger('education')]);
+const bases = { cout, budget, prix, marche, telephone, transport, logement, universite };
 const tous = vies(bases);
 const vie = (id: Vie['id']) => tous.find((v) => v.id === id)!;
 

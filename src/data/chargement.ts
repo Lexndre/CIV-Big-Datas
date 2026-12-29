@@ -1,4 +1,13 @@
-import type { CarteVille, Donnees, RuesCommune } from './types';
+import type { CarteVille, Donnees, Population, Reperes, RuesCommune } from './types';
+
+/** Les nombres d'habitants dont toutes les pages ont besoin. Trois communes du district et Brofodoumé sont déjà dans la liste des villes. */
+const enReperes = ({ pays, regions, villes, communes }: Population): Reperes['population'] => ({
+  source: communes.sources[0]!.nom,
+  date: communes.debut,
+  pays: pays.habitants,
+  abidjan: regions.liste.find((r) => r.id === 'abidjan')!.habitants,
+  communes: Object.fromEntries([...communes.liste, ...villes.liste.filter((v) => v.region === 'abidjan' && v.nom !== 'Abidjan')].map((c) => [c.nom, c.habitants])),
+});
 
 /** Un fichier par domaine, chargé à la demande. À remplacer par des appels à l'API le jour venu. */
 const FICHIERS: { [D in keyof Donnees]: () => Promise<{ default: unknown }> } = {
@@ -10,7 +19,11 @@ const FICHIERS: { [D in keyof Donnees]: () => Promise<{ default: unknown }> } = 
   'abidjan-points': () => import('../../donnees/abidjan-points.json'),
   'stats-communes': () => import('../../donnees/stats-communes.json'),
   'decret-1980': () => import('../../donnees/decret-1980.json'),
-  reperes: () => import('../../donnees/reperes.json'),
+  // Les habitants ne sont écrits que dans population.json : ici, on les lit.
+  reperes: async () => {
+    const [population, sante_privee] = await Promise.all([import('../../donnees/population.json'), import('../../donnees/sante-privee.json')]);
+    return { default: { population: enReperes(population.default as unknown as Population), sante_privee: sante_privee.default } };
+  },
   'prix-officiels': () => import('../../donnees/prix-officiels.json'),
   'prix-marche': () => import('../../donnees/prix-marche.json'),
   transport: async () => {
@@ -22,7 +35,12 @@ const FICHIERS: { [D in keyof Donnees]: () => Promise<{ default: unknown }> } = 
   education: () => import('../../donnees/education.json'),
   ecoles: () => import('../../donnees/ecoles.json'),
   economie: () => import('../../donnees/economie.json'),
-  travail: () => import('../../donnees/travail.json'),
+  // Ce qu'on retire de la paie n'est écrit que dans budget-du-mois.json.
+  travail: async () => {
+    const [travail, budget] = await Promise.all([import('../../donnees/travail.json'), import('../../donnees/budget-du-mois.json')]);
+    const { retraite: salarie, cmu } = budget.default.paie;
+    return { default: { ...travail.default, cotisations: { ...travail.default.cotisations, salarie, cmu } } };
+  },
   metiers: () => import('../../donnees/metiers.json'),
   famille: () => import('../../donnees/famille.json'),
   'se-soigner': () => import('../../donnees/se-soigner.json'),

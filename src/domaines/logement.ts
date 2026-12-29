@@ -3,8 +3,8 @@ import { INSECABLE } from '../contenu/format';
 import type { CommuneALouer, FoyersDunLieu, Logement, PreuvePrix, PrixOfficiels, TerrainsDunLieu } from '../data/types';
 import type { ChiffreDePage } from './catalogue';
 import { entre } from './famille';
-import { enPart, francs, nombre } from './outils';
 import { derniereAnnee } from './nature';
+import { enPart, francs, nombre } from './outils';
 import { gros } from './telephone';
 
 /** Les mots difficiles de la page, avec une phrase de tous les jours. */
@@ -72,6 +72,8 @@ export type Mesure = (typeof MESURES)[number];
 /** Ce que chaque client de l'eau utilise en un jour, en litres. */
 export const litresParJour = ({ facture, clients }: Logement['robinet']['zones'][number]): number => (facture * 1000) / clients / 365;
 
+const COUPURE = 'coupure coupé électricité courant délestage panne cie';
+
 export function listeLogement(l: Logement): ChiffreDePage[] {
   const { foyers, statut, manque, loyers, bail, terrains, courant, barrages, appareils, robinet, branchement, corvee, evolution, ailleurs, ciment, compteurs } = l;
   const donnee = (id: string, nom: string, valeur: string, detail: string, mots: string, lien: string, date: string, preuve: PreuvePrix, sorte: ChiffreDePage['sorte'] = 'Petite donnée'): ChiffreDePage => ({ id: `logement-${id}`, nom, valeur, detail, mots, lien, sorte, date, preuve });
@@ -90,7 +92,8 @@ export function listeLogement(l: Logement): ChiffreDePage[] {
     elec('abonnes', "Abonnés à l'électricité", gros(courant.abonnes), 'en septembre 2026', '2026-09'),
     elec('localites', 'Localités où passe le réseau', enPart(courant.part_localites), `${nombre(courant.localites)} localités. Tous les foyers n'y sont pas branchés`, '2026-12'),
     elec('puissance', 'Puissance des centrales', `${nombre(courant.puissance)}${INSECABLE}MW`, 'en novembre 2026', '2026-11'),
-    elec('coupures', 'Coupures de courant en un an', `${nombre(courant.coupures, 1)} heures`, `en moyenne, en 2025. C'était ${courant.coupures_2010} heures en 2010`),
+    { ...elec('coupures-but', `Coupures de courant, prévu pour ${courant.coupures_but.annee}`, `${courant.coupures_but.heures} heures`, "par an, c'est l'objectif de l'État"), mots: COUPURE },
+    { ...elec('coupures', 'Coupures de courant en un an', `${nombre(courant.coupures, 1)} heures`, `en moyenne, en 2025. C'était ${courant.coupures_2010} heures en 2010`), mots: COUPURE },
     elec('habitant', 'Électricité par habitant en un an', `${nombre(courant.par_habitant)}${INSECABLE}kWh`, `en 2024. Dans le monde\u00a0: ${nombre(courant.par_habitant_monde)}`, '2024'),
     ...barrages.liste.map((b) => donnee(`barrage-${b.nom}`, `Barrage de ${b.nom}`, `${b.mw}${INSECABLE}MW`, `sur le ${b.fleuve}, depuis ${b.annee}`, 'électricité hydraulique fleuve énergie', '#barrages', String(b.annee), barrages)),
     ...appareils.liste.map((a) => donnee(`appareil-${a.id}`, `${a.nom}, puissance`, `${nombre(a.watts)}${INSECABLE}watts`, 'ordre de grandeur', 'électricité consommation facture', `?appareil=${a.id}#appareils`, appareils.debut, appareils, 'Estimation')),

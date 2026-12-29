@@ -42,6 +42,7 @@ export function listeEducation(education: Education): ChiffreDePage[] {
       { ...fac, id: `fac-inscription-${n.id}`, nom: `S'inscrire à l'université publique, ${n.nom}`, valeur: francs(n.inscription), detail: 'par an, sans les frais de la faculté', sorte: 'Tarif officiel' },
       { ...fac, id: `fac-bourse-${n.id}`, nom: `Bourse d'université, ${n.nom}`, valeur: francs(n.bourse), detail: `par an, soit ${francs(n.bourse / 12)} par mois`, sorte: 'Tarif officiel' },
     ]),
+    { ...fac, id: 'fac-secours', nom: "Le secours de l'université", valeur: francs(universite.secours), detail: "par an, sur dossier, pour un étudiant sans bourse", lien: '#bourse', sorte: 'Tarif officiel' },
     { ...fac, id: 'fac-privee', nom: 'Université privée', valeur: entre(universite.prive), detail: 'par an, prix libres', sorte: 'Prix relevé' },
     { id: 'bourse-scolaire', nom: 'Bourse de collège et de lycée', valeur: francs(bourse_scolaire.montant), detail: "pour l'année, selon les notes et les moyens de la famille", mots: 'bourse élève aide collège lycée', lien: '#bourse-scolaire', sorte: 'Tarif officiel', date: bourse_scolaire.debut, preuve: bourse_scolaire },
     { id: 'technique', nom: "Élèves de l'enseignement technique", valeur: nombre(technique.eleves), detail: `dans ${nombre(technique.etablissements)} établissements, en ${technique.debut}`, mots: 'lycée technique professionnel formation métier cap bt', lien: '#technique', sorte: 'Chiffre clé', date: '2025', preuve: technique },

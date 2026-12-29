@@ -1,27 +1,4 @@
 {
-  "courant": {
-    "debut": "2025",
-    "fin": null,
-    "sources": [
-      {
-        "nom": "Sika Finance, les chantiers de CI-Énergies",
-        "adresse": "https://www.sikafinance.com/marches/cote-divoire-500-chantiers-engages-pour-ameliorer-la-qualite-de-la-fourniture-delectricite_66465",
-        "date": "2026-12"
-      }
-    ],
-    "fiabilite": "C",
-    "collecte_le": "2026-12-29",
-    "verifie_le": null,
-    "heures": 18.6,
-    "avant": {
-      "annee": 2010,
-      "heures": 56
-    },
-    "but": {
-      "annee": 2030,
-      "heures": 12
-    }
-  },
   "pluie": {
     "debut": "2024-02",
     "fin": null,

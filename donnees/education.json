@@ -761,11 +761,22 @@
         "nom": "Le Grand Frère, les bourses",
         "adresse": "https://legrandfrere.africa/guide-complet-des-bourses-detudes-en-cote-divoire-2025/",
         "date": "2025-12"
+      },
+      {
+        "nom": "Ministère, foire aux questions sur les bourses",
+        "adresse": "http://www.bourses.enseignement.gouv.ci/public/img/dossiers/DBFOIREAUXQUESTIONS.pdf",
+        "date": null
+      },
+      {
+        "nom": "Université virtuelle, frais d'inscription",
+        "adresse": "https://scolarite.uvci.online/main/public/frais_inscription",
+        "date": null
       }
     ],
     "fiabilite": "C",
     "collecte_le": "2026-12-29",
     "verifie_le": null,
+    "secours": 180000,
     "niveaux": [
       {
         "id": "licence",

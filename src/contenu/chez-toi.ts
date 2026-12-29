@@ -120,7 +120,7 @@ export const SITUATIONS: readonly Situation[] = [
         apres: 'avec la bourse de licence 1 et 2, sans compter la santé ni les habits.',
         lignes: { unite: 'F', liste: [{ nom: 'Ce que tu dépenses', de: 32_700 }, { nom: 'La bourse, par mois', de: 20_000 }] },
         calcul: true,
-        source: 'Le Grand Frère, guide des bourses 2025 ; CROU de Daloa ; France 24',
+        source: 'Le Grand Frère, les bourses ; CROU de Daloa ; France 24',
         date: '2026-12-20',
         lien: { vers: '/cout-de-la-vie#budgets', nom: 'Refais le calcul avec tes prix' },
       },

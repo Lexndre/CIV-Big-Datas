@@ -48,7 +48,7 @@ export default function Etudes() {
       <Rangee>
         <Universite {...donnees} />
         <div className={famille.pile}>
-          <BourseDuMois cout={cout} />
+          <BourseDuMois cout={cout} universite={donnees.universite} />
           <Bourse {...donnees} />
         </div>
       </Rangee>
