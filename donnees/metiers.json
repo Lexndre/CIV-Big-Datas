@@ -9,6 +9,29 @@
       "paroles": [
         {
           "sorte": "reste",
+          "bas": 75000,
+          "haut": 80000,
+          "sens": null,
+          "par": "semaine",
+          "qui": "Un tenancier, avec un associé",
+          "ou": "Adjamé",
+          "a_savoir": "À partager entre deux personnes.",
+          "debut": "2021-02-08",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Educarriere, la vente de garba",
+              "adresse": "https://news.educarriere.ci/news-33844-la-vente-de-garba-un-business-qui-nourrit-son-homme.html",
+              "date": "2021-02-08"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null,
+          "personnes": 2
+        },
+        {
+          "sorte": "reste",
           "bas": 100000,
           "haut": null,
           "sens": null,
@@ -35,7 +58,7 @@
           "haut": 260000,
           "sens": null,
           "par": "jour",
-          "qui": "Le même tenancier",
+          "qui": "Le tenancier aux 100 000 F",
           "ou": "Yopougon",
           "a_savoir": null,
           "debut": "2022-01-19",
@@ -73,7 +96,53 @@
           "collecte_le": "2026-12-28",
           "verifie_le": null
         }
-      ]
+      ],
+      "depenses": [
+        {
+          "nom": "La patente",
+          "bas": 7000,
+          "haut": 8000,
+          "sens": null,
+          "par": "mois",
+          "ou": "Yopougon",
+          "calcul": null,
+          "debut": "2022-01-19",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Connectionivoirienne, reportage sur les garbadromes",
+              "adresse": "https://connectionivoirienne.net/2022/01/19/cote-divoire-de-la-baraque-a-lechoppe-plus-attirante-le-garbadrome-fait-vivre-tenanciers-et-clients-reportage/",
+              "date": "2022-01-19"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ],
+      "horaires": [],
+      "departs": [
+        {
+          "nom": "Les ustensiles de cuisine, sans le local",
+          "bas": 250000,
+          "haut": null,
+          "sens": null,
+          "ou": "Abidjan",
+          "debut": "2021-02-08",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Educarriere, la vente de garba",
+              "adresse": "https://news.educarriere.ci/news-33844-la-vente-de-garba-un-business-qui-nourrit-son-homme.html",
+              "date": "2021-02-08"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        }
+      ],
+      "apprentissages": []
     },
     {
       "id": "repas",
@@ -104,7 +173,52 @@
           "collecte_le": "2026-12-28",
           "verifie_le": null
         }
-      ]
+      ],
+      "depenses": [
+        {
+          "nom": "Les boules d'attiéké",
+          "bas": 12500,
+          "haut": null,
+          "sens": null,
+          "par": "jour",
+          "ou": "Treichville",
+          "calcul": "Trois boules lui coûtent 500 F, elle les revend 200 F chacune. Pour 15 000 F de ventes, il lui faut 75 boules : il lui reste 2 500 F sur l'attiéké. Pour l'alloco : n.d.",
+          "debut": "2026-09-01",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Guineematin, une vendeuse d'attiéké",
+              "adresse": "https://guineematin.com/2026/09/01/je-me-leve-a-4-heures-pour-rentrer-tard-le-quotidien-eprouvant-dune-guineenne-vendeuse-dattieke-abidjan-cote-divoire/",
+              "date": "2026-09-01"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ],
+      "horaires": [
+        {
+          "texte": "de 4 h du matin à tard le soir",
+          "heures": null,
+          "qui": "Une vendeuse",
+          "ou": "Treichville",
+          "debut": "2026-09-01",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Guineematin, une vendeuse d'attiéké",
+              "adresse": "https://guineematin.com/2026/09/01/je-me-leve-a-4-heures-pour-rentrer-tard-le-quotidien-eprouvant-dune-guineenne-vendeuse-dattieke-abidjan-cote-divoire/",
+              "date": "2026-09-01"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ],
+      "departs": [],
+      "apprentissages": []
     },
     {
       "id": "marche",
@@ -113,6 +227,28 @@
       "mots": "vendeuse commerçante légumes fruits étal vivrier",
       "activite": "Fruits et légumes au marché",
       "paroles": [
+        {
+          "sorte": "reste",
+          "bas": 1000,
+          "haut": null,
+          "sens": "environ",
+          "par": "jour",
+          "qui": "Des vendeuses sans marchandise à elles",
+          "ou": "Bouaké",
+          "a_savoir": "Une grossiste leur donne la marchandise à crédit. Vers 11 heures, elles ont tout vendu.",
+          "debut": "2022-12-01",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Banque mondiale, enquête sur les petites entreprises informelles",
+              "adresse": "https://documents1.worldbank.org/curated/en/099121323133024269/pdf/P176507075608c09408c3206cf4fdee582c.pdf",
+              "date": "2022-12-01"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        },
         {
           "sorte": "reste",
           "bas": 2000,
@@ -135,7 +271,72 @@
           "collecte_le": "2026-12-28",
           "verifie_le": null
         }
-      ]
+      ],
+      "depenses": [
+        {
+          "nom": "La taxe du marché",
+          "bas": 200,
+          "haut": null,
+          "sens": null,
+          "par": "jour",
+          "ou": "Yopougon",
+          "calcul": null,
+          "debut": "2018-07-01",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Connectionivoirienne, les marchés de l'aube",
+              "adresse": "https://connectionivoirienne.net/2018/07/01/insecurite-sommeil-pluies-en-cote-divoire-rien-narretent-les-marches-de-laube-a-abidjan-magazine/",
+              "date": "2018-07-01"
+            }
+          ],
+          "fiabilite": "D",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ],
+      "horaires": [
+        {
+          "texte": "jusqu'à 8 h du matin",
+          "heures": null,
+          "qui": "Un marché de l'aube",
+          "ou": "Yopougon",
+          "debut": "2018-07-01",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Connectionivoirienne, les marchés de l'aube",
+              "adresse": "https://connectionivoirienne.net/2018/07/01/insecurite-sommeil-pluies-en-cote-divoire-rien-narretent-les-marches-de-laube-a-abidjan-magazine/",
+              "date": "2018-07-01"
+            }
+          ],
+          "fiabilite": "D",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ],
+      "departs": [
+        {
+          "nom": "La marchandise, prise à crédit chez une grossiste",
+          "bas": 0,
+          "haut": null,
+          "sens": null,
+          "ou": "Bouaké",
+          "debut": "2022-12-01",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Banque mondiale, enquête sur les petites entreprises informelles",
+              "adresse": "https://documents1.worldbank.org/curated/en/099121323133024269/pdf/P176507075608c09408c3206cf4fdee582c.pdf",
+              "date": "2022-12-01"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        }
+      ],
+      "apprentissages": []
     },
     {
       "id": "boutique",
@@ -143,7 +344,11 @@
       "detail": "Tenir la boutique du quartier : riz, huile, savon, lait, sucre",
       "mots": "boutiquier commerçant supérette magasin",
       "activite": "Boutique ou supérette",
-      "paroles": []
+      "paroles": [],
+      "depenses": [],
+      "horaires": [],
+      "departs": [],
+      "apprentissages": []
     },
     {
       "id": "coiffure",
@@ -151,7 +356,65 @@
       "detail": "Couper, tresser, poser des mèches, en salon ou à la maison",
       "mots": "coiffeur coiffeuse tresseuse salon nattes beauté",
       "activite": "Coiffure et beauté",
-      "paroles": []
+      "paroles": [],
+      "depenses": [],
+      "horaires": [
+        {
+          "texte": "de 8 h à 20 h",
+          "heures": 12,
+          "qui": "Un salon, hors des fêtes",
+          "ou": "Cocody",
+          "debut": "2026-12-24",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Le Banco, les salons de coiffure avant Noël",
+              "adresse": "https://www.lebanco.net/news/52291-cote-divoire-fetes-de-fin-dannee-embouteillages-dans-les-salons-de-coiffure-reportage.html",
+              "date": "2026-12-24"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        }
+      ],
+      "departs": [],
+      "apprentissages": [
+        {
+          "texte": "4 ans",
+          "qui": "Une tresseuse, chez une patronne",
+          "ou": "Abengourou",
+          "debut": "2021-01-01",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Abidjan.net, le métier de tresseuse",
+              "adresse": "https://news.abidjan.net/articles/687836/index",
+              "date": "2021-01-01"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        },
+        {
+          "texte": "12 mois, gratuit",
+          "qui": "L'AGEFOP, en entreprise",
+          "ou": "Côte d'Ivoire",
+          "debut": "2024-03-19",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "AGEFOP, coiffure",
+              "adresse": "https://www.agefop.ci/index.php/formation/coiffeur-coiffeuse",
+              "date": "2024-03-19"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        }
+      ]
     },
     {
       "id": "couture",
@@ -180,6 +443,84 @@
           ],
           "fiabilite": "C",
           "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ],
+      "depenses": [],
+      "horaires": [
+        {
+          "texte": "de 7 h à 19 h",
+          "heures": 12,
+          "qui": "Un couturier, à ses débuts",
+          "ou": "Adjamé",
+          "debut": "2026-07-05",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Guineematin, un atelier de couture",
+              "adresse": "https://guineematin.com/2026/07/05/",
+              "date": "2026-07-05"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ],
+      "departs": [
+        {
+          "nom": "Une machine à pédale, avec sa table",
+          "bas": 89900,
+          "haut": null,
+          "sens": null,
+          "ou": "En ligne",
+          "debut": "2026-12-29",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Jumia, les machines à coudre",
+              "adresse": "https://www.jumia.ci/couture-machines-coudre/",
+              "date": null
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        }
+      ],
+      "apprentissages": [
+        {
+          "texte": "5 ans",
+          "qui": "Un couturier, dans un atelier",
+          "ou": "Adjamé",
+          "debut": "2026-07-05",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Guineematin, un atelier de couture",
+              "adresse": "https://guineematin.com/2026/07/05/",
+              "date": "2026-07-05"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        },
+        {
+          "texte": "12 mois, gratuit",
+          "qui": "L'AGEFOP, en entreprise",
+          "ou": "Côte d'Ivoire",
+          "debut": "2024-03-19",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "AGEFOP, couture",
+              "adresse": "https://www.agefop.ci/index.php/formation/couturier-couturiere",
+              "date": "2024-03-19"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
           "verifie_le": null
         }
       ]
@@ -235,7 +576,69 @@
           "collecte_le": "2026-12-28",
           "verifie_le": null
         }
-      ]
+      ],
+      "depenses": [],
+      "horaires": [],
+      "departs": [
+        {
+          "nom": "Le fonds demandé par Wave",
+          "bas": 300000,
+          "haut": 750000,
+          "sens": null,
+          "ou": "Côte d'Ivoire",
+          "debut": "2024-03-06",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Digital Mag, ouvrir une agence de transfert",
+              "adresse": "https://digitalmag.ci/cote-divoire-conditions-pour-ouvrir-une-agence-de-transfert-dargent/",
+              "date": "2024-03-06"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        },
+        {
+          "nom": "Le compte demandé par Orange",
+          "bas": 150000,
+          "haut": null,
+          "sens": "au moins",
+          "ou": "Côte d'Ivoire",
+          "debut": "2024-03-06",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Digital Mag, ouvrir une agence de transfert",
+              "adresse": "https://digitalmag.ci/cote-divoire-conditions-pour-ouvrir-une-agence-de-transfert-dargent/",
+              "date": "2024-03-06"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        },
+        {
+          "nom": "La puce demandée par Moov",
+          "bas": 50000,
+          "haut": null,
+          "sens": "au moins",
+          "ou": "Côte d'Ivoire",
+          "debut": "2024-03-06",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Digital Mag, ouvrir une agence de transfert",
+              "adresse": "https://digitalmag.ci/cote-divoire-conditions-pour-ouvrir-une-agence-de-transfert-dargent/",
+              "date": "2024-03-06"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        }
+      ],
+      "apprentissages": []
     },
     {
       "id": "apprenti-gbaka",
@@ -288,7 +691,11 @@
           "collecte_le": "2026-12-28",
           "verifie_le": null
         }
-      ]
+      ],
+      "depenses": [],
+      "horaires": [],
+      "departs": [],
+      "apprentissages": []
     },
     {
       "id": "chauffeur-gbaka",
@@ -319,7 +726,53 @@
           "collecte_le": "2026-12-28",
           "verifie_le": null
         }
-      ]
+      ],
+      "depenses": [
+        {
+          "nom": "Le propriétaire du gbaka",
+          "bas": 20000,
+          "haut": 30000,
+          "sens": null,
+          "par": "jour",
+          "ou": "Abidjan",
+          "calcul": null,
+          "debut": "2022-01-08",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Le360 Afrique, les gbakas d'Abidjan",
+              "adresse": "https://afrique.le360.ma/cote-divoire/societe/2022/01/08/36610-abidjan-les-gbaka-ces-minibus-tant-hais-mais-indispensables-pour-le-transport-36610/",
+              "date": "2022-01-08"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        }
+      ],
+      "horaires": [],
+      "departs": [
+        {
+          "nom": "Le permis, sans l'auto-école",
+          "bas": 28500,
+          "haut": null,
+          "sens": null,
+          "ou": "Côte d'Ivoire",
+          "debut": "2026-12-29",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Ministère des Transports, le permis de conduire",
+              "adresse": "https://www.transports.gouv.ci/sites/default/files/permis_de_conduire.pdf",
+              "date": null
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        }
+      ],
+      "apprentissages": []
     },
     {
       "id": "mototaxi",
@@ -329,6 +782,28 @@
       "activite": null,
       "paroles": [
         {
+          "sorte": "reste",
+          "bas": 2000,
+          "haut": null,
+          "sens": "environ",
+          "par": "jour",
+          "qui": "Une étude auprès des conducteurs",
+          "ou": "Korhogo et Bouaké",
+          "a_savoir": "Le gain moyen d'une moto à deux roues. Avec un tricycle, c'est 3 000 F.",
+          "debut": "2023-01-01",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Pluraxes, les accidents de motos-taxis à Korhogo et Bouaké",
+              "adresse": "https://edition-efua.acaref.net/wp-content/uploads/sites/6/2024/01/Akoua-Simon-Toussaint-KOMENAN.pdf",
+              "date": "2024-01-01"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        },
+        {
           "sorte": "rentre",
           "bas": 10000,
           "haut": null,
@@ -336,7 +811,7 @@
           "par": "jour",
           "qui": "Un conducteur",
           "ou": "Bouaké",
-          "a_savoir": "Le conducteur paie ensuite le carburant, puis 1 500 à 2 000 F au propriétaire de la moto.",
+          "a_savoir": null,
           "debut": "2024-03-27",
           "fin": null,
           "sources": [
@@ -350,7 +825,112 @@
           "collecte_le": "2026-12-28",
           "verifie_le": null
         }
-      ]
+      ],
+      "depenses": [
+        {
+          "nom": "Le propriétaire de la moto",
+          "bas": 1500,
+          "haut": 2000,
+          "sens": null,
+          "par": "jour",
+          "ou": "Bouaké",
+          "calcul": null,
+          "debut": "2024-03-27",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Le Banco, les mototaxis de Bouaké",
+              "adresse": "https://lebanco.net/news/48240-cote-divoire-mototaxis-comment-ca-marche-a-bouake.html",
+              "date": "2024-03-27"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        },
+        {
+          "nom": "L'essence",
+          "bas": 2000,
+          "haut": null,
+          "sens": null,
+          "par": "plein",
+          "ou": "Vavoua",
+          "calcul": null,
+          "debut": "2025-10-03",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "AIP, les motos-taxis de Vavoua",
+              "adresse": "https://www.aip.ci/258130/cote-divoire-aip-les-motos-taxis-electriques-seduisent-passagers-et-transporteurs-a-vavoua-reportage/",
+              "date": "2025-10-03"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        }
+      ],
+      "horaires": [],
+      "departs": [
+        {
+          "nom": "Une moto",
+          "bas": 500000,
+          "haut": null,
+          "sens": null,
+          "ou": "Bouaké",
+          "debut": "2024-03-27",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Le Banco, les mototaxis de Bouaké",
+              "adresse": "https://lebanco.net/news/48240-cote-divoire-mototaxis-comment-ca-marche-a-bouake.html",
+              "date": "2024-03-27"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        },
+        {
+          "nom": "Un tricycle électrique",
+          "bas": 1300000,
+          "haut": null,
+          "sens": "environ",
+          "ou": "Vavoua",
+          "debut": "2025-10-03",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "AIP, les motos-taxis de Vavoua",
+              "adresse": "https://www.aip.ci/258130/cote-divoire-aip-les-motos-taxis-electriques-seduisent-passagers-et-transporteurs-a-vavoua-reportage/",
+              "date": "2025-10-03"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        },
+        {
+          "nom": "Le permis moto, sans l'auto-école",
+          "bas": 18500,
+          "haut": null,
+          "sens": null,
+          "ou": "Côte d'Ivoire",
+          "debut": "2026-12-29",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Ministère des Transports, le permis de conduire",
+              "adresse": "https://www.transports.gouv.ci/sites/default/files/permis_de_conduire.pdf",
+              "date": null
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        }
+      ],
+      "apprentissages": []
     },
     {
       "id": "livraison",
@@ -367,7 +947,7 @@
           "par": "jour",
           "qui": "Un livreur",
           "ou": "Abobo",
-          "a_savoir": "Une fois 7 000 F remis à l'employeur, qui possède la moto. Sa journée dure de 6 h à 18 h.",
+          "a_savoir": "L'employeur reprend sa part d'abord, carburant compris.",
           "debut": "2026-07-30",
           "fin": null,
           "sources": [
@@ -381,7 +961,109 @@
           "collecte_le": "2026-12-28",
           "verifie_le": null
         }
-      ]
+      ],
+      "depenses": [
+        {
+          "nom": "L'employeur, qui possède la moto",
+          "bas": 7000,
+          "haut": null,
+          "sens": null,
+          "par": "jour",
+          "ou": "Abobo",
+          "calcul": null,
+          "debut": "2026-07-30",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Connectionivoirienne, les coursiers à moto d'Abidjan",
+              "adresse": "https://connectionivoirienne.net/2026/07/30/enquete-les-coursiers-a-moto-dabidjan-face-a-la-precarite-aux-controles-et-aux-dangers-de-la-route/",
+              "date": "2026-07-30"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ],
+      "horaires": [
+        {
+          "texte": "de 6 h à 18 h",
+          "heures": 12,
+          "qui": "Un livreur",
+          "ou": "Abobo",
+          "debut": "2026-07-30",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Connectionivoirienne, les coursiers à moto d'Abidjan",
+              "adresse": "https://connectionivoirienne.net/2026/07/30/enquete-les-coursiers-a-moto-dabidjan-face-a-la-precarite-aux-controles-et-aux-dangers-de-la-route/",
+              "date": "2026-07-30"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        },
+        {
+          "texte": "jusqu'à 16 heures par jour",
+          "heures": 16,
+          "qui": "Un livreur qui possède sa moto",
+          "ou": "Abidjan",
+          "debut": "2026-07-30",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Connectionivoirienne, les coursiers à moto d'Abidjan",
+              "adresse": "https://connectionivoirienne.net/2026/07/30/enquete-les-coursiers-a-moto-dabidjan-face-a-la-precarite-aux-controles-et-aux-dangers-de-la-route/",
+              "date": "2026-07-30"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ],
+      "departs": [
+        {
+          "nom": "Une moto",
+          "bas": 500000,
+          "haut": null,
+          "sens": null,
+          "ou": "Bouaké",
+          "debut": "2024-03-27",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Le Banco, les mototaxis de Bouaké",
+              "adresse": "https://lebanco.net/news/48240-cote-divoire-mototaxis-comment-ca-marche-a-bouake.html",
+              "date": "2024-03-27"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        },
+        {
+          "nom": "Le permis moto, sans l'auto-école",
+          "bas": 18500,
+          "haut": null,
+          "sens": null,
+          "ou": "Côte d'Ivoire",
+          "debut": "2026-12-29",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Ministère des Transports, le permis de conduire",
+              "adresse": "https://www.transports.gouv.ci/sites/default/files/permis_de_conduire.pdf",
+              "date": null
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        }
+      ],
+      "apprentissages": []
     },
     {
       "id": "mecanique",
@@ -410,6 +1092,45 @@
           ],
           "fiabilite": "C",
           "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
+      ],
+      "depenses": [],
+      "horaires": [],
+      "departs": [],
+      "apprentissages": [
+        {
+          "texte": "jusqu'à 10 ans ou plus",
+          "qui": "Un chercheur, dans des garages",
+          "ou": "Côte d'Ivoire",
+          "debut": "2004-01-01",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Journal des africanistes, l'apprentissage",
+              "adresse": "https://journals.openedition.org/africanistes/7572",
+              "date": "2018-01-01"
+            }
+          ],
+          "fiabilite": "D",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        },
+        {
+          "texte": "12 mois, gratuit",
+          "qui": "L'AGEFOP, en entreprise",
+          "ou": "Côte d'Ivoire",
+          "debut": "2024-03-19",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "AGEFOP, mécanique auto",
+              "adresse": "https://www.agefop.ci/index.php/formation/mecanique-auto",
+              "date": "2024-03-19"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
           "verifie_le": null
         }
       ]
@@ -443,7 +1164,30 @@
           "collecte_le": "2026-12-28",
           "verifie_le": null
         }
-      ]
+      ],
+      "depenses": [],
+      "horaires": [
+        {
+          "texte": "9 h 30 par jour",
+          "heures": 9.5,
+          "qui": "Des ouvriers",
+          "ou": "Quatrième pont",
+          "debut": "2020-12-15",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Connectionivoirienne, le chantier du quatrième pont",
+              "adresse": "https://www.connectionivoirienne.net/2020/12/15/4e-pont-dabidjan-cote-divoire-des-ouvriers-sous-payes-entre-coups-darret-et-reprises-des-travaux/",
+              "date": "2020-12-15"
+            }
+          ],
+          "fiabilite": "D",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        }
+      ],
+      "departs": [],
+      "apprentissages": []
     },
     {
       "id": "cireur",
@@ -474,6 +1218,48 @@
           "collecte_le": "2026-12-28",
           "verifie_le": null
         }
+      ],
+      "depenses": [],
+      "horaires": [],
+      "departs": [
+        {
+          "nom": "Un petit kit de cirage",
+          "bas": 4390,
+          "haut": null,
+          "sens": null,
+          "ou": "En ligne",
+          "debut": "2026-12-29",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Jumia, l'entretien des chaussures",
+              "adresse": "https://www.jumia.ci/entretien-chaussures-accessoires-kits-soins-chaussures/",
+              "date": null
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        }
+      ],
+      "apprentissages": [
+        {
+          "texte": "aucune formation demandée",
+          "qui": "Une étude, avec 79 cireurs",
+          "ou": "Plateau",
+          "debut": "2022-01-20",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Regards suds, les cireurs du Plateau",
+              "adresse": "https://regardsuds.org/logique-spatiale-et-profil-sociodemographique-des-cireurs-de-la-commune-du-plateau-abidjan-cote-divoire/",
+              "date": "2022-01-20"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-28",
+          "verifie_le": null
+        }
       ]
     },
     {
@@ -485,13 +1271,35 @@
       "paroles": [
         {
           "sorte": "paie",
+          "bas": 35000,
+          "haut": null,
+          "sens": "au moins",
+          "par": "mois",
+          "qui": "Une agence de placement",
+          "ou": "Abidjan",
+          "a_savoir": "C'est le plus bas salaire que l'agence accepte. Le SMIG est de 75 000 F.",
+          "debut": "2022-10-27",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Le Banco, les agences de placement",
+              "adresse": "https://sports.abidjan.net/actualites/713991/l-enquete-du-jeudi-servantes-nounous-des-bancs-comme-agences-de-placement-2-3",
+              "date": "2022-10-27"
+            }
+          ],
+          "fiabilite": "C",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
+        },
+        {
+          "sorte": "paie",
           "bas": 60000,
           "haut": 100000,
           "sens": null,
           "par": "mois",
           "qui": "Une personne qui emploie",
           "ou": "Abidjan",
-          "a_savoir": "Chez des familles aisées. Le SMIG est de 75 000 F par mois.",
+          "a_savoir": "Chez des familles aisées.",
           "debut": "2026-04-12",
           "fin": null,
           "sources": [
@@ -504,8 +1312,83 @@
           "fiabilite": "D",
           "collecte_le": "2026-12-28",
           "verifie_le": null
+        },
+        {
+          "sorte": "paie",
+          "bas": 30000,
+          "haut": null,
+          "sens": null,
+          "par": "mois",
+          "qui": "Une employée de maison",
+          "ou": "Abidjan",
+          "a_savoir": null,
+          "debut": "2019-03-05",
+          "fin": null,
+          "sources": [
+            {
+              "nom": "Le Médiacitoyen, les aide-ménagères à Abidjan",
+              "adresse": "https://lemediacitoyen.com/news/enquete-travail-indecent-la-galere-des-aide-menageres-a-abidjan-de-serieux-cas-devant-les-tribunaux/",
+              "date": "2019-03-05"
+            }
+          ],
+          "fiabilite": "D",
+          "collecte_le": "2026-12-29",
+          "verifie_le": null
         }
-      ]
+      ],
+      "depenses": [],
+      "horaires": [],
+      "departs": [],
+      "apprentissages": []
     }
-  ]
+  ],
+  "lancer": {
+    "maitre": {
+      "bas": 5,
+      "haut": 7,
+      "debut": "2025-11-03",
+      "fin": null,
+      "sources": [
+        {
+          "nom": "Institute of Development Studies, l'examen des apprentis",
+          "adresse": "https://www.ids.ac.uk/opinions/la-certification-de-la-formation-professionnelle-non-formelle-en-cote-divoire-premieres-lecons/",
+          "date": "2025-11-03"
+        }
+      ],
+      "fiabilite": "C",
+      "collecte_le": "2026-12-29",
+      "verifie_le": null
+    },
+    "examen": {
+      "ans": 3,
+      "debut": "2025-11-03",
+      "fin": null,
+      "sources": [
+        {
+          "nom": "Institute of Development Studies, l'examen des apprentis",
+          "adresse": "https://www.ids.ac.uk/opinions/la-certification-de-la-formation-professionnelle-non-formelle-en-cote-divoire-premieres-lecons/",
+          "date": "2025-11-03"
+        }
+      ],
+      "fiabilite": "C",
+      "collecte_le": "2026-12-29",
+      "verifie_le": null
+    },
+    "capital": {
+      "part": 92.4,
+      "montant": 250000,
+      "debut": "2008-01-01",
+      "fin": null,
+      "sources": [
+        {
+          "nom": "Sociologie économique, l'informel en Côte d'Ivoire (chiffre de l'INS)",
+          "adresse": "https://sociologieeconomique.org/2021/11/04/des-idees-recues-au-fonctionnement-concret-de-leconomie-informelle-en-cote-divoire/",
+          "date": "2021-11-04"
+        }
+      ],
+      "fiabilite": "D",
+      "collecte_le": "2026-12-29",
+      "verifie_le": null
+    }
+  }
 }

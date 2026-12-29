@@ -334,11 +334,11 @@ Un sujet à la fois, dans l'ordre de ton choix :
 ### Chantier 12 : les métiers de la débrouille
 
 1. Une quinzaine de métiers : vendeuse de garba, coiffeuse, couturier, apprenti gbaka, gérant de cabine, mécanicien, maçon, livreur. *La page `/metiers` est prête, avec quinze métiers. Pour treize d'entre eux, un reportage ou une étude donne ce qui rentre, ce qui reste ou la paie, avec le lieu et l'année ; la boutique et la coiffure : n.d. Le recensement de 2024 en compte cinq dans tout le pays. Le questionnaire « Ton métier » propose maintenant les mêmes quinze noms.*
-2. Pour chacun : ce qui entre en un jour, ce qui sort, ce qui reste, les heures.
-3. L'argent pour se lancer et le temps pour apprendre.
-4. La comparaison avec le SMIG et avec les fonctionnaires.
+2. Pour chacun : ce qui entre en un jour, ce qui sort, ce qui reste, les heures. *La page montre les quatre pour le métier choisi, avec « n.d. » quand personne ne l'a publié : six métiers ont des heures, six ont une dépense chiffrée. « Fais ton compte » donne ce qui reste par jour, par heure et par mois, sans rien envoyer.*
+3. L'argent pour se lancer et le temps pour apprendre. *Huit métiers ont un premier prix, quatre un temps d'apprentissage. Chez un patron, il faut 5 à 7 ans ; la formation gratuite de l'AGEFOP dure 12 mois.*
+4. La comparaison avec le SMIG et avec les fonctionnaires. *Huit métiers sont ramenés à un mois de 5, 6 ou 7 jours de travail par semaine, à côté du SMIG et des salaires de l'État.*
 
-**Ton rôle** : aider à trouver des personnes prêtes à répondre, sans donner leur nom.
+**Ton rôle** : aider à trouver des personnes prêtes à répondre, sans donner leur nom. *Les quatre étapes sont prêtes. Il manque les réponses : 30 par métier, pour dix métiers.*
 **Fini quand** : dix métiers ont assez de réponses pour être publiés.
 
 ### Chantier 13 : mon quartier au quotidien

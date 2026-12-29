@@ -824,6 +824,42 @@ export interface RegionEntreprises extends ParStatut<number> {
   pour_mille: number;
 }
 
+export type UniteDePaie = 'jour' | 'semaine' | 'mois' | 'chemise' | 'plein';
+
+/** Ce qui sort. `calcul` : comment nous l'avons trouvé, si la source ne donne pas le total. */
+export interface Depense extends PreuvePrix {
+  nom: string;
+  bas: number;
+  haut: number | null;
+  sens: string | null;
+  par: UniteDePaie;
+  ou: string;
+  calcul: string | null;
+}
+
+/** Ce qu'il faut payer une fois, avant de commencer. */
+export type Depart = Omit<Depense, 'par' | 'calcul'>;
+
+export type Apprentissage = Omit<Horaire, 'heures'>;
+
+/** Ce qui vaut pour plusieurs métiers. */
+export interface SeLancer {
+  /** Des années pour devenir patron ou patronne. */
+  maitre: PreuvePrix & { bas: number; haut: number };
+  /** Des années avant de passer l'examen de l'État. */
+  examen: PreuvePrix & { ans: number };
+  /** Sur 100 petites entreprises d'Abidjan, combien ont moins de `montant`. */
+  capital: PreuvePrix & { part: number; montant: number };
+}
+
+/** `heures` : null quand la source ne donne pas le début ou la fin. */
+export interface Horaire extends PreuvePrix {
+  texte: string;
+  heures: number | null;
+  qui: string;
+  ou: string;
+}
+
 /** Ce qu'une personne ou une étude a dit d'un métier. `debut` : la date de l'article. Jamais de nom. */
 export interface Parole extends PreuvePrix {
   sorte: 'rentre' | 'reste' | 'paie';
@@ -831,10 +867,12 @@ export interface Parole extends PreuvePrix {
   /** null : un seul montant. */
   haut: number | null;
   sens: string | null;
-  par: 'jour' | 'mois' | 'chemise';
+  par: UniteDePaie;
   qui: string;
   ou: string;
   a_savoir: string | null;
+  /** Si la somme se partage. */
+  personnes?: number;
 }
 
 export interface Metier {
@@ -847,6 +885,10 @@ export interface Metier {
   activite: string | null;
   /** La plus parlante d'abord. */
   paroles: Parole[];
+  depenses: Depense[];
+  horaires: Horaire[];
+  departs: Depart[];
+  apprentissages: Apprentissage[];
 }
 
 export interface Travail {
@@ -1227,7 +1269,7 @@ export interface Donnees {
   ecoles: Ecoles;
   economie: Economie;
   travail: Travail;
-  metiers: { metiers: Metier[] };
+  metiers: { metiers: Metier[]; lancer: SeLancer };
   agriculture: Agriculture;
   'commerce-exterieur': CommerceExterieur;
   culture: VieCulturelle;

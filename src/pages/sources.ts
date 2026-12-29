@@ -3,7 +3,7 @@ import type { BasesDesVies } from '../domaines/vies';
 import type { BasesDuJour } from '../domaines/jour';
 import type { BasesDuTemps } from '../domaines/temps';
 import type { Matiere } from '../domaines/regions';
-import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Releves, Telephone, TempsDeTrajet, Transport, Travail, Metier, VieCulturelle, ViePublique } from '../data/types';
+import type { Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Releves, SeLancer, Telephone, TempsDeTrajet, Transport, Travail, Metier, VieCulturelle, ViePublique } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -167,8 +167,8 @@ export const sourcesDuTravail = ({ emploi, metiers, salaires, entreprises, creat
     { quoi: 'les entreprises créées', sources: creations.sources },
   ]);
 
-export const sourcesDesMetiers = (metiers: readonly Metier[], { entreprises }: Travail) =>
-  regrouperSources([...metiers.flatMap((m) => m.paroles.map((p) => ({ quoi: m.nom.toLowerCase(), sources: p.sources }))), { quoi: 'les petits commerces du pays', sources: entreprises.sources }]);
+export const sourcesDesMetiers = (metiers: readonly Metier[], { entreprises, salaires }: Travail, lancer: SeLancer, smig: PrixOfficiels['smig']) =>
+  regrouperSources([...metiers.flatMap((m) => [...m.paroles, ...m.depenses, ...m.horaires, ...m.departs, ...m.apprentissages].map((p) => ({ quoi: m.nom.toLowerCase(), sources: p.sources }))), { quoi: 'les petits commerces du pays', sources: entreprises.sources }, { quoi: "l'apprentissage", sources: lancer.examen.sources }, { quoi: "l'argent du départ à Abidjan", sources: lancer.capital.sources }, { quoi: 'le SMIG', sources: smig.sources }, { quoi: 'les fonctionnaires', sources: salaires.sources }]);
 
 const DE_LA_CULTURE = { cacao: 'du cacao', cafe: 'du café', anacarde: "de l'anacarde", hevea: "de l'hévéa", coton: 'du coton' } as const;
 

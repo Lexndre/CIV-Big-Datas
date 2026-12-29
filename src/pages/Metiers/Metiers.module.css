@@ -27,8 +27,8 @@
 
 .colonnes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px 40px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 48px;
   margin-top: 18px;
 }
 
@@ -65,4 +65,61 @@
 
 .choix.choix {
   margin-top: 14px;
+}
+
+.journee {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 32px;
+  margin: 18px 0;
+}
+
+.journee.paire {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.journee > div {
+  padding-top: 10px;
+  border-top: 3px solid currentcolor;
+}
+
+.journee h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.journee p {
+  margin: 10px 0 0;
+}
+
+.journee b {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.journee small {
+  display: block;
+  margin-top: 2px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.cases label {
+  flex: 1 1 200px;
+}
+
+@media (max-width: 1000px) {
+  .journee,
+  .journee.paire {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .journee,
+  .journee.paire {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

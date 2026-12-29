@@ -52,7 +52,7 @@ const preparer = async () => {
   const ecoles = await charger('ecoles');
   const economie = await charger('economie');
   const travail = await charger('travail');
-  const { metiers } = await charger('metiers');
+  const { metiers, lancer } = await charger('metiers');
   const agriculture = await charger('agriculture');
   const commerce = await charger('commerce-exterieur');
   const culture = await charger('culture');
@@ -77,7 +77,7 @@ const preparer = async () => {
       { nom: 'Transport', methode: '/transport#methode', sources: sourcesDuTransport(transport, trajets) },
       { nom: 'Éducation', methode: '/education#methode', sources: sourcesDeLEducation(education, ecoles) },
       { nom: 'Travail', methode: '/travail#methode', sources: sourcesDuTravail(travail, prix.smig) },
-      { nom: 'La débrouille', methode: '/metiers#methode', sources: sourcesDesMetiers(metiers, travail) },
+      { nom: 'La débrouille', methode: '/metiers#methode', sources: sourcesDesMetiers(metiers, travail, lancer, prix.smig) },
       { nom: 'Agriculture', methode: '/agriculture#methode', sources: sourcesDeLAgriculture(agriculture) },
       { nom: 'Commerce extérieur', methode: '/commerce-exterieur#methode', sources: sourcesDuCommerce(commerce) },
       { nom: 'Culture et sport', methode: '/culture#methode', sources: sourcesDeLaCulture(culture) },
