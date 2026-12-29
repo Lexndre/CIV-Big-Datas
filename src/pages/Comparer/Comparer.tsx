@@ -1,6 +1,7 @@
 import { use } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router';
 import { Cadre } from '../../app/Cadre';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { choisirDeux, citer, dire, mettreCoteACote, ouvrirComparaison, SORTES, type Comparable, type Comparaison, type Cote } from '../../domaines/comparer';
@@ -8,11 +9,11 @@ import { DESSINS } from '../../domaines/dessins';
 import { estUnCalcul } from '../../domaines/marques';
 import { nombre } from '../../domaines/outils';
 import { cheminComparer } from '../../domaines/registre';
+import { Marque } from '../../ui/Marque';
 import commune from '../Abidjan/Commune.module.css';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
 import communs from '../pratique.module.css';
-import { Marque } from '../../ui/Marque';
 import styles from './Comparer.module.css';
 
 type Deux = readonly [Comparable, Comparable];
@@ -126,12 +127,13 @@ function Theme({ theme, lieux }: { theme: Comparaison['themes'][number]; lieux: 
 
 function Contenu({ comparaison }: { comparaison: Comparaison }) {
   const [params, setParams] = useSearchParams();
-  const lieux = choisirDeux(comparaison, params.get('a'), params.get('b'));
+  const chezMoi = useChezToi();
+  const lieux = choisirDeux(comparaison, params.get('a') ?? (params.has('b') ? null : (chezToiDans(chezMoi, comparaison.lieux)?.id ?? null)), params.get('b'));
   const vides = comparaison.themes.flatMap((t) => mettreCoteACote(t.mesures, lieux).vides);
   const choisir = (i: 0 | 1, id: string) => {
     // On lit l'adresse au moment du choix : la page peut avoir un instant de retard sur elle.
     const ici = new URLSearchParams(window.location.search);
-    const deux = choisirDeux(comparaison, ici.get('a'), ici.get('b')).map((l) => l.id);
+    const deux = ici.has('a') || ici.has('b') ? choisirDeux(comparaison, ici.get('a'), ici.get('b')).map((l) => l.id) : lieux.map((l) => l.id);
     // Choisir le lieu d'en face échange les deux.
     if (deux[1 - i] === id) deux[1 - i] = deux[i]!;
     deux[i] = id;
@@ -199,7 +201,8 @@ function Ouverte({ promesse }: { promesse: Promise<Comparaison> }) {
 
 /** Deux villes, deux régions ou deux communes d'Abidjan, avec les mêmes chiffres côte à côte. */
 export default function Comparer() {
-  const promesse = ouvrirComparaison(useParams().sorte ?? 'villes');
+  const chezMoi = useChezToi();
+  const promesse = ouvrirComparaison(useParams().sorte ?? (chezMoi ? (`${chezMoi.sorte}s` as const) : 'villes'));
   if (!promesse) return <Navigate to={cheminComparer('villes')} replace />;
   return (
     <Cadre pleinEcran>

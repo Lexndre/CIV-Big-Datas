@@ -1,11 +1,13 @@
 import { use, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Cadre } from '../../app/Cadre';
+import { lireChezToi } from '../../app/useChezToi';
 import { cheminCommune, CHOIX, estRond, FAMILLES, idCommune, ouvrirAbidjan, ouvrirPoints, SERVICES, type Commune, type Quartier, type Reponse, type Service } from '../../carte/abidjan';
 import { Carte, communeDe, type Cible } from '../../carte/Carte';
 import { couleurQuartier } from '../../carte/couleurs';
 import { decorAbidjan } from '../../carte/decor';
 import { Dessin } from '../../carte/Dessins';
+import { teinte, valeurCourte, type Mesure } from '../../carte/teintes';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { grouper, jour, nombre } from '../../domaines/outils';
@@ -17,9 +19,8 @@ import { Entete } from '../Accueil/Entete';
 import styles from './Abidjan.module.css';
 import { Choix } from './Choix';
 import { FicheCommune, FicheQuartier, FicheService, Pastille, trouver } from './Fiches';
-import { Teinte } from './Teinte';
-import { teinte, valeurCourte, type Mesure } from '../../carte/teintes';
 import { Recherche } from './Recherche';
+import { Teinte } from './Teinte';
 
 function Fiche({ cible, communes, date, points }: { cible: Cible | null; communes: readonly Commune[]; date: string; points: readonly Service[] }) {
   if (cible?.sorte === 'commune') return <FicheCommune c={communes.find((c) => c.id === cible.commune.id)!} points={points} />;
@@ -158,8 +159,9 @@ export default function Abidjan() {
       },
       () => setPanne(true),
     );
-  const [cible, setCible] = useState<Cible | null>(null);
-  const [voyage, setVoyage] = useState(0);
+  const [chezMoi] = useState(() => communes.find((c) => c.id === `commune-${lireChezToi()?.id}`));
+  const [cible, setCible] = useState<Cible | null>(chezMoi ? { sorte: 'commune', commune: chezMoi } : null);
+  const [voyage, setVoyage] = useState(chezMoi ? 1 : 0);
   /** La dernière adresse suivie. */
   const fait = useRef('');
   const haut = useRef<HTMLDivElement>(null);

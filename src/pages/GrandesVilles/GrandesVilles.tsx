@@ -1,5 +1,6 @@
 import { use } from 'react';
 import { Link } from 'react-router';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { useParametre } from '../../app/useParametre';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
@@ -100,9 +101,10 @@ function Ensemble({ villes, choisie }: { villes: Portrait[]; choisie: string }) 
 
 export default function GrandesVilles() {
   const m = use(lire());
+  const chezMoi = useChezToi();
   const [voulue, choisir] = useParametre('ville');
   const villes = portraits(m);
-  const p = villes.find((v) => v.id === voulue) ?? villes[0]!;
+  const p = villes.find((v) => v.id === voulue) ?? chezToiDans(chezMoi, villes) ?? villes[0]!;
   return (
     <PageSujet
       id="villes"

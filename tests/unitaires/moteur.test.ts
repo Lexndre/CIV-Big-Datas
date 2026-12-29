@@ -1,6 +1,7 @@
 import { beforeAll, expect, it } from 'vitest';
+import { MOTS_DU_QUOTIDIEN } from '../../src/contenu/mots-du-quotidien';
 import { motsDe } from '../../src/domaines/recherche';
-import { CHARGEMENTS, chercherPartout, type Matiere } from '../../src/recherche/moteur';
+import { autreEcriture, CHARGEMENTS, chercherPartout, type Matiere } from '../../src/recherche/moteur';
 
 let tout: Matiere;
 beforeAll(async () => {
@@ -19,7 +20,7 @@ it('trouve un sujet, même avec un autre mot', () => {
   expect(groupe('dentiste', 'Sujets')!.resultats[0]!.lien).toBe('/sante');
   expect(groupe('autoroute', 'Sujets')!.resultats[0]!.lien).toBe('/transport');
   expect(groupe('Téléphone', 'Sujets')!.resultats.find((r) => r.nom === 'Téléphone et internet')!.lien).toBe('/telephone');
-  expect(groupe('loyer', 'Sujets')!.resultats[0]!.lien).toBe('/logement');
+  expect(groupe('loyer', 'Sujets')!.resultats[0]!.lien).toBe('/logement#loyers');
   expect(groupe('enceinte', 'Sujets')!.resultats.map((r) => r.lien)).toContain('/besoins');
 });
 
@@ -52,4 +53,34 @@ it('ne montre jamais une valeur inventée', () => {
 it('marche avec ce qui est chargé, et ne trouve rien pour un mot inconnu', () => {
   expect(chercherPartout({}, 'banque')[0]!.nom).toBe('Sujets');
   expect(chercherPartout(tout, 'zzzzz')).toEqual([]);
+  expect(autreEcriture('zzzzz')).toBeNull();
+});
+
+it('chaque mot de tous les jours mène en premier à sa page', () => {
+  const vus = new Map<string, string>();
+  // Les pages et les papiers suffisent : pas besoin de fouiller toute la carte à chaque mot.
+  const { numeros, demarches } = tout;
+  const trouver = (mot: string, nom: string) => chercherPartout({ numeros, demarches }, mot).find((g) => g.nom === nom)?.resultats[0]?.lien;
+  for (const [lien, , mots] of MOTS_DU_QUOTIDIEN)
+    for (const mot of mots.split(', ')) {
+      const cle = motsDe(mot).join(' ');
+      expect(vus.get(cle) ?? lien, `« ${mot} » est écrit deux fois`).toBe(lien);
+      vus.set(cle, lien);
+      const [page, papier] = [trouver(mot, 'Sujets'), trouver(mot, 'Papiers et démarches')];
+      if (lien.startsWith('/demarches#')) expect(demarches!.some((d) => d.cas.some((c) => lien.endsWith(`#${c.id}`))), lien).toBe(true);
+      if (lien.startsWith('/demarches#')) expect([page, papier], mot).toContain(lien);
+      else expect(page, mot).toBe(lien);
+    }
+});
+
+it('comprend une phrase, et corrige une faute de frappe', () => {
+  const premier = (q: string) => chercherPartout(tout, q)[0]!.resultats[0]!.lien;
+  expect(premier('faire son permis')).toBe('/demarches#permis-premier');
+  expect(premier("j'ai perdu mon permis")).toBe('/demarches#permis-perdu');
+  expect(premier('je suis enceinte')).toBe('/se-soigner#accoucher');
+  expect(premier('combien gagne un prof ?')).toBe('/travail#salaires');
+  expect(premier('trouver du boulot')).toBe('/travail');
+  expect(autreEcriture('paludime')).toBe('paludisme');
+  expect(autreEcriture('logemant')).toBe('logement');
+  expect(autreEcriture('loyer')).toBeNull();
 });

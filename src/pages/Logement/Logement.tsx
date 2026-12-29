@@ -1,4 +1,5 @@
 import { use, useState } from 'react';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { useParametre } from '../../app/useParametre';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
@@ -25,9 +26,10 @@ const lire = () => (lecture ??= charger('logement'));
 
 function Foyers({ foyers }: Donnees) {
   const [demandee, choisirQuestion] = useParametre('question');
+  const chezMoi = useChezToi();
   const [demande, choisirLieu] = useParametre('lieu');
   const question = QUESTIONS.find((q) => q.id === demandee) ?? QUESTIONS[0];
-  const lieu = foyers.lieux.find((l) => l.id === demande) ?? foyers.lieux[0]!;
+  const lieu = foyers.lieux.find((l) => l.id === demande) ?? chezToiDans(chezMoi, foyers.lieux) ?? foyers.lieux[0]!;
   return (
     <Bloc3D id="foyers" fond="#f5b32a" encre="#2b1a2e" flex="1 1 100%" rang={0}>
       <h2>Qu'est-ce qu'il y a à la maison{INSECABLE}?</h2>

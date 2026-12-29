@@ -1,6 +1,7 @@
 import { use, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Cadre } from '../../app/Cadre';
+import { nomChezToi, useChezToi } from '../../app/useChezToi';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
@@ -10,8 +11,8 @@ import { francs, grouper, jour, nombre } from '../../domaines/outils';
 import { CHEMIN_FICHE } from '../../domaines/registre';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Entete } from '../Accueil/Entete';
-import prix from '../Prix/Prix.module.css';
 import communs from '../pratique.module.css';
+import prix from '../Prix/Prix.module.css';
 import { Case } from './Case';
 import styles from './Fiche.module.css';
 import { usePageGardee } from './horsReseau';
@@ -40,7 +41,8 @@ export default function Fiche() {
   // Un lien peut régler la fiche : /releves/fiche?produit=garba&commune=Abobo
   const voulu = fiche.produits.find((p) => p.id === demande.get('produit'))?.id;
   const ou = [...fiche.communes.map((c) => c.nom), ...fiche.villes].find((n) => n === demande.get('commune'));
-  const [saisie, setSaisie] = useState<Saisie>(() => ({ produit: voulu ?? dernier?.produit ?? '', prix: '', quantite: '1', commune: ou ?? dernier?.commune ?? '', endroit: ou && ou !== dernier?.commune ? '' : (dernier?.endroit ?? ''), vendeur: dernier?.vendeur ?? '', date: aujourdhui() }));
+  const chezMoi = useChezToi();
+  const [saisie, setSaisie] = useState<Saisie>(() => ({ produit: voulu ?? dernier?.produit ?? '', prix: '', quantite: '1', commune: ou ?? dernier?.commune ?? nomChezToi(chezMoi, [...fiche.communes.map((c) => c.nom), ...fiche.villes]), endroit: ou && ou !== dernier?.commune ? '' : (dernier?.endroit ?? ''), vendeur: dernier?.vendeur ?? '', date: aujourdhui() }));
   const [erreurs, setErreurs] = useState<Erreurs>({});
   const [message, setMessage] = useState('');
   const [supprime, setSupprime] = useState<{ releve: Releve; place: number } | null>(null);

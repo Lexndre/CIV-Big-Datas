@@ -1,5 +1,6 @@
 import { use, useState } from 'react';
 import { Link } from 'react-router';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { useParametre } from '../../app/useParametre';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
@@ -114,9 +115,10 @@ function Annees({ telephone }: { telephone: Donnees }) {
 
 function Gens({ gens }: Donnees) {
   const [demandee, choisirQuestion] = useParametre('question');
+  const chezMoi = useChezToi();
   const [demande, choisirLieu] = useParametre('lieu');
   const question = QUESTIONS.find((q) => q.id === demandee) ?? QUESTIONS[0];
-  const lieu = gens.lieux.find((l) => l.id === demande) ?? gens.lieux[0]!;
+  const lieu = gens.lieux.find((l) => l.id === demande) ?? chezToiDans(chezMoi, gens.lieux) ?? gens.lieux[0]!;
   return (
     <Bloc3D id="gens" fond="#f5b32a" encre="#2b1a2e" flex="1 1 100%" rang={0}>
       <h2>Qui a quoi, femmes et hommes</h2>

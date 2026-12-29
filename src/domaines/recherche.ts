@@ -11,13 +11,40 @@ export const normaliser = (s: unknown): string =>
     .replace(/\bsaint\b/g, 'st')
     .trim();
 
-const VIDES = new Set('a au aux avec combien d dans de des du en est et il l la le les ou par pour quel quelle quels quelles sont sur un une y'.split(' '));
+const VIDES = new Set("a ai au aux avec avoir besoin c ca cherche chercher combien comment coute coutent d dans de des du elle en est et faire faut il j je l la le les ma me mes moi mon n nos notre on ou par payer pour pourquoi prendre qu que quel quelle quels quelles s sa ses son sont suis sur ta tes ton trouver un une veut veux y".split(' '));
 
 /** Les mots qui comptent, au singulier : « Combien de pharmacies à Bouaké ? » devient « pharmacie bouake ». */
 export function motsDe(demande: string): string[] {
   const tous = normaliser(demande).split(' ').filter(Boolean);
   const utiles = tous.filter((m) => !VIDES.has(m));
   return (utiles.length ? utiles : tous).map((m) => (m.length > 3 ? m.replace(/s$/, '') : m));
+}
+
+/** « Port-Bouët » devient « port-bouet » : un nom, tel qu'on l'écrit dans une adresse. */
+export const enAdresse = (nom: string): string => normaliser(nom).replaceAll(' ', '-');
+
+/** Combien de lettres séparent deux mots : une de trop, une de moins, une à la place d'une autre. */
+function ecart(a: string, b: string): number {
+  let ligne = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const suivante = [i];
+    for (let j = 1; j <= b.length; j++) suivante[j] = Math.min(ligne[j]! + 1, suivante[j - 1]! + 1, ligne[j - 1]! + Number(a[i - 1] !== b[j - 1]));
+    ligne = suivante;
+  }
+  return ligne[b.length]!;
+}
+
+/** « paludime » devient « paludisme » : le mot connu le plus proche. Le même mot s'il n'y en a pas. */
+export function corriger(mot: string, connus: ReadonlySet<string>): string {
+  if (mot.length < 4 || connus.has(mot)) return mot;
+  const permis = mot.length < 7 ? 1 : 2;
+  let meilleur = { mot, ecart: permis + 1 };
+  for (const c of connus) {
+    if (c[0] !== mot[0] || c.length < 4 || Math.abs(c.length - mot.length) > permis) continue;
+    const e = ecart(mot, c);
+    if (e < meilleur.ecart) meilleur = { mot: c, ecart: e };
+  }
+  return meilleur.mot;
 }
 
 /** Texte dans lequel on cherche, une entrée par ligne. */

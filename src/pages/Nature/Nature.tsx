@@ -1,5 +1,6 @@
 import { use } from 'react';
 import { Link } from 'react-router';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { useParametre } from '../../app/useParametre';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
@@ -25,9 +26,10 @@ let lecture: Promise<Donnees> | null = null;
 const lire = () => (lecture ??= charger('nature'));
 
 function Mois({ climat }: Donnees) {
+  const chezMoi = useChezToi();
   const [demandee, choisirVille] = useParametre('ville');
   const [demande, choisirMois] = useParametre('mois');
-  const ville = climat.villes.find((v) => v.id === demandee) ?? climat.villes[0]!;
+  const ville = climat.villes.find((v) => v.id === demandee) ?? chezToiDans(chezMoi, climat.villes) ?? climat.villes[0]!;
   const m = MOIS[Number(demande) - 1] ? Number(demande) - 1 : new Date().getMonth();
   const max = Math.max(...climat.villes.flatMap((v) => v.pluie));
   const r = resumer(ville);

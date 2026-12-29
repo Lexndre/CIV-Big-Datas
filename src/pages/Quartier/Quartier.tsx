@@ -1,5 +1,6 @@
 import { use } from 'react';
 import { Link } from 'react-router';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { useParametre } from '../../app/useParametre';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
@@ -34,9 +35,10 @@ const lire = () =>
   (lecture ??= Promise.all([charger('quartier'), charger('a-pied'), charger('nos-coupures'), charger('releves'), charger('reperes'), charger('logement')]).then(([quartier, aPied, nos, { regles }, { population: p }, { courant }]) => ({ quartier, aPied, nos, regles, habitants: p.abidjan, courant })));
 
 function DeChezToi({ aPied }: Matiere) {
+  const chezMoi = useChezToi();
   const [voulue, choisirCommune] = useParametre('commune');
   const [voulu, choisirQuartier] = useParametre('quartier');
-  const commune = aPied.communes.find((c) => c.nom === voulue) ?? aPied.communes.find((c) => c.nom === 'Yopougon')!;
+  const commune = aPied.communes.find((c) => c.nom === voulue) ?? chezToiDans(chezMoi, aPied.communes) ?? aPied.communes.find((c) => c.nom === 'Yopougon')!;
   const quartiers = aPied.quartiers.filter((q) => q.commune === commune.nom);
   const quartier = quartiers.find((q) => q.id === voulu);
   const temps = CIBLES.map((c) => ({ ...c, ici: quartier ? quartier.minutes[c.id] : commune.milieu[c.id], partout: commune.milieu[c.id], loin: commune.loin[c.id] }));

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { MOTS_DU_QUOTIDIEN } from '../../src/contenu/mots-du-quotidien';
 
 const champ = (page: Page) => page.getByRole('searchbox', { name: /Que cherches-tu/ });
 async function ouvrir(page: Page, chemin: string) {
@@ -65,7 +66,7 @@ test('sans la carte, la recherche marche encore et le dit', async ({ page }) => 
   });
   await ouvrir(page, '/banques');
   await champ(page).fill('pharmacie');
-  await expect(page.getByRole('dialog').getByRole('link', { name: /^Pharmacies/ }).first()).toBeVisible();
+  await expect(page.getByRole('dialog').getByRole('link', { name: /^Toutes les pharmacies/ }).first()).toBeVisible();
   await expect(page.getByText(/ne s'est pas chargée/)).toBeVisible();
 });
 
@@ -82,6 +83,10 @@ test('sur téléphone : tout tient, et chaque cible fait 44 px', async ({ page }
   expect(petites).toEqual([]);
   await champ(page).fill('zzzzz');
   await expect(page.getByText(/^Rien trouvé/)).toBeVisible();
+  // Jamais une page vide : les douze besoins.
+  await expect(boite.getByRole('listitem')).toHaveCount(12);
+  await boite.getByRole('link', { name: 'Je suis malade' }).click();
+  await expect(page).toHaveURL('/besoins#malade');
 });
 
 test('la recherche se prépare seule : les premières lettres tapées ne se perdent pas', async ({ page }) => {
@@ -95,4 +100,23 @@ test('la recherche se prépare seule : les premières lettres tapées ne se perd
   await page.getByRole('button', { name: 'Cherche', exact: true }).dispatchEvent('click');
   await page.keyboard.type('prix du riz');
   await expect(champ(page)).toHaveValue('prix du riz');
+});
+
+test('avant de taper, douze besoins ; une faute de frappe se corrige', async ({ page }) => {
+  await ouvrir(page, '/');
+  const boite = page.getByRole('dialog');
+  await expect(boite.getByRole('listitem')).toHaveCount(12);
+  await champ(page).fill('paludime');
+  await expect(boite.getByText(/Voici «\spaludisme\s»/)).toBeVisible({ timeout: 8000 });
+  await expect(boite.getByRole('link', { name: /^Le palu/ })).toBeVisible();
+});
+
+test('chaque mot de tous les jours mène à un endroit qui existe', async ({ page }) => {
+  test.setTimeout(40_000);
+  const liens = MOTS_DU_QUOTIDIEN.map(([lien]) => lien.split('#'));
+  for (const chemin of new Set(liens.map(([c]) => c!))) {
+    await page.goto(chemin);
+    await page.getByRole('heading', { level: 1 }).waitFor();
+    for (const [c, ancre] of liens) if (ancre && c === chemin && c !== '/demarches') await expect(page.locator(`[id="${ancre}"]`), `${chemin}#${ancre}`).toBeAttached();
+  }
 });

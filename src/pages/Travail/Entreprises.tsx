@@ -1,4 +1,5 @@
 import { use } from 'react';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { useParametre } from '../../app/useParametre';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
@@ -143,8 +144,9 @@ const Activites = ({ entreprises }: Donnees) => (
 function Regions(travail: Donnees) {
   const { entreprises } = travail;
   const { regions } = entreprises;
+  const chezMoi = useChezToi();
   const [choix, choisir] = useParametre('region');
-  const region = regions.find((r) => r.id === choix) ?? regions.find((r) => r.id === REGION_PAR_DEFAUT)!;
+  const region = regions.find((r) => r.id === choix) ?? chezToiDans(chezMoi, regions) ?? regions.find((r) => r.id === REGION_PAR_DEFAUT)!;
   const rangees = classerRegions(travail);
   const max = rangees[0]!.pour_mille;
   const total = totalDe(region);

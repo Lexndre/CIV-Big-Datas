@@ -1,6 +1,7 @@
 import { use, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Cadre } from '../../app/Cadre';
+import { nomChezToi, useChezToi } from '../../app/useChezToi';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
@@ -62,10 +63,11 @@ export default function Trajet() {
   const [chrono, setChrono] = useState(chronoGarde);
   const [demande] = useSearchParams();
   const dernier = trajets.at(-1);
+  const chezMoi = useChezToi();
   const [saisie, setSaisie] = useState<SaisieTrajet>(() => {
     // Un lien peut régler la page : /releves/trajet?de=Yopougon&vers=Plateau
     const voulue = (nom: string) => communes.find((c) => c === demande.get(nom));
-    const [de, vers] = [voulue('de') ?? dernier?.de ?? '', voulue('vers') ?? dernier?.vers ?? ''];
+    const [de, vers] = [voulue('de') ?? dernier?.de ?? nomChezToi(chezMoi, communes), voulue('vers') ?? dernier?.vers ?? ''];
     const pareil = dernier?.de === de && dernier.vers === vers;
     return { de, depart: pareil ? dernier.depart : '', vers, arrivee: pareil ? dernier.arrivee : '', moyen: dernier?.moyen ?? '', vehicules: String((pareil && dernier.vehicules) || 1), attente: '', route: '', prix: '', date: aujourdhui(), heure: '' };
   });

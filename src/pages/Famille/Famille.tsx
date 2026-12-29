@@ -1,5 +1,6 @@
 import { use, useState } from 'react';
 import { Link } from 'react-router';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { useParametre } from '../../app/useParametre';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
@@ -140,11 +141,12 @@ const CoupDur = ({ famille: { urgence, inquietude: i } }: Matiere) => (
 
 function Mariage({ famille }: Matiere) {
   const { mairies, fete: f } = famille;
+  const chezMoi = useChezToi();
   const [voulue, choisirMairie] = useParametre('mairie');
   const [salle, choisirSalle] = useParametre('salle');
   const [texte, setTexte] = useState('150');
   const communes = mairies.communes.map((c) => c.nom);
-  const commune = communes.find((c) => c === voulue) ?? 'Yopougon';
+  const commune = communes.find((c) => c === voulue) ?? chezToiDans(chezMoi, mairies.communes)?.nom ?? 'Yopougon';
   const formule = f.formules.find((x) => x.id === salle) ?? f.formules[0]!;
   const invites = lireNombre(texte, 2000) ?? 0;
   const { lignes, total } = fete(famille, formule.id, invites, commune);

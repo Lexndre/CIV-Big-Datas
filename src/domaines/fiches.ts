@@ -159,5 +159,5 @@ export async function listeFiches(serie: Serie): Promise<ChiffreDePage[]> {
   );
 }
 
-/** Le texte dans lequel on cherche une fiche. */
-export const texteDeFiche = (serie: Serie, f: Fiche): string => normaliser([serie.mots, f.nom, f.mots, f.phrase, serie.filtre.groupes.find((g) => g.id === f.groupe)?.nom, ...f.faits.map((x) => x && `${x.valeur} ${x.detail ?? ''}`)].join(' '));
+/** Le texte dans lequel on cherche une fiche. Sans le troisième fait, un lieu : « Yopougon » ne doit pas donner le garba. */
+export const texteDeFiche = (serie: Serie, f: Fiche): string => normaliser([serie.mots, f.nom, f.mots, f.phrase, serie.filtre.groupes.find((g) => g.id === f.groupe)?.nom, ...f.faits.slice(0, 2).map((x) => x && `${x.valeur} ${x.detail ?? ''}`)].join(' '));

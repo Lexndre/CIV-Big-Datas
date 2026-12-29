@@ -2,6 +2,7 @@ import { use, useDeferredValue, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Cadre } from '../../app/Cadre';
 import { useAncre } from '../../app/useAncre';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { CartePays } from '../../carte/CartePays';
 import { cheminLieu, MESURES_PAYS, NIVEAUX, nomDeTranche, ouvrirPays, signe, type Lieu, type MesurePays, type Niveau, type Pays as Donnees } from '../../carte/pays';
 import { TEINTES } from '../../carte/teintes';
@@ -151,7 +152,9 @@ export default function Pays() {
   const niveau = NIVEAUX.find((n) => n.id === params.get('niveau'))?.id ?? 'regions';
   const mesure = MESURES_PAYS.find((m) => m.id === params.get('couleur')) ?? null;
   const lieux = pays.lieux[niveau];
-  const choisi = lieux.find((l) => l.id === params.get('lieu')) ?? null;
+  const chezMoi = useChezToi();
+  // « Chez toi » s'ouvre en premier. Le fermer laisse un `lieu` vide dans l'adresse.
+  const choisi = lieux.find((l) => l.id === params.get('lieu')) ?? (params.has('lieu') || params.has('niveau') ? null : (chezToiDans(chezMoi, lieux) ?? null));
   const listes = useMemo(() => listesDuPays(pays), [pays]);
   const faits = useMemo(() => faitsDuPays(pays), [pays]);
   const { nom } = NIVEAUX.find((n) => n.id === niveau)!;
@@ -161,7 +164,7 @@ export default function Pays() {
     setParams(
       (avant) => {
         for (const [cle, valeur] of Object.entries(suite)) {
-          if (valeur) avant.set(cle, valeur);
+          if (valeur || (cle === 'lieu' && chezMoi)) avant.set(cle, valeur ?? '');
           else avant.delete(cle);
         }
         return avant;

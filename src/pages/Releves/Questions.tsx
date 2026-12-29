@@ -1,17 +1,18 @@
 import { use, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { Cadre } from '../../app/Cadre';
+import { nomChezToi, useChezToi } from '../../app/useChezToi';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { FicheDeReleve, Questionnaires, Releves } from '../../data/types';
 import { nombre } from '../../domaines/outils';
-import { PASSER, choixDe, relireReponses, reponsesEnFichier, type Reponse } from '../../domaines/questions';
+import { choixDe, PASSER, relireReponses, reponsesEnFichier, type Reponse } from '../../domaines/questions';
 import { CHEMIN_QUESTIONS } from '../../domaines/registre';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Entete } from '../Accueil/Entete';
-import prix from '../Prix/Prix.module.css';
 import communs from '../pratique.module.css';
+import prix from '../Prix/Prix.module.css';
 import fiches from './Fiche.module.css';
 import { usePageGardee } from './horsReseau';
 import styles from './Questions.module.css';
@@ -38,7 +39,8 @@ interface Cours {
 export default function Questions() {
   const { questionnaires, ages, lieux, regles } = use(lire());
   const [gardees, setGardees] = useState(() => lireGardes(CLE, relireReponses));
-  const [commune, setCommune] = useState(() => gardees.at(-1)?.commune ?? '');
+  const chezMoi = useChezToi();
+  const [commune, setCommune] = useState(() => gardees.at(-1)?.commune ?? nomChezToi(chezMoi, [...lieux.communes.map((c) => c.nom), ...lieux.villes]));
   const [accord, setAccord] = useState(false);
   const [cours, setCours] = useState<Cours | null>(null);
   const [message, setMessage] = useState('');

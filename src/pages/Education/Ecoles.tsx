@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { useParametre } from '../../app/useParametre';
 import { INSECABLE } from '../../contenu/format';
 import type { Ecoles as Donnees } from '../../data/types';
@@ -85,9 +86,10 @@ function Rentree({ annees, depart }: Donnees & { depart: string | null }) {
 function Regions(ecoles: Donnees) {
   const { regions } = ecoles;
   const { liste, groupes } = regions;
+  const chezMoi = useChezToi();
   const [choix, choisir] = useParametre('region');
   const [niveau, setNiveau] = useState<NiveauCompare>('primaire');
-  const region = liste.find((r) => r.id === choix) ?? liste.find((r) => r.id === REGION_PAR_DEFAUT)!;
+  const region = liste.find((r) => r.id === choix) ?? chezToiDans(chezMoi, liste) ?? liste.find((r) => r.id === REGION_PAR_DEFAUT)!;
   const rangees = classerRegions(ecoles, niveau);
   const max = elevesParClasse(rangees[0]!, niveau);
   return (

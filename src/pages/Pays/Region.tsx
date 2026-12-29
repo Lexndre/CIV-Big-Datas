@@ -6,11 +6,14 @@ import { CartePays } from '../../carte/CartePays';
 import { cheminLieu, ouvrirPays, signe, type Lieu, type Pays } from '../../carte/pays';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
+import { LIEUX_CHEZ_TOI } from '../../contenu/lieux-chez-toi';
 import { enMots, estUnCalcul } from '../../domaines/marques';
 import { jour, nombre } from '../../domaines/outils';
 import { districtDe } from '../../domaines/pays';
 import { enEntier, lireRegions, ouvrirRegion, type Etablissement, type PageRegion } from '../../domaines/regions';
 import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminComparer, cheminVille, VILLES } from '../../domaines/registre';
+import { CestChezToi } from '../../ui/CestChezToi';
+import { Marque } from '../../ui/Marque';
 import abidjan from '../Abidjan/Abidjan.module.css';
 import commune from '../Abidjan/Commune.module.css';
 import { Contribuer } from '../Accueil/Contribuer';
@@ -19,7 +22,6 @@ import { ListeSources } from '../ListeSources';
 import communs from '../pratique.module.css';
 import { sourcesDesRegions } from '../sources';
 import { Statistiques } from '../Statistiques';
-import { Marque } from '../../ui/Marque';
 import styles from './Pays.module.css';
 
 const Etablissements = ({ titre, liste }: { titre: string; liste: readonly Etablissement[] }) =>
@@ -173,6 +175,7 @@ function Contenu({ page, pays }: { page: PageRegion; pays: Pays }) {
               {region.nom}
             </h1>
             <div>
+              {LIEUX_CHEZ_TOI.some((l) => l.id === region.id) && <CestChezToi id={region.id} />}
               <Link to={cheminComparer('regions', region.id)}>Compare</Link>
               <Link to={`${CHEMIN_PAYS}?lieu=${region.id}`}>Toute la carte du pays</Link>
               <select aria-label="Change de région" value={region.id} onChange={(e) => void aller(vers(e.target.value))}>

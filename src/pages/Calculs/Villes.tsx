@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import type { Pays } from '../../carte/pays';
 import { INSECABLE } from '../../contenu/format';
 import type { Population } from '../../data/types';
@@ -64,7 +65,8 @@ function Carte({ pays, regions, classement, ville, choisir }: CarteProps) {
 export function Villes({ depart, ...bases }: BasesDesVilles & { depart: string | null }) {
   const { budget, prix: tarifs, logement } = bases;
   const { villes } = bases.marche.bulletin;
-  const [ville, setVille] = useState(villes.some((v) => v.id === depart) ? depart! : VILLE_DE_DEPART);
+  const chezMoi = useChezToi();
+  const [ville, setVille] = useState(villes.some((v) => v.id === depart) ? depart! : (chezToiDans(chezMoi, villes)?.id ?? VILLE_DE_DEPART));
   const [mesure, setMesure] = useState('panier');
 
   const classement = classerPar(bases, mesure);

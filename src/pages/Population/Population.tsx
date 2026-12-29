@@ -1,5 +1,6 @@
 import { use, useId, useState } from 'react';
 import { useSearchParams } from 'react-router';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { Population as Donnees } from '../../data/types';
@@ -108,8 +109,9 @@ function Ages({ pays, ages }: Donnees) {
 function Regions({ pays, regions }: Donnees) {
   const id = useId();
   const [params, setParams] = useSearchParams();
+  const chezMoi = useChezToi();
   const { liste } = regions;
-  const region = liste.find((r) => r.id === params.get('region')) ?? liste.find((r) => r.id === REGION_PAR_DEFAUT)!;
+  const region = liste.find((r) => r.id === params.get('region')) ?? chezToiDans(chezMoi, liste) ?? liste.find((r) => r.id === REGION_PAR_DEFAUT)!;
   const rang = liste.indexOf(region) + 1;
   const choisir = (choix: string) =>
     setParams(

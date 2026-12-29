@@ -1,10 +1,11 @@
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router';
 import { couleur } from '../carte/couleurs';
+import { BESOINS, lienDuBesoin, TU_CHERCHES } from '../contenu/besoins';
 import { INSECABLE } from '../contenu/format';
 import { nombre } from '../domaines/outils';
 import styles from './Dialogue.module.css';
-import { CHARGEMENTS, chercherPartout, type Matiere } from './moteur';
+import { autreEcriture, CHARGEMENTS, chercherPartout, type Matiere } from './moteur';
 
 interface DialogueProps {
   onFermer: () => void;
@@ -38,7 +39,13 @@ export default function Dialogue({ onFermer, onChoisir }: DialogueProps) {
   }, []);
 
   const cherche = useDeferredValue(demande.trim().length > 1 ? demande : '');
-  const groupes = useMemo(() => chercherPartout(matiere, cherche), [matiere, cherche]);
+  const { groupes, corrigee } = useMemo(() => {
+    const trouves = chercherPartout(matiere, cherche);
+    if (trouves.length || !cherche) return { groupes: trouves, corrigee: null };
+    const autre = autreEcriture(cherche);
+    const mieux = autre ? chercherPartout(matiere, autre) : [];
+    return { groupes: mieux, corrigee: mieux.length ? autre : null };
+  }, [matiere, cherche]);
   const total = groupes.reduce((n, g) => n + g.total, 0);
   const enCours = finis < CHARGEMENTS.length;
 
@@ -67,21 +74,36 @@ export default function Dialogue({ onFermer, onChoisir }: DialogueProps) {
       <div className={styles.dedans}>
         <div className={styles.tete}>
           <label htmlFor={champ}>Que cherches-tu{INSECABLE}?</label>
-          <input id={champ} type="search" autoComplete="off" placeholder="Angré, dentiste, Folon" value={demande} onChange={(e) => setDemande(e.target.value)} />
+          <input id={champ} type="search" autoComplete="off" placeholder="loyer, palu, permis" value={demande} onChange={(e) => setDemande(e.target.value)} />
           <button type="button" onClick={fermer}>
             Ferme
           </button>
         </div>
         <p className={styles.etat} aria-live="polite">
           {!cherche
-            ? 'Un sujet, une commune, un quartier, un lieu ou un chiffre.'
+            ? 'Écris comme tu parles : un sujet, un lieu, un prix, un papier.'
             : total
-              ? `${nombre(total)} résultat${total > 1 ? 's' : ''}${enCours ? ', je cherche encore…' : ''}`
+              ? `${corrigee ? `Rien pour ce mot. Voici «${INSECABLE}${corrigee}${INSECABLE}» : ` : ''}${nombre(total)} résultat${total > 1 ? 's' : ''}${enCours ? ', je cherche encore…' : ''}`
               : enCours
                 ? 'Je cherche…'
-                : 'Rien trouvé. Essaie un autre mot ou une autre orthographe.'}
+                : `Rien trouvé. Essaie un autre mot, ou dis ce que tu cherches${INSECABLE}:`}
           {manque && " Une partie des données ne s'est pas chargée. Vérifie ta connexion."}
         </p>
+        {/* Avant de taper, ou quand on ne trouve rien : jamais une page vide. */}
+        {!total && (!cherche || !enCours) && (
+          <section className={styles.besoins} aria-label={TU_CHERCHES.titre}>
+            <h2>{TU_CHERCHES.titre}</h2>
+            <ul>
+              {BESOINS.map((b) => (
+                <li key={b.id}>
+                  <Link to={lienDuBesoin(b)} data-resultat="" onClick={choisir}>
+                    {b.phrase}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {groupes.map((g) => (
           <section key={g.nom} className={styles.groupe}>
             <h2>{g.nom}</h2>

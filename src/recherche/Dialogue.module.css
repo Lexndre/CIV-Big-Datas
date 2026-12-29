@@ -144,6 +144,43 @@
   border-radius: 3px;
 }
 
+.besoins {
+  margin-top: 18px;
+}
+
+.besoins h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.besoins ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.besoins a {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 48px;
+  padding: 8px 14px;
+  line-height: 1.25;
+  text-decoration: none;
+  background: var(--fond-blocs);
+  border-radius: 6px;
+}
+
+.besoins a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .suite {
   display: inline-block;
   padding: 10px 8px;

@@ -1,5 +1,6 @@
 import { use, useState } from 'react';
 import { useSearchParams } from 'react-router';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { useParametre } from '../../app/useParametre';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
@@ -86,10 +87,11 @@ function Annee({ depart, ...education }: Donnees & { depart: string | null }) {
 
 function Directions(education: Donnees) {
   const { directions } = education;
+  const chezMoi = useChezToi();
   const [choix, choisir] = useParametre('direction');
   const [examen, setExamen] = useState<IdExamen>('bac');
   const { liste } = directions;
-  const direction = liste.find((d) => d.id === choix) ?? liste.find((d) => d.id === DIRECTION_PAR_DEFAUT)!;
+  const direction = liste.find((d) => d.id === choix) ?? chezToiDans(chezMoi, liste) ?? liste.find((d) => d.id === DIRECTION_PAR_DEFAUT)!;
   const rangees = classer(education, examen);
   return (
     <>

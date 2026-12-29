@@ -1,0 +1,91 @@
+.contenu {
+  padding-top: 0;
+}
+
+.liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste a {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 56px;
+  padding: 10px 18px;
+  color: var(--encre);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  background: var(--blanc);
+  border-radius: var(--rayon);
+}
+
+.liste a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.coin {
+  margin-top: 22px;
+  padding: 18px;
+  font-size: 19px;
+  line-height: 1.35;
+  background: var(--blanc);
+  border-radius: var(--rayon);
+}
+
+.coin > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.coin label {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.coin select,
+.coin button {
+  min-height: 46px;
+  max-width: 100%;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--encre);
+  background: var(--blanc);
+  border: 2px solid var(--encre);
+  border-radius: 8px;
+}
+
+.coin button {
+  cursor: pointer;
+}
+
+.coin p {
+  margin: 10px 0 0;
+}
+
+.coin ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coin a {
+  display: inline-block;
+  padding: 10px 0;
+  color: inherit;
+  text-underline-offset: 4px;
+}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { INSECABLE } from '../../contenu/format';
 import { arrondir } from '../../domaines/economie';
 import { francs, nombre } from '../../domaines/outils';
@@ -67,8 +68,9 @@ const Champ = ({ nom, entier, unite, valeur, changer }: ChampProps) => (
 export function Smig(bases: BasesDuMois) {
   const { budget, logement } = bases;
   const { communes } = logement.loyers;
+  const chezMoi = useChezToi();
   const [taille, setTaille] = useState<Taille>('studio');
-  const [commune, setCommune] = useState(moinsCher(communes, 'studio').id);
+  const [commune, setCommune] = useState((chezToiDans(chezMoi, communes) ?? moinsCher(communes, 'studio')).id);
   const [contrat, setContrat] = useState<Contrat>('prime');
   const [trajet, setTrajet] = useState<Trajet>('ticket');
   /** Ce qui a été écrit à la main ; le reste suit nos exemples. */

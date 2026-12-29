@@ -15,3 +15,11 @@ export function garderChoix(cle: string, valeur: string): void {
     // Navigation privée, ou plus de place.
   }
 }
+
+export function oublierChoix(cle: string): void {
+  try {
+    localStorage.removeItem(cle);
+  } catch {
+    // Rien n'avait été gardé.
+  }
+}

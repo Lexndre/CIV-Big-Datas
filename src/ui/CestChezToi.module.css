@@ -1,0 +1,17 @@
+.bouton {
+  min-height: 46px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 17px;
+  color: var(--encre);
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid var(--encre);
+  border-radius: 8px;
+}
+
+.bouton[aria-pressed='true'] {
+  color: var(--blanc);
+  background: #0f7a4c;
+  border-color: #0f7a4c;
+}

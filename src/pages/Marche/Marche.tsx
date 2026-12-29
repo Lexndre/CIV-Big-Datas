@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { INSECABLE } from '../../contenu/format';
 import type { PreuvePrix, PrixMarche, ReleveMarche } from '../../data/types';
 import { classer, fourchette, lieux, VILLE_PAR_DEFAUT } from '../../domaines/marche';
@@ -15,8 +16,9 @@ export function Bulletin({ b }: { b: PrixMarche['bulletin'] }) {
   const id = useId();
   const { hash } = useLocation();
   const naviguer = useNavigate();
+  const chezMoi = useChezToi();
   const [choix, setChoix] = useState(b.produits[0]!.id);
-  const ville = b.villes.find((v) => v.id === hash.slice(1)) ?? b.villes.find((v) => v.id === VILLE_PAR_DEFAUT)!;
+  const ville = b.villes.find((v) => v.id === hash.slice(1)) ?? chezToiDans(chezMoi, b.villes) ?? b.villes.find((v) => v.id === VILLE_PAR_DEFAUT)!;
   const produit = b.produits.find((p) => p.id === choix)!;
   const rang = classer(b.villes, produit);
   const bas = rang[0]!.moyen;

@@ -61,6 +61,8 @@ npx playwright install chromium
 | `src/contenu/apropos.ts` | Textes de la page « À propos » : règles, méthode, limites, réutilisation |
 | `src/contenu/accueil.ts` | Les textes et chiffres du haut et du bas de l'accueil, avec leur source et leur date |
 | `src/contenu/chez-toi.ts` | L'espace « Et toi, dans tout ça ? » : les âges, les cinq situations et le compteur |
+| `src/contenu/mots-du-quotidien.ts` | Les mots que les gens tapent, et l'endroit du site qui répond |
+| `src/contenu/lieux-chez-toi.ts` | Les lieux de « Chez toi », et les noms sous lesquels les pages les connaissent. Une page s'y règle avec `chezToiDans(useChezToi(), saListe)` |
 | `src/contenu/le-savais-tu.ts` | Les questions du jour : une question, quatre réponses, la bonne, sa source et sa page |
 | `src/data/` | Types, chargement et sélecteurs des données |
 | `src/config.ts` | Adresses de contribution et du code source |

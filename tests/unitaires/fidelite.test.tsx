@@ -1,5 +1,5 @@
 // Compare notre page à reference/gbaka.html, forme par forme et texte par texte.
-// À la demande du porteur du projet, le menu, les caisses, leurs cartes et l'espace du dessous ont changé depuis : on ne les compare plus.
+// À la demande du porteur du projet, le menu, les caisses, leurs cartes et l'espace du dessous ont changé depuis, et les douze besoins sont venus après : on ne les compare plus.
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -82,7 +82,7 @@ describe('fidélité à la référence', () => {
 
   it('a les mêmes textes', () => {
     const textes = (d: Document) => {
-      d.querySelectorAll(`script, style, title, svg, header, .legende, h1 + p, ${DESSOUS}`).forEach((e) => e.remove());
+      d.querySelectorAll(`script, style, title, svg, header, .legende, h1 + p, ${DESSOUS}, [aria-labelledby=tu-cherches]`).forEach((e) => e.remove());
       return d.body.textContent!.replace(/\s+/g, '');
     };
     expect(textes(page)).toBe(textes(reference));

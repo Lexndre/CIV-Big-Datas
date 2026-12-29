@@ -3,6 +3,7 @@ import { cheminCommune, chercherQuartier, ouvrirAbidjan, ouvrirPoints, SERVICES,
 import { cheminLieu, NIVEAUX, ouvrirPays, type Pays } from '../carte/pays';
 import { lireVille, type Ville } from '../carte/ville';
 import { INSECABLE } from '../contenu/format';
+import { MOTS_DU_QUOTIDIEN } from '../contenu/mots-du-quotidien';
 import { charger } from '../data/chargement';
 import type { Agriculture, APied, BudgetDuMois, CommerceExterieur, CoutDeLaVie, Demarche, Ecoles, Economie, Education, Logement, Metier, Nature, NumeroUtile, Population, PrixMarche, PrixOfficiels, Quartier, Telephone, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
 import { listeAgriculture, MOTS as MOTS_AGRICULTURE } from '../domaines/agriculture';
@@ -30,7 +31,7 @@ import { situer } from '../domaines/pays';
 import { listePopulation } from '../domaines/population';
 import { listePrix } from '../domaines/prix';
 import { listeQuartier, MOTS as MOTS_QUARTIER } from '../domaines/quartier';
-import { chercher, indexer, motsDe, normaliser } from '../domaines/recherche';
+import { chercher, corriger, indexer, motsDe, normaliser } from '../domaines/recherche';
 import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_BESOINS, CHEMIN_COMPARER, CHEMIN_COUPURES, CHEMIN_DONNEES, CHEMIN_FICHE, CHEMIN_PAYS, CHEMIN_QUESTIONS, CHEMIN_TRAJET, cheminVille, FAMILLES, PRATIQUES, REGISTRE, SUJETS, VILLES } from '../domaines/registre';
 import { MOTS as MOTS_RELEVES } from '../domaines/releves';
 import { listeSeSoigner } from '../domaines/se-soigner';
@@ -206,12 +207,36 @@ function parPage(trouves: readonly Trouve[]): { id: string; groupe: Groupe }[] {
   return [...pages].toSorted(([a], [b]) => RANGS.indexOf(a) - RANGS.indexOf(b)).map(([id, p]) => ({ id, groupe: grouper(p.nom, p.resultats, p.chemin) }));
 }
 
+const DU_QUOTIDIEN = MOTS_DU_QUOTIDIEN.flatMap(([lien, quoi, mots]) => mots.split(', ').map((m) => ({ lien, quoi, mots: motsDe(m) })));
+
+/** L'endroit qui répond aux mots de tous les jours. L'expression la plus complète gagne : « facture cie » passe avant « cie ». */
+function duQuotidien(mots: readonly string[]): Resultat[] {
+  const pareil = (dit: string, connu: string) => dit === connu || (connu.length > 4 && dit.startsWith(connu)) || (dit.length > 3 && connu.startsWith(dit));
+  const trouves = DU_QUOTIDIEN.filter((x) => x.mots.length > 0 && x.mots.every((c) => mots.some((d) => pareil(d, c))));
+  const note = (x: (typeof DU_QUOTIDIEN)[number]) => x.mots.length * 10 + x.mots.filter((c) => mots.includes(c)).length;
+  const liens = new Map<string, Resultat>();
+  for (const { lien, quoi } of trouves.toSorted((a, b) => note(b) - note(a))) if (!liens.has(lien)) liens.set(lien, { cle: `quotidien-${lien}`, nom: quoi, detail: pageDuLien(lien)?.nom ?? null, lien });
+  return [...liens.values()].slice(0, 3);
+}
+
+/** Les mots que le site connaît, pour corriger une faute de frappe. */
+let connus: Set<string> | null = null;
+const vocabulaire = () => (connus ??= new Set([...PAGES.map((p) => `${p.nom} ${p.mots}`), ...MOTS_DU_QUOTIDIEN.map(([, , m]) => m)].flatMap((t) => motsDe(t.replaceAll(',', ' ')))));
+
+/** La demande sans ses fautes de frappe. null : rien à corriger. */
+export function autreEcriture(demande: string): string | null {
+  const mots = motsDe(demande);
+  const justes = mots.map((m) => corriger(m, vocabulaire()));
+  return justes.some((m, i) => m !== mots[i]) ? justes.join(' ') : null;
+}
+
 export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, economie, travail, metiers = [], fiches = [], metropoles, securite, soins, famille, quartier, aPied, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, cout, pays, carte, villes = [], points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
   const mots = motsDe(demande);
   if (!mots.length) return [];
   const texte = mots.join(' ');
   const q = encodeURIComponent(texte);
-  const pages = PAGES.filter((p) => {
+  const directs = duQuotidien(mots);
+  const pages = PAGES.filter((p) => !directs.some((r) => r.lien === p.lien)).filter((p) => {
     const t = normaliser(`${p.nom} ${p.mots}`);
     return mots.every((m) => ` ${t}`.includes(` ${m}`));
   });
@@ -318,13 +343,17 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
     ...recensement.map(de('', '/population')),
     ...calculs.map(de('calcul-', '/calculs')),
   ]);
+  const repond = directs[0]?.lien && pageDuLien(directs[0].lien)?.id;
+  const ordre = [...new Set([...(repond ? [repond] : []), ...DABORD])];
   return [
     // En premier : on le cherche souvent dans l'urgence.
     grouper('Numéros à appeler', aAppeler.map((n) => ({ cle: n.id, nom: `${n.numero}, ${n.nom}`, detail: n.quand, lien: `/numeros-utiles#${n.id}` }))),
-    grouper('Papiers et démarches', papiers, '/demarches'),
-    ...DABORD.flatMap((id) => chiffres.filter((c) => c.id === id)).map((c) => c.groupe),
-    grouper('Sujets', pages),
+    // Puis la page qui répond, les fiches, les lieux, et les chiffres à la fin.
+    // Un papier trouvé donne son prix tout de suite : il passe devant la page des papiers.
+    ...(directs[0]?.lien?.startsWith('/demarches#') ? [grouper('Papiers et démarches', papiers, '/demarches')] : []),
+    grouper('Sujets', [...directs.filter((r) => !papiers.length || !r.lien!.startsWith('/demarches#')), ...pages]),
     grouper('Fiches', decrites),
+    ...(directs[0]?.lien?.startsWith('/demarches#') ? [] : [grouper('Papiers et démarches', papiers, '/demarches')]),
     grouper('Carte du pays', pays ? dansLePays(pays, mots) : [], CHEMIN_PAYS),
     grouper('Communes et quartiers', reponses.filter((r) => !r.service).map(versResultat(cheminCommune))),
     grouper("Lieux d'Abidjan", reponses.filter((r) => r.service).map(versResultat(cheminCommune))),
@@ -334,8 +363,10 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
       const vers = versResultat(() => cheminVille(v.carte.id));
       return [grouper(`Quartiers de ${v.carte.nom}`, siennes.filter((r) => !r.service).map(vers)), grouper(`Lieux de ${v.carte.nom}`, siennes.filter((r) => r.service).map(vers))];
     }),
+    // Les chiffres de la page qui répond, avant ceux des autres.
+    ...ordre.flatMap((id) => chiffres.filter((c) => c.id === id)).map((c) => c.groupe),
     grouper('Mots expliqués', expliques.map((m) => ({ cle: m.id, nom: m.nom, detail: m.texte, lien: adresse(`${m.page}#${m.id}`) }))),
-    ...chiffres.filter((c) => !DABORD.includes(c.id)).map((c) => c.groupe),
+    ...chiffres.filter((c) => !ordre.includes(c.id)).map((c) => c.groupe),
     grouper(
       'Chiffres',
       donnees.map((d) => ({ cle: d.id, nom: d.valeur, detail: `${d.domaine}${INSECABLE}: ${d.texte}`, lien: d.lien ?? `${CHEMIN_DONNEES}?cherche=${encodeURIComponent(`${d.valeur} ${d.texte}`)}#catalogue` })),

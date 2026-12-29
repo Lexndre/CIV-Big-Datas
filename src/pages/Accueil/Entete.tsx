@@ -1,11 +1,13 @@
-import { Suspense, lazy, useEffect, useEffectEvent, useId, useRef, useState, type CSSProperties, type ComponentType } from 'react';
+import { lazy, Suspense, useEffect, useEffectEvent, useId, useRef, useState, type ComponentType, type CSSProperties } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router';
 import { useDemandeDeFamille } from '../../app/menu';
+import { useChezToi } from '../../app/useChezToi';
 import { NOM_SITE } from '../../contenu/accueil';
+import { besoinsDe, lienDuBesoin, TU_CHERCHES } from '../../contenu/besoins';
 import { ancreFamille } from '../../contenu/chargement';
+import { cheminDuLieu } from '../../contenu/lieux-chez-toi';
 import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_BESOINS, CHEMIN_COMPARER, CHEMIN_DONNEES, CHEMIN_PAYS, CHEMIN_URGENCES, FAMILLES, pagesDe, type IdFamille } from '../../domaines/registre';
-import { TU_CHERCHES, besoinsDe, lienDuBesoin } from '../../contenu/besoins';
 import styles from './Entete.module.css';
 
 const chargerRecherche = () => import('../../recherche/Dialogue');
@@ -81,6 +83,7 @@ function GbakaQuiRoule({ arret }: { arret: number }) {
  */
 export function Entete() {
   const { pathname, hash } = useLocation();
+  const chezMoi = useChezToi();
   const id = useId();
   const entete = useRef<HTMLElement>(null);
   const cherche = useRef<HTMLButtonElement>(null);
@@ -191,6 +194,9 @@ export function Entete() {
           <NavLink to={CHEMIN_URGENCES} className={styles.urgences} onClick={() => quitter()}>
             Urgences
           </NavLink>
+          <Link to={chezMoi ? cheminDuLieu(chezMoi) : '/#ton-coin'} title={chezMoi?.nom} onClick={() => quitter()}>
+            Chez toi
+          </Link>
           {/* Abidjan fait partie de la carte : le lien reste souligné. */}
           <Link to={CHEMIN_PAYS} aria-current={[CHEMIN_PAYS, CHEMIN_ABIDJAN, '/villes'].some((c) => pathname === c || pathname.startsWith(`${c}/`)) ? 'page' : undefined} onClick={() => quitter()}>
             Carte

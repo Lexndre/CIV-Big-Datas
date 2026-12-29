@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { useParametre } from '../../app/useParametre';
 import { INSECABLE } from '../../contenu/format';
 import type { Logement } from '../../data/types';
@@ -27,9 +28,10 @@ const Loin = ({ ailleurs }: Logement) => (
 );
 
 function Ciment({ ciment }: Logement) {
+  const chezMoi = useChezToi();
   const [voulue, choisir] = useParametre('ville');
   const [saisie, setSaisie] = useState('100');
-  const ville = ciment.villes.find((v) => v.id === voulue) ?? ciment.villes[0]!;
+  const ville = ciment.villes.find((v) => v.id === voulue) ?? chezToiDans(chezMoi, ciment.villes) ?? ciment.villes[0]!;
   const sacs = lireNombre(saisie, 100_000) ?? 0;
   const chers = [...ciment.villes].sort((a, b) => a.sac - b.sac);
   const reperes = [...new Set([chers[0]!, ville, chers.at(-1)!])].sort((a, b) => a.sac - b.sac);

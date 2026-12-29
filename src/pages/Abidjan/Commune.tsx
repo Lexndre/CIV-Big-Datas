@@ -9,13 +9,14 @@ import { INSECABLE } from '../../contenu/format';
 import { estUnCalcul } from '../../domaines/marques';
 import { jour, texteOu } from '../../domaines/outils';
 import { CHEMIN_ABIDJAN, cheminComparer } from '../../domaines/registre';
+import { CestChezToi } from '../../ui/CestChezToi';
+import { Marque } from '../../ui/Marque';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
+import { Statistiques } from '../Statistiques';
 import styles from './Commune.module.css';
 import { Pastille } from './Fiches';
 import { Plan } from './Plan';
-import { Marque } from '../../ui/Marque';
-import { Statistiques } from '../Statistiques';
 
 function Contenu({ page }: { page: PageCommune }) {
   const { commune, faits, themes, listes, pieges } = page;
@@ -38,6 +39,7 @@ function Contenu({ page }: { page: PageCommune }) {
               {commune.nom}
             </h1>
             <div>
+              <CestChezToi id={commune.id.replace('commune-', '')} />
               <Link to={cheminComparer('communes', commune.id.replace('commune-', ''))}>Compare</Link>
               <Link to={CHEMIN_ABIDJAN}>Toute la carte d'Abidjan</Link>
               <select aria-label="Change de commune" value={commune.id} onChange={(e) => void aller(cheminCommune(base.communes.find((c) => c.id === e.target.value)!.nom))}>
