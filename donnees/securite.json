@@ -1,0 +1,235 @@
+{
+  "route": {
+    "debut": "2025",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "AllAfrica, les accidents de moto",
+        "adresse": "https://fr.allafrica.com/stories/202608150162.html",
+        "date": "2026-08-15"
+      },
+      {
+        "nom": "Koaci, quatre morts par jour sur les routes",
+        "adresse": "https://www.koaci.com/article/2026/06/13/cote-divoire/societe/cote-divoire-quatre-morts-par-jour-sur-les-routes-letat-ivoirien-sonne-la-mobilisation-generale_197538.html",
+        "date": "2026-06-13"
+      }
+    ],
+    "fiabilite": "B",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "morts": 1300,
+    "blesses": 20000,
+    "annees": [
+      {
+        "annee": 2023,
+        "accidents": 13310,
+        "motos": 2963,
+        "morts_motos": 261
+      },
+      {
+        "annee": 2024,
+        "accidents": 13000,
+        "motos": null,
+        "morts_motos": 364
+      },
+      {
+        "annee": 2025,
+        "accidents": 14784,
+        "motos": 4531,
+        "morts_motos": 426
+      }
+    ],
+    "victimes": [
+      {
+        "nom": "Motards",
+        "part": 33
+      },
+      {
+        "nom": "Piétons",
+        "part": 30
+      },
+      {
+        "nom": "Tous les autres",
+        "part": 37
+      }
+    ]
+  },
+  "recents": {
+    "debut": "2026",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Koaci, quatre morts par jour sur les routes",
+        "adresse": "https://www.koaci.com/article/2026/06/13/cote-divoire/societe/cote-divoire-quatre-morts-par-jour-sur-les-routes-letat-ivoirien-sonne-la-mobilisation-generale_197538.html",
+        "date": "2026-06-13"
+      },
+      {
+        "nom": "Abidjan.net, le bilan du ministère des Transports",
+        "adresse": "https://news.abidjan.net/articles/746734/index",
+        "date": "2026-02"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "periodes": [
+      {
+        "nom": "Du 1er janvier au 11 février 2026",
+        "accidents": 519,
+        "morts": 164,
+        "blesses": 1934,
+        "jours": 42
+      },
+      {
+        "nom": "Mai 2026",
+        "accidents": 371,
+        "morts": 89,
+        "blesses": 188,
+        "jours": 31
+      }
+    ]
+  },
+  "danger": {
+    "debut": "2024",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Afrobarometer, enquête de janvier 2024",
+        "adresse": "https://www.afrobarometer.org/wp-content/uploads/2026/01/CDI_R10.Resume-des-resultats_Afrobarometer-6juin24-rev-1nov25.pdf",
+        "date": "2024-01"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "personnes": 1200,
+    "reponses": [
+      {
+        "nom": "Jamais",
+        "part": 63.5
+      },
+      {
+        "nom": "Une ou deux fois",
+        "part": 13.9
+      },
+      {
+        "nom": "Quelques fois",
+        "part": 14.4
+      },
+      {
+        "nom": "Plusieurs fois",
+        "part": 6.4
+      },
+      {
+        "nom": "Toujours",
+        "part": 1.9
+      }
+    ],
+    "groupes": [
+      {
+        "nom": "En ville",
+        "part": 41.6
+      },
+      {
+        "nom": "À la campagne",
+        "part": 30.0
+      },
+      {
+        "nom": "Femmes",
+        "part": 38.2
+      },
+      {
+        "nom": "Hommes",
+        "part": 34.8
+      }
+    ],
+    "avant": {
+      "annee": 2021,
+      "part": 52
+    }
+  },
+  "pays": {
+    "debut": "2024",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Afrobarometer, enquête de janvier 2024",
+        "adresse": "https://www.afrobarometer.org/wp-content/uploads/2026/01/CDI_R10.Resume-des-resultats_Afrobarometer-6juin24-rev-1nov25.pdf",
+        "date": "2024-01"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "sur": 88.8,
+    "pas_sur": 11.1,
+    "mieux": 78.3,
+    "moins_bien": 21.8
+  },
+  "recours": {
+    "debut": "2024",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Afrobarometer, enquête de janvier 2024",
+        "adresse": "https://www.afrobarometer.org/wp-content/uploads/2026/01/CDI_R10.Resume-des-resultats_Afrobarometer-6juin24-rev-1nov25.pdf",
+        "date": "2024-01"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "tous": [
+      {
+        "nom": "La police ou la gendarmerie",
+        "part": 34.2
+      },
+      {
+        "nom": "La famille",
+        "part": 31.6
+      },
+      {
+        "nom": "Les chefs du quartier ou du village",
+        "part": 22.6
+      },
+      {
+        "nom": "Les voisins",
+        "part": 5.6
+      }
+    ],
+    "ville": 46.4,
+    "village": 38.6,
+    "a_pied": {
+      "pays": 23.1,
+      "ville": 35.5,
+      "village": 7.2
+    }
+  },
+  "indice": {
+    "debut": "2025",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Koaci, l'indice de sécurité de 2011 à 2025",
+        "adresse": "https://www.koaci.com/index.php/article/2025/09/29/cote-divoire/societe/cote-divoire-indice-securitaire-le-pays-est-passe-de-68-en-2011-a-12-en-2025_190611.html",
+        "date": "2025-09-29"
+      },
+      {
+        "nom": "Abidjan.net, l'indice de mars 2025",
+        "adresse": "https://news.abidjan.net/articles/741034/index",
+        "date": "2025-04"
+      }
+    ],
+    "fiabilite": "B",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "premier": {
+      "annee": 2011,
+      "valeur": 6.8
+    },
+    "dernier": {
+      "annee": 2025,
+      "valeur": 1.2
+    }
+  }
+}

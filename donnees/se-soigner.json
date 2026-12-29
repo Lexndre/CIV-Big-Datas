@@ -1,0 +1,513 @@
+{
+  "public": {
+    "debut": "2019",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "CNAM, actes et tarifs de la CMU",
+        "adresse": "https://matheo.uliege.be/bitstream/2268.2/10263/28/Actes%20et%20tarification%20de%20la%20CMU.pdf",
+        "date": "2019-06-13"
+      },
+      {
+        "nom": "Fraternité Matin, la CMU expliquée à Koumassi",
+        "adresse": "https://www.fratmat.info/article/221988/societe/couverture-maladie-universelle-comment-bien-se-soigner-avec-1000-fcfa",
+        "date": "2022-06-30"
+      }
+    ],
+    "fiabilite": "B",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "part": 30,
+    "cotisation": 1000,
+    "radio": 4800,
+    "accouchement": 0,
+    "niveaux": [
+      {
+        "id": "village",
+        "nom": "Dispensaire de village",
+        "generaliste": 100,
+        "specialiste": null,
+        "urgences": null,
+        "lit": null
+      },
+      {
+        "id": "quartier",
+        "nom": "Centre de santé de ville",
+        "generaliste": 500,
+        "specialiste": 500,
+        "urgences": null,
+        "lit": null
+      },
+      {
+        "id": "general",
+        "nom": "Hôpital général",
+        "generaliste": 1000,
+        "specialiste": 2000,
+        "urgences": 2000,
+        "lit": {
+          "prix": [
+            5000,
+            7000
+          ],
+          "jours": 10
+        }
+      },
+      {
+        "id": "regional",
+        "nom": "Hôpital régional (CHR)",
+        "generaliste": 1500,
+        "specialiste": 2500,
+        "urgences": 2500,
+        "lit": {
+          "prix": [
+            5000,
+            10000
+          ],
+          "jours": 10
+        }
+      },
+      {
+        "id": "chu",
+        "nom": "CHU",
+        "generaliste": null,
+        "specialiste": 5000,
+        "urgences": 5000,
+        "lit": {
+          "prix": [
+            5000,
+            7500
+          ],
+          "jours": 1
+        }
+      }
+    ]
+  },
+  "prive": {
+    "debut": "2026",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Hôpital Mère-Enfant de Bingerville, base tarifaire",
+        "adresse": "https://hmebingerville.ci/tarifs",
+        "date": "2026"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "commune": "Bingerville",
+    "soins": [
+      {
+        "id": "generaliste",
+        "nom": "Médecin généraliste",
+        "prix": [
+          12000,
+          12000
+        ]
+      },
+      {
+        "id": "specialiste",
+        "nom": "Médecin spécialiste",
+        "prix": [
+          14000,
+          14000
+        ]
+      },
+      {
+        "id": "urgences",
+        "nom": "Consultation aux urgences",
+        "prix": [
+          16000,
+          16000
+        ]
+      },
+      {
+        "id": "echographie",
+        "nom": "Échographie",
+        "prix": [
+          20000,
+          30000
+        ]
+      },
+      {
+        "id": "scanner",
+        "nom": "Scanner, une zone",
+        "prix": [
+          60000,
+          60000
+        ]
+      },
+      {
+        "id": "irm",
+        "nom": "IRM, une zone",
+        "prix": [
+          140000,
+          140000
+        ]
+      },
+      {
+        "id": "chambre",
+        "nom": "Chambre, une nuit",
+        "prix": [
+          30000,
+          40000
+        ]
+      },
+      {
+        "id": "accouchement",
+        "nom": "Accouchement",
+        "prix": [
+          255000,
+          350000
+        ]
+      },
+      {
+        "id": "cesarienne",
+        "nom": "Césarienne",
+        "prix": [
+          650000,
+          750000
+        ]
+      }
+    ]
+  },
+  "cliniques": {
+    "debut": "2019",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Abidjan.net, le barème des cliniques privées",
+        "adresse": "https://news.abidjan.net/h/650532.html",
+        "date": "2019"
+      }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "soins": [
+      {
+        "id": "generaliste",
+        "nom": "Médecin généraliste",
+        "jour": 15000,
+        "nuit": 20000
+      },
+      {
+        "id": "specialiste",
+        "nom": "Médecin spécialiste",
+        "jour": 17500,
+        "nuit": 25000
+      }
+    ],
+    "accouchement": 350000,
+    "cesarienne": 800000,
+    "chambre": 30000
+  },
+  "tests": {
+    "debut": "2026",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "GoAfrica Online, les examens en pharmacie",
+        "adresse": "https://www.goafricaonline.com/ci/articles/1171-examens-biologiques-pharmacie-cote-ivoire",
+        "date": "2026"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "liste": [
+      {
+        "id": "tension",
+        "nom": "Tension",
+        "prix": [
+          0,
+          500
+        ],
+        "minutes": 2
+      },
+      {
+        "id": "sucre",
+        "nom": "Sucre dans le sang",
+        "prix": [
+          500,
+          2000
+        ],
+        "minutes": 1
+      },
+      {
+        "id": "grossesse",
+        "nom": "Grossesse",
+        "prix": [
+          500,
+          2500
+        ],
+        "minutes": 5
+      },
+      {
+        "id": "palu",
+        "nom": "Palu, test rapide",
+        "prix": [
+          1000,
+          3000
+        ],
+        "minutes": 15
+      },
+      {
+        "id": "vih",
+        "nom": "VIH",
+        "prix": [
+          0,
+          3000
+        ],
+        "minutes": 20
+      },
+      {
+        "id": "hepatite",
+        "nom": "Hépatite B ou C",
+        "prix": [
+          2000,
+          5000
+        ],
+        "minutes": 20
+      },
+      {
+        "id": "cholesterol",
+        "nom": "Cholestérol",
+        "prix": [
+          2000,
+          5000
+        ],
+        "minutes": 5
+      }
+    ]
+  },
+  "palu": {
+    "debut": "2025",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Data for Impact, le poids du paludisme sur les familles",
+        "adresse": "https://data4impactproject.org/wp-content/uploads/2025/03/Malaria-Burden-CIV_French_TR-24-600-D4I-FR-508c.pdf",
+        "date": "2025-01"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "episode": [
+      3000,
+      10000
+    ],
+    "jours": {
+      "femmes": 3,
+      "enfants": 4
+    },
+    "transport": {
+      "femmes": 228,
+      "enfants": 324
+    },
+    "revenu": 20341,
+    "regions": 3
+  },
+  "attente": {
+    "debut": "2024",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Afrobarometer, enquête de janvier 2024",
+        "adresse": "https://www.afrobarometer.org/wp-content/uploads/2026/01/CDI_R10.Resume-des-resultats_Afrobarometer-6juin24-rev-1nov25.pdf",
+        "date": "2024-01"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "personnes": 1200,
+    "alles": 54.6,
+    "longtemps": {
+      "jamais": 18.2,
+      "une_deux": 12.3,
+      "quelques": 10.2,
+      "souvent": 13.9
+    },
+    "difficile": 24.3,
+    "cher": 34.9,
+    "medicaments": 26.1,
+    "absent": 18.3
+  },
+  "manque": {
+    "debut": "2024",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Afrobarometer, enquête de janvier 2024",
+        "adresse": "https://www.afrobarometer.org/wp-content/uploads/2026/01/CDI_R10.Resume-des-resultats_Afrobarometer-6juin24-rev-1nov25.pdf",
+        "date": "2024-01"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "jamais": 44.3,
+    "parfois": 34.3,
+    "souvent": 21.4,
+    "inquiets": 52.1
+  },
+  "trajet": {
+    "debut": "2021",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Enquête démographique et de santé 2021, rapport de synthèse",
+        "adresse": "https://www.dhsprogram.com/pubs/pdf/SR280/SR280.pdf",
+        "date": "2021"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "femmes": 14877,
+    "parts": [
+      {
+        "nom": "Moins de 30 minutes",
+        "part": 64
+      },
+      {
+        "nom": "De 30 à 59 minutes",
+        "part": 24
+      },
+      {
+        "nom": "Une heure ou plus",
+        "part": 12
+      }
+    ],
+    "argent": 65,
+    "distance": 43
+  },
+  "maternite": {
+    "debut": "2021",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Enquête démographique et de santé 2021, rapport de synthèse",
+        "adresse": "https://www.dhsprogram.com/pubs/pdf/SR280/SR280.pdf",
+        "date": "2021"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "pays": 81,
+    "maison": 19,
+    "respect": 85,
+    "cesarienne": 9,
+    "districts": [
+      {
+        "nom": "Abidjan",
+        "part": 95
+      },
+      {
+        "nom": "Comoé",
+        "part": 94
+      },
+      {
+        "nom": "Vallée du Bandama",
+        "part": 86
+      },
+      {
+        "nom": "Yamoussoukro",
+        "part": 86
+      },
+      {
+        "nom": "Savanes",
+        "part": 83
+      },
+      {
+        "nom": "Gôh-Djiboua",
+        "part": 82
+      },
+      {
+        "nom": "Lagunes",
+        "part": 82
+      },
+      {
+        "nom": "Bas-Sassandra",
+        "part": 79
+      },
+      {
+        "nom": "Zanzan",
+        "part": 79
+      },
+      {
+        "nom": "Lacs",
+        "part": 76
+      },
+      {
+        "nom": "Sassandra-Marahoué",
+        "part": 73
+      },
+      {
+        "nom": "Montagnes",
+        "part": 69
+      },
+      {
+        "nom": "Denguélé",
+        "part": 63
+      },
+      {
+        "nom": "Woroba",
+        "part": 60
+      }
+    ]
+  },
+  "antibiotiques": {
+    "debut": "2010",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Université de Liège, les antibiotiques dans les pharmacies d'Abidjan",
+        "adresse": "https://orbi.uliege.be/handle/2268/87703",
+        "date": "2010"
+      }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "achats": 1123,
+    "sans": 21.5,
+    "personnes": 1765,
+    "annee": 59.7
+  },
+  "rue": {
+    "debut": "2021",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Étude sur la résistance aux antimicrobiens",
+        "adresse": "https://thecompassforsbc.org/wp-content/uploads/Cote-d_Ivoire-AMR-research-report.pdf",
+        "date": "2021-06"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "perte": 40
+  },
+  "plantes": {
+    "debut": "2026",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Le Monde Afrique, la médecine traditionnelle à l'hôpital",
+        "adresse": "https://www.ceped.org/IMG/pdf/en_cote_d_ivoire_la_medecine_traditionnelle_toque_a_la_porte_de_l_hopital.pdf",
+        "date": "2026-02-06"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "praticiens": 12000,
+    "especes": 1500,
+    "decrites": 71
+  }
+}

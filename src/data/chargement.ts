@@ -25,6 +25,8 @@ const FICHIERS: { [D in keyof Donnees]: () => Promise<{ default: unknown }> } = 
   travail: () => import('../../donnees/travail.json'),
   metiers: () => import('../../donnees/metiers.json'),
   famille: () => import('../../donnees/famille.json'),
+  'se-soigner': () => import('../../donnees/se-soigner.json'),
+  securite: () => import('../../donnees/securite.json'),
   quartier: () => import('../../donnees/quartier.json'),
   'a-pied': () => import('../../donnees/a-pied.json'),
   'nos-coupures': () => import('../../donnees/nos-coupures.json'),

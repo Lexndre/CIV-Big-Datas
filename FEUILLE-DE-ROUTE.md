@@ -364,11 +364,11 @@ Un sujet à la fois, dans l'ordre de ton choix :
 
 ### Chantier 15 : se soigner et se sentir en sécurité
 
-1. Les prix : consultation, accouchement, palu soigné, analyses, dans le public et le privé.
-2. L'attente avant de voir quelqu'un, la distance jusqu'aux soins.
-3. Se soigner autrement : pharmacie sans consultation, plantes, médicaments de la rue.
-4. Les accidents de la route : le nombre officiel, puis ce que les gens disent de leurs trajets.
-5. Se sentir en sécurité : le jour, la nuit, dans la rue, dans les transports.
+1. Les prix : consultation, accouchement, palu soigné, analyses, dans le public et le privé. *La page `/se-soigner` est prête : les tarifs publics de 100 à 5 000 F, le seul hôpital privé qui affiche ses prix (Bingerville), un palu entre 3 000 et 10 000 F. Commune par commune : n.d.*
+2. L'attente avant de voir quelqu'un, la distance jusqu'aux soins. *Deux personnes sur trois allées à l'hôpital public ont attendu longtemps au moins une fois. Pour 64 femmes sur 100, le centre est à moins de 30 minutes. Les heures d'attente : n.d.*
+3. Se soigner autrement : pharmacie sans consultation, plantes, médicaments de la rue. *Les antibiotiques sans ordonnance et les tradipraticiens ont un chiffre. Combien de familles achètent dans la rue : c'est dans le questionnaire « Te soigner ».*
+4. Les accidents de la route : le nombre officiel, puis ce que les gens disent de leurs trajets. *La page `/securite` est prête : environ 1 300 morts par an, un toutes les 7 heures.*
+5. Se sentir en sécurité : le jour, la nuit, dans la rue, dans les transports. *37 adultes sur 100 se sont sentis en danger dans leur quartier en un an. Le jour, la nuit et les transports : c'est dans le questionnaire « Te sentir en sécurité ».*
 
 **Ton rôle** : relire les questions et aider à relever les prix affichés.
 **Fini quand** : les prix de cinq soins sont connus dans au moins trois communes.

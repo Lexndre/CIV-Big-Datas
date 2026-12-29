@@ -1,0 +1,9 @@
+/* Une zone assez grande pour le doigt. */
+.appel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 64px;
+  min-height: 44px;
+  font-size: 24px;
+}

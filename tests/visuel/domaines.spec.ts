@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/cout-de-la-vie', '/banques', '/pharmacies', '/supermarches', '/sante', '/carte', '/carte/gbeke', '/villes/bouake', '/villes/yamoussoukro', '/comparer', '/comparer/regions', '/comparer/communes', '/abidjan', '/abidjan/cocody', '/abidjan/songon', '/donnees', '/a-propos', '/numeros-utiles', '/demarches', '/prix-officiels', '/prix-du-marche', '/transport', '/population', '/education', '/culture', '/telephone', '/logement', '/vie-publique', '/calculs', '/releves', '/releves/fiche', '/releves/questions', '/releves/coupures', '/quartier', '/famille', '/nature', '/metiers'];
+const PAGES = ['/cout-de-la-vie', '/banques', '/pharmacies', '/supermarches', '/sante', '/carte', '/carte/gbeke', '/villes/bouake', '/villes/yamoussoukro', '/comparer', '/comparer/regions', '/comparer/communes', '/abidjan', '/abidjan/cocody', '/abidjan/songon', '/donnees', '/a-propos', '/numeros-utiles', '/demarches', '/prix-officiels', '/prix-du-marche', '/transport', '/population', '/education', '/culture', '/telephone', '/logement', '/vie-publique', '/calculs', '/releves', '/releves/fiche', '/releves/questions', '/releves/coupures', '/quartier', '/famille', '/se-soigner', '/securite', '/nature', '/metiers'];
 
 for (const chemin of PAGES) {
   test(`${chemin} : largeurs, zones tactiles, contraste, aucun appel extérieur`, async ({ page }) => {

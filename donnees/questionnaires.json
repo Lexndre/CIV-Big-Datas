@@ -457,6 +457,185 @@
           ]
         }
       ]
+    },
+    {
+      "id": "soins",
+      "nom": "Te soigner",
+      "detail": "Le prix, l'attente et le trajet, la dernière fois. On ne demande pas ta maladie",
+      "mots": "santé soin docteur hôpital pharmacie prix attente plantes",
+      "questions": [
+        {
+          "id": "ou",
+          "question": "La dernière fois, tu es allé où ?",
+          "aide": "Pour toi ou pour ton enfant, dans l'année.",
+          "choix": [
+            "Centre de santé public",
+            "Hôpital public ou CHU",
+            "Clinique ou cabinet privé",
+            "Pharmacie seulement",
+            "Vendeur de la rue",
+            "Tradipraticien ou plantes",
+            "Nulle part"
+          ]
+        },
+        {
+          "id": "visite",
+          "question": "Tu as payé combien pour voir le docteur ?",
+          "aide": "La consultation seule, sans les médicaments.",
+          "francs": {
+            "bornes": [
+              1000,
+              3000,
+              7000,
+              15000,
+              25000
+            ],
+            "zero": "Rien, ou pas de docteur"
+          }
+        },
+        {
+          "id": "tout",
+          "question": "Et en tout, avec les analyses et les médicaments ?",
+          "francs": {
+            "bornes": [
+              2000,
+              5000,
+              15000,
+              50000,
+              150000
+            ],
+            "zero": "Rien"
+          }
+        },
+        {
+          "id": "attente",
+          "question": "Tu as attendu combien avant d'être reçu ?",
+          "choix": [
+            "Moins de 30 minutes",
+            "30 minutes à 1 heure",
+            "1 à 3 heures",
+            "Plus de 3 heures",
+            "On m'a dit de revenir",
+            "Pas de docteur"
+          ]
+        },
+        {
+          "id": "trajet",
+          "question": "Le trajet a pris combien de temps ?",
+          "choix": [
+            "Moins de 15 minutes",
+            "15 à 30 minutes",
+            "30 minutes à 1 heure",
+            "Plus d'une heure"
+          ]
+        },
+        {
+          "id": "assurance",
+          "question": "Une assurance a payé une partie ?",
+          "choix": [
+            "Oui, la CMU",
+            "Oui, une autre",
+            "J'en ai une, mais elle n'a pas servi",
+            "Je n'en ai pas"
+          ]
+        },
+        {
+          "id": "avant",
+          "question": "Avant d'y aller, tu avais déjà pris quoi ?",
+          "aide": "Une seule réponse, la première chose.",
+          "choix": [
+            "Rien",
+            "Un médicament de la maison",
+            "Un médicament de la pharmacie",
+            "Un médicament de la rue",
+            "Des plantes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "securite",
+      "nom": "Te sentir en sécurité",
+      "detail": "Le jour, la nuit, dans la rue et sur la route",
+      "mots": "sécurité danger peur nuit rue transport accident casque ceinture",
+      "questions": [
+        {
+          "id": "jour",
+          "question": "Le jour, dans ta rue, tu te sens comment ?",
+          "choix": [
+            "En sécurité",
+            "Plutôt en sécurité",
+            "Pas très en sécurité",
+            "En danger"
+          ]
+        },
+        {
+          "id": "nuit",
+          "question": "Et la nuit, dans ta rue ?",
+          "choix": [
+            "En sécurité",
+            "Plutôt en sécurité",
+            "Pas très en sécurité",
+            "En danger",
+            "Je ne sors pas la nuit"
+          ]
+        },
+        {
+          "id": "transports",
+          "question": "Et dans les transports ?",
+          "choix": [
+            "En sécurité",
+            "Plutôt en sécurité",
+            "Pas très en sécurité",
+            "En danger",
+            "Je n'en prends pas"
+          ]
+        },
+        {
+          "id": "evite",
+          "question": "Tu changes de chemin par peur ?",
+          "aide": "Ce dernier mois.",
+          "choix": [
+            "Jamais",
+            "Une ou deux fois",
+            "Souvent",
+            "Tous les jours"
+          ]
+        },
+        {
+          "id": "vol",
+          "question": "On t'a volé quelque chose dans l'année ?",
+          "choix": [
+            "Non",
+            "Oui, dans la rue",
+            "Oui, dans un transport",
+            "Oui, à la maison",
+            "Oui, sur le téléphone ou internet"
+          ]
+        },
+        {
+          "id": "accident",
+          "question": "Un accident de la route dans l'année ?",
+          "aide": "Toi, ou quelqu'un qui vit avec toi.",
+          "choix": [
+            "Non",
+            "Oui, sans blessé",
+            "Oui, avec un blessé",
+            "Je préfère ne pas répondre"
+          ]
+        },
+        {
+          "id": "protection",
+          "question": "À moto ou en voiture, tu te protèges ?",
+          "aide": "Le casque à moto, la ceinture en voiture.",
+          "choix": [
+            "Toujours",
+            "Parfois",
+            "Jamais",
+            "Je n'en prends pas"
+          ]
+        }
+      ]
     }
   ]
 }

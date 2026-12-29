@@ -14,7 +14,7 @@ export const FAMILLES = [
   { id: 'argent-courses', nom: 'Argent et courses', aVenir: ['Marchés et sorties'] },
   { id: 'maison-trajets', nom: 'Maison et trajets', aVenir: [] },
   { id: 'travail-economie', nom: 'Travail et économie', aVenir: [] },
-  { id: 'habitants-etat', nom: 'Habitants et État', aVenir: ['Sécurité et secours'] },
+  { id: 'habitants-etat', nom: 'Habitants et État', aVenir: [] },
   { id: 'nature-culture', nom: 'Nature et culture', aVenir: ['Petites données'] },
 ] as const satisfies readonly { id: string; nom: string; aVenir: readonly string[] }[];
 
@@ -239,6 +239,26 @@ export const PRATIQUES: readonly PagePratique[] = [
     detail: 'Tontine, aide, mariage, funérailles et rentrée',
     horsAccueil: true,
     charger: () => import('../pages/Famille/Famille'),
+  },
+  {
+    id: 'soins',
+    famille: 'sante-ecole',
+    nom: 'Se soigner',
+    chemin: '/se-soigner',
+    mots: 'se soigner soin santé docteur médecin consultation accouchement césarienne palu paludisme analyse test pharmacie cmu assurance maladie attente hôpital plantes',
+    detail: 'Prix des soins, attente, accouchement et palu',
+    horsAccueil: true,
+    charger: () => import('../pages/Soins/Soins'),
+  },
+  {
+    id: 'securite',
+    famille: 'habitants-etat',
+    nom: 'Sécurité et secours',
+    chemin: '/securite',
+    mots: 'sécurité secours accident route moto danger peur police gendarmerie pompiers urgence quartier nuit',
+    detail: 'Accidents de la route, danger ressenti et secours',
+    horsAccueil: true,
+    charger: () => import('../pages/Securite/Securite'),
   },
   {
     id: 'vie-publique',

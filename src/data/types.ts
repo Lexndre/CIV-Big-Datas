@@ -1303,6 +1303,54 @@ export interface Famille {
   inquietude: PreuvePrix & { ecole: number; sante: number; mois: number; commerce: number; vieillesse: number };
 }
 
+/** Un soin et son prix, du plus bas au plus haut. */
+export interface PrixDuSoin {
+  id: string;
+  nom: string;
+  prix: Intervalle;
+}
+
+export interface NiveauDeSoin {
+  id: string;
+  nom: string;
+  /** Le tarif d'une consultation. null : ce niveau n'en a pas. */
+  generaliste: number | null;
+  specialiste: number | null;
+  urgences: number | null;
+  /** Un lit : le prix couvre ce nombre de jours. */
+  lit: { prix: Intervalle; jours: number } | null;
+}
+
+export interface SeSoigner {
+  /** Les tarifs négociés pour la CMU. `part` : ce que l'assuré paie, sur 100. `accouchement` : 0, c'est gratuit. */
+  public: PreuvePrix & { part: number; cotisation: number; radio: number; accouchement: number; niveaux: NiveauDeSoin[] };
+  /** Le seul établissement qui publie ses tarifs. */
+  prive: PreuvePrix & { commune: string; soins: PrixDuSoin[] };
+  cliniques: PreuvePrix & { soins: { id: string; nom: string; jour: number; nuit: number }[]; accouchement: number; cesarienne: number; chambre: number };
+  tests: PreuvePrix & { liste: (PrixDuSoin & { minutes: number })[] };
+  palu: PreuvePrix & { episode: Intervalle; jours: { femmes: number; enfants: number }; transport: { femmes: number; enfants: number }; revenu: number; regions: number };
+  /** Des adultes sur 100. `alles` : sont allés dans un hôpital public dans l'année. Le reste est compté parmi tous. */
+  attente: PreuvePrix & { personnes: number; alles: number; longtemps: { jamais: number; une_deux: number; quelques: number; souvent: number }; difficile: number; cher: number; medicaments: number; absent: number };
+  manque: PreuvePrix & { jamais: number; parfois: number; souvent: number; inquiets: number };
+  trajet: PreuvePrix & { femmes: number; parts: { nom: string; part: number }[]; argent: number; distance: number };
+  maternite: PreuvePrix & { pays: number; maison: number; respect: number; cesarienne: number; districts: { nom: string; part: number }[] };
+  antibiotiques: PreuvePrix & { achats: number; sans: number; personnes: number; annee: number };
+  /** En milliards de francs par an. */
+  rue: PreuvePrix & { perte: number };
+  plantes: PreuvePrix & { praticiens: number; especes: number; decrites: number };
+}
+
+export interface Securite {
+  route: PreuvePrix & { morts: number; blesses: number; annees: { annee: number; accidents: number; motos: number | null; morts_motos: number }[]; victimes: { nom: string; part: number }[] };
+  recents: PreuvePrix & { periodes: { nom: string; accidents: number; morts: number; blesses: number; jours: number }[] };
+  /** S'être senti en danger chez soi ou dans son quartier, en un an. */
+  danger: PreuvePrix & { personnes: number; reponses: { nom: string; part: number }[]; groupes: { nom: string; part: number }[]; avant: { annee: number; part: number } };
+  pays: PreuvePrix & { sur: number; pas_sur: number; mieux: number; moins_bien: number };
+  /** `a_pied` : les zones avec un poste de police ou de gendarmerie qu'on rejoint à pied, sur 100. */
+  recours: PreuvePrix & { tous: { nom: string; part: number }[]; ville: number; village: number; a_pied: { pays: number; ville: number; village: number } };
+  indice: PreuvePrix & { premier: { annee: number; valeur: number }; dernier: { annee: number; valeur: number } };
+}
+
 export type Coupee = 'courant' | 'eau';
 
 /** Ce que nos carnets ont noté. L'heure exacte n'est pas gardée. */
@@ -1340,6 +1388,8 @@ export interface Donnees {
   metiers: { metiers: Metier[]; lancer: SeLancer };
   quartier: Quartier;
   famille: Famille;
+  'se-soigner': SeSoigner;
+  securite: Securite;
   'a-pied': APied;
   'nos-coupures': NosCoupures;
   agriculture: Agriculture;

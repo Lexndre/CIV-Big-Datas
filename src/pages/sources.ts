@@ -4,7 +4,7 @@ import type { BasesDuJour } from '../domaines/jour';
 import { preuveAPied } from '../domaines/quartier';
 import type { BasesDuTemps } from '../domaines/temps';
 import type { Matiere } from '../domaines/regions';
-import type { APied, Agriculture, CommerceExterieur, CoutDeLaVie, Famille, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Quartier, Releves, SeLancer, Telephone, TempsDeTrajet, Transport, Travail, Metier, VieCulturelle, ViePublique } from '../data/types';
+import type { APied, Agriculture, CommerceExterieur, CoutDeLaVie, Famille, SeSoigner, Securite, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Quartier, Releves, SeLancer, Telephone, TempsDeTrajet, Transport, Travail, Metier, VieCulturelle, ViePublique } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -193,6 +193,27 @@ export const sourcesDeLaFamille = (f: Famille, ecole: CoutDeLaVie['ecole'], smig
     { quoi: 'les funérailles', sources: [...f.funerailles.sources, ...f.village.sources] },
     { quoi: 'la rentrée', sources: [...ecole.sources, ...f.ecolage.sources] },
     { quoi: 'le SMIG', sources: smig.sources },
+  ]);
+
+export const sourcesDesSoins = (s: SeSoigner) =>
+  regrouperSources([
+    { quoi: 'les tarifs du public', sources: s.public.sources },
+    { quoi: 'les tarifs du privé', sources: [...s.prive.sources, ...s.cliniques.sources] },
+    { quoi: 'les tests en pharmacie', sources: s.tests.sources },
+    { quoi: 'le coût du palu', sources: s.palu.sources },
+    { quoi: "l'attente et les soins qui manquent", sources: s.attente.sources },
+    { quoi: 'le trajet et les naissances', sources: s.trajet.sources },
+    { quoi: 'les antibiotiques sans ordonnance', sources: s.antibiotiques.sources },
+    { quoi: 'les médicaments de la rue', sources: s.rue.sources },
+    { quoi: 'les plantes', sources: s.plantes.sources },
+  ]);
+
+export const sourcesDeLaSecurite = (s: Securite) =>
+  regrouperSources([
+    { quoi: 'les accidents de la route', sources: s.route.sources },
+    { quoi: 'les accidents de 2026', sources: s.recents.sources },
+    { quoi: "le danger ressenti et l'aide", sources: s.danger.sources },
+    { quoi: "l'indice de sécurité", sources: s.indice.sources },
   ]);
 
 const DE_LA_CULTURE = { cacao: 'du cacao', cafe: 'du café', anacarde: "de l'anacarde", hevea: "de l'hévéa", coton: 'du coton' } as const;
