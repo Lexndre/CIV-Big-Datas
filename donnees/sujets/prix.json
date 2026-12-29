@@ -1,0 +1,111 @@
+{
+  "debut": "2024",
+  "fin": null,
+  "sources": {
+    "bm": {
+      "nom": "Banque mondiale, prix alimentaires mois par mois",
+      "adresse": "https://microdata.worldbank.org/catalog/8640",
+      "date": "2026-12-16"
+    },
+    "f20": {
+      "nom": "Allafrica, le carburant en septembre 2022",
+      "adresse": "https://fr.allafrica.com/stories/202209010581.html",
+      "date": "2022-09-01"
+    },
+    "f24": {
+      "nom": "Allafrica, le carburant en novembre 2024",
+      "adresse": "https://fr.allafrica.com/stories/202411030201.html",
+      "date": "2024-11-03"
+    },
+    "f25": {
+      "nom": "Koaci, le carburant en décembre 2025",
+      "adresse": "https://www.koaci.com/article/2025/12/01/cote-divoire/societe/cote-divoire-maintien-des-prix-des-produits-petroliers-pour-decembre-2025_192418.html",
+      "date": "2025-12-01"
+    },
+    "f26": {
+      "nom": "Allafrica, le carburant en août 2026",
+      "adresse": "https://fr.allafrica.com/stories/202608030766.html",
+      "date": "2026-08-03"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["Le marché, année par année", "la Banque mondiale rassemble des relevés faits chaque mois à Adjamé, de 2012 à 2024. Nous faisons la moyenne de chaque année. Après 2024, le lieu du relevé change : nous arrêtons la courbe pour ne pas comparer deux marchés différents. Les prix de cette semaine viennent d'un autre relevé, il peut y avoir un écart."],
+    ["Le carburant, avant", "l'État fixe ces prix chaque mois. Nous montrons quatre mois où nous avons trouvé une publication, pas tous les changements."]
+  ],
+  "parties": [
+    {
+      "id": "avant",
+      "titre": "Et avant, c'était combien ?",
+      "blocs": [
+        {
+          "id": "prix-par-annee",
+          "titre": "Le marché, année par année",
+          "courbe": {
+            "unite": "F",
+            "depuis": 2012,
+            "series": [
+              [
+                "Riz",
+                [467, 468, 467, 484, 486, 474, 491, 444, 462, 495, 529, 569, 599]
+              ],
+              [
+                "Viande de bœuf",
+                [2212, 2283, 2299, 2349, 2393, 2418, 2406, 2271, 2345, 2624, 2866, 2961, 3011]
+              ],
+              [
+                "Poisson frais",
+                [1521, 1633, 1664, 1762, 1530, 1598, 1621, 1391, 1488, 1573, 1708, 1705, 1743]
+              ],
+              [
+                "Poisson fumé",
+                [1438, 1613, 1510, 1665, 1514, 1741, 1736, 1996, 2086, 2187, 2194, 2652, 3051]
+              ],
+              [
+                "Manioc",
+                [253, 238, 209, 216, 258, 212, 195, 185, 215, 282, 277, 269, 313]
+              ],
+              [
+                "Banane plantain",
+                [303, 259, 235, 257, 405, 361, 339, 280, 331, 362, 440, 470, 475]
+              ],
+              [
+                "Igname",
+                [357, 412, 414, 485, 659, 568, 552, 535, 529, 591, 672, 678, 681]
+              ]
+            ]
+          },
+          "texte": "Le kilo au marché d'Adjamé, à Abidjan. Chaque point est la moyenne de douze mois.",
+          "fiabilite": "B",
+          "debut": "2024",
+          "mots": "évolution hausse inflation vie chère dix ans avant autrefois augmentation",
+          "sources": ["bm"]
+        },
+        {
+          "id": "carburant-par-annee",
+          "titre": "Le litre d'essence, avant",
+          "parts": {
+            "titre": "Le super, le litre",
+            "unite": "F",
+            "lignes": [
+              ["Septembre 2022", 735],
+              ["Novembre 2024", 875],
+              ["Décembre 2025", 820],
+              ["Août 2026", 905]
+            ]
+          },
+          "lignes": [
+            ["Gasoil, septembre 2022", "615 F"],
+            ["Gasoil, novembre 2024", "715 F"],
+            ["Gasoil, décembre 2025", "675 F"],
+            ["Gasoil, août 2026", "725 F"]
+          ],
+          "mots": "essence gasoil hausse évolution",
+          "sources": ["f20", "f24", "f25", "f26"]
+        }
+      ]
+    }
+  ]
+}

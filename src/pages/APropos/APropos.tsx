@@ -42,7 +42,7 @@ import { ouvrirVilles } from '../../domaines/villes';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
-import { regrouperSources, sourcesDeLaFamille, sourcesDeLAgriculture, sourcesDeLaMusique, sourcesDeLaNature, sourcesDeLaPopulation, sourcesDeLaSecurite, sourcesDeLEauEtDuCourant, sourcesDeLEconomieEtDesCalculs, sourcesDeLEducation, sourcesDeManger, sourcesDeQuiFaitQuoi, sourcesDesCourses, sourcesDesElections, sourcesDesEntreprises, sourcesDesEtudes, sourcesDesGrandesVilles, sourcesDesMaladies, sourcesDesMetiers, sourcesDesNumeros, sourcesDesPapiers, sourcesDesPeuples, sourcesDesReleves, sourcesDesSoins, sourcesDesTraditions, sourcesDuCommerce, sourcesDuCout, sourcesDuLogement, sourcesDuPays, sourcesDuQuartier, sourcesDuSmig, sourcesDuSport, sourcesDuTelephone, sourcesDuTempsDeTrajet, sourcesDuTransport, sourcesDuTravail } from '../sources';
+import { regrouperSources, sourcesDeLaFamille, sourcesDeLAgriculture, sourcesDeLaMusique, sourcesDeLaNature, sourcesDeLaPopulation, sourcesDeLaSecurite, sourcesDeLEauEtDuCourant, sourcesDeLEconomieEtDesCalculs, sourcesDeLEducation, sourcesDeManger, sourcesDeQuiFaitQuoi, sourcesDesCourses, sourcesDesElections, sourcesDesEntreprises, sourcesDesEtudes, sourcesDesGrandesVilles, sourcesDesMaladies, sourcesDesMetiers, sourcesDesNumeros, sourcesDesPapiers, sourcesDesPeuples, sourcesDesPlats, sourcesDesReleves, sourcesDesSoins, sourcesDesTraditions, sourcesDuCommerce, sourcesDuCout, sourcesDuLogement, sourcesDuPays, sourcesDuQuartier, sourcesDuSmig, sourcesDuSport, sourcesDuTelephone, sourcesDuTempsDeTrajet, sourcesDuTransport, sourcesDuTravail } from '../sources';
 import styles from './APropos.module.css';
 
 /** Les sources d'une page, sous le nom qu'elle porte dans le menu. */
@@ -82,6 +82,7 @@ const preparer = async () => {
   const budget = await charger('budget-du-mois');
   const cout = await charger('cout-de-la-vie');
   const releves = await charger('releves');
+  const recettes = await charger('recettes');
   const pays = await charger('pays');
   const villes = await ouvrirVilles();
   const enDonnees = await Promise.all(SUJETS_ECRITS.map(async (id) => ({ page: SUJETS.find((s) => s.id === id)!, sujet: await ouvrirSujet(id)!, chiffres: await listeSujet(id) })));
@@ -98,6 +99,7 @@ const preparer = async () => {
       de('smig', sourcesDuSmig({ smig: prix.smig, budget, prix, marche, transport, logement, demarches, population, pays: { decoupage: pays } })),
       de('cout-de-la-vie', sourcesDuCout({ cout, budget, prix, marche, telephone, transport, logement, universite: education.universite })),
       de('manger', sourcesDeManger({ cout, budget, marche })),
+      de('plats', sourcesDesPlats({ recettes, marche, cout })),
       de('releves', sourcesDesReleves(releves.regles, marche.bulletin)),
       de('transport', sourcesDuTransport(transport, trajets)),
       de('temps-de-trajet', sourcesDuTempsDeTrajet(trajets)),

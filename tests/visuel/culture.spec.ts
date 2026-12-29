@@ -40,7 +40,7 @@ test('je suis les Éléphants, un club, des plats et le patrimoine', async ({ pa
   await page.locator('#clubs').getByRole('button', { name: /^Africa Sports/ }).click();
   await expect(page.locator('#clubs')).toContainText('17 titres');
   await expect(page.locator('#clubs')).toContainText(/Supercoupe, Afrique\s*1993/);
-  await page.goto('/manger');
+  await page.goto('/plats');
   await page.locator('#plats-du-pays').getByRole('button', { name: 'Sauces' }).click();
   await expect(page.locator('#plats-du-pays')).toContainText('Sauce graine');
   await page.goto('/traditions');

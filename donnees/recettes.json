@@ -1,0 +1,433 @@
+{
+  "debut": "2026-10-25",
+  "fin": null,
+  "sources": {
+    "sk": {
+      "nom": "Sika Finance, prix à la consommation",
+      "adresse": "https://www.sikafinance.com/conso/liste_des_prix",
+      "date": "2026-10-25"
+    },
+    "bz": {
+      "nom": "I am Beezy, attiéké au poisson braisé",
+      "adresse": "https://blog.iambeezy.app/fr/recette-attieke-poisson-braise-ivoirien-traditionnelle/",
+      "date": null
+    },
+    "bm": {
+      "nom": "Banque mondiale, prix alimentaires mois par mois",
+      "adresse": "https://microdata.worldbank.org/catalog/8640",
+      "date": "2026-12-16"
+    },
+    "attieke": {
+      "nom": "Afrik.com, l'attiéké au poisson",
+      "adresse": "https://www.afrik.com/attieke-au-poisson",
+      "date": null
+    },
+    "garba": {
+      "nom": "Afrik.com, le garba",
+      "adresse": "https://www.afrik.com/garba",
+      "date": null
+    },
+    "placali": {
+      "nom": "Nkosi, le placali",
+      "adresse": "https://www.nkosiagro.com/blogs/culture-africaine/recette-placali-ivoirien",
+      "date": null
+    },
+    "alloco": {
+      "nom": "Afrik.com, l'alloco",
+      "adresse": "https://www.afrik.com/alloco",
+      "date": null
+    },
+    "foutou": {
+      "nom": "Afrik.com, le foutou",
+      "adresse": "https://www.afrik.com/foutou",
+      "date": null
+    },
+    "riz": {
+      "nom": "Nkosi, le riz gras",
+      "adresse": "https://www.nkosiagro.com/blogs/culture-africaine/recette-riz-gras",
+      "date": null
+    },
+    "to": {
+      "nom": "Afrik.com, le tô",
+      "adresse": "https://www.afrik.com/to-akoume",
+      "date": null
+    },
+    "graine": {
+      "nom": "I am Beezy, la sauce graine",
+      "adresse": "https://blog.iambeezy.app/fr/recette-sauce-graine-cote-divoire-traditionnelle-2026/",
+      "date": null
+    },
+    "gombo": {
+      "nom": "Afrik.com, la sauce aux gombos",
+      "adresse": "https://www.afrik.com/sauce-ragout-aux-gombos",
+      "date": null
+    },
+    "arachide": {
+      "nom": "Afrik.com, la sauce arachide",
+      "adresse": "https://www.afrik.com/sauce-arachide",
+      "date": null
+    },
+    "claire": {
+      "nom": "I am Beezy, la sauce claire",
+      "adresse": "https://blog.iambeezy.app/fr/recette-placali-sauce-claire-ivoirienne-preparation-traditionnelle-2026/",
+      "date": null
+    },
+    "kedjenou": {
+      "nom": "I am Beezy, le kédjénou",
+      "adresse": "https://blog.iambeezy.app/fr/recette-kedjenou-poulet-ivoirien-methode-traditionnelle-2026/",
+      "date": null
+    },
+    "choukouya": {
+      "nom": "Margarita's International Recipes, le choukouya",
+      "adresse": "https://www.marga.org/food/int/ivorycoast/lamb.html",
+      "date": null
+    },
+    "goua": {
+      "nom": "Afrik.com, le gouagouassou",
+      "adresse": "https://www.afrik.com/gouagouassou",
+      "date": null
+    },
+    "poulet": {
+      "nom": "Afrik.com, l'attiéké au poulet braisé",
+      "adresse": "https://www.afrik.com/attieke-au-poulet-braise",
+      "date": null
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "prix": [
+    {
+      "id": "attieke-kilo",
+      "nom": "Attiéké",
+      "prix": 750,
+      "unite": "kg",
+      "source": "bz"
+    },
+    {
+      "id": "gombo",
+      "nom": "Gombo",
+      "prix": 700,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "aubergine",
+      "nom": "Aubergine n'drowa",
+      "prix": 400,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "gnangnan",
+      "nom": "Gnangnan",
+      "prix": 2300,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "graine",
+      "nom": "Graine de palme",
+      "prix": 350,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "huile-rouge",
+      "nom": "Huile rouge",
+      "prix": 1900,
+      "unite": "L",
+      "source": "sk"
+    },
+    {
+      "id": "farine-mais",
+      "nom": "Farine de maïs",
+      "prix": 500,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "farine-mil",
+      "nom": "Farine de mil",
+      "prix": 500,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "pate-arachide",
+      "nom": "Pâte d'arachide",
+      "prix": 3000,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "pate-placali",
+      "nom": "Pâte de placali",
+      "prix": 700,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "thon",
+      "nom": "Thon",
+      "prix": 850,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "carpe",
+      "nom": "Carpe",
+      "prix": 1600,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "poulet",
+      "nom": "Poulet de chair",
+      "prix": 3200,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "mouton",
+      "nom": "Mouton",
+      "prix": 4500,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "carotte",
+      "nom": "Carotte",
+      "prix": 1300,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "chou",
+      "nom": "Chou",
+      "prix": 700,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "pomme-de-terre",
+      "nom": "Pomme de terre",
+      "prix": 700,
+      "unite": "kg",
+      "source": "sk"
+    },
+    {
+      "id": "poisson-fume",
+      "nom": "Poisson fumé",
+      "prix": 2710,
+      "unite": "kg",
+      "source": "bm"
+    }
+  ],
+  "recettes": [
+    {
+      "plat": "attieke",
+      "source": "attieke",
+      "pour": 6,
+      "ingredients": [
+        ["attieke-kilo", 1.5],
+        ["chinchard", 1],
+        ["tomate", 0.3],
+        ["huile", 0.1]
+      ],
+      "etapes": ["Égrène l'attiéké avec les doigts, puis chauffe-le à la vapeur.", "Fais frire le poisson dans l'huile bien chaude.", "Fais revenir les tomates et l'oignon, avec le cube.", "Sers le poisson sous la sauce, l'attiéké à côté."],
+      "note": "Avec du poisson frit."
+    },
+    {
+      "plat": "garba",
+      "source": "garba",
+      "pour": 1,
+      "ingredients": [
+        ["attieke-kilo", 0.3],
+        ["thon", 0.15],
+        ["oignon", 0.025],
+        ["tomate", 0.1]
+      ],
+      "etapes": ["Sale le thon et passe-le dans la farine.", "Fais-le frire dans l'huile, à feu moyen.", "Mouille un peu l'attiéké et chauffe-le.", "Ajoute un peu d'huile de friture, l'oignon, la tomate et le piment."],
+      "note": "La recette parle d'une tranche de thon : nous comptons 150 grammes par personne. L'huile de friture n'est pas comptée."
+    },
+    {
+      "plat": "placali",
+      "source": "placali",
+      "pour": 4,
+      "ingredients": [
+        ["pate-placali", 1.2]
+      ],
+      "etapes": ["Fais bouillir les trois quarts de l'eau, avec le sel.", "Délaie la pâte de manioc fermentée dans le reste de l'eau froide.", "Verse-la dans l'eau chaude en remuant sans arrêt.", "Remue encore, jusqu'à ce que la pâte devienne lisse et collante."],
+      "note": "Sans la sauce."
+    },
+    {
+      "plat": "alloco",
+      "source": "alloco",
+      "pour": null,
+      "ingredients": [
+        ["banane-plantain", 1.5],
+        ["huile", 1]
+      ],
+      "etapes": ["Épluche les bananes bien mûres.", "Coupe des rondelles d'un demi à un centimètre.", "Plonge-les dans l'huile chaude, peu à la fois.", "Sors-les quand elles sont dorées et tendres."],
+      "note": "Toute l'huile de la friteuse est comptée : elle peut resservir."
+    },
+    {
+      "plat": "foutou",
+      "source": "foutou",
+      "pour": 6,
+      "ingredients": [
+        ["banane-plantain", 1.5],
+        ["manioc", 0.2]
+      ],
+      "etapes": ["Fais bouillir les bananes et le manioc vingt minutes.", "Pile-les ensemble, encore chauds.", "Mouille un peu la pâte quand elle colle au pilon.", "Forme une boule par personne."],
+      "note": "Sans la sauce."
+    },
+    {
+      "plat": "riz-gras",
+      "source": "riz",
+      "pour": 4,
+      "ingredients": [
+        ["riz-importe", 0.5],
+        ["boeuf", 0.4],
+        ["tomate", 0.3],
+        ["carotte", 0.1],
+        ["pomme-de-terre", 0.2],
+        ["chou", 0.8],
+        ["huile", 0.05]
+      ],
+      "etapes": ["Fais revenir l'oignon, puis dore la viande.", "Ajoute les tomates écrasées et le concentré, un quart d'heure.", "Mets les légumes et un peu d'eau, vingt minutes.", "Sors la viande et les légumes.", "Cuis le riz dans la sauce, à couvert, vingt minutes."],
+      "note": "L'oignon et le concentré de tomate ne sont pas comptés."
+    },
+    {
+      "plat": "to",
+      "source": "to",
+      "pour": 6,
+      "ingredients": [
+        ["farine-mil", 0.5]
+      ],
+      "etapes": ["Fais bouillir deux litres d'eau, sans sel.", "Verses-en une partie sur la farine, pour faire une pâte.", "Mets la pâte à feu doux et ajoute le reste de l'eau peu à peu.", "Tourne sans arrêt, jusqu'à ce qu'elle se détache de la marmite."],
+      "note": "Sans la sauce."
+    },
+    {
+      "plat": "kabato",
+      "source": "to",
+      "pour": 6,
+      "ingredients": [
+        ["farine-mais", 0.5]
+      ],
+      "etapes": ["Fais bouillir deux litres d'eau, sans sel.", "Verses-en une partie sur la farine de maïs.", "Mets la pâte à feu doux et ajoute le reste de l'eau peu à peu.", "Tourne sans arrêt, jusqu'à ce qu'elle se détache de la marmite."],
+      "note": "C'est la recette du tô, faite avec du maïs. Sans la sauce."
+    },
+    {
+      "plat": "graine",
+      "source": "graine",
+      "pour": 6,
+      "ingredients": [
+        ["graine", 1],
+        ["boeuf", 0.5],
+        ["poisson-fume", 0.2],
+        ["aubergine", 0.24],
+        ["gombo", 0.1],
+        ["tomate", 0.3],
+        ["oignon", 0.2]
+      ],
+      "etapes": ["Fais bouillir les graines une demi-heure, puis pile-les.", "Ajoute de l'eau chaude et presse, pour sortir le jus.", "Fais bouillir la viande avec un oignon.", "Mets le jus, la viande et les légumes, et laisse épaissir.", "Ajoute le poisson fumé à la fin."],
+      "note": "Sans les crabes, que la recette dit facultatifs."
+    },
+    {
+      "plat": "gombo",
+      "source": "gombo",
+      "pour": 6,
+      "ingredients": [
+        ["gombo", 0.5],
+        ["poisson-fume", 0.3],
+        ["oignon", 0.1],
+        ["huile-rouge", 0.045]
+      ],
+      "etapes": ["Enlève la peau et les arêtes du poisson fumé.", "Fais revenir l'oignon et le poisson dans l'huile rouge.", "Ajoute l'ail, le gingembre et le piment écrasés.", "Mets le gombo coupé et un peu d'eau, vingt-cinq minutes à feu doux."],
+      "note": "La recette met aussi des crevettes : leur prix n'est pas relevé, elles ne sont pas comptées."
+    },
+    {
+      "plat": "arachide",
+      "source": "arachide",
+      "pour": null,
+      "ingredients": [
+        ["boeuf", 1],
+        ["pate-arachide", 0.1],
+        ["tomate", 0.2],
+        ["oignon", 0.1]
+      ],
+      "etapes": ["Dore la viande dans l'huile chaude.", "Ajoute l'oignon et les tomates, dix minutes.", "Mets le piment, l'ail et le concentré, puis couvre d'eau.", "Délaie la pâte d'arachide dans un peu d'eau et ajoute-la.", "Laisse cuire jusqu'à ce que la viande soit tendre."],
+      "note": "Sans le riz ni le foutou."
+    },
+    {
+      "plat": "claire",
+      "source": "claire",
+      "pour": 4,
+      "ingredients": [
+        ["carpe", 0.75],
+        ["tomate", 0.35],
+        ["oignon", 0.2],
+        ["aubergine", 0.15],
+        ["gombo", 0.06],
+        ["huile-rouge", 0.03]
+      ],
+      "etapes": ["Mets les tomates, les oignons et les aubergines à bouillir.", "Écrase-les, puis remets-les dans l'eau.", "Ajoute le poisson, le gombo et le piment.", "Laisse cuire à feu doux, sans trop remuer."],
+      "note": "Sans le placali ni le foutou."
+    },
+    {
+      "plat": "kedjenou",
+      "source": "kedjenou",
+      "pour": 6,
+      "ingredients": [
+        ["poulet", 1],
+        ["tomate", 0.45],
+        ["oignon", 0.3],
+        ["aubergine", 0.54]
+      ],
+      "etapes": ["Coupe le poulet et les légumes en morceaux.", "Mets tout dans la marmite, sans eau.", "Ferme bien et cuis à feu doux.", "Secoue la marmite de temps en temps, sans l'ouvrir."],
+      "note": "Au prix du poulet de chair. Le poulet bicyclette coûte plus cher."
+    },
+    {
+      "plat": "choukouya",
+      "source": "choukouya",
+      "pour": null,
+      "ingredients": [
+        ["mouton", 0.9],
+        ["oignon", 0.05],
+        ["tomate", 0.1]
+      ],
+      "etapes": ["Coupe la viande en cubes.", "Laisse-la une heure dans la moutarde, l'ail, le gingembre et le vinaigre.", "Grille-la à feu doux.", "Termine dans un papier fermé, avec l'oignon et la tomate."],
+      "note": "Sans l'attiéké."
+    },
+    {
+      "plat": "gouagouassou",
+      "source": "goua",
+      "pour": null,
+      "ingredients": [
+        ["boeuf", 1],
+        ["gnangnan", 1],
+        ["gombo", 1],
+        ["tomate", 0.2],
+        ["oignon", 0.2]
+      ],
+      "etapes": ["Fais bouillir les gnangnans une demi-heure, puis écrase-les.", "Fais revenir l'oignon, ajoute l'eau, la viande et les légumes.", "Sors les légumes au bout d'une demi-heure et écrase-les.", "Remets-les avec les gnangnans, et laisse cuire."],
+      "note": "La recette demande de la viande de brousse. Nous comptons du bœuf à la place."
+    },
+    {
+      "plat": "poulet-braise",
+      "source": "poulet",
+      "pour": null,
+      "ingredients": [
+        ["poulet", 1.3],
+        ["attieke-kilo", 1],
+        ["oignon", 0.35],
+        ["tomate", 0.1],
+        ["huile", 0.08]
+      ],
+      "etapes": ["Fais une marinade : oignon, ail, gingembre, moutarde, citron.", "Laisse le poulet dedans, au frais.", "Braise-le des deux côtés.", "Cuis l'oignon et la tomate pour la sauce.", "Sers avec l'attiéké et le piment."],
+      "note": "La recette prend 500 grammes d'attiéké sec : nous comptons un kilo d'attiéké frais."
+    }
+  ]
+}

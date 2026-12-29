@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { SUJETS } from '../../src/domaines/registre';
 
-const PAGES = [...SUJETS.map((s) => s.chemin), '/carte', '/carte/gbeke', '/villes/bouake', '/villes/yamoussoukro', '/comparer', '/comparer/regions', '/comparer/communes', '/abidjan', '/abidjan/cocody', '/abidjan/songon', '/manger/attieke', '/metiers/garba', '/donnees', '/a-propos', '/releves/fiche', '/releves/questions', '/releves/coupures'];
+const PAGES = [...SUJETS.map((s) => s.chemin), '/carte', '/carte/gbeke', '/villes/bouake', '/villes/yamoussoukro', '/comparer', '/comparer/regions', '/comparer/communes', '/abidjan', '/abidjan/cocody', '/abidjan/songon', '/plats/attieke', '/metiers/garba', '/donnees', '/a-propos', '/releves/fiche', '/releves/questions', '/releves/coupures'];
 
 for (const chemin of PAGES) {
   test(`${chemin} : largeurs, zones tactiles, contraste, aucun appel extérieur`, async ({ page }) => {

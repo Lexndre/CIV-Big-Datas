@@ -88,7 +88,7 @@ function marquer(d: Donnee): Donnee {
 /** La page qui montre un lien du site. */
 export const pageDuLien = (lien: string) => {
   const chemin = lien.split(/[?#]/)[0]!;
-  // « /manger/garba » : une fiche appartient à la page de sa série.
+  // « /plats/garba » : une fiche appartient à la page de sa série.
   return SUJETS.find((x) => x.chemin === chemin) ?? SUJETS.find((x) => SERIES.some((s) => s.page === x.id) && chemin.startsWith(`${x.chemin}/`));
 };
 

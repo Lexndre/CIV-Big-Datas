@@ -14,7 +14,7 @@ import type { Definition } from './types';
  */
 export const FAMILLES = [
   { id: 'sante-ecole', nom: 'Santé et école', pages: ['sante', 'pharmacies', 'soins', 'maladies', 'avoir-un-enfant', 'rester-en-forme', 'education', 'etudes'] },
-  { id: 'argent-courses', nom: 'Argent et courses', pages: ['prix', 'cout-de-la-vie', 'smig', 'manger', 'supermarches', 'banques'] },
+  { id: 'argent-courses', nom: 'Argent et courses', pages: ['prix', 'cout-de-la-vie', 'smig', 'manger', 'plats', 'supermarches', 'banques'] },
   { id: 'maison-trajets', nom: 'Maison et trajets', pages: ['logement', 'eau-et-courant', 'quartier', 'transport', 'temps-de-trajet', 'telephone'] },
   { id: 'travail-economie', nom: 'Travail et économie', pages: ['travail', 'metiers', 'entreprises', 'agriculture', 'commerce-exterieur', 'economie'] },
   { id: 'papiers-droits', nom: 'Papiers et droits', pages: ['demarches', 'elections', 'qui-fait-quoi', 'securite', 'numeros-utiles'] },
@@ -93,9 +93,17 @@ export const PRATIQUES: readonly PagePratique[] = [
     id: 'manger',
     nom: 'Manger et boire',
     chemin: '/manger',
-    mots: 'indice manger dehors plat plats cuisine recette repas garba attiéké poisson thon placali alloco foutou pain garni café kiosque maquis garbadrome cantine resto universitaire crou',
-    detail: 'Garba, plats du pays, poisson et resto universitaire',
+    mots: 'indice manger dehors plat plats cuisine recette repas garba attiéké poisson thon alloco pain garni café kiosque maquis garbadrome cantine resto universitaire crou',
+    detail: 'Garba, plats dehors, poisson et resto universitaire',
     charger: () => import('../pages/CoutDeLaVie/Manger'),
+  },
+  {
+    id: 'plats',
+    nom: 'Plats et recettes',
+    chemin: '/plats',
+    mots: 'recette recettes cuisiner cuisine plat plats sauce marmite ingrédients courses kédjénou foutou graine arachide gombo tô riz gras choukouya',
+    detail: 'Seize recettes, et le prix de la marmite',
+    charger: () => import('../pages/Plats/Plats'),
   },
   {
     id: 'releves',

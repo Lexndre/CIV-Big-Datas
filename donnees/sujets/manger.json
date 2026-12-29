@@ -1,0 +1,42 @@
+{
+  "debut": "2025",
+  "fin": null,
+  "sources": {
+    "sk": {
+      "nom": "Sika Finance, le riz et le poisson importés en 2025",
+      "adresse": "https://www.sikafinance.com/premium/cote-divoire-le-riz-et-le-poisson-ont-coute-pres-de-1-260-milliards-fcfa-dimportation-en-2025_65762",
+      "date": null
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["Ce qui vient d'ailleurs", "le journal donne le montant en euros et en francs, d'après l'Agence nationale de la statistique."]
+  ],
+  "parties": [
+    {
+      "id": "ailleurs",
+      "titre": "Ce qui vient d'ailleurs",
+      "blocs": [
+        {
+          "id": "riz-et-poisson",
+          "titre": "Le riz et le poisson achetés dehors",
+          "gros": {
+            "valeur": "1 257 milliards F",
+            "phrase": "de riz et de poisson congelé importés en 2025."
+          },
+          "texte": "Parmi les dix premiers aliments que le pays achète à l'étranger, ces deux-là font plus de 60 % de la dépense.",
+          "calcul": {
+            "phrase": "Cela fait {r1} milliards de francs par jour.",
+            "compte": "1257.5 / 365"
+          },
+          "lien": ["Tout ce que le pays achète et vend", "/commerce-exterieur"],
+          "debut": "2025",
+          "mots": "import importation étranger souveraineté dépendance riz poisson",
+          "sources": ["sk"]
+        }
+      ]
+    }
+  ]
+}

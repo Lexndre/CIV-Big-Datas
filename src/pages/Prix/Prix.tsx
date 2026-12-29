@@ -1,5 +1,5 @@
 import { use } from 'react';
-import { LIENS } from '../../config';
+import { Link } from 'react-router';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { PrixMarche, PrixOfficiels } from '../../data/types';
@@ -7,7 +7,6 @@ import { ancien, semaine } from '../../domaines/marche';
 import { francs, nombre } from '../../domaines/outils';
 import { mois } from '../../domaines/prix';
 import { Bloc3D } from '../../ui/Bloc3D';
-import { Lien } from '../../ui/Lien';
 import { Bulletin, SurPlace } from '../Marche/Marche';
 import auMarche from '../Marche/Marche.module.css';
 import { PageSujet, Rangee } from '../PageSujet';
@@ -86,7 +85,7 @@ const Gaz = ({ gaz }: PrixOfficiels) => (
 
 export default function Prix() {
   const [marche, officiels] = use(lire());
-  const { bulletin, pain, huile_raffinee: raffinee, huile_rouge: rouge, attieke } = marche;
+  const { bulletin, pain, huile_raffinee: raffinee, huile_rouge: rouge } = marche;
   return (
     <PageSujet
       id="prix"
@@ -123,6 +122,9 @@ export default function Prix() {
             <b>Huile raffinée</b>{INSECABLE}: les montants viennent de la grille de l'État et de la presse de 2022. Le plafond existe toujours en 2026, mais nous n'avons pas trouvé de grille plus récente.
           </p>
           <p>
+            <b>Attiéké</b>{INSECABLE}: aucun relevé officiel ne donne son prix. Une estimation sert à nos <Link to="/plats">recettes</Link>.
+          </p>
+          <p>
             <b>Carburant et gaz</b>{INSECABLE}: l'État publie de nouveaux prix maximum chaque mois. Nous les relevons dans deux médias qui citent la Direction générale des hydrocarbures. Une fois le mois passé, la page le signale.
           </p>
           <p>
@@ -151,24 +153,6 @@ export default function Prix() {
         <Bloc3D id="huile-rouge" fond="#8f2a4a" encre="#ffffff" flex="1 1 220px" rang={4}>
           <h2>Huile rouge</h2>
           <SurPlace liste={rouge} />
-        </Bloc3D>
-        <Bloc3D id="attieke" fond="#6d3a83" encre="#ffffff" flex="1 1 220px" rang={5}>
-          <h2>Attiéké</h2>
-          {attieke ? (
-            <SurPlace liste={attieke} />
-          ) : (
-            <>
-              <p className={auMarche.inconnu}>
-                <strong>n.d.</strong>
-              </p>
-              <p>Aucun relevé officiel ne donne son prix. Tu en achètes{INSECABLE}? Dis-nous le prix, la quantité, le marché et la date.</p>
-              <p>
-                <Lien vers={LIENS.ajouterDonnee} className={auMarche.envoyer}>
-                  Donner un prix
-                </Lien>
-              </p>
-            </>
-          )}
         </Bloc3D>
       </Rangee>
       <Rangee>

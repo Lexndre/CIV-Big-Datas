@@ -18,7 +18,7 @@ it.each(SERIES.map((s) => [s.id, s] as const))('la série « %s » : une seule f
     expect(f.faits, f.nom).toHaveLength(3);
     expect(f.faits.filter(Boolean).length, f.nom).toBeGreaterThanOrEqual(2);
     expect(f.blocs.length, f.nom).toBeGreaterThanOrEqual(1);
-    expect(f.blocs.length, f.nom).toBeLessThanOrEqual(3);
+    expect(f.blocs.length, f.nom).toBeLessThanOrEqual(4);
     for (const x of [...f.faits.filter((y) => y !== null), ...f.blocs]) {
       expect(x.preuve.sources.length, f.nom).toBeGreaterThan(0);
       for (const s of x.preuve.sources) expect(s?.adresse, f.nom).toMatch(/^https?:\/\//);
@@ -45,8 +45,8 @@ it('un métier sans paie ni études connues reste dans « La débrouille », san
 });
 
 it('chaque fait du catalogue mène à sa fiche', async () => {
-  const lignes = (await rassembler()).filter((d) => d.lien === cheminFiche({ chemin: '/manger' }, 'attieke'));
-  expect(lignes).toHaveLength(3);
-  expect(lignes[0]!.domaine).toBe('Manger et boire');
+  const lignes = (await rassembler()).filter((d) => d.lien === cheminFiche({ chemin: '/plats' }, 'attieke'));
+  expect(lignes).toHaveLength(4);
+  expect(lignes[0]!.domaine).toBe('Plats et recettes');
   expect(lignes[0]!.valeur).toBe('Du manioc');
 });

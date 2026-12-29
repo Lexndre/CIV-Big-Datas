@@ -321,6 +321,8 @@ export interface BlocDeSujet {
   /** Des barres : [nom, valeur, détail]. */
   parts?: { titre: string; unite: string; max?: number; lignes: [nom: string, part: number | null, detail?: string][] };
   lignes?: [nom: string, valeur: string][];
+  /** Des valeurs année par année, à partir de `depuis`. null : n.d. cette année-là. */
+  courbe?: { unite: string; depuis: number; series: [nom: string, valeurs: (number | null)[]][] };
   etapes?: string[];
   /** « {r} » dans la phrase laisse sa place au résultat de `compte`, « 10747 / 365 ». */
   calcul?: { phrase: string; compte: string };
@@ -333,6 +335,24 @@ export interface BlocDeSujet {
   sources: string[];
   fiabilite?: Fiabilite;
   debut?: string;
+}
+
+/** Les recettes des plats du pays, et les prix que le bulletin du marché ne donne pas. */
+export interface Recettes extends Omit<PreuvePrix, 'sources'> {
+  sources: Record<string, PreuvePrix['sources'][number]>;
+  /** Le prix d'un kilo ou d'un litre, à Abidjan. */
+  prix: { id: string; nom: string; prix: number; unite: 'kg' | 'L'; source: string }[];
+  recettes: {
+    /** L'identifiant de sa fiche. */
+    plat: string;
+    source: string;
+    /** Pour combien de personnes. null : la recette ne le dit pas, nous comptons six. */
+    pour: number | null;
+    /** [produit, kilos ou litres] */
+    ingredients: [produit: string, quantite: number][];
+    etapes: string[];
+    note: string;
+  }[];
 }
 
 /** `donnees/sujets/<page>.json`. */
@@ -1531,6 +1551,7 @@ export interface Donnees {
   logement: Logement;
   'vie-publique': ViePublique;
   'budget-du-mois': BudgetDuMois;
+  recettes: Recettes;
   'cout-de-la-vie': CoutDeLaVie;
   releves: Releves;
   fiche: FicheDeReleve;

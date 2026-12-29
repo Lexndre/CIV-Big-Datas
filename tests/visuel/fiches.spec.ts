@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
 
 test('je cherche un plat dans la liste, je lis sa fiche, je passe à la voisine et je reviens', async ({ page }) => {
-  await page.goto('/manger#plats-du-pays');
+  await page.goto('/plats#plats-du-pays');
   const liste = page.locator('#plats-du-pays');
-  await expect(liste).toContainText('17 fiches');
+  await expect(liste).toContainText('18 fiches');
   await liste.getByRole('searchbox').fill('manioc fermenté');
   await liste.getByRole('link', { name: /^Attiéké/ }).click();
-  await expect(page).toHaveURL('/manger/attieke');
+  await expect(page).toHaveURL('/plats/attieke');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Attiéké');
   await expect(page.locator('#essentiel')).toContainText(/De quoi c’est fait\s*Du manioc/);
   // Le menu sait dans quelle famille on est.

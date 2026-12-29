@@ -30,7 +30,7 @@ test('sur un petit téléphone, rien ne déborde des caisses', async ({ page }) 
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/prix#ouangolodougou');
   for (const produit of ['Riz importé', 'Bœuf']) {
-    await page.getByRole('button', { name: produit }).click();
+    await page.locator('#villes').getByRole('button', { name: produit }).click();
     const trop = await page.locator('main article').evaluateAll((caisses) =>
       caisses.flatMap((c) => {
         const face = c.lastElementChild!.getBoundingClientRect();

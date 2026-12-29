@@ -80,6 +80,13 @@ export async function listeSujet(page: string): Promise<ChiffreDePage[]> {
       return [
         ...(b.gros && unChiffre.test(b.gros.valeur) ? [ligne('', b.titre.replace(/[\s ]*\?$/, ''), b.gros.valeur, b.gros.phrase)] : []),
         ...(b.parts?.lignes.flatMap(([nom, part], i) => (part === null ? [] : [ligne(`-part-${i}`, `${b.parts!.titre}, ${nom}`, ecrirePart(b.parts!.unite)(part), partie.titre)])) ?? []),
+        ...(b.courbe?.series.map(([nom, valeurs], i) => {
+          const { unite, depuis } = b.courbe!;
+          const premiere = valeurs.findIndex((v) => v !== null);
+          const derniere = valeurs.findLastIndex((v) => v !== null);
+          const ecrire = ecrirePart(unite);
+          return ligne(`-courbe-${i}`, `${nom}, ${depuis + derniere}`, ecrire(valeurs[derniere]!), `${b.titre}. En ${depuis + premiere}${INSECABLE}: ${ecrire(valeurs[premiere]!)}`);
+        }) ?? []),
         ...(b.lignes?.flatMap(([nom, valeur], i) => (unChiffre.test(valeur) ? [ligne(`-ligne-${i}`, `${b.titre}, ${nom}`, valeur, partie.titre)] : [])) ?? []),
       ];
     }),

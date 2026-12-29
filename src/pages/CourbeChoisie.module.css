@@ -1,0 +1,54 @@
+.annees {
+  margin-top: 12px;
+}
+
+.lu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 4px 18px;
+  margin: 12px 0;
+}
+
+.lu p {
+  flex: 1 1 180px;
+  margin: 0;
+  padding: 0;
+}
+
+.glisser {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  color: inherit;
+  accent-color: currentColor;
+}
+
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choix button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choix button[aria-pressed='true'] {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #2b1a2e;
+}
+
+.choix button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}

@@ -20,7 +20,7 @@ const DEMENAGEMENTS: Readonly<Record<string, Demenagement>> = {
     blocs: {
       '/sport': ['sport', 'can', 'mondial', 'medailles', 'clubs', 'sports', 'stades', 'mot-can', 'mot-phase-de-groupes', 'mot-seiziemes', 'mot-tirs-au-but', 'mot-supercoupe'],
       '/traditions': ['traditions', 'histoire', 'annee', 'feries', 'patrimoine', 'fetes', 'dates', 'noms', 'mots', 'mot-*', 'attieke', 'balafon', 'pagne-tisse', 'zaouli', 'gbofe', 'mosquees', 'grand-bassam', 'comoe', 'tai', 'nimba', 'abissa', 'ignames', 'popo', 'masa', 'femua', 'generations'],
-      '/manger': ['plats'],
+      '/plats': ['plats'],
       '/peuples': ['nouchi'],
     },
     ancres: { plats: 'plats-du-pays', musique: 'musiques', parler: 'cinema', traditions: 'fetes', histoire: 'dates', sport: 'can' },
@@ -53,15 +53,21 @@ const DEMENAGEMENTS: Readonly<Record<string, Demenagement>> = {
     ancres: { pres: 'qui', gens: 'confiance' },
   },
   '/population': { vers: '/population', blocs: { '/peuples': ['cultures', 'langues', 'prenoms', 'peuples', 'religions', 'nationalites'] }, ancres: { cultures: 'langues' } },
+  '/manger': { vers: '/manger', blocs: { '/plats': ['plats-du-pays'] } },
   '/quartier': { vers: '/quartier', blocs: { '/eau-et-courant': ['courant'] } },
   '/grandes-villes': { vers: '/villes' },
 };
+
+/** Des fiches parties avec leur série : « /manger/garba » devient « /plats/garba ». */
+const FICHES: Readonly<Record<string, string>> = { '/manger/': '/plats/' };
 
 const vaut = (motif: string, ancre: string) => (motif.endsWith('*') ? ancre.startsWith(motif.slice(0, -1)) : motif === ancre);
 
 /** L'adresse d'aujourd'hui pour un lien du site, ancien ou non : « /culture?can=2023#can » devient « /sport?can=2023#can ». */
 export function adresse(lien: string): string {
   const [, chemin = '', reglages = '', ancre = ''] = /^([^?#]*)(\?[^#]*)?(?:#(.*))?$/.exec(lien)!;
+  const serie = Object.keys(FICHES).find((s) => chemin.startsWith(s));
+  if (serie) return `${FICHES[serie]}${lien.slice(serie.length)}`;
   const d = DEMENAGEMENTS[chemin];
   if (!d) return lien;
   const nom = decodeURIComponent(ancre);

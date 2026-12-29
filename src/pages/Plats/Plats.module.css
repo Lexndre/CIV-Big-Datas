@@ -1,0 +1,43 @@
+.plat {
+  display: grid;
+  gap: 6px;
+  max-width: 360px;
+  margin-top: 12px;
+}
+
+.plat span,
+.combien {
+  font-weight: 600;
+}
+
+.plat select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid #2b1a2e;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2b1a2e;
+  font: inherit;
+}
+
+.total {
+  margin-top: 16px;
+}
+
+.lien {
+  display: inline-block;
+  padding: 12px 0;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.assiette {
+  margin-top: 14px;
+}
+
+.assiette p {
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+}

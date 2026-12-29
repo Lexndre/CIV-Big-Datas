@@ -53,6 +53,10 @@ export interface Serie {
   mots: string;
   /** Les fiches qui viennent d'un autre fichier. Les autres sont dans `donnees/fiches/<id>.json`. */
   autres?: () => Promise<Fiche[]>;
+  /** Des blocs calculés par le site, ajoutés à certaines fiches : une recette, son prix. */
+  blocs?: () => Promise<Record<string, BlocDeFiche>>;
+  /** Leurs chiffres, pour la recherche et le catalogue. */
+  chiffres?: () => Promise<ChiffreDePage[]>;
 }
 
 /** Une série de plus : une entrée ici, un fichier dans `donnees/fiches/`. Une fiche de plus : ses données, et rien d'autre. */
@@ -61,8 +65,8 @@ export const SERIES: readonly Serie[] = [
     id: 'plats',
     nom: 'Les plats du pays',
     tous: 'Tous les plats',
-    page: 'manger',
-    chemin: '/manger',
+    page: 'plats',
+    chemin: '/plats',
     ancre: 'plats-du-pays',
     faits: ['De quoi c’est fait', 'Avec quoi ça se mange', 'D’où ça vient'],
     filtre: {
@@ -77,6 +81,8 @@ export const SERIES: readonly Serie[] = [
       ],
     },
     mots: 'plat plats cuisine recette manger nourriture',
+    blocs: async () => (await import('./recettes')).blocsDesRecettes({ recettes: await charger('recettes'), marche: await charger('prix-marche') }),
+    chiffres: async () => (await import('./recettes')).listeRecettes({ recettes: await charger('recettes'), marche: await charger('prix-marche') }, (await chargerFiches('plats'))!.fiches),
   },
   {
     id: 'metiers',
@@ -157,7 +163,7 @@ const lues = new Map<string, Promise<Fiche[]>>();
 /** Les fiches ouvertes d'une série, par ordre alphabétique. */
 export function ouvrirSerie(serie: Serie): Promise<Fiche[]> {
   if (!lues.has(serie.id)) {
-    const lecture = Promise.all([chargerFiches(serie.id), serie.autres?.() ?? []]).then(([fichier, autres]) => [...(fichier ? lireFiches(fichier) : []), ...autres].filter(ouverte).toSorted((a, b) => a.nom.localeCompare(b.nom, 'fr')));
+    const lecture = Promise.all([chargerFiches(serie.id), serie.autres?.() ?? [], serie.blocs?.() ?? {}]).then(([fichier, autres, blocs]: [FichierDeFiches | null, Fiche[], Record<string, BlocDeFiche>]) => [...(fichier ? lireFiches(fichier) : []), ...autres].map((f) => (blocs[f.id] ? { ...f, blocs: [blocs[f.id]!, ...f.blocs] } : f)).filter(ouverte).toSorted((a, b) => a.nom.localeCompare(b.nom, 'fr')));
     lues.set(serie.id, lecture);
     // Sans réseau, on pourra réessayer.
     lecture.catch(() => lues.delete(serie.id));
@@ -179,7 +185,7 @@ const premier = (t: string) => `${t[0]!.toLowerCase()}${t.slice(1)}`;
 /** Les faits connus d'une série, pour la recherche et le catalogue. Les fiches venues d'un autre fichier y sont déjà. */
 export async function listeFiches(serie: Serie): Promise<ChiffreDePage[]> {
   const fichier = await chargerFiches(serie.id);
-  return (fichier ? lireFiches(fichier).filter(ouverte) : []).flatMap((f) =>
+  const faits = (fichier ? lireFiches(fichier).filter(ouverte) : []).flatMap((f) =>
     f.faits.flatMap((x, i) =>
       x
         ? [
@@ -198,6 +204,7 @@ export async function listeFiches(serie: Serie): Promise<ChiffreDePage[]> {
         : [],
     ),
   );
+  return [...faits, ...((await serie.chiffres?.()) ?? [])];
 }
 
 /** Le texte dans lequel on cherche une fiche. Sans le troisième fait, un lieu : « Yopougon » ne doit pas donner le garba. */

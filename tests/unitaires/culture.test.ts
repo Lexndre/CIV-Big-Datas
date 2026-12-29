@@ -86,7 +86,7 @@ it('la recherche trouve les fêtes, les clubs, les plats et les mots', async () 
   expect(trouver('tabaski 2027')[0]!.lien).toBe('/traditions?jours=2027#feries');
   expect(trouver('champion 1976')[0]!.nom).toContain('SC Gagnoa');
   expect(trouver('zaouli')[0]!.lien).toBe('/traditions#zaouli');
-  expect(chercherPartout(await CHARGEMENTS[1]!(), 'kedjenou').find((g) => g.nom === 'Fiches')!.resultats[0]!.lien).toBe('/manger/kedjenou');
+  expect(chercherPartout(await CHARGEMENTS[1]!(), 'kedjenou').find((g) => g.nom === 'Fiches')!.resultats[0]!.lien).toBe('/plats/kedjenou');
   expect(trouver('can 2015')[0]!.nom).toContain('Champions');
   expect(trouver('tirs au but', 'Mots expliqués')[0]!.lien).toBe('/sport#mot-tirs-au-but');
 });

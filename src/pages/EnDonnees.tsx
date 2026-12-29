@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { ecrireCalcul, ecrirePart, type Bloc, type PartieDeSujet, type SujetEnDonnees } from '../domaines/sujets';
 import { Bloc3D, GrosChiffre } from '../ui/Bloc3D';
 import { propre } from './Culture/propre';
+import { CourbeChoisie } from './CourbeChoisie';
 import styles from './EnDonnees.module.css';
 import { NotreCalcul } from './NotreCalcul';
 import { Partie, Rangee } from './Partie';
@@ -21,7 +22,7 @@ const COULEURS = [
 ] as const;
 
 /** Ce que pèse un bloc : un bloc long prend plus de largeur que son voisin. */
-const poids = (b: Bloc) => Math.min(2, 1 + ((b.parts?.lignes.length ?? 0) + (b.lignes?.length ?? 0) + (b.etapes?.length ?? 0) * 2 + [b.texte ?? []].flat().join('').length / 90) / 14).toFixed(2);
+const poids = (b: Bloc) => Math.min(2, 1 + ((b.courbe ? 8 : 0) + (b.parts?.lignes.length ?? 0) + (b.lignes?.length ?? 0) + (b.etapes?.length ?? 0) * 2 + [b.texte ?? []].flat().join('').length / 90) / 14).toFixed(2);
 
 function UnBloc({ b, couleur, rang }: { b: Bloc; couleur: number; rang: number }) {
   const [fond, encre] = COULEURS[couleur % COULEURS.length]!;
@@ -55,6 +56,7 @@ function UnBloc({ b, couleur, rang }: { b: Bloc; couleur: number; rang: number }
           />
         </div>
       )}
+      {b.courbe && <CourbeChoisie id={b.id} {...b.courbe} />}
       {b.lignes && (
         <dl className={styles.lignes}>
           {b.lignes.map(([nom, valeur]) => (

@@ -24,7 +24,12 @@ it.each(SUJETS_ECRITS)('les blocs écrits de « %s » : des sources, des chiffre
   for (const b of blocs) {
     expect(b.sources.length, b.id).toBeGreaterThan(0);
     // Un bloc dit toujours quelque chose.
-    expect(Boolean(b.gros || b.texte || b.parts || b.lignes || b.etapes), b.id).toBe(true);
+    expect(Boolean(b.gros || b.texte || b.parts || b.lignes || b.etapes || b.courbe), b.id).toBe(true);
+    // Toutes les lignes d'une courbe couvrent les mêmes années.
+    for (const [nom, valeurs] of b.courbe?.series ?? []) {
+      expect(valeurs.length, nom).toBe(b.courbe!.series[0]![1].length);
+      expect(valeurs.filter((v) => v !== null).length, nom).toBeGreaterThan(2);
+    }
     if (b.calcul) {
       expect(calculer(b.calcul.compte), b.id).toBeGreaterThan(0);
       expect(ecrireCalcul(b.calcul), b.id).not.toMatch(/[{}]|NaN|Infinity/);

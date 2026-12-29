@@ -5,7 +5,6 @@ import { charger } from '../../data/chargement';
 import { preuveDuCalcul } from '../../domaines/calculs';
 import { enTravail, jourALaMaison, moisEnClair, montantPublie, plats, preuveDuRepas, repas, type BasesDuCout, type Plat } from '../../domaines/cout';
 import { arrondir } from '../../domaines/economie';
-import { ouvrirSerie, SERIES, type Fiche } from '../../domaines/fiches';
 import { nosPrix } from '../../domaines/nos-prix';
 import { aCommune, enPart, francs, nombre } from '../../domaines/outils';
 import { CHEMIN_FICHE } from '../../domaines/registre';
@@ -21,13 +20,11 @@ import styles from './CoutDeLaVie.module.css';
 import { Indice, type BasesDeLIndice } from './Indice';
 import { Produits } from './Produits';
 
-const PLATS = SERIES.find((s) => s.id === 'plats')!;
-
-let lecture: Promise<{ bases: BasesDuCout; recettes: Fiche[]; dehors: Plat[]; suivi: BasesDeLIndice }> | null = null;
+let lecture: Promise<{ bases: BasesDuCout; dehors: Plat[]; suivi: BasesDeLIndice }> | null = null;
 const lire = () =>
-  (lecture ??= Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('nos-releves'), charger('releves'), charger('telephone'), ouvrirSerie(PLATS)]).then(([cout, budget, tarifs, marche, fiche, releves, { regles }, telephone, recettes]) => {
+  (lecture ??= Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('nos-releves'), charger('releves'), charger('telephone')]).then(([cout, budget, tarifs, marche, fiche, releves, { regles }, telephone]) => {
     const anous = nosPrix(releves, fiche, regles, new Date().toISOString().slice(0, 10));
-    return { bases: { cout, budget, prix: tarifs, marche, telephone }, recettes, dehors: plats(cout, fiche, anous), suivi: { nos: releves, fiche, regles } };
+    return { bases: { cout, budget, prix: tarifs, marche, telephone }, dehors: plats(cout, fiche, anous), suivi: { nos: releves, fiche, regles } };
   }));
 
 const majuscule = (t: string) => t[0]!.toUpperCase() + t.slice(1);
@@ -141,20 +138,19 @@ function Universite({ bases }: { bases: BasesDuCout }) {
 }
 
 export default function Manger() {
-  const { bases, recettes, dehors, suivi } = use(lire());
+  const { bases, dehors, suivi } = use(lire());
   return (
     <PageSujet
       id="manger"
       titre={`Manger, ça coûte combien${INSECABLE}?`}
-      phrase={"Le garba, les plats dehors, le poisson, le resto universitaire, et ce qu'on cuisine dans le pays."}
+      phrase={"Le garba, les plats dehors, le poisson, et le resto universitaire."}
       sommaire={[
         ['mois', 'Ton plat, par mois'],
         ['garba-presse', 'Le garba'],
         ['plats', 'Six plats'],
-        ['plats-du-pays', 'Les plats du pays'],
         ['indice', "L'indice du garba"],
       ]}
-      voisines={['prix', 'supermarches', 'cout-de-la-vie']}
+      voisines={['plats', 'prix', 'cout-de-la-vie']}
       methode={
         <>
           <p>
@@ -184,7 +180,6 @@ export default function Manger() {
         </>
       }
       sources={sourcesDeManger(bases)}
-      fiches={[PLATS, recettes]}
     >
       <Rangee>
         <Mois bases={bases} />

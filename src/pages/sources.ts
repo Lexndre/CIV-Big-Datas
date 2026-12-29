@@ -1,4 +1,4 @@
-import type { Agriculture, APied, CommerceExterieur, CoutDeLaVie, Demarche, Ecoles, Education, Famille, Logement, Metier, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Quartier, Releves, Securite, SeLancer, SeSoigner, Telephone, TempsDeTrajet, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
+import type { Agriculture, APied, CommerceExterieur, CoutDeLaVie, Demarche, Ecoles, Education, Famille, Logement, Metier, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Quartier, Recettes, Releves, Securite, SeLancer, SeSoigner, Telephone, TempsDeTrajet, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
 import { preuveDuPib, type Bases } from '../domaines/calculs';
 import type { Matieres } from '../domaines/grandes-villes';
 import type { BasesDuJour } from '../domaines/jour';
@@ -76,6 +76,13 @@ export const sourcesDuCout = ({ cout, budget, prix, marche, telephone, transport
     { quoi: 'les heures de travail', sources: budget.duree.sources },
     { quoi: 'les quantités mangées', sources: budget.aliments.sources },
     { quoi: 'les prix du marché', sources: [...marche.bulletin.sources, ...marche.pain.sources, ...marche.huile_raffinee.sources] },
+  ]);
+
+export const sourcesDesPlats = ({ recettes: { recettes, prix, sources }, marche, cout }: { recettes: Recettes; marche: PrixMarche; cout: CoutDeLaVie }) =>
+  regrouperSources([
+    { quoi: 'les recettes', sources: [...new Set(recettes.map((r) => r.source))].map((s) => sources[s]!) },
+    { quoi: 'les prix du marché', sources: [...new Set(prix.map((p) => p.source))].map((s) => sources[s]!).concat(marche.bulletin.sources, marche.huile_raffinee.sources) },
+    { quoi: 'le garba dehors', sources: cout.publies[0]!.sources },
   ]);
 
 export const sourcesDeManger = ({ cout, budget, marche }: Pick<BasesDesVies, 'cout' | 'budget' | 'marche'>) =>
