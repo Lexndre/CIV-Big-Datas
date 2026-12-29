@@ -15,7 +15,7 @@ test('le gbaka du menu roule vers l’arrêt choisi et y reste', async ({ page }
   // Il roule : on le voit en chemin avant de le voir arrivé.
   await expect.poll(async () => { const e = await ecart(page, 'Papiers et droits'); return e > 60 && e < depart - 60; }, { intervals: [30] }).toBe(true);
   await expect.poll(() => ecart(page, 'Papiers et droits')).toBeCloseTo(31, 0);
-  await page.getByRole('link', { name: 'Démarches' }).first().click();
+  await page.getByRole('link', { name: 'Papiers', exact: true }).first().click();
   await expect(page).toHaveURL('/demarches');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   expect(await ecart(page, 'Papiers et droits')).toBeCloseTo(31, 0);

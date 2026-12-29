@@ -53,9 +53,9 @@ it('la recherche trouve les chiffres et explique les mots', async () => {
   expect(new Set([...liste, ...MOTS, ...MOTS_ECONOMIE].map((e) => e.id)).size).toBe(liste.length + MOTS.length + MOTS_ECONOMIE.length);
   const matiere = await CHARGEMENTS[0]!();
   const trouver = (q: string, groupe: string) => chercherPartout(matiere, q).find((g) => g.nom === groupe)?.resultats ?? [];
-  expect(trouver('chômage', 'Travail')[0]).toMatchObject({ nom: 'Chômage\u00a0: 4,3\u00a0%', lien: '/travail#chomage' });
-  expect(trouver('entreprises gbeke', 'Travail')[0]!.lien).toBe('/travail?region=gbeke#region');
-  expect(trouver('salaire fonctionnaire', 'Travail')[0]!.nom).toBe('Salaire moyen des fonctionnaires\u00a0: 400\u00a0822\u00a0F');
+  expect(trouver('chômage', 'Emploi et salaires')[0]).toMatchObject({ nom: 'Chômage\u00a0: 4,3\u00a0%', lien: '/travail#chomage' });
+  expect(trouver('entreprises gbeke', 'Entreprises')[0]!.lien).toBe('/entreprises?region=gbeke#region');
+  expect(trouver('salaire fonctionnaire', 'Emploi et salaires')[0]!.nom).toBe('Salaire moyen des fonctionnaires\u00a0: 400\u00a0822\u00a0F');
   expect(trouver('salaire médian', 'Mots expliqués')[0]!.lien).toBe('/travail#mot-salaire-median');
   expect(trouver('déficit', 'Mots expliqués')[0]!.lien).toBe('/economie#mot-deficit');
 });

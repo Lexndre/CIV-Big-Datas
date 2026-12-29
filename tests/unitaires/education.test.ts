@@ -1,7 +1,8 @@
+import { surLesPages } from './trouver';
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { EXAMENS, classer, listeEducation, toutesLesSessions } from '../../src/domaines/education';
-import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
+import { CHARGEMENTS } from '../../src/recherche/moteur';
 
 it('une ligne par année, et chaque taux se recalcule', async () => {
   const education = await charger('education');
@@ -52,7 +53,7 @@ it('la recherche mène à la bonne année et à la bonne direction', async () =>
   const liste = listeEducation(await charger('education'));
   expect(new Set(liste.map((e) => e.id)).size).toBe(liste.length);
   const matiere = await CHARGEMENTS[0]!();
-  const trouver = (q: string) => chercherPartout(matiere, q).find((g) => g.nom === 'Examens')?.resultats ?? [];
+  const trouver = (q: string) => surLesPages(matiere, q, 'École et examens');
   expect(trouver('bac')[0]).toMatchObject({ nom: 'Bac 2026\u00a0: 40,6\u00a0%', lien: '/education?annee=2026#annee' });
   expect(trouver('résultats bepc 1998')[0]!.lien).toBe('/education?annee=1998#annee');
   expect(trouver('cepe korhogo')[0]!.lien).toBe('/education?direction=korhogo#direction');

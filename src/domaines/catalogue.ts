@@ -1,76 +1,56 @@
 import { cheminCommune, ouvrirAbidjan } from '../carte/abidjan';
-import { cheminLieu, ouvrirPays } from '../carte/pays';
 import { chiffresDesCommunes } from '../carte/commune';
+import { cheminLieu, ouvrirPays } from '../carte/pays';
+import { formater, INSECABLE } from '../contenu/format';
 import { charger } from '../data/chargement';
 import type { PreuvePrix } from '../data/types';
-import { INSECABLE, formater } from '../contenu/format';
-import { ouvrirDomaine } from './contenus';
-import { francs, jour, texteOu } from './outils';
-import { listeMarche } from './marche';
-import { listePrix } from './prix';
-import { listeEcoles } from './ecoles';
 import { listeAgriculture } from './agriculture';
-import { listeCommerce } from './commerce';
-import { listeCulture } from './culture';
-import { listeNature } from './nature';
-import { listeTelephone } from './telephone';
-import { listeLogement } from './logement';
-import { listeViePublique } from './vie-publique';
 import { listeCalculs } from './calculs';
-import { listeSmig } from './smig';
+import { listeCommerce } from './commerce';
+import { ouvrirDomaine } from './contenus';
 import { listeCout } from './cout';
-import { listeIndice, suivre } from './indice';
-import { listeVies } from './vies';
-import { listeTemps } from './temps';
-import { listeJour } from './jour';
-import { listeNosPrix, nosPrix } from './nos-prix';
-import { estUnCalcul, sansMarque } from './marques';
-import { listePaniers } from './panier';
+import { listeCulture } from './culture';
+import { adresse } from './demenagements';
+import { listeEcoles } from './ecoles';
 import { listeEconomie } from './economie';
 import { listeEducation } from './education';
+import { listeFamille } from './famille';
+import { listeGrandesVilles } from './grandes-villes';
+import { listeIndice, suivre } from './indice';
+import { listeJour } from './jour';
+import { listeLogement } from './logement';
+import { listeMarche } from './marche';
+import { estUnCalcul, sansMarque } from './marques';
+import { listeMetiers } from './metiers';
+import { listeNature } from './nature';
+import { listeNosPrix, nosPrix } from './nos-prix';
+import { francs, jour, texteOu } from './outils';
+import { listePaniers } from './panier';
+import { listePart } from './part-du-trajet';
 import { listePays } from './pays';
 import { listePopulation } from './population';
-import { listePart } from './part-du-trajet';
+import { listePrix } from './prix';
+import { listeQuartier } from './quartier';
+import { chiffresDesRegions, enEntier } from './regions';
+import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminVille, REGISTRE, SUJETS } from './registre';
+import { listeSeSoigner } from './se-soigner';
+import { listeSecurite } from './securite';
+import { listeSmig } from './smig';
+import { tableau } from './tableau';
+import { listeTelephone } from './telephone';
+import { listeTemps } from './temps';
 import { listeTrajets, nosAttentes, nosTemps } from './trajets';
 import { listeTransport } from './transport';
-import { listeMetiers } from './metiers';
-import { listeGrandesVilles } from './grandes-villes';
-import { listeSecurite } from './securite';
-import { listeSeSoigner } from './se-soigner';
-import { listeFamille } from './famille';
-import { listeQuartier } from './quartier';
 import { listeTravail } from './travail';
-import { chiffresDesRegions, enEntier } from './regions';
-import { chiffresDesVilles } from './villes';
-import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminVille, REGISTRE } from './registre';
-import { tableau } from './tableau';
 import type { Fait, Liste, Origine } from './types';
+import { listeViePublique } from './vie-publique';
+import { listeVies } from './vies';
+import { chiffresDesVilles } from './villes';
 
-export const NUMEROS = 'Numéros utiles';
-export const DEMARCHES = 'Démarches';
-export const PRIX = 'Prix officiels';
-export const MARCHE = 'Prix du marché';
-export const TRANSPORT = 'Transport';
-export const POPULATION = 'Population';
-export const EDUCATION = 'Éducation';
-export const ECONOMIE = 'Économie';
-export const TRAVAIL = 'Travail';
-export const METIERS = 'La débrouille';
-export const AGRICULTURE = 'Agriculture';
-export const COMMERCE = 'Commerce extérieur';
-export const CULTURE = 'Culture et sport';
-export const NATURE = 'Nature et climat';
-export const TELEPHONE = 'Téléphone et internet';
-export const LOGEMENT = 'Logement, eau et énergie';
-export const VIE_PUBLIQUE = 'Vie publique et élections';
-export const CALCULS = 'Nos calculs';
-export const RELEVES = 'Nos relevés';
-export const FAMILLE = 'Famille et solidarité';
-export const SOINS = 'Se soigner';
-export const SECURITE = 'Sécurité et secours';
-export const METROPOLES = 'Grandes villes';
-export const COUT = 'Coût de la vie';
-export const QUARTIER = 'Mon quartier';
+/** Les domaines de ce que la carte montre : la page qui en est la maison. Les autres données prennent le nom de la page où mène leur lien. */
+const maisonDe = (id: string) => SUJETS.find((x) => x.id === id)!.nom;
+/** Les habitants d'un département mènent à la carte, mais c'est la même famille de chiffres. */
+export const HABITANTS = maisonDe('population');
 
 /** Une donnée du catalogue, avec tout ce qu'il faut pour la citer seule. */
 export interface Donnee extends Origine {
@@ -101,6 +81,16 @@ export interface ChiffreDePage {
 function marquer(d: Donnee): Donnee {
   if (d.sorte === 'Notre calcul') return estUnCalcul(d.source) ? d : { ...d, source: `Calcul : ${d.source}` };
   return estUnCalcul(d.source) && d.sorte !== 'Point de graphique' ? { ...d, sorte: 'Notre calcul' } : d;
+}
+
+/** La page qui montre un lien du site. */
+export const pageDuLien = (lien: string) => SUJETS.find((x) => x.chemin === lien.split(/[?#]/)[0]);
+
+/** Chaque donnée suit sa page : si elle déménage, l'adresse et le domaine changent avec elle. */
+function ranger(d: Donnee): Donnee {
+  if (!d.lien) return d;
+  const lien = adresse(d.lien);
+  return { ...d, lien, domaine: pageDuLien(lien)?.nom ?? d.domaine };
 }
 
 /** Réunit toutes les données du site, de la plus grande à la plus insignifiante. */
@@ -159,7 +149,7 @@ export async function rassembler(): Promise<Donnee[]> {
     id: `numero-${n.id}`,
     valeur: n.numero,
     texte: `${n.nom}. ${n.quand}`,
-    domaine: NUMEROS,
+    domaine: '',
     sorte: 'Numéro de téléphone',
     source: n.sources.map((s) => s.nom).join(' ; '),
     date: n.collecte_le,
@@ -170,7 +160,7 @@ export async function rassembler(): Promise<Donnee[]> {
       id: `demarche-${c.id}`,
       valeur: francs(c.montant),
       texte: [`${d.nom}, ${c.nom.toLowerCase()}.`, c.detail_montant, c.delai && `Délai${INSECABLE}: ${c.delai}.`].filter(Boolean).join(' '),
-      domaine: DEMARCHES,
+      domaine: '',
       sorte: 'Tarif officiel',
       source: c.sources.map((s) => s.nom).join(' ; '),
       date: c.collecte_le,
@@ -181,7 +171,7 @@ export async function rassembler(): Promise<Donnee[]> {
     id: `prix-${p.id}`,
     valeur: francs(p.montant),
     texte: `${p.nom}, ${p.unite}.`,
-    domaine: PRIX,
+    domaine: '',
     sorte: 'Tarif officiel',
     source: p.preuve.sources.map((s) => s.nom).join(' ; '),
     date: p.preuve.debut,
@@ -191,7 +181,7 @@ export async function rassembler(): Promise<Donnee[]> {
     id: `marche-${p.id}`,
     valeur: francs(p.montant),
     texte: `${p.nom}, ${p.unite}.`,
-    domaine: MARCHE,
+    domaine: '',
     sorte: p.fixe ? 'Tarif officiel' : 'Prix relevé',
     source: p.preuve.sources.map((s) => s.nom).join(' ; '),
     date: p.date,
@@ -201,7 +191,7 @@ export async function rassembler(): Promise<Donnee[]> {
     id: `transport-${p.id}`,
     valeur: p.valeur,
     texte: `${p.nom}, ${p.unite}.`,
-    domaine: TRANSPORT,
+    domaine: '',
     sorte: p.estime ? 'Estimation' : p.ancre === 'cars' || p.donne ? 'Prix relevé' : 'Tarif officiel',
     source: p.preuve.sources.map((s) => s.nom).join(' ; '),
     date: p.preuve.debut,
@@ -211,13 +201,13 @@ export async function rassembler(): Promise<Donnee[]> {
     id: `recensement-${p.id}`,
     valeur: p.valeur,
     texte: `${p.nom}. ${p.detail.replace(/^\p{L}/u, (l) => l.toUpperCase())}`,
-    domaine: POPULATION,
+    domaine: '',
     sorte: p.sorte,
     source: p.preuve.sources.map((s) => s.nom).join(' ; '),
     date: p.date ?? p.preuve.debut,
     lien: `/population${p.lien}`,
   }));
-  const dePage = (domaine: string, chemin: string) => (e: ChiffreDePage): Donnee => ({
+  const dePage = (chemin: string, domaine = '') => (e: ChiffreDePage): Donnee => ({
     id: `${chemin.slice(1)}-${e.id}`,
     valeur: e.valeur,
     texte: `${e.nom}. ${e.detail[0]!.toUpperCase()}${e.detail.slice(1)}.`,
@@ -228,27 +218,27 @@ export async function rassembler(): Promise<Donnee[]> {
     lien: `${chemin}${e.lien}`,
   });
   const aujourdhui = new Date().toISOString().slice(0, 10);
-  const durees = [...listeTrajets(temps, nosTrajets, nosTemps(nosTrajets, regles, aujourdhui), nosAttentes(nosTrajets, regles, aujourdhui)), ...listePart({ transport, budget, prix, travail, temps })].map(dePage(TRANSPORT, '/transport'));
-  const parDepartement = listePays(pays).map(dePage(POPULATION, CHEMIN_PAYS));
-  const examens = [...listeEducation(education), ...listeEcoles(ecoles)].map(dePage(EDUCATION, '/education'));
-  const argent = listeEconomie(economie).map(dePage(ECONOMIE, '/economie'));
-  const emplois = listeTravail(travail).map(dePage(TRAVAIL, '/travail'));
-  const voisinage = listeQuartier({ quartier, aPied }).map(dePage(QUARTIER, '/quartier'));
-  const duFAMILLE = listeFamille({ famille, ecole: cout.ecole }).map(dePage(FAMILLE, '/famille'));
-  const duSOINS = listeSeSoigner(soins).map(dePage(SOINS, '/se-soigner'));
-  const duSECURITE = listeSecurite(securite).map(dePage(SECURITE, '/securite'));
-  const duMETROPOLES = listeGrandesVilles(metropoles).map(dePage(METROPOLES, '/grandes-villes'));
-  const debrouille = listeMetiers(metiers).map(dePage(METIERS, '/metiers'));
-  const champs = listeAgriculture(agriculture).map(dePage(AGRICULTURE, '/agriculture'));
-  const echanges = listeCommerce(commerce).map(dePage(COMMERCE, '/commerce-exterieur'));
-  const fetesEtSport = listeCulture(culture).map(dePage(CULTURE, '/culture'));
-  const milieu = listeNature(nature).map(dePage(NATURE, '/nature'));
-  const reseau = listeTelephone(telephone).map(dePage(TELEPHONE, '/telephone'));
-  const maison = listeLogement(logement).map(dePage(LOGEMENT, '/logement'));
-  const votes = listeViePublique(viePublique).map(dePage(VIE_PUBLIQUE, '/vie-publique'));
-  const calculs = [...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map(dePage(CALCULS, '/calculs'));
-  const quotidien = [...listeCout({ cout, budget, prix, marche, telephone }), ...listeVies({ cout, budget, prix, marche, telephone, transport, logement }), ...listeIndice(suivre(anous, fiche, regles, 'garba', new Date().toISOString().slice(0, 10)))].map(dePage(COUT, '/cout-de-la-vie'));
-  const preleves = listeNosPrix(nosPrix(anous, fiche, regles, new Date().toISOString().slice(0, 10))).map(dePage(RELEVES, '/releves'));
+  const durees = [...listeTrajets(temps, nosTrajets, nosTemps(nosTrajets, regles, aujourdhui), nosAttentes(nosTrajets, regles, aujourdhui)), ...listePart({ transport, budget, prix, travail, temps })].map(dePage('/transport'));
+  const parDepartement = listePays(pays).map(dePage(CHEMIN_PAYS, HABITANTS));
+  const examens = [...listeEducation(education), ...listeEcoles(ecoles)].map(dePage('/education'));
+  const argent = listeEconomie(economie).map(dePage('/economie'));
+  const emplois = listeTravail(travail).map(dePage('/travail'));
+  const voisinage = listeQuartier({ quartier, aPied }).map(dePage('/quartier'));
+  const duFAMILLE = listeFamille({ famille, ecole: cout.ecole }).map(dePage('/famille'));
+  const duSOINS = listeSeSoigner(soins).map(dePage('/se-soigner'));
+  const duSECURITE = listeSecurite(securite).map(dePage('/securite'));
+  const duMETROPOLES = listeGrandesVilles(metropoles).map(dePage('/grandes-villes'));
+  const debrouille = listeMetiers(metiers).map(dePage('/metiers'));
+  const champs = listeAgriculture(agriculture).map(dePage('/agriculture'));
+  const echanges = listeCommerce(commerce).map(dePage('/commerce-exterieur'));
+  const fetesEtSport = listeCulture(culture).map(dePage('/culture'));
+  const milieu = listeNature(nature).map(dePage('/nature'));
+  const reseau = listeTelephone(telephone).map(dePage('/telephone'));
+  const maison = listeLogement(logement).map(dePage('/logement'));
+  const votes = listeViePublique(viePublique).map(dePage('/vie-publique'));
+  const calculs = [...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map(dePage('/calculs'));
+  const quotidien = [...listeCout({ cout, budget, prix, marche, telephone }), ...listeVies({ cout, budget, prix, marche, telephone, transport, logement }), ...listeIndice(suivre(anous, fiche, regles, 'garba', new Date().toISOString().slice(0, 10)))].map(dePage('/cout-de-la-vie'));
+  const preleves = listeNosPrix(nosPrix(anous, fiche, regles, new Date().toISOString().slice(0, 10))).map(dePage('/releves'));
   const deLaCarte = abidjan.faits.map((f): Donnee => ({
     id: `abidjan-${f.id}`,
     valeur: f.valeur,
@@ -287,7 +277,7 @@ export async function rassembler(): Promise<Donnee[]> {
     id: `${region.id}-${id}`,
     valeur,
     texte: `${nom}, ${enEntier(region).replace(/^\p{L}/u, (l) => l.toLowerCase())}, ${detail}.`,
-    domaine: theme === 'ecole' ? EDUCATION : 'Santé',
+    domaine: maisonDe(theme === 'ecole' ? 'education' : 'sante'),
     sorte: 'Petite donnée',
     source: graphique.source,
     date: graphique.date,
@@ -322,7 +312,7 @@ export async function rassembler(): Promise<Donnee[]> {
     );
     return { petites: contenu.petites.map(fait('Petite donnée')), chiffres: contenu.chiffres.map(fait('Chiffre clé')), points };
   });
-  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...durees, ...examens, ...argent, ...emplois, ...debrouille, ...duMETROPOLES, ...duSECURITE, ...duSOINS, ...duFAMILLE, ...voisinage, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...reseau, ...maison, ...votes, ...calculs, ...quotidien, ...preleves, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)].map(marquer);
+  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...durees, ...examens, ...argent, ...emplois, ...debrouille, ...duMETROPOLES, ...duSECURITE, ...duSOINS, ...duFAMILLE, ...voisinage, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...reseau, ...maison, ...votes, ...calculs, ...quotidien, ...preleves, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)].map(ranger).map(marquer);
 }
 
 export const listeCatalogue = (donnees: readonly Donnee[]): Liste => ({

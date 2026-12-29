@@ -5,43 +5,49 @@ import { useAncre } from '../../app/useAncre';
 import { NOM_SITE } from '../../contenu/accueil';
 import { A_PROPOS, ETAPES, LIMITES, NIVEAUX, REGLES, REUTILISER, SOURCES_CARTE } from '../../contenu/apropos';
 import { charger } from '../../data/chargement';
-import { ouvrirDomaine } from '../../domaines/contenus';
-import { FIABILITES, nombre, pourcent } from '../../domaines/outils';
 import { listeAgriculture } from '../../domaines/agriculture';
-import { listeCommerce } from '../../domaines/commerce';
-import { listeCulture } from '../../domaines/culture';
-import { listeNature } from '../../domaines/nature';
-import { listeTelephone } from '../../domaines/telephone';
-import { listeLogement } from '../../domaines/logement';
-import { listeViePublique } from '../../domaines/vie-publique';
 import { listeCalculs } from '../../domaines/calculs';
-import { listeSmig } from '../../domaines/smig';
-import { listeTemps } from '../../domaines/temps';
-import { listeJour } from '../../domaines/jour';
-import { listePaniers } from '../../domaines/panier';
+import { listeCommerce } from '../../domaines/commerce';
+import { ouvrirDomaine } from '../../domaines/contenus';
+import { listeCulture } from '../../domaines/culture';
 import { listeEcoles } from '../../domaines/ecoles';
 import { listeEconomie } from '../../domaines/economie';
 import { listeEducation } from '../../domaines/education';
+import { listeFamille } from '../../domaines/famille';
+import { listeGrandesVilles } from '../../domaines/grandes-villes';
+import { listeJour } from '../../domaines/jour';
+import { listeLogement } from '../../domaines/logement';
 import { listeMarche } from '../../domaines/marche';
+import { listeMetiers } from '../../domaines/metiers';
+import { listeNature } from '../../domaines/nature';
+import { FIABILITES, nombre, pourcent } from '../../domaines/outils';
+import { listePaniers } from '../../domaines/panier';
+import { listePart } from '../../domaines/part-du-trajet';
 import { listePopulation } from '../../domaines/population';
 import { listePrix } from '../../domaines/prix';
-import { listePart } from '../../domaines/part-du-trajet';
+import { listeQuartier } from '../../domaines/quartier';
+import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminVille, REGISTRE, SUJETS } from '../../domaines/registre';
+import { listeSeSoigner } from '../../domaines/se-soigner';
+import { listeSecurite } from '../../domaines/securite';
+import { listeSmig } from '../../domaines/smig';
+import { listeTelephone } from '../../domaines/telephone';
+import { listeTemps } from '../../domaines/temps';
 import { listeTrajets } from '../../domaines/trajets';
 import { listeTransport } from '../../domaines/transport';
-import { listeMetiers } from '../../domaines/metiers';
-import { listeGrandesVilles } from '../../domaines/grandes-villes';
-import { listeSecurite } from '../../domaines/securite';
-import { listeSeSoigner } from '../../domaines/se-soigner';
-import { listeFamille } from '../../domaines/famille';
-import { listeQuartier } from '../../domaines/quartier';
 import { listeTravail } from '../../domaines/travail';
-import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminVille, REGISTRE } from '../../domaines/registre';
+import { listeViePublique } from '../../domaines/vie-publique';
 import { ouvrirVilles } from '../../domaines/villes';
-import { regrouperSources, sourcesDesNumeros, sourcesDuCout, sourcesDeLAgriculture, sourcesDeLaCulture, sourcesDeLaNature, sourcesDeLEconomie, sourcesDeLEducation, sourcesDeLaPopulation, sourcesDeLaViePublique, sourcesDesCalculs, sourcesDesReleves, sourcesDesPrix, sourcesDuCommerce, sourcesDuMarche, sourcesDuPays, sourcesDuLogement, sourcesDuTelephone, sourcesDuTransport, sourcesDuTravail, sourcesDuQuartier, sourcesDeLaFamille, sourcesDesSoins, sourcesDeLaSecurite, sourcesDesGrandesVilles, sourcesDesMetiers } from '../sources';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
+import { regrouperSources, sourcesDeLaFamille, sourcesDeLAgriculture, sourcesDeLaMusique, sourcesDeLaNature, sourcesDeLaPopulation, sourcesDeLaSecurite, sourcesDeLEauEtDuCourant, sourcesDeLEconomieEtDesCalculs, sourcesDeLEducation, sourcesDeManger, sourcesDeQuiFaitQuoi, sourcesDesCourses, sourcesDesElections, sourcesDesEntreprises, sourcesDesEtudes, sourcesDesGrandesVilles, sourcesDesMaladies, sourcesDesMetiers, sourcesDesNumeros, sourcesDesPapiers, sourcesDesPeuples, sourcesDesReleves, sourcesDesSoins, sourcesDesTraditions, sourcesDuCommerce, sourcesDuCout, sourcesDuLogement, sourcesDuPays, sourcesDuQuartier, sourcesDuSmig, sourcesDuSport, sourcesDuTelephone, sourcesDuTempsDeTrajet, sourcesDuTransport, sourcesDuTravail } from '../sources';
 import styles from './APropos.module.css';
+
+/** Les sources d'une page, sous le nom qu'elle porte dans le menu. */
+const de = (id: string, sources: ReturnType<typeof regrouperSources>) => {
+  const page = SUJETS.find((x) => x.id === id)!;
+  return { nom: page.nom, methode: `${page.chemin}#methode`, sources };
+};
 
 /** Les fiches notées et les sources, lues dans chaque sujet : un nouveau sujet s'ajoute tout seul. */
 const preparer = async () => {
@@ -82,31 +88,40 @@ const preparer = async () => {
     niveaux: NIVEAUX.map((n) => ({ ...n, fiches: notes.filter((x) => x === n.lettre).length })),
     sources: [
       ...domaines.map(({ entree, definition }) => ({ nom: entree.nom, methode: `${entree.chemin}#methode`, sources: definition.sources })),
-      { nom: 'Numéros utiles', methode: '/numeros-utiles#methode', sources: sourcesDesNumeros(numeros) },
-      { nom: 'Prix officiels', methode: '/prix-officiels#methode', sources: sourcesDesPrix(prix) },
-      { nom: 'Prix du marché', methode: '/prix-du-marche#methode', sources: sourcesDuMarche(marche) },
-      { nom: 'Transport', methode: '/transport#methode', sources: sourcesDuTransport(transport, trajets) },
-      { nom: 'Éducation', methode: '/education#methode', sources: sourcesDeLEducation(education, ecoles) },
-      { nom: 'Travail', methode: '/travail#methode', sources: sourcesDuTravail(travail, prix.smig) },
-      { nom: 'La débrouille', methode: '/metiers#methode', sources: sourcesDesMetiers(metiers, travail, lancer, prix.smig) },
-      { nom: 'Mon quartier', methode: '/quartier#methode', sources: sourcesDuQuartier(quartier, aPied) },
-      { nom: 'Famille et solidarité', methode: '/famille#methode', sources: sourcesDeLaFamille(famille, cout.ecole, prix.smig) },
-      { nom: 'Se soigner', methode: '/se-soigner#methode', sources: sourcesDesSoins(soins) },
-      { nom: 'Sécurité et secours', methode: '/securite#methode', sources: sourcesDeLaSecurite(securite) },
-      { nom: 'Grandes villes', methode: '/grandes-villes#methode', sources: sourcesDesGrandesVilles({ grandes, population, marche, transport, education, logement }) },
-      { nom: 'Agriculture', methode: '/agriculture#methode', sources: sourcesDeLAgriculture(agriculture) },
-      { nom: 'Commerce extérieur', methode: '/commerce-exterieur#methode', sources: sourcesDuCommerce(commerce) },
-      { nom: 'Culture et sport', methode: '/culture#methode', sources: sourcesDeLaCulture(culture) },
-      { nom: 'Logement, eau et énergie', methode: '/logement#methode', sources: sourcesDuLogement(logement) },
-      { nom: 'Nos calculs', methode: '/calculs#methode', sources: sourcesDesCalculs({ economie, travail, smig: prix.smig, budget, prix, marche, transport, logement, demarches, population, telephone, agriculture, commerce, nature, pays: { decoupage: pays } }) },
-      { nom: 'Coût de la vie', methode: '/cout-de-la-vie#methode', sources: sourcesDuCout({ cout, budget, prix, marche, telephone, transport, logement }) },
-      { nom: 'Nos relevés', methode: '/releves#methode', sources: sourcesDesReleves(releves.regles, marche.bulletin) },
-      { nom: 'Vie publique et élections', methode: '/vie-publique#methode', sources: sourcesDeLaViePublique(viePublique) },
-      { nom: 'Téléphone et internet', methode: '/telephone#methode', sources: sourcesDuTelephone(telephone) },
-      { nom: 'Nature et climat', methode: '/nature#methode', sources: sourcesDeLaNature(nature) },
-      { nom: 'Économie', methode: '/economie#methode', sources: sourcesDeLEconomie(economie) },
-      { nom: 'Population', methode: '/population#methode', sources: sourcesDeLaPopulation(population) },
-      { nom: 'Démarches', methode: '/demarches#methode', sources: regrouperSources(demarches.flatMap((d) => d.cas.map((c) => ({ quoi: d.nom.toLowerCase(), sources: c.sources })))) },
+      de('numeros-utiles', sourcesDesNumeros(numeros)),
+      de('demarches', sourcesDesPapiers(demarches, viePublique)),
+      de('prix', sourcesDesCourses(marche, prix)),
+      de('smig', sourcesDuSmig({ smig: prix.smig, budget, prix, marche, transport, logement, demarches, population, pays: { decoupage: pays } })),
+      de('cout-de-la-vie', sourcesDuCout({ cout, budget, prix, marche, telephone, transport, logement })),
+      de('manger', sourcesDeManger({ cout, budget, marche }, culture)),
+      de('releves', sourcesDesReleves(releves.regles, marche.bulletin)),
+      de('transport', sourcesDuTransport(transport, trajets)),
+      de('temps-de-trajet', sourcesDuTempsDeTrajet(trajets)),
+      de('education', sourcesDeLEducation(education, ecoles)),
+      de('etudes', sourcesDesEtudes(education, ecoles, cout)),
+      de('soins', sourcesDesSoins(soins)),
+      de('maladies', sourcesDesMaladies(soins)),
+      de('logement', sourcesDuLogement(logement)),
+      de('eau-et-courant', sourcesDeLEauEtDuCourant(logement, prix)),
+      de('quartier', sourcesDuQuartier(quartier, aPied)),
+      de('telephone', sourcesDuTelephone(telephone)),
+      de('travail', sourcesDuTravail(travail, prix.smig)),
+      de('metiers', sourcesDesMetiers(metiers, travail, lancer, prix.smig)),
+      de('entreprises', sourcesDesEntreprises(travail)),
+      de('agriculture', sourcesDeLAgriculture(agriculture)),
+      de('commerce-exterieur', sourcesDuCommerce(commerce)),
+      de('economie', sourcesDeLEconomieEtDesCalculs({ economie, travail, smig: prix.smig, logement, population, telephone, agriculture, commerce, nature })),
+      de('elections', sourcesDesElections(viePublique)),
+      de('qui-fait-quoi', sourcesDeQuiFaitQuoi(viePublique)),
+      de('securite', sourcesDeLaSecurite(securite)),
+      de('musique', sourcesDeLaMusique(culture)),
+      de('sport', sourcesDuSport(culture)),
+      de('traditions', sourcesDesTraditions(culture)),
+      de('population', sourcesDeLaPopulation(population)),
+      de('peuples', sourcesDesPeuples(population, culture)),
+      de('famille', sourcesDeLaFamille(famille, cout.ecole, prix.smig)),
+      de('nature', sourcesDeLaNature(nature)),
+      de('villes', sourcesDesGrandesVilles({ grandes, population, marche, transport, education, logement })),
       { nom: 'Carte du pays', methode: `${CHEMIN_PAYS}#methode`, sources: sourcesDuPays(pays, population.villes) },
       { nom: "Carte d'Abidjan", methode: `${CHEMIN_ABIDJAN}#methode`, sources: SOURCES_CARTE },
       ...villes.map(({ ville: { carte }, sources }) => ({ nom: `Carte de ${carte.nom}`, methode: `${cheminVille(carte.id)}#methode`, sources })),

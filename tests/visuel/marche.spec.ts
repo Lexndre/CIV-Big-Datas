@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 test('je choisis ma ville et un produit', async ({ page }) => {
-  await page.goto('/prix-du-marche');
+  await page.goto('/prix');
   const ligne = (nom: string) => page.locator('#villes').getByRole('row', { name: nom });
   await expect(ligne('Riz importé')).toContainText(/595\sF/);
   await page.getByLabel('Ta ville').selectOption('Aboisso');
-  await expect(page).toHaveURL('/prix-du-marche#aboisso');
+  await expect(page).toHaveURL('/prix#aboisso');
   await expect(ligne('Tomate')).toContainText('n.d.');
   await page.getByRole('button', { name: 'Manioc doux' }).click();
   await expect(page.getByRole('button', { name: 'Manioc doux' })).toHaveAttribute('aria-pressed', 'true');
@@ -19,7 +19,7 @@ test('je choisis ma ville et un produit', async ({ page }) => {
 
 test('un relevé de plus d’un mois est signalé', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-01-20T12:00:00Z'));
-  await page.goto('/prix-du-marche');
+  await page.goto('/prix');
   await expect(page.getByRole('main').getByText('dans 24 villes')).toBeVisible();
   await page.clock.setFixedTime(new Date('2027-01-21T12:00:00Z'));
   await page.reload();
@@ -28,7 +28,7 @@ test('un relevé de plus d’un mois est signalé', async ({ page }) => {
 
 test('sur un petit téléphone, rien ne déborde des caisses', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto('/prix-du-marche#ouangolodougou');
+  await page.goto('/prix#ouangolodougou');
   for (const produit of ['Riz importé', 'Bœuf']) {
     await page.getByRole('button', { name: produit }).click();
     const trop = await page.locator('main article').evaluateAll((caisses) =>

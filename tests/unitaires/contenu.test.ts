@@ -44,6 +44,6 @@ it('chaque caisse additionne les lieux de ses pages, ou les compte', () => {
   expect(CHARGEMENT).toHaveLength(7);
   expect(nombre('sante-ecole')).toBe(CHIFFRES.centresSante.valeur + CHIFFRES.pharmacies.valeur);
   expect(nombre('argent-courses')).toBe(CHIFFRES.guichets.valeur + CHIFFRES.magasins.valeur);
-  expect(etiquette(CHARGEMENT.find((f) => f.id === 'papiers-droits')!)).toBe('4 pages');
+  expect(etiquette(CHARGEMENT.find((f) => f.id === 'papiers-droits')!)).toBe('5 pages');
   for (const f of CHARGEMENT) expect(DESCRIPTION_GBAKA.toLowerCase()).toContain(f.nom.toLowerCase());
 });

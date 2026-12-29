@@ -111,7 +111,7 @@ function mesurer({ population, pharmacies, 'prix-marche': marche, transport }: C
         { id: 'car-maxi', nom: 'Car depuis Abidjan, le plus cher', titre: "Venir d'Abidjan au prix fort", unite: 'Prix le plus haut du ticket de car', valeur: (v) => trajets.get(v)?.maxi ?? null, ...cars },
       ],
     },
-    { id: 'marche', nom: 'Au marché', dessin: 's-panier', suite: { texte: 'Tous les prix du marché', lien: '/prix-du-marche' }, mesures: prix.slice(0, moitie).map(kilo) },
+    { id: 'marche', nom: 'Au marché', dessin: 's-panier', suite: { texte: 'Tous les prix du marché', lien: '/prix' }, mesures: prix.slice(0, moitie).map(kilo) },
     { id: 'marche-suite', nom: 'Au marché, la suite', dessin: 's-sac', mesures: prix.slice(moitie).map(kilo) },
   ];
 }

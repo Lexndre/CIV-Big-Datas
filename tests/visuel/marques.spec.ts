@@ -13,7 +13,7 @@ for (const [chemin, bloc] of [
   ['/population', '#annee'],
   ['/education', '#region'],
   ['/telephone', '#usages'],
-  ['/vie-publique', '#presidentielles'],
+  ['/elections', '#presidentielles'],
   ['/agriculture', '#culture'],
   ['/pharmacies', '#habitants-par-pharmacie'],
   ['/abidjan/abobo', '#densite'],

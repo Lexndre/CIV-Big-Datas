@@ -1,7 +1,8 @@
+import { surLesPages } from './trouver';
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { choses, duree, gainParHeure, heuresDuMois, hierEtAujourdhui, listeTemps, terrains, type BasesDuTemps } from '../../src/domaines/temps';
-import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
+import { CHARGEMENTS } from '../../src/recherche/moteur';
 
 const bases = async (): Promise<BasesDuTemps> => ({
   budget: await charger('budget-du-mois'),
@@ -72,7 +73,7 @@ it('la recherche mène au temps de travail', async () => {
   const b = await bases();
   for (const c of listeTemps(b)) expect(c.sorte).toBe('Notre calcul');
   const matiere = await CHARGEMENTS[0]!();
-  const trouver = (demande: string) => chercherPartout(matiere, demande).find((g) => g.nom === 'Nos calculs')?.resultats ?? [];
-  expect(trouver('taux horaire smig')[0]?.lien).toBe('/calculs#temps');
-  expect(trouver('passeport travail')[0]?.lien).toBe('/calculs#temps');
+  const trouver = (demande: string) => surLesPages(matiere, demande, 'Vivre avec le SMIG');
+  expect(trouver('taux horaire smig')[0]?.lien).toBe('/smig#temps');
+  expect(trouver('passeport travail')[0]?.lien).toBe('/smig#temps');
 });

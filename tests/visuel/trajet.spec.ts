@@ -55,7 +55,7 @@ test('sans réseau, le chronomètre continue', async ({ page, context }) => {
 });
 
 test('la page Transport montre les temps publiés et les dix trajets à chronométrer', async ({ page }) => {
-  await page.goto('/transport#temps');
+  await page.goto('/temps-de-trajet#ta-route');
   await expect(page.locator('#ta-route')).toContainText(/24\sh\s12 par mois/);
   await page.getByLabel('Minutes par trajet').fill('');
   await expect(page.locator('#ta-route')).toContainText('Écris tes trajets pour voir le temps.');

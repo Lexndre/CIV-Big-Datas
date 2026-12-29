@@ -7,8 +7,8 @@ import { Marque } from '../../ui/Marque';
 import { Faits } from '../Culture/Faits';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
-import { Quantite, lireNombre } from '../Quantite';
-import type { BasesDuTrajet } from './Temps';
+import { lireNombre, Quantite } from '../Quantite';
+import type { BasesDuTrajet } from './bases';
 import styles from './Transport.module.css';
 
 const MAX = { minutes: 480, fois: 20, jours: 31 };

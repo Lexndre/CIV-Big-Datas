@@ -49,9 +49,9 @@ it('chaque bloc a sa source, sa date et sa note', () => {
 it('la recherche trouve les artistes, les labels et les festivals', async () => {
   const matiere = await CHARGEMENTS[0]!();
   const liens = (q: string) => chercherPartout(matiere, q).flatMap((g) => g.resultats.map((r) => r.lien));
-  expect(liens('alpha blondy')).toContain('/culture?musique=reggae#musiques');
-  expect(liens('gaou productions')).toContain('/culture#maisons');
-  expect(liens('gbeke reggae')).toContain('/culture#gbeke-reggae');
-  expect(liens('burida')).toContain('/culture#droits');
-  expect(liens('primud 2024')).toContain('/culture#primud');
+  expect(liens('alpha blondy')).toContain('/musique?musique=reggae#musiques');
+  expect(liens('gaou productions')).toContain('/musique#maisons');
+  expect(liens('gbeke reggae')).toContain('/musique#gbeke-reggae');
+  expect(liens('burida')).toContain('/musique#droits');
+  expect(liens('primud 2024')).toContain('/musique#primud');
 });

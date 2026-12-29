@@ -1,7 +1,8 @@
+import { surLesPages } from './trouver';
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { SECONDES, depuisMinuit, dire, jadis, listeJour, parPersonne, rythme, rythmes, uneJournee, type BasesDuJour } from '../../src/domaines/jour';
-import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
+import { CHARGEMENTS } from '../../src/recherche/moteur';
 
 const bases = async (): Promise<BasesDuJour> => ({
   economie: await charger('economie'),
@@ -75,7 +76,7 @@ it('la recherche mène à la journée du pays', async () => {
   const liste = listeJour(await bases());
   expect(new Set(liste.map((c) => c.id)).size).toBe(liste.length);
   const matiere = await CHARGEMENTS[0]!();
-  const trouver = (demande: string) => chercherPartout(matiere, demande).find((g) => g.nom === 'Nos calculs')?.resultats ?? [];
-  expect(trouver('cacao par jour')[0]?.lien).toBe('/calculs#jour');
-  expect(trouver('naissances par jour 1980')[0]?.lien).toBe('/calculs?jadis=1980#jadis');
+  const trouver = (demande: string) => surLesPages(matiere, demande, 'Économie');
+  expect(trouver('cacao par jour')[0]?.lien).toBe('/economie#jour');
+  expect(trouver('naissances par jour 1980')[0]?.lien).toBe('/economie?jadis=1980#jadis');
 });

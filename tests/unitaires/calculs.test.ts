@@ -1,8 +1,9 @@
+import { surLesPages } from './trouver';
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { MOTS, budgetParJour, etatParPersonne, grandeSomme, habitants, journees, listeCalculs, parcours, partages, preuveDuCalcul, preuveDuPib } from '../../src/domaines/calculs';
 import { MOTS as MOTS_ECONOMIE } from '../../src/domaines/economie';
-import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
+import { CHARGEMENTS } from '../../src/recherche/moteur';
 
 const bases = async () => ({ economie: await charger('economie'), travail: await charger('travail'), smig: (await charger('prix-officiels')).smig });
 
@@ -78,7 +79,7 @@ it('tout se retrouve par la recherche, marqué comme notre calcul', async () => 
   const mots = new Set<string>(MOTS_ECONOMIE.map((m) => m.nom));
   for (const m of MOTS) expect(mots.has(m.nom), m.nom).toBe(false);
   const matiere = await CHARGEMENTS[0]!();
-  const trouver = (demande: string) => chercherPartout(matiere, demande).find((g) => g.nom === 'Nos calculs')?.resultats ?? [];
-  expect(trouver('pib par jour 1978')[0]).toMatchObject({ lien: '/calculs?annee=1978#journee' });
-  expect(trouver('dette par personne')[0]?.lien).toMatch(/^\/calculs\?etat=2025#etat/);
+  const trouver = (demande: string) => surLesPages(matiere, demande, 'Économie');
+  expect(trouver('pib par jour 1978')[0]).toMatchObject({ lien: '/economie?jour=1978#journee' });
+  expect(trouver('dette par personne')[0]?.lien).toMatch(/^\/economie\?etat=2025#etat-par-personne/);
 });

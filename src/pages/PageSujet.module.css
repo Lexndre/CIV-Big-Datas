@@ -1,0 +1,31 @@
+.voisines ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.voisines a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 14px 20px 16px;
+  color: var(--encre);
+  text-decoration: none;
+  background: var(--blanc);
+  border-radius: var(--rayon);
+}
+
+.voisines a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.voisines b {
+  font-size: 20px;
+  font-weight: 600;
+}

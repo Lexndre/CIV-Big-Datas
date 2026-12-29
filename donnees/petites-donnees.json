@@ -1,7 +1,7 @@
 [
  {
   "id": "population-pays",
-  "theme": "Population",
+  "theme": "Habitants",
   "valeur": 29389150,
   "unite": null,
   "texte": "habitants en Côte d'Ivoire au recensement de 2021",
@@ -11,7 +11,7 @@
  },
  {
   "id": "population-yopougon",
-  "theme": "Population",
+  "theme": "Habitants",
   "valeur": 1571065,
   "unite": null,
   "texte": "habitants à Yopougon, la commune la plus peuplée d'Abidjan",
@@ -21,7 +21,7 @@
  },
  {
   "id": "population-plateau",
-  "theme": "Population",
+  "theme": "Habitants",
   "valeur": 7186,
   "unite": null,
   "texte": "habitants au Plateau : on y travaille, on y dort peu",

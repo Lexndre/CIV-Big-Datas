@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('je choisis une musique et je vois ses artistes', async ({ page }) => {
-  await page.goto('/culture');
+  await page.goto('/musique');
   const genres = page.locator('#musiques');
   await expect(genres).toContainText('Magic System');
   await genres.getByRole('button', { name: 'Reggae' }).click();
@@ -13,7 +13,7 @@ test('je choisis une musique et je vois ses artistes', async ({ page }) => {
 });
 
 test('je lis les concerts, les prix, les labels et les droits', async ({ page }) => {
-  await page.goto('/culture#musique');
+  await page.goto('/musique#musiques');
   await expect(page.locator('#musique')).toBeInViewport();
   await expect(page.locator('#concerts')).toContainText(/Himra, 2026/);
   await expect(page.locator('#concerts')).toContainText("Aucun n'est un comptage officiel.");
@@ -27,7 +27,7 @@ for (const largeur of [360, 768])
   test(`à ${largeur} px, la musique tient dans ses caisses`, async ({ page }) => {
     await page.setViewportSize({ width: largeur, height: 900 });
     for (const genre of ['pionniers', 'reggae', 'zouglou', 'coupe-decale', 'rap', 'varietes']) {
-      await page.goto(`/culture?musique=${genre}`);
+      await page.goto(`/musique?musique=${genre}`);
       await expect(page.locator('#ecoutes li')).toHaveCount(10);
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(largeur);

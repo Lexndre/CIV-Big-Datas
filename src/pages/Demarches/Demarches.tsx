@@ -4,21 +4,23 @@ import { Cadre } from '../../app/Cadre';
 import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
-import type { CasDemarche, Demarche } from '../../data/types';
+import type { CasDemarche, Demarche, ViePublique } from '../../data/types';
 import { FIABILITES, francs, jour, texteOu } from '../../domaines/outils';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
 import { ListeSources } from '../ListeSources';
+import { Rangee } from '../PageSujet';
 import communs from '../pratique.module.css';
-import { regrouperSources } from '../sources';
+import { sourcesDesPapiers } from '../sources';
 import styles from './Demarches.module.css';
+import { Naissances } from './Naissances';
 
 /** Une couleur par papier, dans l'ordre des données. Texte blanc, contraste d'au moins 4,5:1. */
 const FONDS = ['#0f7a4c', '#7a3f94', '#b8350f', '#1f57a4', '#2b1a2e'];
 
-let lecture: Promise<Demarche[]> | null = null;
-const lire = () => (lecture ??= charger('demarches'));
+let lecture: Promise<[Demarche[], ViePublique]> | null = null;
+const lire = () => (lecture ??= Promise.all([charger('demarches'), charger('vie-publique')]));
 
 /** Plus précis que FIABILITES : ici, c'est le prix qui compte. */
 const PREUVES = { A: 'Vérifié sur place', B: "Deux sources sont d'accord", C: 'Une seule source pour le prix', D: 'Les sources ne donnent pas le même prix' } as const;
@@ -61,7 +63,7 @@ function Pieces({ cas }: { cas: CasDemarche }) {
 }
 
 export default function Demarches() {
-  const demarches = use(lire());
+  const [demarches, vie] = use(lire());
   const { hash, key } = useLocation();
   const ancre = decodeURIComponent(hash.slice(1));
   const { demarche, cas } = trouver(demarches, ancre);
@@ -69,13 +71,14 @@ export default function Demarches() {
   const methode = useRef<HTMLElement>(null);
   useEffect(() => {
     if (ancre === 'methode') methode.current?.scrollIntoView();
+    else if (ancre === 'naissances') document.getElementById(ancre)?.scrollIntoView();
     // Au plus court : rien ne bouge si la fiche est déjà à l'écran.
     else if (ancre) feuille.current?.scrollIntoView({ block: 'nearest' });
   }, [ancre, key]);
 
   return (
     <Cadre pleinEcran>
-      <title>{`${demarche.nom}, démarches · ${NOM_SITE}`}</title>
+      <title>{`${demarche.nom}, papiers · ${NOM_SITE}`}</title>
       <Entete />
       <main>
         <div className={communs.ouverture}>
@@ -164,6 +167,9 @@ export default function Demarches() {
               </ul>
             </footer>
           </article>
+          <Rangee>
+            <Naissances {...vie} />
+          </Rangee>
         </div>
 
         <div className={communs.fond}>
@@ -183,7 +189,7 @@ export default function Demarches() {
                 <b>Les cases cochées restent sur ta page</b> et s'effacent quand tu la quittes. Projet indépendant, sans lien avec les services cités.
               </p>
             </div>
-            <ListeSources sources={regrouperSources(demarches.flatMap((d) => d.cas.map((c) => ({ quoi: d.nom.toLowerCase(), sources: c.sources }))))} />
+            <ListeSources sources={sourcesDesPapiers(demarches, vie)} />
           </section>
         </div>
         <Contribuer />

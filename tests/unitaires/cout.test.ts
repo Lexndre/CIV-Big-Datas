@@ -1,9 +1,10 @@
+import { surLesPages } from './trouver';
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { FAMILLE_PETITES, FAMILLE_SERVICES, auKilo, auMilieu, coupesParCommune, enTravail, jourALaMaison, laCouche, listeCout, moisEnClair, montantPublie, petitesDepenses, plats, repas, robinetOuSachet, telephoneDuMois } from '../../src/domaines/cout';
 import { nosPrix } from '../../src/domaines/nos-prix';
 import type { Releve } from '../../src/data/types';
-import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
+import { CHARGEMENTS } from '../../src/recherche/moteur';
 
 const [cout, budget, prix, marche, fiche, { regles }, telephone] = await Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('releves'), charger('telephone')]);
 const bases = { cout, budget, prix, marche, telephone };
@@ -88,12 +89,12 @@ it("les services de la fiche : un prix publié, ou n.d. quand il ne dit pas la m
 it('la recherche trouve le garba, le thon et le repas des étudiants', async () => {
   expect(new Set(listeCout(bases).map((c) => c.id)).size).toBe(listeCout(bases).length);
   const matiere = await CHARGEMENTS[0]!();
-  const trouver = (demande: string) => chercherPartout(matiere, demande).find((g) => g.nom === 'Coût de la vie')?.resultats ?? [];
+  const trouver = (demande: string) => surLesPages(matiere, demande, 'Coût de la vie', 'Manger et boire');
   expect(net(trouver('garba')[0]!.nom)).toContain('environ 1 000 F');
-  expect(trouver('thon plafond')[0]!.lien).toBe('/cout-de-la-vie#poisson');
+  expect(trouver('thon plafond')[0]!.lien).toBe('/manger#poisson');
   expect(trouver('couches bébé')[0]!.lien).toBe('/cout-de-la-vie#bebe');
   expect(trouver('coupe homme')[0]!.lien).toBe('/cout-de-la-vie#coupe-homme');
   expect(trouver('plombier')[0]!.lien).toMatch(/^\/cout-de-la-vie/);
   expect(trouver('sachet eau')[0]!.lien).toBe('/cout-de-la-vie#sachet');
-  expect(trouver('repas étudiant')[0]!.lien).toBe('/cout-de-la-vie#universite');
+  expect(trouver('repas étudiant')[0]!.lien).toBe('/manger#universite');
 });

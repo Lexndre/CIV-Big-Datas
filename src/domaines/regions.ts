@@ -256,12 +256,12 @@ function suites(region: Lieu, { pays, education, 'prix-marche': marche }: Matier
   const siennes = education.directions.liste.filter((d) => situerVille(pays, d.nom.replace(/ \d$/, ''))?.region === region.id);
   const ville = marche.bulletin.villes.find((v) => situerVille(pays, v.nom)?.region === region.id);
   return {
-    population: { texte: 'Âges, langues, religions', lien: `/population?region=${region.id}#region` },
+    population: { texte: 'Tous les habitants, région par région', lien: `/population?region=${region.id}#region` },
     ecole: { texte: "Tout sur l'école", lien: `/education?region=${region.id}#region` },
     examens: siennes.length === 1 ? { texte: `Résultats de ${siennes[0]!.nom}`, lien: `/education?direction=${siennes[0]!.id}#direction` } : { texte: siennes.length ? `Les ${siennes.length} directions de l'éducation` : 'Tous les résultats', lien: '/education#directions' },
     sante: { texte: 'Tout sur la santé', lien: '/sante' },
-    travail: { texte: 'Tout sur le travail', lien: `/travail?region=${region.id}#region` },
-    marche: ville ? { texte: `Huit produits à ${ville.nom}`, lien: `/prix-du-marche#${ville.id}` } : { texte: 'Les prix des autres villes', lien: '/prix-du-marche' },
+    travail: { texte: 'Les entreprises, région par région', lien: `/entreprises?region=${region.id}#region` },
+    marche: ville ? { texte: `Huit produits à ${ville.nom}`, lien: `/prix#${ville.id}` } : { texte: 'Les prix des autres villes', lien: '/prix' },
   };
 }
 
@@ -328,4 +328,3 @@ export function ouvrirRegion(adresse: string): Promise<PageRegion | null> {
   fiches.set(adresse, fiche);
   return fiche;
 }
-

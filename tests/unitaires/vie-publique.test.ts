@@ -1,3 +1,4 @@
+import { surLesPages } from './trouver';
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { MOTS as MOTS_CULTURE } from '../../src/domaines/culture';
@@ -5,7 +6,7 @@ import { MOTS as MOTS_LOGEMENT } from '../../src/domaines/logement';
 import { MOTS as MOTS_NATURE } from '../../src/domaines/nature';
 import { MOTS as MOTS_TELEPHONE } from '../../src/domaines/telephone';
 import { MOTS, PARTIS, VOTES, hemicycle, lignesDeParticipation, listeViePublique, majorite, peutVoter, resultatsComplets, venus } from '../../src/domaines/vie-publique';
-import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
+import { CHARGEMENTS } from '../../src/recherche/moteur';
 
 it('les voix font 100, et la participation est celle des sources', async () => {
   const { presidentielles } = await charger('vie-publique');
@@ -60,10 +61,10 @@ it('la recherche trouve les votes, les mairies et les mots', async () => {
   const tous = [...liste, ...MOTS, ...MOTS_CULTURE, ...MOTS_NATURE, ...MOTS_TELEPHONE, ...MOTS_LOGEMENT];
   expect(new Set(tous.map((e) => e.id)).size).toBe(tous.length);
   const matiere = await CHARGEMENTS[0]!();
-  const trouver = (q: string, groupe = 'Vie publique et élections') => chercherPartout(matiere, q).find((g) => g.nom === groupe)?.resultats ?? [];
-  expect(trouver('participation présidentielle 2000')[0]!.lien).toBe('/vie-publique?vote=2000#presidentielles');
-  expect(trouver('sièges assemblée 2016 rhdp')[0]!.lien).toBe('/vie-publique?assemblee=2016#assemblee');
-  expect(trouver('ordures')[0]!.lien).toBe('/vie-publique?sujet=ordures#qui');
-  expect(trouver('confiance tribunaux')[0]!.lien).toBe('/vie-publique#confiance');
-  expect(trouver('référendum', 'Mots expliqués')[0]!.lien).toBe('/vie-publique#mot-referendum');
+  const trouver = (q: string, ...pages: string[]) => surLesPages(matiere, q, ...(pages.length ? pages : ['Élections', 'Qui fait quoi', 'Papiers']));
+  expect(trouver('participation présidentielle 2000')[0]!.lien).toBe('/elections?vote=2000#presidentielles');
+  expect(trouver('sièges assemblée 2016 rhdp')[0]!.lien).toBe('/elections?assemblee=2016#assemblee');
+  expect(trouver('ordures')[0]!.lien).toBe('/qui-fait-quoi?sujet=ordures#qui');
+  expect(trouver('confiance tribunaux')[0]!.lien).toBe('/qui-fait-quoi#confiance');
+  expect(trouver('référendum', 'Mots expliqués')[0]!.lien).toBe('/elections#mot-referendum');
 });

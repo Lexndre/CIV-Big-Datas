@@ -1,7 +1,8 @@
+import { surLesPages } from './trouver';
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { bebes, entre, groupeDe, jourDeNaissance, listePopulation, nomAge, trouverVilles } from '../../src/domaines/population';
-import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
+import { CHARGEMENTS } from '../../src/recherche/moteur';
 
 const somme = (nombres: number[]) => nombres.reduce((t, n) => t + n, 0);
 /** Les tableaux officiels arrondissent : quelques habitants d'écart, jamais plus. */
@@ -47,7 +48,7 @@ it('chaque chiffre a une source et la recherche mène à sa place', async () => 
   expect(new Set(liste.map((p) => p.id)).size).toBe(liste.length);
   for (const p of liste) expect(p.preuve.sources.length, p.id).toBeGreaterThan(0);
   const matiere = await CHARGEMENTS[0]!();
-  const trouver = (q: string) => chercherPartout(matiere, q).find((g) => g.nom === 'Population')?.resultats ?? [];
+  const trouver = (q: string) => surLesPages(matiere, q, 'Habitants');
   expect(trouver('population')[0]!.nom).toMatch(/29\s389\s150/);
   expect(trouver('région poro')[0]!.lien).toBe('/population?region=poro#region');
   expect(trouver('habitants odienné').map((r) => r.lien)).toContain('/population?ville=Odienn%C3%A9#villes');
@@ -102,10 +103,10 @@ it('trouve le jour de naissance, sans dépendre du fuseau horaire', async () => 
 
 it('la recherche mène aux langues, aux religions et aux prénoms', async () => {
   const matiere = await CHARGEMENTS[0]!();
-  const liens = (q: string) => chercherPartout(matiere, q).find((g) => g.nom === 'Population')?.resultats.map((r) => r.lien) ?? [];
-  expect(liens('langue baoulé')).toContain('/population#langues');
-  expect(liens('religion')).toContain('/population#religions');
-  expect(liens('ethnie')).toContain('/population#peuples');
-  expect(liens('prénom')).toContain('/population#prenoms');
-  expect(liens('étrangers')).toContain('/population#nationalites');
+  const liens = (q: string) => surLesPages(matiere, q, 'Peuples et langues').map((r) => r.lien);
+  expect(liens('langue baoulé')).toContain('/peuples#langues');
+  expect(liens('religion')).toContain('/peuples#religions');
+  expect(liens('ethnie')).toContain('/peuples#peuples');
+  expect(liens('prénom')).toContain('/peuples#prenoms');
+  expect(liens('étrangers')).toContain('/peuples#nationalites');
 });

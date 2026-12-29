@@ -1,10 +1,11 @@
+import { surLesPages } from './trouver';
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { MOTS as MOTS_CULTURE } from '../../src/domaines/culture';
 import { MESURES, MOTS, QUESTIONS, TAILLES, coutAppareil, fourchette, listeLogement, litresParJour, louer, prixDuKwh, prixDuTerrain } from '../../src/domaines/logement';
 import { MOTS as MOTS_NATURE } from '../../src/domaines/nature';
 import { MOTS as MOTS_TELEPHONE } from '../../src/domaines/telephone';
-import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
+import { CHARGEMENTS } from '../../src/recherche/moteur';
 
 it('les parts et les totaux tombent juste', async () => {
   const { statut, courant, robinet, barrages } = await charger('logement');
@@ -57,10 +58,10 @@ it('la recherche trouve les loyers, les terrains, les barrages et les mots', asy
   const tous = [...liste, ...MOTS, ...MOTS_CULTURE, ...MOTS_NATURE, ...MOTS_TELEPHONE];
   expect(new Set(tous.map((e) => e.id)).size).toBe(tous.length);
   const matiere = await CHARGEMENTS[0]!();
-  const trouver = (q: string, groupe = 'Logement, eau et énergie') => chercherPartout(matiere, q).find((g) => g.nom === groupe)?.resultats ?? [];
+  const trouver = (q: string, ...pages: string[]) => surLesPages(matiere, q, ...(pages.length ? pages : ['Logement', 'Eau et courant']));
   expect(trouver('loyer studio yopougon')[0]!.lien).toBe('/logement?taille=studio#loyers');
   expect(trouver('terrain songon')[0]!.lien).toBe('/logement?terrain=songon#terrains');
-  expect(trouver('barrage soubre')[0]!.lien).toBe('/logement#barrages');
+  expect(trouver('barrage soubre')[0]!.lien).toBe('/eau-et-courant#barrages');
   expect(trouver('frigo savanes')[0]!.lien).toBe('/logement?lieu=savanes&question=frigo#foyers');
   expect(trouver('caution', 'Mots expliqués')[0]!.lien).toBe('/logement#mot-caution');
 });

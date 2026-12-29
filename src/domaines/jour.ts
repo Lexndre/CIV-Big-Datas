@@ -79,8 +79,8 @@ export function uneJournee({ population, logement, telephone, agriculture, comme
   return [
     { id: 'naissances', nom: 'Naissances', unite: 'bébés', jour: vivants(p.natalite), quand: String(p.annee), mots: 'enfant naître bébé', page: '/population', preuve: population.annees },
     { id: 'deces', nom: 'Décès', unite: 'personnes', jour: vivants(p.deces), quand: String(p.annee), mots: 'mort mortalité', page: '/population', preuve: population.annees },
-    { id: 'eau', nom: 'Eau du robinet', unite: 'litres', jour: (logement.robinet.zones.find((z) => z.id === 'pays')!.facture * 1000) / JOURS, quand: '2025', mots: 'sodeci consommée facturée', page: '/logement', preuve: logement.robinet },
-    { id: 'courant', nom: 'Courant produit', unite: 'kWh', jour: (logement.courant.total * 1e6) / JOURS, quand: logement.courant.debut, mots: 'électricité cie énergie', page: '/logement', preuve: logement.courant },
+    { id: 'eau', nom: 'Eau du robinet', unite: 'litres', jour: (logement.robinet.zones.find((z) => z.id === 'pays')!.facture * 1000) / JOURS, quand: '2025', mots: 'sodeci consommée facturée', page: '/eau-et-courant', preuve: logement.robinet },
+    { id: 'courant', nom: 'Courant produit', unite: 'kWh', jour: (logement.courant.total * 1e6) / JOURS, quand: logement.courant.debut, mots: 'électricité cie énergie', page: '/eau-et-courant', preuve: logement.courant },
     appel('appels', 'Au téléphone', 'minutes', usages.minutes, 'appels voix mobile'),
     appel('sms', 'SMS envoyés', 'messages', usages.sms, 'texto mobile'),
     appel('internet', 'Internet', 'gigas', usages.go_mobile + usages.go_maison, 'data gigaoctets go mobile maison'),

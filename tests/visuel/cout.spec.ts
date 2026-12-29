@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import nos from '../../donnees/nos-releves.json' with { type: 'json' };
 
-test('« Coût de la vie » compte le mois avec le prix du visiteur', async ({ page }) => {
-  await page.goto('/cout-de-la-vie');
+test('« Manger et boire » compte le mois avec le prix du visiteur', async ({ page }) => {
+  await page.goto('/manger');
   const mois = page.locator('#mois');
   await expect(mois).toContainText(/22\s000\sF/);
   await mois.getByLabel('Prix du plat').fill('500');
@@ -15,7 +15,7 @@ test('« Coût de la vie » compte le mois avec le prix du visiteur', async ({ p
 });
 
 test('un plat sans prix écrit n.d. et mène à la fiche, déjà réglée', async ({ page }) => {
-  await page.goto('/cout-de-la-vie');
+  await page.goto('/manger');
   const placali = page.locator('#placali');
   await expect(placali.getByText('n.d.', { exact: true })).toHaveCount(2);
   await placali.getByRole('link', { name: /Noter un prix/ }).click();
@@ -62,7 +62,7 @@ test('quatre budgets, et un montant écrit change le mois', async ({ page }) => 
 });
 
 test("l'indice du garba : rien sans relevés, 110 après un deuxième mois plus cher", async ({ page }) => {
-  await page.goto('/cout-de-la-vie#indice');
+  await page.goto('/manger#indice');
   const suivi = page.locator('#suivi');
   if (nos.releves.length === 0) await expect(suivi.getByText('n.d.', { exact: true })).toHaveCount(3);
   await page.locator('#lire').getByLabel("Aujourd'hui").fill('600');

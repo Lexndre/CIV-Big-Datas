@@ -10,12 +10,13 @@ test('je calcule ce qu’on retire de ma paie', async ({ page }) => {
 });
 
 test('mon année d’université change les frais et la bourse', async ({ page }) => {
-  await page.goto('/education');
+  await page.goto('/etudes');
   const bloc = page.locator('#universite');
   await expect(bloc).toContainText(/30\s000\sF/);
   await bloc.getByRole('button', { name: 'Doctorat' }).click();
   await expect(bloc).toContainText(/90\s000\sF/);
   await expect(bloc).toContainText(/50\s000\sF par mois/);
+  await expect(page.locator('#bourse')).toBeVisible();
 });
 
 test('je compte mes sacs de ciment dans ma ville', async ({ page }) => {
@@ -37,7 +38,7 @@ test('je partage la récolte de cacao avec un métayer', async ({ page }) => {
 });
 
 test('je passe d’une grande ville à l’autre', async ({ page }) => {
-  await page.goto('/grandes-villes');
+  await page.goto('/villes');
   await expect(page.locator('#faits')).toContainText(/7\s768\s858 tonnes/);
   await page.getByRole('group', { name: 'Choisis une ville' }).getByRole('button', { name: 'Man' }).click();
   await expect(page.locator('#habitants')).toContainText(/241\s969/);
@@ -46,7 +47,7 @@ test('je passe d’une grande ville à l’autre', async ({ page }) => {
 });
 
 test('je compare les départements', async ({ page }) => {
-  await page.goto('/vie-publique');
+  await page.goto('/elections');
   const bloc = page.locator('#departements');
   await expect(bloc.getByRole('listitem').first()).toContainText('Sinématiali');
   await bloc.getByRole('button', { name: 'Le score du premier' }).click();

@@ -1,38 +1,44 @@
 import { use, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { Cadre } from '../../app/Cadre';
-import { useAncre } from '../../app/useAncre';
-import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { Economie as Donnees, EconomieAnnee } from '../../data/types';
-import { MOTS, SECTEURS, arrondir, enPrixDe, resteDesSecteurs } from '../../domaines/economie';
+import { habitants, MOTS as MOTS_DES_CALCULS, type Bases } from '../../domaines/calculs';
+import { arrondir, enPrixDe, MOTS, resteDesSecteurs, SECTEURS } from '../../domaines/economie';
 import { taux } from '../../domaines/education';
+import type { BasesDuJour } from '../../domaines/jour';
 import { francs, jour, nombre } from '../../domaines/outils';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
 import { Courbe } from '../../ui/Courbe';
-import { Contribuer } from '../Accueil/Contribuer';
-import { Entete } from '../Accueil/Entete';
+import { Lignes, useAnnee } from '../annees';
 import education from '../Education/Education.module.css';
-import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
-import population from '../Population/Population.module.css';
+import { Mots } from '../Mots';
+import { PageSujet, Partie, Rangee } from '../PageSujet';
 import { Parts } from '../Parts';
+import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
-import { Quantite, lireNombre } from '../Quantite';
-import { Lignes, useAnnee } from '../annees';
-import communs from '../pratique.module.css';
-import { sourcesDeLEconomie } from '../sources';
+import { lireNombre, Quantite } from '../Quantite';
+import { sourcesDeLEconomieEtDesCalculs } from '../sources';
 import styles from './Economie.module.css';
+import { Jour } from './Jour';
+import { BudgetParJour, Chrono, EtatParPersonne, Journee, Parcours, Partage } from './ParPersonne';
 
-let lecture: Promise<Donnees> | null = null;
-const lire = () => (lecture ??= charger('economie'));
+type Tout = Bases & BasesDuJour;
+
+let lecture: Promise<Tout> | null = null;
+const lire = () => (lecture ??= Promise.all([charger('economie'), charger('travail'), charger('prix-officiels'), charger('logement'), charger('population'), charger('telephone'), charger('agriculture'), charger('commerce-exterieur'), charger('nature')]).then(([economie, travail, { smig }, logement, population, telephone, agriculture, commerce, nature]) => ({ economie, travail, smig, logement, population, telephone, agriculture, commerce, nature })));
+
+const millions = (n: number) => `${nombre(n / 1e6, 1)}${INSECABLE}millions`;
 
 const DEPUIS_PAR_DEFAUT = 1990;
+
 const MONTANT_MAX = 1_000_000_000;
+
 /** Une ligne tous les quinze ou vingt ans, là où les trois secteurs sont complets. */
 const ANNEES_SECTEURS = [1960, 1980, 1995, 2015];
+
 const COLONNES = `${population.courbes} ${education.trois} ${education.rentree}`;
 
 const ouNd = (n: number | null, ecrire: (n: number) => string) => (n === null ? 'n.d.' : ecrire(n));
@@ -278,94 +284,120 @@ function Budget({ budget }: Donnees) {
   );
 }
 
-const Mots = () => (
-  <Bloc3D id="mots" fond="#0f7a4c" encre="#ffffff" flex="1 1 100%" rang={0}>
-    <h2>Les mots compliqués</h2>
-    <dl className={styles.mots}>
-      {MOTS.map((m) => (
-        <div key={m.id} id={m.id}>
-          <dt>{m.nom}</dt>
-          <dd>{m.texte.replace(' :', `${INSECABLE}:`)}</dd>
-        </div>
-      ))}
-    </dl>
-  </Bloc3D>
-);
-
 export default function Economie() {
-  const donnees = use(lire());
+  const bases = use(lire());
+  const donnees = bases.economie;
   const [params] = useSearchParams();
-  const [annee, depuis, budget] = [params.get('annee'), params.get('depuis'), params.get('budget')];
-  useAncre();
+  const [annee, depuis, budget, unJour, etat, jadis] = ['annee', 'depuis', 'budget', 'jour', 'etat', 'jadis'].map((p) => params.get(p)) as (string | null)[] as [string | null, string | null, string | null, string | null, string | null, string | null];
+  const fin = donnees.annees.liste.at(-1)!.annee;
   return (
-    <Cadre pleinEcran>
-      <title>{`Économie · ${NOM_SITE}`}</title>
-      <Entete />
-      <main>
-        <div className={communs.ouverture}>
-          <div className={communs.accroche}>
-            <h1>L'argent du pays</h1>
-            <p>La richesse, les prix, le budget et la dette.</p>
-            <p className={population.sauts}>
-              <a href="#argent-etat">L'argent de l'État</a>
-              <a href="#mots">Les mots compliqués</a>
-            </p>
-          </div>
-          <div className={prix.caisses}>
-            <Annee key={annee} {...donnees} depart={annee} />
-          </div>
-          <div className={prix.caisses}>
-            <Valeur key={depuis} {...donnees} depart={depuis} />
-            <Secteurs {...donnees} />
-          </div>
-          <section id="argent-etat" className={population.evolution}>
-            <h2>L'argent de l'État</h2>
-            <div className={prix.caisses}>
-              <Etat key={budget} {...donnees} depart={budget} />
-            </div>
-            <div className={prix.caisses}>
-              <Budget {...donnees} />
-            </div>
-          </section>
-          <div className={prix.caisses}>
-            <Mots />
-          </div>
-        </div>
-
-        <div className={communs.fond}>
-          <section id="methode" className={communs.section}>
-            <h2>Méthode et sources</h2>
-            <div className={communs.explications}>
-              <p>
-                <b>Le PIB, les prix et le dollar</b>{INSECABLE}: les séries de la Banque mondiale, de 1960 à {donnees.annees.liste.at(-1)!.annee}. Depuis 2016, le portail de l'économie ivoirienne donne le même PIB, et la même inflation sauf en 2017 et 2018. Les deux partent des comptes du pays, donc la fiche garde la note C.
-              </p>
-              <p>
-                <b>Pourquoi une courbe par habitant</b>{INSECABLE}: elle retire la hausse des prix et celle de la population. Le PIB en milliards bondit de 68{INSECABLE}% en 1996, bien plus que la production et les prix réunis{INSECABLE}: la façon de compter a changé. Ne compare pas ces montants d'avant et d'après 1996.
-              </p>
-              <p>
-                <b>L'argent d'avant</b>{INSECABLE}: nous suivons l'indice des prix à la consommation, arrondi à trois chiffres. C'est une moyenne. Un loyer ou un sac de riz a pu monter plus, ou moins.
-              </p>
-              <p>
-                <b>Les secteurs</b>{INSECABLE}: de 1996 à 2014, un tiers de la richesse n'est rangé dans aucun secteur. Nous avons laissé ces années de côté. Jusqu'en 1995, les impôts sont comptés dans les secteurs.
-              </p>
-              <p>
-                <b>Budget, dette et déficit</b>{INSECABLE}: le portail de l'économie ivoirienne, qui cite le ministère des Finances. La dette d'avant 2015 et le déficit d'avant 2016 viennent du FMI. En 2015, les deux sources donnent la même dette.
-              </p>
-              <p>
-                <b>Le montant du budget</b>{INSECABLE}: il compte aussi les remboursements de la dette, donc il dépasse l'argent dépensé affiché à côté. Certaines années, c'est le budget voté{INSECABLE}; d'autres, le budget corrigé en cours de route. Celui de 2026 est passé à 17{INSECABLE}373 milliards dans l'année.
-              </p>
-              <p>
-                <b>Le budget par domaine</b>{INSECABLE}: le ministère donne ces parts sans dire sur quel total. Ajoutées à la dette, elles dépassent 100{INSECABLE}: elles ne la comptent donc pas. «{INSECABLE}Tout le reste{INSECABLE}» est notre soustraction.
-              </p>
-              <p>
-                <b>Ce que ces chiffres ne disent pas</b>{INSECABLE}: une moyenne cache les écarts entre les familles, et le travail non déclaré est estimé. Projet indépendant, sans lien avec les services cités.
-              </p>
-            </div>
-            <ListeSources sources={sourcesDeLEconomie(donnees)} />
-          </section>
-        </div>
-        <Contribuer />
-      </main>
-    </Cadre>
+    <PageSujet
+      id="economie"
+      titre={`Combien pèse le pays, et combien ça fait pour toi${INSECABLE}?`}
+      phrase={"La richesse, les prix, le budget et la dette. En milliards, puis ramenés à une personne et à une journée."}
+      sommaire={[
+        ['annee', 'La richesse'],
+        ['journee', 'Par jour et par personne'],
+        ['une-journee', 'Une journée du pays'],
+        ['argent-etat', "L'argent de l'État"],
+        ['mots', 'Les mots compliqués'],
+      ]}
+      voisines={['commerce-exterieur', 'entreprises', 'agriculture']}
+      methode={
+        <>
+          <p>
+            <b>Le PIB, les prix et le dollar</b>{INSECABLE}: les séries de la Banque mondiale, de 1960 à {donnees.annees.liste.at(-1)!.annee}. Depuis 2016, le portail de l'économie ivoirienne donne le même PIB, et la même inflation sauf en 2017 et 2018. Les deux partent des comptes du pays, donc la fiche garde la note C.
+          </p>
+          <p>
+            <b>Pourquoi une courbe par habitant</b>{INSECABLE}: elle retire la hausse des prix et celle de la population. Le PIB en milliards bondit de 68{INSECABLE}% en 1996, bien plus que la production et les prix réunis{INSECABLE}: la façon de compter a changé. Ne compare pas ces montants d'avant et d'après 1996.
+          </p>
+          <p>
+            <b>L'argent d'avant</b>{INSECABLE}: nous suivons l'indice des prix à la consommation, arrondi à trois chiffres. C'est une moyenne. Un loyer ou un sac de riz a pu monter plus, ou moins.
+          </p>
+          <p>
+            <b>Les secteurs</b>{INSECABLE}: de 1996 à 2014, un tiers de la richesse n'est rangé dans aucun secteur. Nous avons laissé ces années de côté. Jusqu'en 1995, les impôts sont comptés dans les secteurs.
+          </p>
+          <p>
+            <b>Budget, dette et déficit</b>{INSECABLE}: le portail de l'économie ivoirienne, qui cite le ministère des Finances. La dette d'avant 2015 et le déficit d'avant 2016 viennent du FMI. En 2015, les deux sources donnent la même dette.
+          </p>
+          <p>
+            <b>Le montant du budget</b>{INSECABLE}: il compte aussi les remboursements de la dette, donc il dépasse l'argent dépensé affiché à côté. Certaines années, c'est le budget voté{INSECABLE}; d'autres, le budget corrigé en cours de route. Celui de 2026 est passé à 17{INSECABLE}373 milliards dans l'année.
+          </p>
+          <p>
+            <b>Le budget par domaine</b>{INSECABLE}: le ministère donne ces parts sans dire sur quel total. Ajoutées à la dette, elles dépassent 100{INSECABLE}: elles ne la comptent donc pas. «{INSECABLE}Tout le reste{INSECABLE}» est notre soustraction.
+          </p>
+          <p>
+            <b>Ce que ces chiffres ne disent pas</b>{INSECABLE}: une moyenne cache les écarts entre les familles, et le travail non déclaré est estimé.
+          </p>
+          <p>
+            <b>Nos calculs</b>{INSECABLE}: nous divisons des chiffres publiés par d'autres. Rien n'est inventé, et tout se refait seul quand un chiffre de départ change.
+          </p>
+          <p>
+            <b>Ce n'est pas ce que tu gagnes</b>{INSECABLE}: le PIB par habitant compte aussi les bébés et les personnes âgées, et une grande part de la richesse va aux entreprises, à l'État et aux propriétaires. Il ne dit rien des écarts entre les familles.
+          </p>
+          <p>
+            <b>Aux prix de {fin}</b>{INSECABLE}: nous prenons la série de la Banque mondiale qui retire la hausse des prix, et nous la recalons pour qu'elle finisse sur {fin}. Elle suit les prix de tout ce que le pays produit. Plus haut, «{INSECABLE}Que vaut l'argent d'avant{INSECABLE}?{INSECABLE}» suit les prix des courses{INSECABLE}: les deux ne donnent pas le même résultat.
+          </p>
+          <p>
+            <b>Les habitants</b>{INSECABLE}: ceux que la Banque mondiale compte pour faire sa moyenne, {millions(habitants(donnees.annees.liste.at(-1)!))} en {fin}. Pour {donnees.budget.annee}, nous prolongeons la hausse de la dernière année{INSECABLE}: c'est une estimation.
+          </p>
+          <p>
+            <b>Les personnes qui travaillent</b>{INSECABLE}: celles de {bases.travail.emploi.periode}, de 16 ans ou plus, divisent le PIB de {fin}. Les deux dates ne sont pas les mêmes, donc le résultat est arrondi.
+          </p>
+          <p>
+            <b>Une journée du pays</b>{INSECABLE}: nous partageons une année entière entre 365 jours, et trois mois de téléphone entre 92 jours. La vraie vie ne s'étale pas ainsi{INSECABLE}: le cacao se récolte surtout d'octobre à mars, et on appelle peu la nuit. «{INSECABLE}Depuis minuit{INSECABLE}» est donc une estimation, pas un compteur branché sur le pays.
+          </p>
+          <p>
+            <b>Ce que chaque ligne compte</b>{INSECABLE}: l'eau est celle que la SODECI facture, sans les puits ni les fuites. Le courant est celui que le pays produit, exportations comprises. La forêt vient d'une estimation de la FAO. Un terrain de foot fait 105{INSECABLE}m sur 68{INSECABLE}m. Un habitant de plus, ce sont les naissances moins les décès, sans les arrivées ni les départs.
+          </p>
+          <p>
+            <b>Les salaires</b>{INSECABLE}: le SMIG, et le salaire du milieu des agents de l'État{INSECABLE}: la moitié gagne plus, l'autre moins. Nous comptons 12 mois étalés sur 365 jours, avant ce qui est retenu sur la paie.
+          </p>
+          <p>
+            <b>Le budget et la dette</b>{INSECABLE}: le budget compte aussi les emprunts et les remboursements, donc il dépasse les impôts. Les impôts reçus comprennent ceux des entreprises et de la douane. La dette est la part du PIB publiée, appliquée au PIB par habitant.
+          </p>
+          <p>
+            <b>Le retour au record</b>{INSECABLE}: nous prolongeons les dix dernières années. Une crise, une pandémie ou une bonne récolte change tout. Toutes les années comptent 365 jours.
+          </p>
+        </>
+      }
+      sources={sourcesDeLEconomieEtDesCalculs(bases)}
+    >
+      <Rangee>
+        <Annee key={annee} {...donnees} depart={annee} />
+      </Rangee>
+      <Rangee>
+        <Valeur key={depuis} {...donnees} depart={depuis} />
+        <Secteurs {...donnees} />
+      </Rangee>
+      <Partie titre="Le pays, ramené à toi">
+        <Rangee>
+          <Journee key={unJour} {...bases} depart={unJour} />
+        </Rangee>
+        <Rangee>
+          <Chrono {...bases} />
+          <Parcours {...bases} />
+          <Partage {...bases} />
+        </Rangee>
+      </Partie>
+      <Jour key={jadis} {...bases} depart={jadis} />
+      <Partie id="argent-etat" titre="L'argent de l'État">
+        <Rangee>
+          <Etat key={budget} {...donnees} depart={budget} />
+        </Rangee>
+        <Rangee>
+          <Budget {...donnees} />
+        </Rangee>
+        <Rangee>
+          <EtatParPersonne key={etat} {...bases} depart={etat} />
+        </Rangee>
+        <Rangee>
+          <BudgetParJour {...bases} />
+        </Rangee>
+      </Partie>
+      <Rangee>
+        <Mots mots={[...MOTS, ...MOTS_DES_CALCULS]} />
+      </Rangee>
+    </PageSujet>
   );
 }

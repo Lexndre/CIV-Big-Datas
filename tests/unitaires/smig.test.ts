@@ -1,7 +1,8 @@
+import { surLesPages } from './trouver';
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { FOYERS, depenses, habitudes, listeSmig, marmite, mois, paie, parCommune, personneSeule, salairesQuIlFaut, type BasesDuMois } from '../../src/domaines/smig';
-import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
+import { CHARGEMENTS } from '../../src/recherche/moteur';
 
 const bases = async (): Promise<BasesDuMois> => ({
   budget: await charger('budget-du-mois'),
@@ -77,8 +78,8 @@ it('la recherche et la liste donnent les mêmes chiffres, marqués « Notre calc
   // Le calcul du mois part de loyers trouvés dans des annonces : il garde leur note.
   expect(liste.find((c) => c.id === 'reste-adjame')!.preuve.fiabilite).toBe('D');
   const matiere = await CHARGEMENTS[0]!();
-  const trouver = (demande: string) => chercherPartout(matiere, demande).find((g) => g.nom === 'Nos calculs')?.resultats ?? [];
-  expect(trouver('reste smig cocody')[0]?.lien).toBe('/calculs#smig');
+  const trouver = (demande: string) => surLesPages(matiere, demande, 'Vivre avec le SMIG');
+  expect(trouver('reste smig cocody')[0]?.lien).toBe('/smig#smig');
   expect(trouver('prime de transport').length).toBeGreaterThan(0);
-  expect(trouver('smig net')[0]?.lien).toBe('/calculs#paie');
+  expect(trouver('smig net')[0]?.lien).toBe('/smig#paie');
 });

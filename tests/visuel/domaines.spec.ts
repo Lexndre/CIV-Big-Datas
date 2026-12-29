@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { SUJETS } from '../../src/domaines/registre';
 
-const PAGES = ['/cout-de-la-vie', '/banques', '/pharmacies', '/supermarches', '/sante', '/carte', '/carte/gbeke', '/villes/bouake', '/villes/yamoussoukro', '/comparer', '/comparer/regions', '/comparer/communes', '/abidjan', '/abidjan/cocody', '/abidjan/songon', '/donnees', '/a-propos', '/numeros-utiles', '/demarches', '/prix-officiels', '/prix-du-marche', '/transport', '/population', '/education', '/culture', '/telephone', '/logement', '/vie-publique', '/calculs', '/releves', '/releves/fiche', '/releves/questions', '/releves/coupures', '/quartier', '/famille', '/se-soigner', '/securite', '/nature', '/metiers', '/grandes-villes', '/agriculture', '/travail'];
+const PAGES = [...SUJETS.map((s) => s.chemin), '/carte', '/carte/gbeke', '/villes/bouake', '/villes/yamoussoukro', '/comparer', '/comparer/regions', '/comparer/communes', '/abidjan', '/abidjan/cocody', '/abidjan/songon', '/donnees', '/a-propos', '/releves/fiche', '/releves/questions', '/releves/coupures'];
 
 for (const chemin of PAGES) {
   test(`${chemin} : largeurs, zones tactiles, contraste, aucun appel extérieur`, async ({ page }) => {
@@ -97,6 +98,6 @@ test('une page qui ne se charge pas le dit', async ({ page }) => {
   await page.goto('/banques');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText("Cette page ne s'est pas chargée");
   await page.getByRole('button', { name: 'Santé et école' }).click();
-  await page.getByRole('navigation').getByRole('link', { name: 'Santé', exact: true }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Hôpitaux et cliniques', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Où se faire soigner');
 });

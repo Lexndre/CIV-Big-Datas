@@ -1,46 +1,47 @@
 /** La recherche dans tout le site : sujets, communes, quartiers, lieux, chiffres et listes. */
-import { SERVICES, cheminCommune, chercherQuartier, ouvrirAbidjan, ouvrirPoints, type Abidjan, type Lieux, type Reponse, type Service } from '../carte/abidjan';
-import { lireVille, type Ville } from '../carte/ville';
+import { cheminCommune, chercherQuartier, ouvrirAbidjan, ouvrirPoints, SERVICES, type Abidjan, type Lieux, type Reponse, type Service } from '../carte/abidjan';
 import { cheminLieu, NIVEAUX, ouvrirPays, type Pays } from '../carte/pays';
+import { lireVille, type Ville } from '../carte/ville';
 import { INSECABLE } from '../contenu/format';
 import { charger } from '../data/chargement';
-import type { APied, Demarche, NumeroUtile, PrixMarche, PrixOfficiels, Ecoles, Economie, Education, Population, Transport, Travail, Metier, Agriculture, CommerceExterieur, Nature, Logement, Telephone, VieCulturelle, ViePublique, BudgetDuMois, CoutDeLaVie, Quartier } from '../data/types';
-import { AGRICULTURE, COMMERCE, CULTURE, DEMARCHES, ECONOMIE, EDUCATION, LOGEMENT, MARCHE, METIERS, NATURE, NUMEROS, POPULATION, PRIX, TELEPHONE, TRANSPORT, TRAVAIL, VIE_PUBLIQUE, CALCULS, COUT, METROPOLES, SECURITE, SOINS, FAMILLE, QUARTIER, listeCatalogue, rassembler, type Donnee } from '../domaines/catalogue';
+import type { Agriculture, APied, BudgetDuMois, CommerceExterieur, CoutDeLaVie, Demarche, Ecoles, Economie, Education, Logement, Metier, Nature, NumeroUtile, Population, PrixMarche, PrixOfficiels, Quartier, Telephone, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
+import { listeAgriculture, MOTS as MOTS_AGRICULTURE } from '../domaines/agriculture';
+import { listeCalculs, MOTS as MOTS_CALCULS } from '../domaines/calculs';
+import { HABITANTS, listeCatalogue, pageDuLien, rassembler, type Donnee } from '../domaines/catalogue';
+import { listeCommerce, MOTS as MOTS_COMMERCE } from '../domaines/commerce';
 import { ouvrirDomaine } from '../domaines/contenus';
-import { MOTS as MOTS_AGRICULTURE, listeAgriculture } from '../domaines/agriculture';
-import { MOTS as MOTS_COMMERCE, listeCommerce } from '../domaines/commerce';
-import { MOTS as MOTS_CULTURE, listeCulture } from '../domaines/culture';
-import { MOTS as MOTS_NATURE, listeNature } from '../domaines/nature';
-import { MOTS as MOTS_TELEPHONE, listeTelephone } from '../domaines/telephone';
-import { MOTS as MOTS_LOGEMENT, listeLogement } from '../domaines/logement';
-import { MOTS as MOTS_VIE_PUBLIQUE, listeViePublique } from '../domaines/vie-publique';
-import { MOTS as MOTS_CALCULS, listeCalculs } from '../domaines/calculs';
 import { listeCout } from '../domaines/cout';
-import { listeVies } from '../domaines/vies';
-import { MOTS as MOTS_RELEVES } from '../domaines/releves';
-import { listeSmig } from '../domaines/smig';
-import { listeTemps } from '../domaines/temps';
-import { listeJour } from '../domaines/jour';
-import { listePaniers } from '../domaines/panier';
+import { listeCulture, MOTS as MOTS_CULTURE } from '../domaines/culture';
+import { adresse } from '../domaines/demenagements';
 import { listeEcoles } from '../domaines/ecoles';
-import { MOTS as MOTS_ECONOMIE, listeEconomie } from '../domaines/economie';
+import { listeEconomie, MOTS as MOTS_ECONOMIE } from '../domaines/economie';
 import { listeEducation } from '../domaines/education';
+import { listeFamille } from '../domaines/famille';
+import { listeGrandesVilles } from '../domaines/grandes-villes';
+import { listeJour } from '../domaines/jour';
+import { listeLogement, MOTS as MOTS_LOGEMENT } from '../domaines/logement';
 import { listeMarche } from '../domaines/marche';
+import { listeMetiers } from '../domaines/metiers';
+import { listeNature, MOTS as MOTS_NATURE } from '../domaines/nature';
 import { francs, nombre } from '../domaines/outils';
+import { listePaniers } from '../domaines/panier';
 import { situer } from '../domaines/pays';
 import { listePopulation } from '../domaines/population';
 import { listePrix } from '../domaines/prix';
-import { listeTransport } from '../domaines/transport';
-import { listeMetiers } from '../domaines/metiers';
-import { listeGrandesVilles } from '../domaines/grandes-villes';
-import { listeSecurite } from '../domaines/securite';
-import { listeSeSoigner } from '../domaines/se-soigner';
-import { listeFamille } from '../domaines/famille';
-import { MOTS as MOTS_QUARTIER, listeQuartier } from '../domaines/quartier';
-import { MOTS as MOTS_TRAVAIL, listeTravail } from '../domaines/travail';
+import { listeQuartier, MOTS as MOTS_QUARTIER } from '../domaines/quartier';
 import { chercher, indexer, normaliser } from '../domaines/recherche';
-import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_COMPARER, CHEMIN_COUPURES, CHEMIN_DONNEES, CHEMIN_FICHE, CHEMIN_PAYS, CHEMIN_QUESTIONS, CHEMIN_TRAJET, cheminVille, CHEMIN_BESOINS, REGISTRE, SUJETS, VILLES } from '../domaines/registre';
+import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_BESOINS, CHEMIN_COMPARER, CHEMIN_COUPURES, CHEMIN_DONNEES, CHEMIN_FICHE, CHEMIN_PAYS, CHEMIN_QUESTIONS, CHEMIN_TRAJET, cheminVille, FAMILLES, PRATIQUES, REGISTRE, SUJETS, VILLES } from '../domaines/registre';
+import { MOTS as MOTS_RELEVES } from '../domaines/releves';
+import { listeSeSoigner } from '../domaines/se-soigner';
+import { listeSecurite } from '../domaines/securite';
+import { listeSmig } from '../domaines/smig';
+import { listeTelephone, MOTS as MOTS_TELEPHONE } from '../domaines/telephone';
+import { listeTemps } from '../domaines/temps';
+import { listeTransport } from '../domaines/transport';
+import { listeTravail, MOTS as MOTS_TRAVAIL } from '../domaines/travail';
 import type { Liste } from '../domaines/types';
+import { listeViePublique, MOTS as MOTS_VIE_PUBLIQUE } from '../domaines/vie-publique';
+import { listeVies } from '../domaines/vies';
 
 export interface Resultat {
   cle: string;
@@ -181,8 +182,35 @@ const versResultat = (chemin: (commune: string) => string) => (r: Reponse): Resu
   return { cle: r.cle, nom: r.nom, detail: r.detail ?? 'Quartier', commune: r.commune, lien: `${chemin(r.commune)}${id ? `#${id}` : ''}` };
 };
 
-/** Ces sujets ont leur propre groupe de résultats : leurs chiffres ne sortent pas une deuxième fois. */
-const DOMAINES_A_PART = new Set<string>([NUMEROS, DEMARCHES, PRIX, MARCHE, TRANSPORT, EDUCATION, ECONOMIE, TRAVAIL, METIERS, AGRICULTURE, COMMERCE, CULTURE, NATURE, TELEPHONE, LOGEMENT, VIE_PUBLIQUE, CALCULS, COUT, METROPOLES, SECURITE, SOINS, FAMILLE, QUARTIER]);
+/** Ces pages ont leur propre groupe de résultats : leurs chiffres ne sortent pas une deuxième fois. */
+const APART = new Set<string>([...PRATIQUES.filter((p) => p.id !== 'releves').map((p) => p.nom), HABITANTS]);
+
+/** Ce qu'on demande le plus passe avant les pages et les lieux. */
+const DABORD = ['prix', 'smig', 'eau-et-courant', 'manger', 'cout-de-la-vie', 'transport'];
+const RANGS = FAMILLES.flatMap((f) => f.pages as readonly string[]);
+
+interface Trouve {
+  /** L'identifiant, avec le préfixe de son fichier quand deux fichiers peuvent donner le même. */
+  cle: string;
+  nom: string;
+  valeur: string;
+  detail: string;
+  /** L'adresse, ancienne ou nouvelle. */
+  lien: string;
+}
+
+/** Les chiffres trouvés, un groupe par page. */
+function parPage(trouves: readonly Trouve[]): { id: string; groupe: Groupe }[] {
+  const pages = new Map<string, { nom: string; chemin: string; resultats: Resultat[] }>();
+  for (const { cle, nom, valeur, detail, lien } of trouves) {
+    const la = adresse(lien);
+    const page = pageDuLien(la)!;
+    const p = pages.get(page.id) ?? { nom: page.nom, chemin: page.chemin, resultats: [] };
+    p.resultats.push({ cle, nom: `${nom}${INSECABLE}: ${valeur}`, detail, lien: la });
+    pages.set(page.id, p);
+  }
+  return [...pages].toSorted(([a], [b]) => RANGS.indexOf(a) - RANGS.indexOf(b)).map(([id, p]) => ({ id, groupe: grouper(p.nom, p.resultats, p.chemin) }));
+}
 
 export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, economie, travail, metiers = [], metropoles, securite, soins, famille, quartier, aPied, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, cout, pays, carte, villes = [], points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
   const mots = motsDe(demande);
@@ -194,7 +222,7 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
     return mots.every((m) => ` ${t}`.includes(` ${m}`));
   });
   const reponses = carte ? surLaCarte({ ...carte, services: [...carte.services, ...points] }, demande, mots) : [];
-  const donnees = catalogue ? (chercher(catalogue.liste, catalogue.index, texte, {}) as Donnee[]).filter((d) => !DOMAINES_A_PART.has(d.domaine) && !(d.domaine === POPULATION && d.lien)) : [];
+  const donnees = catalogue ? (chercher(catalogue.liste, catalogue.index, texte, {}) as Donnee[]).filter((d) => !d.lien || !APART.has(d.domaine)) : [];
   const aAppeler = numeros.filter((n) => {
     const t = ` ${normaliser([n.nom, n.numero, n.numero.replaceAll(' ', ''), ...n.autres, n.quand].join(' '))}`;
     return mots.every((m) => t.includes(` ${m}`));
@@ -265,14 +293,37 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
   const calculs = economie && travail && prix && budget && marche && transport && logement && demarches.length && population && telephone && agriculture && commerce && nature ? [...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail }), ...listeCalculs({ economie, travail, smig: prix.smig })].filter((e) => tousDans(`${e.nom} ${e.valeur} ${e.mots}`)) : [];
   const dehors = cout && prix && budget && marche && telephone && transport && logement ? [...listeCout({ cout, prix, budget, marche, telephone }), ...listeVies({ cout, prix, budget, marche, telephone, transport, logement })].filter((e) => tousDans(`${e.nom} ${e.valeur} ${e.mots}`)) : [];
   const expliques = [...MOTS_RELEVES.map((m) => ({ ...m, page: '/releves' })), ...(quartier ? MOTS_QUARTIER.map((m) => ({ ...m, page: '/quartier' })) : []), ...(economie ? MOTS_ECONOMIE.map((m) => ({ ...m, page: '/economie' })) : []), ...(travail ? MOTS_TRAVAIL.map((m) => ({ ...m, page: '/travail' })) : []), ...(agriculture ? MOTS_AGRICULTURE.map((m) => ({ ...m, page: '/agriculture' })) : []), ...(commerce ? MOTS_COMMERCE.map((m) => ({ ...m, page: '/commerce-exterieur' })) : []), ...(culture ? MOTS_CULTURE.map((m) => ({ ...m, page: '/culture' })) : []), ...(nature ? MOTS_NATURE.map((m) => ({ ...m, page: '/nature' })) : []), ...(telephone ? MOTS_TELEPHONE.map((m) => ({ ...m, page: '/telephone' })) : []), ...(logement ? MOTS_LOGEMENT.map((m) => ({ ...m, page: '/logement' })) : []), ...(viePublique ? MOTS_VIE_PUBLIQUE.map((m) => ({ ...m, page: '/vie-publique' })) : []), ...(economie ? MOTS_CALCULS.map((m) => ({ ...m, page: '/calculs' })) : [])].filter((m) => tousDans(`mot définition ${m.nom}`));
+  const de = (prefixe: string, chemin: string) => (e: { id: string; nom: string; valeur: string; detail: string; lien: string }): Trouve => ({ cle: `${prefixe}${e.id}`, nom: e.nom, valeur: e.valeur, detail: e.detail, lien: `${chemin}${e.lien}` });
+  const chiffres = parPage([
+    ...fixes.map((p) => ({ cle: p.id, nom: p.nom, valeur: francs(p.montant), detail: p.unite, lien: `/prix-officiels#${p.groupe}` })),
+    ...releves.map((p) => ({ cle: p.id, nom: p.nom, valeur: francs(p.montant), detail: p.unite, lien: `/prix-du-marche#${p.ancre}` })),
+    ...trajets.map((p) => ({ cle: p.id, nom: p.nom, valeur: p.valeur, detail: p.unite, lien: `/transport#${p.ancre}` })),
+    ...dehors.map(de('cout-', '/cout-de-la-vie')),
+    ...champs.map(de('', '/agriculture')),
+    ...echanges.map(de('', '/commerce-exterieur')),
+    ...fetesEtSport.map(de('', '/culture')),
+    ...milieu.map(de('', '/nature')),
+    ...maison.map(de('', '/logement')),
+    ...votes.map(de('', '/vie-publique')),
+    ...reseau.map(de('', '/telephone')),
+    ...debrouille.map(de('metier-', '/metiers')),
+    ...voisinage.map(de('quartier-', '/quartier')),
+    ...duFAMILLE.map(de('famille-', '/famille')),
+    ...duSOINS.map(de('soins-', '/se-soigner')),
+    ...duSECURITE.map(de('securite-', '/securite')),
+    ...duMETROPOLES.map(de('metropoles-', '/grandes-villes')),
+    ...emplois.map(de('', '/travail')),
+    ...argent.map(de('', '/economie')),
+    ...examens.map(de('', '/education')),
+    ...eleves.map(de('', '/education')),
+    ...recensement.map(de('', '/population')),
+    ...calculs.map(de('calcul-', '/calculs')),
+  ]);
   return [
     // En premier : on le cherche souvent dans l'urgence.
     grouper('Numéros à appeler', aAppeler.map((n) => ({ cle: n.id, nom: `${n.numero}, ${n.nom}`, detail: n.quand, lien: `/numeros-utiles#${n.id}` }))),
     grouper('Papiers et démarches', papiers, '/demarches'),
-    grouper('Prix officiels', fixes.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${francs(p.montant)}`, detail: p.unite, lien: `/prix-officiels#${p.groupe}` })), '/prix-officiels'),
-    grouper('Prix du marché', releves.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${francs(p.montant)}`, detail: p.unite, lien: `/prix-du-marche#${p.ancre}` })), '/prix-du-marche'),
-    grouper('Coût de la vie', dehors.map((e) => ({ cle: `cout-${e.id}`, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/cout-de-la-vie${e.lien}` })), '/cout-de-la-vie'),
-    grouper('Prix des trajets', trajets.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${p.valeur}`, detail: p.unite, lien: `/transport#${p.ancre}` })), '/transport'),
+    ...DABORD.flatMap((id) => chiffres.filter((c) => c.id === id)).map((c) => c.groupe),
     grouper('Sujets', pages),
     grouper('Carte du pays', pays ? dansLePays(pays, mots) : [], CHEMIN_PAYS),
     grouper('Communes et quartiers', reponses.filter((r) => !r.service).map(versResultat(cheminCommune))),
@@ -283,26 +334,8 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
       const vers = versResultat(() => cheminVille(v.carte.id));
       return [grouper(`Quartiers de ${v.carte.nom}`, siennes.filter((r) => !r.service).map(vers)), grouper(`Lieux de ${v.carte.nom}`, siennes.filter((r) => r.service).map(vers))];
     }),
-    grouper('Mots expliqués', expliques.map((m) => ({ cle: m.id, nom: m.nom, detail: m.texte, lien: `${m.page}#${m.id}` })), `${expliques[0]?.page}#mots`),
-    grouper('Agriculture', champs.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/agriculture${e.lien}` })), '/agriculture'),
-    grouper('Commerce extérieur', echanges.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/commerce-exterieur${e.lien}` })), '/commerce-exterieur'),
-    grouper('Culture et sport', fetesEtSport.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/culture${e.lien}` })), '/culture'),
-    grouper('Nature et climat', milieu.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/nature${e.lien}` })), '/nature'),
-    grouper('Logement, eau et énergie', maison.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/logement${e.lien}` })), '/logement'),
-    grouper('Vie publique et élections', votes.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/vie-publique${e.lien}` })), '/vie-publique'),
-    grouper('Nos calculs', calculs.map((e) => ({ cle: `calcul-${e.id}`, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/calculs${e.lien}` })), '/calculs'),
-    grouper('Téléphone et internet', reseau.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/telephone${e.lien}` })), '/telephone'),
-    grouper(METIERS, debrouille.map((e) => ({ cle: `metier-${e.id}`, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/metiers${e.lien}` })), '/metiers'),
-    grouper(QUARTIER, voisinage.map((e) => ({ cle: `quartier-${e.id}`, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/quartier${e.lien}` })), '/quartier'),
-    grouper(FAMILLE, duFAMILLE.map((e) => ({ cle: `famille-${e.id}`, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/famille${e.lien}` })), '/famille'),
-    grouper(SOINS, duSOINS.map((e) => ({ cle: `soins-${e.id}`, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/se-soigner${e.lien}` })), '/se-soigner'),
-    grouper(SECURITE, duSECURITE.map((e) => ({ cle: `securite-${e.id}`, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/securite${e.lien}` })), '/securite'),
-    grouper(METROPOLES, duMETROPOLES.map((e) => ({ cle: `metropoles-${e.id}`, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/grandes-villes${e.lien}` })), '/grandes-villes'),
-    grouper('Travail', emplois.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/travail${e.lien}` })), '/travail'),
-    grouper('Économie', argent.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/economie${e.lien}` })), '/economie'),
-    grouper('Examens', examens.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/education${e.lien}` })), '/education'),
-    grouper('Écoles et élèves', eleves.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/education${e.lien}` })), '/education#ecoles'),
-    grouper('Population', recensement.map((p) => ({ cle: p.id, nom: `${p.nom}${INSECABLE}: ${p.valeur}`, detail: p.detail, lien: `/population${p.lien}` })), '/population'),
+    grouper('Mots expliqués', expliques.map((m) => ({ cle: m.id, nom: m.nom, detail: m.texte, lien: adresse(`${m.page}#${m.id}`) }))),
+    ...chiffres.filter((c) => !DABORD.includes(c.id)).map((c) => c.groupe),
     grouper(
       'Chiffres',
       donnees.map((d) => ({ cle: d.id, nom: d.valeur, detail: `${d.domaine}${INSECABLE}: ${d.texte}`, lien: d.lien ?? `${CHEMIN_DONNEES}?cherche=${encodeURIComponent(`${d.valeur} ${d.texte}`)}#catalogue` })),

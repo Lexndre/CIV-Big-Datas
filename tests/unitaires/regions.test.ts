@@ -74,6 +74,6 @@ test('le catalogue mène aux fiches, avec un nom complet', async () => {
   expect(enEntier(page('abidjan').region)).toBe("District d'Abidjan");
   expect(enEntier(page('yamoussoukro').region)).toBe('District de Yamoussoukro');
   const donnees = await rassembler();
-  expect(donnees.find((d) => d.id === 'poro-par-pharmacie')).toMatchObject({ domaine: 'Santé', lien: '/carte/poro?chiffre=par-pharmacie#statistiques', texte: expect.stringContaining('région Poro') });
+  expect(donnees.find((d) => d.id === 'poro-par-pharmacie')).toMatchObject({ domaine: 'Hôpitaux et cliniques', lien: '/carte/poro?chiffre=par-pharmacie#statistiques', texte: expect.stringContaining('région Poro') });
   expect(new Set(donnees.map((d) => d.id)).size).toBe(donnees.length);
 });

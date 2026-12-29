@@ -42,7 +42,7 @@ test('un lien ouvre directement une année ou une direction', async ({ page }) =
 
 test('je regarde une rentrée et ma région', async ({ page }) => {
   await page.goto('/education');
-  await page.getByRole('link', { name: 'Écoles, élèves et enseignants' }).click();
+  await page.getByRole('link', { name: 'Écoles et élèves' }).click();
   const caisse = page.locator('#rentree');
   await expect(caisse).toBeInViewport();
   await expect(caisse).toContainText(/Primaire 5\s056\s647/);

@@ -8,11 +8,13 @@ interface PartsProps {
   /** La valeur d'une barre pleine. */
   max: number;
   ecrire: (part: number) => string;
+  /** Une longue liste dans un bloc large : sur deux colonnes quand la place le permet. */
+  colonnes?: boolean;
 }
 
 /** Une liste de barres : le nom, la valeur, et la barre en dessous. */
-export const Parts = ({ titre, lignes, max, ecrire }: PartsProps) => (
-  <ol className={styles.parts} aria-label={titre}>
+export const Parts = ({ titre, lignes, max, ecrire, colonnes }: PartsProps) => (
+  <ol className={`${styles.parts} ${colonnes ? styles.colonnes : ''}`.trim()} aria-label={titre}>
     {lignes.map((p) => (
       <li key={p.nom} className={`${p.repere ? styles.repere : ''} ${(p.valeur?.length ?? 0) > 12 ? styles.longue : ''}`.trim() || undefined}>
         <span>

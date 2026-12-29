@@ -10,7 +10,7 @@ import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 
-const PaluEnfants = ({ s: { palu_enfants: p } }: { s: SeSoigner }) => (
+export const PaluEnfants = ({ s: { palu_enfants: p } }: { s: SeSoigner }) => (
   <Bloc3D id="palu-enfants" fond="#b8350f" encre="#ffffff" flex="1.2 1 420px" rang={0}>
     <h2>Le palu chez les petits</h2>
     <div className={population.total}>
@@ -24,7 +24,7 @@ const PaluEnfants = ({ s: { palu_enfants: p } }: { s: SeSoigner }) => (
   </Bloc3D>
 );
 
-const PaluPays = ({ s: { palu_pays: p } }: { s: SeSoigner }) => (
+export const PaluPays = ({ s: { palu_pays: p } }: { s: SeSoigner }) => (
   <Bloc3D id="palu-pays" fond="#4a3b56" encre="#ffffff" flex="1 0 auto" rang={1}>
     <h2>Le palu dans le pays, en {p.debut}</h2>
     <Faits
@@ -41,8 +41,8 @@ const PaluPays = ({ s: { palu_pays: p } }: { s: SeSoigner }) => (
   </Bloc3D>
 );
 
-const Cmu = ({ s: { cmu: c } }: { s: SeSoigner }) => (
-  <Bloc3D id="cmu" fond="#0f7a4c" encre="#ffffff" flex="1 0 auto" rang={2}>
+export const Cmu = ({ s: { cmu: c } }: { s: SeSoigner }) => (
+  <Bloc3D id="cmu" fond="#0f7a4c" encre="#ffffff" flex="1.2 1 380px" rang={2}>
     <h2>Qui a la CMU{INSECABLE}?</h2>
     <div className={population.total}>
       <GrosChiffre taille={44}>{`${nombre(c.inscrits / 1e6, 1)} millions`}</GrosChiffre>
@@ -54,7 +54,7 @@ const Cmu = ({ s: { cmu: c } }: { s: SeSoigner }) => (
   </Bloc3D>
 );
 
-const Vaccins = ({ s: { vaccins: v, vaccin_palu: n } }: { s: SeSoigner }) => (
+export const Vaccins = ({ s: { vaccins: v, vaccin_palu: n } }: { s: SeSoigner }) => (
   <Bloc3D id="vaccins" fond="#1f57a4" encre="#ffffff" flex="1 1 100%" rang={0}>
     <h2>Les vaccins des bébés</h2>
     <div className={famille.deux}>
@@ -86,28 +86,12 @@ const Vaccins = ({ s: { vaccins: v, vaccin_palu: n } }: { s: SeSoigner }) => (
   </Bloc3D>
 );
 
-const Garde = ({ s: { garde: g } }: { s: SeSoigner }) => (
-  <Bloc3D id="garde" fond="#f5b32a" encre="#2b1a2e" flex="1 0 auto" rang={3}>
+export const Garde = ({ s: { garde: g } }: { s: SeSoigner }) => (
+  <Bloc3D id="garde" fond="#f5b32a" encre="#2b1a2e" flex="1 1 300px" rang={3}>
     <h2>La pharmacie de garde</h2>
     <p>
       Ouverte jour et nuit, du {g.debut_semaine} au {g.fin_semaine}. La semaine d'après, c'est une autre. L'union des pharmaciens fait la liste.
     </p>
     <Preuve p={g} />
   </Bloc3D>
-);
-
-export const Prevention = ({ s }: { s: SeSoigner }) => (
-  <>
-    <div className={prix.caisses}>
-      <PaluEnfants s={s} />
-      <div className={famille.pile}>
-        <PaluPays s={s} />
-        <Cmu s={s} />
-        <Garde s={s} />
-      </div>
-    </div>
-    <div className={prix.caisses}>
-      <Vaccins s={s} />
-    </div>
-  </>
 );

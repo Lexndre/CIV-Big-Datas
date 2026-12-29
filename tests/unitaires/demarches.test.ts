@@ -41,7 +41,7 @@ it('la recherche et le catalogue mènent au bon cas', async () => {
   expect(premier('carte perdue')).toBe('/demarches#cni-perdue');
   expect(premier('extrait de naissance')).toBe('/demarches#acte-copie');
   expect(premier('permis')).toBe('/demarches#permis-premier');
-  const tarifs = (await rassembler()).filter((d) => d.domaine === 'Démarches');
+  const tarifs = (await rassembler()).filter((d) => d.id.startsWith('demarche-'));
   expect(tarifs).toHaveLength(16);
   expect(tarifs.find((t) => t.lien === '/demarches#passeport-premier')?.valeur).toBe('40\u00a0000\u00a0F');
 });

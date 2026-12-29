@@ -1,33 +1,28 @@
 import { use } from 'react';
 import { Link } from 'react-router';
-import { Cadre } from '../../app/Cadre';
-import { useAncre } from '../../app/useAncre';
 import { useParametre } from '../../app/useParametre';
-import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { SeSoigner } from '../../data/types';
 import { entre } from '../../domaines/famille';
 import { enPart, francs, nombre } from '../../domaines/outils';
 import { CHEMIN_QUESTIONS } from '../../domaines/registre';
-import { VISITES, attenduLongtemps, parmi, visite } from '../../domaines/se-soigner';
+import { attenduLongtemps, parmi, visite, VISITES } from '../../domaines/se-soigner';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
-import { Contribuer } from '../Accueil/Contribuer';
-import { Entete } from '../Accueil/Entete';
 import { Choix, Faits } from '../Culture/Faits';
 import famille from '../Famille/Famille.module.css';
-import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
 import { NotreCalcul } from '../NotreCalcul';
+import { PageSujet, Rangee } from '../PageSujet';
 import { Parts } from '../Parts';
 import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
-import communs from '../pratique.module.css';
 import { sourcesDesSoins } from '../sources';
-import { Prevention } from './Prevention';
+import { Cmu, Garde } from './Prevention';
 
 let lecture: Promise<SeSoigner> | null = null;
+
 const lire = () => (lecture ??= charger('se-soigner'));
 
 const ouRien = (n: number | null) => (n === null ? 'n.d.' : francs(n));
@@ -86,13 +81,13 @@ const Prive = ({ s: { prive, cliniques: c } }: { s: SeSoigner }) => (
 const Accoucher = ({ s: { maternite: m, prive } }: { s: SeSoigner }) => {
   const accouchement = prive.soins.find((x) => x.id === 'accouchement')!;
   return (
-    <Bloc3D id="accoucher" fond="#6d3a83" encre="#ffffff" flex="1.3 1 420px" rang={0}>
+    <Bloc3D id="accoucher" fond="#6d3a83" encre="#ffffff" flex="1 1 100%" rang={0}>
       <h2>Accoucher</h2>
       <div className={population.total}>
         <GrosChiffre taille={56}>Gratuit</GrosChiffre>
         <p className={prix.periode}>dans le public, avec le kit. À {prive.commune}, dans le privé{INSECABLE}: {entre(accouchement.prix)}.</p>
       </div>
-      <Parts titre="Naissances dans un centre de santé, par district" lignes={m.districts.map((d) => ({ nom: d.nom, part: d.part }))} max={100} ecrire={enPart} />
+      <Parts titre="Naissances dans un centre de santé, par district" lignes={m.districts.map((d) => ({ nom: d.nom, part: d.part }))} max={100} ecrire={enPart} colonnes />
       <p>
         Sur 100 naissances, {m.pays} ont lieu dans un centre de santé, {m.cesarienne} par césarienne. {m.respect} mères sur 100 disent qu'on les a toujours traitées avec respect.
       </p>
@@ -100,34 +95,6 @@ const Accoucher = ({ s: { maternite: m, prive } }: { s: SeSoigner }) => {
     </Bloc3D>
   );
 };
-
-const Palu = ({ s: { palu } }: { s: SeSoigner }) => (
-  <Bloc3D id="palu" fond="#b8350f" encre="#ffffff" flex="1 0 auto" rang={1}>
-    <h2>Un palu soigné</h2>
-    <div className={population.total}>
-      <GrosChiffre taille={44}>{entre(palu.episode)}</GrosChiffre>
-      <p className={prix.periode}>par palu, selon des femmes enceintes et des parents.</p>
-    </div>
-    <Faits
-      lignes={[
-        ['Une femme enceinte arrête de travailler', `${palu.jours.femmes} jours`],
-        ['Un parent, quand son enfant est malade', `${palu.jours.enfants} jours`],
-        ["Le transport jusqu'au centre", `${francs(palu.transport.femmes)} à ${francs(palu.transport.enfants)}`],
-      ]}
-    />
-    <p>Le test et le traitement sont pourtant gratuits pour les femmes enceintes et les enfants de moins de 5 ans.</p>
-    <Preuve p={palu} />
-  </Bloc3D>
-);
-
-const Tests = ({ s: { tests } }: { s: SeSoigner }) => (
-  <Bloc3D id="tests" fond="#f5b32a" encre="#2b1a2e" flex="1 0 auto" rang={2}>
-    <h2>Un test à la pharmacie</h2>
-    <Faits lignes={tests.liste.map((t) => [`${t.nom}, ${t.minutes}${INSECABLE}min`, entre(t.prix)] as const)} />
-    <p>Un test dit si quelque chose ne va pas. Il ne remplace pas le docteur.</p>
-    <Preuve p={tests} />
-  </Bloc3D>
-);
 
 const sur = (part: number, { alles }: SeSoigner['attente']) => `${parmi(part, alles)}${INSECABLE}%`;
 
@@ -236,90 +203,72 @@ const Parle = () => (
 
 export default function Soins() {
   const s = use(lire());
-  useAncre();
   return (
-    <Cadre pleinEcran>
-      <title>{`Se soigner · ${NOM_SITE}`}</title>
-      <Entete />
-      <main>
-        <div className={communs.ouverture}>
-          <div className={communs.accroche}>
-            <h1>Se soigner</h1>
-            <p>Combien ça coûte, combien on attend, et ce qu'on fait quand on ne va pas voir le docteur.</p>
-            <p className={population.sauts}>
-              <a href="#public">Dans le public</a>
-              <a href="#prive">Dans le privé</a>
-              <a href="#accoucher">Accoucher</a>
-              <a href="#attente">L'attente</a>
-              <a href="#sans-docteur">Sans docteur</a>
-              <a href="#palu-enfants">Palu, CMU et vaccins</a>
-            </p>
-          </div>
-          <div className={prix.caisses}>
-            <Public s={s} />
-            <Prive s={s} />
-          </div>
-          <div className={prix.caisses}>
-            <Accoucher s={s} />
-            <div className={famille.pile}>
-              <Palu s={s} />
-              <Tests s={s} />
-            </div>
-          </div>
-          <div className={prix.caisses}>
-            <Attente s={s} />
-            <div className={famille.pile}>
-              <Trajet s={s} />
-              <Manque s={s} />
-            </div>
-          </div>
-          <div className={prix.caisses}>
-            <SansDocteur s={s} />
-            <Parle />
-          </div>
-          <Prevention s={s} />
+    <PageSujet
+      id="soins"
+      titre={`Combien pour se soigner${INSECABLE}?`}
+      phrase={"Les prix, l'attente, et ce qu'on fait quand on ne va pas voir le docteur."}
+      sommaire={[
+        ['public', 'Dans le public'],
+        ['prive', 'Dans le privé'],
+        ['accoucher', 'Accoucher'],
+        ['attente', "L'attente"],
+        ['cmu', 'La CMU'],
+        ['sans-docteur', 'Sans docteur'],
+      ]}
+      voisines={['maladies', 'pharmacies', 'sante']}
+      methode={
+        <>
+          <p>
+            <b>Le public</b>{INSECABLE}: les tarifs fixés en 2019 pour la CMU, l'assurance maladie de l'État. Nous n'avons pas trouvé de liste plus récente. Un centre peut demander autre chose{INSECABLE}: si c'est ton cas, dis-le dans le questionnaire.
+          </p>
+          <p>
+            <b>Le privé</b>{INSECABLE}: un seul hôpital publie ses prix, donc ce n'est pas une moyenne. Le plus haut prix d'un accouchement est celui de jumeaux. Le barème des cliniques date de 2019 et vaut pour les assurés.
+          </p>
+          <p>
+            <b>Accoucher</b>{INSECABLE}: l'enquête santé de 2021 a posé la question aux mères, pour les naissances des deux années d'avant. La gratuité couvre l'accouchement et le kit. Des familles racontent qu'elles paient quand même des médicaments.
+          </p>
+          <p>
+            <b>L'attente</b>{INSECABLE}: Afrobarometer a interrogé {nombre(s.attente.personnes)} adultes. L'enquête compte tout le monde. Nous gardons seulement les personnes allées à l'hôpital public dans l'année. « Longtemps » est leur mot, personne n'a chronométré.
+          </p>
+          <p>
+            <b>Le trajet</b>{INSECABLE}: la réponse de femmes de 15 à 49 ans, avec leur moyen de transport habituel.
+          </p>
+          <p>
+            <b>La CMU</b>{INSECABLE}: les inscrits sont comptés par l'État. En 2021, l'enquête santé trouvait 7 femmes et 10 hommes sur 100 avec une assurance.
+          </p>
+          <p>
+            <b>Les pharmacies de garde</b>{INSECABLE}: la liste change chaque semaine. Nous ne la recopions pas, elle serait vite fausse.
+          </p>
+          <p>
+            <b>Ce qui vient</b>{INSECABLE}: nos propres prix, commune par commune, avec le questionnaire «{INSECABLE}Te soigner{INSECABLE}».
+          </p>
+        </>
+      }
+      sources={sourcesDesSoins(s)}
+    >
+      <Rangee>
+        <Public s={s} />
+        <Prive s={s} />
+      </Rangee>
+      <Rangee>
+        <Accoucher s={s} />
+      </Rangee>
+      <Rangee>
+        <Cmu s={s} />
+        <Garde s={s} />
+      </Rangee>
+      <Rangee>
+        <Attente s={s} />
+        <div className={famille.pile}>
+          <Trajet s={s} />
+          <Manque s={s} />
         </div>
-
-        <div className={communs.fond}>
-          <section id="methode" className={communs.section}>
-            <h2>Méthode et sources</h2>
-            <div className={communs.explications}>
-              <p>
-                <b>Le public</b>{INSECABLE}: les tarifs fixés en 2019 pour la CMU, l'assurance maladie de l'État. Nous n'avons pas trouvé de liste plus récente. Un centre peut demander autre chose{INSECABLE}: si c'est ton cas, dis-le dans le questionnaire.
-              </p>
-              <p>
-                <b>Le privé</b>{INSECABLE}: un seul hôpital publie ses prix, donc ce n'est pas une moyenne. Le plus haut prix d'un accouchement est celui de jumeaux. Le barème des cliniques date de 2019 et vaut pour les assurés.
-              </p>
-              <p>
-                <b>Accoucher</b>{INSECABLE}: l'enquête santé de 2021 a posé la question aux mères, pour les naissances des deux années d'avant. La gratuité couvre l'accouchement et le kit. Des familles racontent qu'elles paient quand même des médicaments.
-              </p>
-              <p>
-                <b>Le palu</b>{INSECABLE}: des groupes de discussion dans {s.palu.regions} régions, le Bafing, le Cavally et le Moronou. Ce sont des montants racontés, pas des factures.
-              </p>
-              <p>
-                <b>L'attente</b>{INSECABLE}: Afrobarometer a interrogé {nombre(s.attente.personnes)} adultes. L'enquête compte tout le monde. Nous gardons seulement les personnes allées à l'hôpital public dans l'année. « Longtemps » est leur mot, personne n'a chronométré.
-              </p>
-              <p>
-                <b>Le trajet</b>{INSECABLE}: la réponse de femmes de 15 à 49 ans, avec leur moyen de transport habituel.
-              </p>
-              <p>
-                <b>Le palu des enfants et les vaccins</b>{INSECABLE}: l'enquête santé de 2021, district par district. Les vaccins de base protègent contre la tuberculose, la polio, la rougeole et trois autres maladies. «{INSECABLE}Tous les vaccins prévus{INSECABLE}» en compte davantage. Dans un petit district, peu d'enfants ont été vus{INSECABLE}: prends-le comme un ordre de grandeur.
-              </p>
-              <p>
-                <b>La CMU</b>{INSECABLE}: les inscrits sont comptés par l'État. En 2021, l'enquête santé trouvait 7 femmes et 10 hommes sur 100 avec une assurance.
-              </p>
-              <p>
-                <b>Les pharmacies de garde</b>{INSECABLE}: la liste change chaque semaine. Nous ne la recopions pas, elle serait vite fausse.
-              </p>
-              <p>
-                <b>Ce qui vient</b>{INSECABLE}: nos propres prix, commune par commune, avec le questionnaire «{INSECABLE}Te soigner{INSECABLE}».
-              </p>
-            </div>
-            <ListeSources sources={sourcesDesSoins(s)} />
-          </section>
-        </div>
-        <Contribuer />
-      </main>
-    </Cadre>
+      </Rangee>
+      <Rangee>
+        <SansDocteur s={s} />
+        <Parle />
+      </Rangee>
+    </PageSujet>
   );
 }

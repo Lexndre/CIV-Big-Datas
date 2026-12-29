@@ -1,26 +1,26 @@
-import { useState } from 'react';
+import { use, useState } from 'react';
 import { Link } from 'react-router';
 import { INSECABLE } from '../../contenu/format';
-import type { NosTrajets, Releves, TempsDeTrajet } from '../../data/types';
+import { charger } from '../../data/chargement';
+import type { TempsDeTrajet } from '../../data/types';
 import { francs, nombre } from '../../domaines/outils';
 import { CHEMIN_TRAJET } from '../../domaines/registre';
 import { aChronometrer, deCommune, duree, enUneHeure, nosTemps, parDuree, surLaRoute, vitesse } from '../../domaines/trajets';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Marque } from '../../ui/Marque';
 import { Choix, Faits } from '../Culture/Faits';
+import { PageSujet, Rangee } from '../PageSujet';
 import { Parts } from '../Parts';
-import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
-import { Quantite, lireNombre } from '../Quantite';
+import { lireNombre, Quantite } from '../Quantite';
+import { sourcesDuTempsDeTrajet } from '../sources';
 import { Attente } from './Attente';
+import type { BasesDuTrajet } from './bases';
 import styles from './Transport.module.css';
 
-export interface BasesDuTrajet {
-  temps: TempsDeTrajet;
-  nos: NosTrajets;
-  regles: Releves['regles'];
-}
+let lecture: Promise<BasesDuTrajet> | null = null;
+const lire = () => (lecture ??= Promise.all([charger('temps-de-trajet'), charger('nos-trajets'), charger('releves')]).then(([temps, nos, { regles }]) => ({ temps, nos, regles })));
 
 const MAX = { minutes: 480, parJour: 20, jours: 31 };
 
@@ -190,22 +190,62 @@ function DixTrajets({ nos, regles }: Pick<BasesDuTrajet, 'nos' | 'regles'>) {
   );
 }
 
-export const Temps = ({ temps, nos, regles }: BasesDuTrajet) => (
-  <section id="temps" className={population.evolution}>
-    <h2>Combien de temps{INSECABLE}?</h2>
-    <div className={prix.caisses}>
-      <TaRoute menages={temps.menages} />
-      <Yopougon yopougon={temps.yopougon} />
-    </div>
-    <div className={prix.caisses}>
-      <Autour autour={temps.autour} assez={regles.reponses.groupe} />
-      <Pont pont={temps.pont} />
-    </div>
-    <div className={prix.caisses}>
-      <Attente temps={temps} nos={nos} regles={regles} />
-    </div>
-    <div className={prix.caisses}>
-      <DixTrajets nos={nos} regles={regles} />
-    </div>
-  </section>
-);
+export default function TempsDeTrajet() {
+  const { temps, nos, regles } = use(lire());
+  return (
+    <PageSujet
+      id="temps-de-trajet"
+      titre={`Combien de temps tu passes en route${INSECABLE}?`}
+      phrase={"Le temps moyen, l'attente à l'arrêt, et les trajets que nous chronométrons."}
+      sommaire={[
+        ['ta-route', 'Ton temps'],
+        ['yopougon', 'Depuis Yopougon'],
+        ['quatrieme-pont', 'Le 4e pont'],
+        ['attente', "L'attente"],
+        ['dix-trajets', 'Les trajets à chronométrer'],
+      ]}
+      voisines={['transport', 'quartier', 'securite']}
+      methode={
+        <>
+          <p>
+            <b>Temps moyen</b>{INSECABLE}: les 33 et 78 minutes viennent de la Banque mondiale, en 2019. Le temps d'une famille est notre calcul{INSECABLE}: 33 minutes pour chacun des 6 trajets environ qu'elle fait en un jour.
+          </p>
+          <p>
+            <b>Yopougon</b>{INSECABLE}: un chercheur a roulé sur sept voies avec un chronomètre, de 6 h à 9 h et de 17 h à 20 h, du lundi au vendredi. L'étude ne dit pas combien de fois. Le 4e pont n'existait pas encore.
+          </p>
+          <p>
+            <b>Bassam, Bingerville, Dabou</b>{INSECABLE}: une thèse a interrogé 300 travailleurs. C'est ancien, et 100 personnes ne parlent pas pour toute une ville.
+          </p>
+          <p>
+            <b>Attente du bus</b>{INSECABLE}: 30 minutes en moyenne en 2013, écrit la Banque mondiale en 2019. C'est ancien, et le nombre de bus a changé depuis. Nous n'avons trouvé aucune moyenne plus récente, ni pour le gbaka, ni pour le wôrô-wôrô.
+          </p>
+          <p>
+            <b>Attentes racontées</b>{INSECABLE}: six cas lus dans la presse, un par article. Deux sont des articles d'opinion. Aucun ne vaut pour toute la ligne, ni pour tous les jours.
+          </p>
+          <p>
+            <b>Attentes relevées</b>{INSECABLE}: l'attente du milieu, par moyen et par moment, tous les arrêts ensemble. Mêmes règles que pour nos trajets. Le temps d'un trajet comprend déjà l'attente{INSECABLE}: ne l'ajoute pas une deuxième fois.
+          </p>
+          <p>
+            <b>Nos trajets</b>{INSECABLE}: le temps du milieu, attente comprise, pour le même trajet, au même moment et avec le même moyen. Nous choisissons {regles.trajets.nombre} trajets sur {regles.trajets.jours} jours au moins. Avec si peu de trajets, un jour de pluie ou un accident peut peser. Un temps de plus de {regles.age.find((a) => a.id === 'services')!.frais} mois est marqué ancien.
+          </p>
+        </>
+      }
+      sources={sourcesDuTempsDeTrajet(temps)}
+    >
+      <Rangee>
+        <TaRoute menages={temps.menages} />
+        <Yopougon yopougon={temps.yopougon} />
+      </Rangee>
+      <Rangee>
+        <Autour autour={temps.autour} assez={regles.reponses.groupe} />
+        <Pont pont={temps.pont} />
+      </Rangee>
+      <Rangee>
+        <Attente temps={temps} nos={nos} regles={regles} />
+      </Rangee>
+      <Rangee>
+        <DixTrajets nos={nos} regles={regles} />
+      </Rangee>
+    </PageSujet>
+  );
+}

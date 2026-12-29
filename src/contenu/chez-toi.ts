@@ -42,7 +42,7 @@ export function phraseDeLAge(age: number): string {
 }
 
 /** Ce que le pays produit en une seconde, en francs. */
-export const PRODUIT = { parSeconde: 1_841_000, annee: 2025, source: 'Banque mondiale, PIB', lien: '/calculs#chrono' } as const;
+export const PRODUIT = { parSeconde: 1_841_000, annee: 2025, source: 'Banque mondiale, PIB', lien: '/economie#chrono' } as const;
 
 export interface LigneDuMoment {
   nom: string;
@@ -105,7 +105,7 @@ export const SITUATIONS: readonly Situation[] = [
         lignes: { unite: 'F', liste: [{ nom: 'La bourse', de: 36_000 }, { nom: 'La rentrée en 6e', de: 46_000 }] },
         source: 'KOACI, la bourse scolaire',
         date: '2026-04-29',
-        lien: { vers: '/education#bourse-scolaire', nom: 'Les bourses' },
+        lien: { vers: '/etudes#bourse-scolaire', nom: 'Les bourses' },
       },
     ],
   },
@@ -131,7 +131,7 @@ export const SITUATIONS: readonly Situation[] = [
         lignes: { unite: 'F', liste: [{ nom: "L'inscription", de: 30_000 }, { nom: 'La bourse, par an', de: 240_000 }] },
         source: 'ErooambaHub, frais 2026-2027 ; Le Grand Frère, les bourses',
         date: '2026',
-        lien: { vers: '/education#universite', nom: "L'université et ses frais" },
+        lien: { vers: '/etudes#universite', nom: "L'université et ses frais" },
       },
       {
         titre: 'Après, dans la fonction publique',
@@ -195,7 +195,7 @@ export const SITUATIONS: readonly Situation[] = [
         calcul: true,
         source: 'Juriste CI, le SMIG ; Cleiss, cotisations ; Africa Paie RH, barèmes de paie 2026',
         date: '2026-10',
-        lien: { vers: '/calculs#paie', nom: 'La feuille de paie, ligne par ligne' },
+        lien: { vers: '/smig#paie', nom: 'La feuille de paie, ligne par ligne' },
       },
       {
         titre: 'Vivre en studio à Yopougon',
@@ -206,7 +206,7 @@ export const SITUATIONS: readonly Situation[] = [
         calcul: true,
         source: "Juriste CI, le SMIG ; Bulletin des prix de l'OCPV ; GuidePratiques.ci, louer à Abidjan ; CIE, tarifs des particuliers",
         date: '2026-12-20',
-        lien: { vers: '/calculs#smig', nom: 'Mets tes propres dépenses' },
+        lien: { vers: '/smig#smig', nom: 'Mets tes propres dépenses' },
       },
       {
         titre: 'Aller au travail en bus',

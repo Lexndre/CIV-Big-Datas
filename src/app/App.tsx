@@ -1,9 +1,10 @@
-import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
+import { adresse } from '../domaines/demenagements';
 import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_BESOINS, CHEMIN_COMPARER, CHEMIN_COUPURES, CHEMIN_DONNEES, CHEMIN_FICHE, CHEMIN_PAYS, CHEMIN_QUESTIONS, CHEMIN_TRAJET, cheminVille, PRATIQUES, REGISTRE } from '../domaines/registre';
-import { pageDomaine } from './prechargement';
 import { Accueil } from '../pages/Accueil/Accueil';
 import { Cadre } from './Cadre';
+import { pageDomaine } from './prechargement';
 import { Secours } from './Secours';
 
 const Domaine = lazy(pageDomaine);
@@ -34,7 +35,11 @@ function RetourEnHaut() {
 }
 
 function Pages() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
+  const ici = `${pathname}${search}${hash}`;
+  // Une page coupée ou renommée : l'ancien lien mène au bon endroit.
+  const la = adresse(ici);
+  if (la !== ici) return <Navigate to={la} replace />;
   return (
     <Secours chemin={pathname}>
       <Suspense fallback={<Cadre pleinEcran />}>

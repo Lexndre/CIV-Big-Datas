@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useParametre } from '../../app/useParametre';
 import { INSECABLE } from '../../contenu/format';
 import type { Ecoles as Donnees } from '../../data/types';
-import { NIVEAUX, anneeScolaire, classerRegions, elevesParClasse, type NiveauCompare } from '../../domaines/ecoles';
+import { anneeScolaire, classerRegions, elevesParClasse, NIVEAUX, type NiveauCompare } from '../../domaines/ecoles';
 import { taux } from '../../domaines/education';
 import { nombre } from '../../domaines/outils';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
@@ -12,7 +12,7 @@ import { NotreCalcul } from '../NotreCalcul';
 import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
-import { Quantite, lireNombre } from '../Quantite';
+import { lireNombre, Quantite } from '../Quantite';
 import styles from './Education.module.css';
 
 const MILLION = 1_000_000;
@@ -193,7 +193,7 @@ function Classes({ classes }: Donnees) {
   );
 }
 
-function Lire({ lire }: Donnees) {
+export function Lire({ lire }: Donnees) {
   const dernier = lire.liste.at(-1)!;
   return (
     <Bloc3D id="lire" fond="#1f57a4" encre="#ffffff" flex="1 1 340px" rang={1}>
@@ -269,9 +269,6 @@ export const Ecoles = ({ depart, ...donnees }: Donnees & { depart: string | null
     </div>
     <div className={prix.caisses}>
       <Classes {...donnees} />
-      <Lire {...donnees} />
-    </div>
-    <div className={prix.caisses}>
       <Batiments {...donnees} />
     </div>
   </section>

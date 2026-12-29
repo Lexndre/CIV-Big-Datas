@@ -1,34 +1,30 @@
 import { use, useId, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { Cadre } from '../../app/Cadre';
-import { useAncre } from '../../app/useAncre';
-import { NOM_SITE } from '../../contenu/accueil';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { Population as Donnees } from '../../data/types';
 import { jour, nombre } from '../../domaines/outils';
 import { auKilometre, entre, groupeDe, partFine, trouverVilles } from '../../domaines/population';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
-import { Contribuer } from '../Accueil/Contribuer';
-import { Entete } from '../Accueil/Entete';
-import { ListeSources } from '../ListeSources';
 import marche from '../Marche/Marche.module.css';
 import { NotreCalcul } from '../NotreCalcul';
+import { PageSujet, Rangee } from '../PageSujet';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
-import { Quantite, lireNombre } from '../Quantite';
-import { Tableau } from '../Tableau';
-import communs from '../pratique.module.css';
+import { lireNombre, Quantite } from '../Quantite';
 import { sourcesDeLaPopulation } from '../sources';
-import { Cultures } from './Cultures';
+import { Tableau } from '../Tableau';
 import { Evolution } from './Evolution';
 import styles from './Population.module.css';
 
 let lecture: Promise<Donnees> | null = null;
+
 const lire = () => (lecture ??= charger('population'));
 
 const REGION_PAR_DEFAUT = 'abidjan';
+
 const AGE_MAX = 120;
+
 const VILLES_MONTREES = 12;
 
 const Pays = ({ pays, ages: { groupes } }: Donnees) => (
@@ -224,90 +220,66 @@ export default function Population() {
   const donnees = use(lire());
   const [params] = useSearchParams();
   const ville = params.get('ville') ?? '';
-  useAncre();
   return (
-    <Cadre pleinEcran>
-      <title>{`Population · ${NOM_SITE}`}</title>
-      <Entete />
-      <main>
-        <div className={communs.ouverture}>
-          <div className={communs.accroche}>
-            <h1>Qui vit en Côte d'Ivoire{INSECABLE}?</h1>
-            <p>Recensement du {jour(donnees.pays.debut)}, le dernier en date.</p>
-            <p className={styles.sauts}>
-              <a href="#evolution">Voir comment ça change</a>
-              <a href="#cultures">Langues et cultures</a>
-            </p>
-          </div>
-          <div className={`${prix.caisses} ${styles.remplies}`}>
-            <Pays {...donnees} />
-            <Ages {...donnees} />
-          </div>
-          <div className={`${prix.caisses} ${styles.remplies}`}>
-            <Regions {...donnees} />
-          </div>
-          <div className={prix.caisses}>
-            <Villes key={ville} {...donnees} depart={ville} />
-          </div>
-          <Evolution {...donnees} />
-          <Cultures {...donnees} />
-        </div>
-
-        <div className={communs.fond}>
-          <section id="methode" className={communs.section}>
-            <h2>Méthode et sources</h2>
-            <div className={communs.explications}>
-              <p>
-                <b>Le recensement</b>{INSECABLE}: l'institut national de la statistique a compté tous les habitants fin 2021. Nous reprenons ses tableaux définitifs, publiés en 2023. Le pays a grandi depuis, ces nombres sont donc plus petits que ceux d'aujourd'hui.
-              </p>
-              <p>
-                <b>Ménage</b>{INSECABLE}: les personnes qui vivent ensemble et partagent les repas et les dépenses, parentes ou non.
-              </p>
-              <p>
-                <b>Régions</b>{INSECABLE}: le pays en compte 31, plus les districts d'Abidjan et de Yamoussoukro, que nous montrons avec elles. Nous calculons les habitants au km² avec les superficies de City Population.
-              </p>
-              <p>
-                <b>Villes</b>{INSECABLE}: le détail publié s'arrête à la sous-préfecture, qui réunit une ville et ses villages. La ville seule compte donc moins d'habitants. Abidjan réunit ici ses dix communes centrales{INSECABLE}; Anyama, Bingerville, Brofodoumé et Songon sont à part.
-              </p>
-              <p>
-                <b>Âges</b>{INSECABLE}: {nombre(donnees.ages.non_declare)} personnes n'ont pas donné le leur. Le portail du recensement affiche des âges un peu différents. Nous suivons le tableau officiel, dont le total tombe juste.
-              </p>
-              <p>
-                <b>Vivre en ville</b>{INSECABLE}: l'ANStat compte {nombre(donnees.pays.en_ville)} habitants en ville, soit {partFine(donnees.pays.en_ville / donnees.pays.habitants)}. En 2022, la presse avait annoncé 52,5{INSECABLE}%. Nous gardons le document officiel.
-              </p>
-              <p>
-                <b>Espérance de vie</b>{INSECABLE}: l'âge qu'atteindrait en moyenne un enfant né cette année-là, si les conditions de vie ne changeaient plus. Elle est basse quand beaucoup d'enfants meurent très jeunes.
-              </p>
-              <p>
-                <b>Année par année</b>{INSECABLE}: ce sont des estimations des Nations unies, reprises par la Banque mondiale. Elles diffèrent un peu des recensements{INSECABLE}: 60,3{INSECABLE}ans d'espérance de vie en 2021 au lieu de 61,2. Nous calculons le nombre de bébés avec le taux de natalité.
-              </p>
-              <p>
-                <b>Projections</b>{INSECABLE}: le scénario moyen de l'ANStat. Personne ne connaît l'avenir, prends-les comme un ordre de grandeur.
-              </p>
-              <p>
-                <b>Croissance des villes</b>{INSECABLE}: elle s'arrête à 2014, car nous n'avons pas encore le nombre de 2021 pour les villes sans leurs villages. Nous montrons celles qui dépassaient 100{INSECABLE}000 habitants en 2014.
-              </p>
-              <p>
-                <b>Langues</b>{INSECABLE}: une enquête d'Afrobaromètre en janvier 2024, auprès de {nombre(donnees.langues.personnes)} adultes. C'est un ordre de grandeur, pas un comptage. Fin 2021, la même question donnait {nombre(donnees.langues.francais_2021, 1)}{INSECABLE}% pour le français. Nous montrons les langues citées par au moins 1{INSECABLE}% des personnes.
-              </p>
-              <p>
-                <b>Prénoms</b>{INSECABLE}: ceux du jour de naissance chez les Baoulé, donnés à l'identique par trois sites. D'autres sources décalent tout d'un jour, et l'usage change d'un peuple à l'autre. Nous n'avons trouvé aucun classement officiel des prénoms les plus donnés dans le pays.
-              </p>
-              <p>
-                <b>Peuples</b>{INSECABLE}: les cinq groupes du recensement, d'après la réponse de chacun. S'y ajoutent {nombre(donnees.peuples.naturalises)} personnes naturalisées et {nombre(donnees.peuples.sans_precision)} sans précision. Les exemples viennent d'un article de Fraternité Matin et ne citent pas tous les peuples.
-              </p>
-              <p>
-                <b>Religions</b>{INSECABLE}: les parts portent sur les personnes de ce tableau, un peu moins nombreuses que tous les habitants en 2021. Les chrétiens réunissent {nombre(donnees.religions.catholiques)} catholiques et toutes les autres Églises.
-              </p>
-              <p>
-                <b>Nationalités</b>{INSECABLE}: les dix pays les plus représentés parmi ceux que l'ANStat détaille. Une personne née en Côte d'Ivoire peut avoir une autre nationalité. Projet indépendant, sans lien avec les services cités.
-              </p>
-            </div>
-            <ListeSources sources={sourcesDeLaPopulation(donnees)} />
-          </section>
-        </div>
-        <Contribuer />
-      </main>
-    </Cadre>
+    <PageSujet
+      id="population"
+      titre={`Qui vit en Côte d'Ivoire${INSECABLE}?`}
+      phrase={`Recensement du ${jour(donnees.pays.debut)}, le dernier en date.`}
+      sommaire={[
+        ['pays', 'Le pays'],
+        ['ages', 'Les âges'],
+        ['region', 'Ta région'],
+        ['villes', 'Les villes'],
+        ['evolution', 'Avec les années'],
+      ]}
+      voisines={['peuples', 'villes', 'famille']}
+      methode={
+        <>
+          <p>
+            <b>Le recensement</b>{INSECABLE}: l'institut national de la statistique a compté tous les habitants fin 2021. Nous reprenons ses tableaux définitifs, publiés en 2023. Le pays a grandi depuis, ces nombres sont donc plus petits que ceux d'aujourd'hui.
+          </p>
+          <p>
+            <b>Ménage</b>{INSECABLE}: les personnes qui vivent ensemble et partagent les repas et les dépenses, parentes ou non.
+          </p>
+          <p>
+            <b>Régions</b>{INSECABLE}: le pays en compte 31, plus les districts d'Abidjan et de Yamoussoukro, que nous montrons avec elles. Nous calculons les habitants au km² avec les superficies de City Population.
+          </p>
+          <p>
+            <b>Villes</b>{INSECABLE}: le détail publié s'arrête à la sous-préfecture, qui réunit une ville et ses villages. La ville seule compte donc moins d'habitants. Abidjan réunit ici ses dix communes centrales{INSECABLE}; Anyama, Bingerville, Brofodoumé et Songon sont à part.
+          </p>
+          <p>
+            <b>Âges</b>{INSECABLE}: {nombre(donnees.ages.non_declare)} personnes n'ont pas donné le leur. Le portail du recensement affiche des âges un peu différents. Nous suivons le tableau officiel, dont le total tombe juste.
+          </p>
+          <p>
+            <b>Vivre en ville</b>{INSECABLE}: l'ANStat compte {nombre(donnees.pays.en_ville)} habitants en ville, soit {partFine(donnees.pays.en_ville / donnees.pays.habitants)}. En 2022, la presse avait annoncé 52,5{INSECABLE}%. Nous gardons le document officiel.
+          </p>
+          <p>
+            <b>Espérance de vie</b>{INSECABLE}: l'âge qu'atteindrait en moyenne un enfant né cette année-là, si les conditions de vie ne changeaient plus. Elle est basse quand beaucoup d'enfants meurent très jeunes.
+          </p>
+          <p>
+            <b>Année par année</b>{INSECABLE}: ce sont des estimations des Nations unies, reprises par la Banque mondiale. Elles diffèrent un peu des recensements{INSECABLE}: 60,3{INSECABLE}ans d'espérance de vie en 2021 au lieu de 61,2. Nous calculons le nombre de bébés avec le taux de natalité.
+          </p>
+          <p>
+            <b>Projections</b>{INSECABLE}: le scénario moyen de l'ANStat. Personne ne connaît l'avenir, prends-les comme un ordre de grandeur.
+          </p>
+          <p>
+            <b>Croissance des villes</b>{INSECABLE}: elle s'arrête à 2014, car nous n'avons pas encore le nombre de 2021 pour les villes sans leurs villages. Nous montrons celles qui dépassaient 100{INSECABLE}000 habitants en 2014.
+          </p>
+        </>
+      }
+      sources={sourcesDeLaPopulation(donnees)}
+    >
+      <Rangee className={styles.remplies}>
+        <Pays {...donnees} />
+        <Ages {...donnees} />
+      </Rangee>
+      <Rangee className={styles.remplies}>
+        <Regions {...donnees} />
+      </Rangee>
+      <Rangee>
+        <Villes key={ville} {...donnees} depart={ville} />
+      </Rangee>
+      <Evolution {...donnees} />
+    </PageSujet>
   );
 }

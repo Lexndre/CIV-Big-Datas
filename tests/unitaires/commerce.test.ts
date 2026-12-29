@@ -59,8 +59,8 @@ it('la recherche trouve les produits, les pays et les mots', async () => {
   expect(new Set(tous.map((e) => e.id)).size).toBe(tous.length);
   const matiere = await CHARGEMENTS[0]!();
   const trouver = (q: string, groupe: string) => chercherPartout(matiere, q).find((g) => g.nom === groupe)?.resultats ?? [];
-  expect(trouver('importations riz', 'Commerce extérieur')[0]).toMatchObject({ lien: '/commerce-exterieur?sens=achats&produit=riz#produit' });
-  expect(trouver('client suisse', 'Commerce extérieur')[0]!.lien).toBe('/commerce-exterieur?pays=suisse#pays');
-  expect(trouver('ventes or 2019', 'Commerce extérieur')[0]!.lien).toBe('/commerce-exterieur?sens=ventes&produit=or&en=2019#produit');
+  expect(trouver('importations riz', 'Commerce avec le monde')[0]).toMatchObject({ lien: '/commerce-exterieur?sens=achats&produit=riz#produit' });
+  expect(trouver('client suisse', 'Commerce avec le monde')[0]!.lien).toBe('/commerce-exterieur?pays=suisse#pays');
+  expect(trouver('ventes or 2019', 'Commerce avec le monde')[0]!.lien).toBe('/commerce-exterieur?sens=ventes&produit=or&en=2019#produit');
   expect(trouver('balance commerciale', 'Mots expliqués')[0]!.lien).toBe('/commerce-exterieur#mot-balance-commerciale');
 });

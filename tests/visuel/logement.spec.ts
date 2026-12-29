@@ -32,7 +32,7 @@ test('mon budget dit où louer, et combien prévoir', async ({ page }) => {
 });
 
 test('je calcule un appareil et je remonte les années', async ({ page }) => {
-  await page.goto('/logement');
+  await page.goto('/eau-et-courant');
   const appareils = page.locator('#appareils');
   await appareils.getByRole('button', { name: 'Un climatiseur' }).click();
   await expect(appareils).toContainText(/pour 216\skWh/);
@@ -45,25 +45,5 @@ test('je calcule un appareil et je remonte les années', async ({ page }) => {
   await expect(annees).toContainText(/Le monde, la même année\s*55/);
   await expect(annees).toContainText(/Dix ans plus tôt\s*n\.d\./);
   await appareils.getByRole('link', { name: 'Calcule ta facture' }).click();
-  await expect(page).toHaveURL('/prix-officiels#electricite');
+  await expect(page).toHaveURL('/eau-et-courant#facture-courant');
 });
-
-for (const largeur of [360, 768])
-  test(`à ${largeur} px, rien ne déborde des caisses`, async ({ page }) => {
-    await page.setViewportSize({ width: largeur, height: 900 });
-    for (const choix of ['', '?lieu=sassandra-marahoue&question=terre&taille=trois&terrain=plateau&appareil=fer&zone=interieur&mesure=barrages']) {
-      await page.goto(`/logement${choix}`);
-      await expect(page.locator('#mots dt')).toHaveCount(12);
-      await page.evaluate(() => document.fonts.ready);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(largeur);
-      const { vus, trop } = await page.locator('main article').evaluateAll((caisses) => {
-        const morceaux = caisses.flatMap((c) => {
-          const face = c.lastElementChild!.getBoundingClientRect();
-          return [...c.lastElementChild!.querySelectorAll('h2, h3, strong, dt, dd, li, li span, li b, li small, button, input')].map((e) => ({ texte: e.textContent, droite: e.getBoundingClientRect().right - face.right + 18 }));
-        });
-        return { vus: morceaux.length, trop: morceaux.filter((m) => m.droite > 0) };
-      });
-      expect(vus).toBeGreaterThan(150);
-      expect(trop, choix).toEqual([]);
-    }
-  });

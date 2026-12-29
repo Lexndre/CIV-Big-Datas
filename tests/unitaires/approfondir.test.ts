@@ -82,10 +82,10 @@ it('les quatre villes trouvent leurs chiffres dans tout le site', async () => {
 it('la recherche mène aux nouveaux blocs', async () => {
   const matiere = await CHARGEMENTS[0]!();
   const liens = (q: string) => chercherPartout(matiere, q).flatMap((g) => g.resultats.map((r) => r.lien));
-  expect(liens('vaccin denguele')).toContain('/se-soigner#vaccins');
-  expect(liens('bourse doctorat')).toContain('/education#universite');
+  expect(liens('vaccin denguele')).toContain('/maladies#vaccins');
+  expect(liens('bourse doctorat')).toContain('/etudes#universite');
   expect(liens('ciment korhogo')).toContain('/logement?ville=korhogo#ciment');
   expect(liens('moutons')).toContain('/agriculture?bete=ovins#elevage');
-  expect(liens('nouchi gaou')).toContain('/culture#nouchi');
-  expect(liens('port san-pedro')).toContain('/grandes-villes?ville=san-pedro#faits');
+  expect(liens('nouchi gaou')).toContain('/peuples#nouchi');
+  expect(liens('port san-pedro')).toContain('/villes?ville=san-pedro#faits');
 });

@@ -57,12 +57,12 @@ it('écrit les villes et les dates simplement', () => {
 
 it('la recherche mène au prix de la bonne ville', async () => {
   const matiere = await CHARGEMENTS[0]!();
-  const groupe = (q: string) => chercherPartout(matiere, q).find((g) => g.nom === 'Prix du marché');
-  expect(groupe('riz')!.resultats[0]).toMatchObject({ nom: 'Riz importé à Abidjan\u00a0: 595\u00a0F', lien: '/prix-du-marche#abidjan' });
-  expect(groupe('prix du riz à Bouaké')!.resultats.map((r) => r.lien)).toEqual(['/prix-du-marche#bouake', '/prix-du-marche#bouake']);
+  const groupe = (q: string) => chercherPartout(matiere, q).find((g) => g.nom === 'Les prix');
+  expect(groupe('riz')!.resultats[0]).toMatchObject({ nom: 'Riz importé à Abidjan\u00a0: 595\u00a0F', lien: '/prix#abidjan' });
+  expect(groupe('prix du riz à Bouaké')!.resultats.map((r) => r.lien)).toEqual(['/prix#bouake', '/prix#bouake']);
   expect(groupe('viande')!.resultats[0]!.nom).toContain('Bœuf à Abidjan');
-  expect(groupe('pain')!.resultats[0]!.lien).toBe('/prix-du-marche#pain');
+  expect(groupe('pain')!.resultats[0]!.lien).toBe('/prix#pain');
   // Pas encore de prix : la page reste trouvable.
   expect(groupe('attiéké')).toBeUndefined();
-  expect(chercherPartout(matiere, 'attiéké').find((g) => g.nom === 'Sujets')!.resultats.map((r) => r.lien)).toEqual(['/prix-du-marche', '/cout-de-la-vie', '/metiers']);
+  expect(chercherPartout(matiere, 'attiéké').find((g) => g.nom === 'Sujets')!.resultats.map((r) => r.lien)).toEqual(['/prix', '/manger', '/metiers']);
 });

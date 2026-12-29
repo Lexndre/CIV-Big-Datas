@@ -1,16 +1,23 @@
-import { useState } from 'react';
+import { use, useState } from 'react';
 import { INSECABLE } from '../../contenu/format';
-import type { Population } from '../../data/types';
+import { charger } from '../../data/chargement';
+import type { Population, VieCulturelle } from '../../data/types';
 import { nombre, somme } from '../../domaines/outils';
 import { dixieme, jourDeNaissance, partFine } from '../../domaines/population';
 import { Bloc3D } from '../../ui/Bloc3D';
+import { Nouchi } from '../Culture/Nouchi';
 import marche from '../Marche/Marche.module.css';
+import { PageSujet, Rangee } from '../PageSujet';
 import { Preuve } from '../Preuve';
-import prix from '../Prix/Prix.module.css';
+import { sourcesDesPeuples } from '../sources';
 import styles from './Population.module.css';
+
+let lecture: Promise<[Population, VieCulturelle]> | null = null;
+const lire = () => (lecture ??= Promise.all([charger('population'), charger('culture')]));
 
 /** En dessous de 1 %, l'enquête compte trop peu de personnes pour les montrer ici. */
 const PART_MINIMUM = 1;
+
 const pourCent = (n: number) => `${dixieme(n)}${INSECABLE}%`;
 
 function Langues({ langues }: Population) {
@@ -186,17 +193,60 @@ const Nationalites = ({ pays, nationalites }: Population) => (
   </Bloc3D>
 );
 
-export const Cultures = (donnees: Population) => (
-  <section id="cultures" className={`${styles.evolution} ${styles.cultures}`}>
-    <h2>Langues et cultures</h2>
-    <div className={prix.caisses}>
-      <Prenoms {...donnees} />
-      <Langues {...donnees} />
-    </div>
-    <div className={prix.caisses}>
-      <Peuples {...donnees} />
-      <Religions {...donnees} />
-      <Nationalites {...donnees} />
-    </div>
-  </section>
-);
+export default function LesPeuples() {
+  const [donnees, culture] = use(lire());
+  return (
+    <PageSujet
+      id="peuples"
+      titre={`Quelles langues, quels peuples, quelles croyances${INSECABLE}?`}
+      phrase={"Ce qu'on parle, d'où viennent les prénoms, et qui vit ensemble dans le pays."}
+      sommaire={[
+        ['langues', 'Les langues'],
+        ['nouchi', 'Le nouchi'],
+        ['prenoms', 'Les prénoms'],
+        ['peuples', 'Les peuples'],
+        ['religions', 'Les religions'],
+        ['nationalites', 'Les nationalités'],
+      ]}
+      voisines={['population', 'traditions', 'famille']}
+      methode={
+        <>
+          <p>
+            <b>Langues</b>{INSECABLE}: une enquête d'Afrobaromètre en janvier 2024, auprès de {nombre(donnees.langues.personnes)} adultes. C'est un ordre de grandeur, pas un comptage. Fin 2021, la même question donnait {nombre(donnees.langues.francais_2021, 1)}{INSECABLE}% pour le français. Nous montrons les langues citées par au moins 1{INSECABLE}% des personnes.
+          </p>
+          <p>
+            <b>Prénoms</b>{INSECABLE}: ceux du jour de naissance chez les Baoulé, donnés à l'identique par trois sites. D'autres sources décalent tout d'un jour, et l'usage change d'un peuple à l'autre. Nous n'avons trouvé aucun classement officiel des prénoms les plus donnés dans le pays.
+          </p>
+          <p>
+            <b>Peuples</b>{INSECABLE}: les cinq groupes du recensement, d'après la réponse de chacun. S'y ajoutent {nombre(donnees.peuples.naturalises)} personnes naturalisées et {nombre(donnees.peuples.sans_precision)} sans précision. Les exemples viennent d'un article de Fraternité Matin et ne citent pas tous les peuples.
+          </p>
+          <p>
+            <b>Religions</b>{INSECABLE}: les parts portent sur les personnes de ce tableau, un peu moins nombreuses que tous les habitants en 2021. Les chrétiens réunissent {nombre(donnees.religions.catholiques)} catholiques et toutes les autres Églises.
+          </p>
+          <p>
+            <b>Nationalités</b>{INSECABLE}: les dix pays les plus représentés parmi ceux que l'ANStat détaille. Une personne née en Côte d'Ivoire peut avoir une autre nationalité.
+          </p>
+          <p>
+            <b>Le nouchi</b>{INSECABLE}: une langue de la rue change vite. Un mot d'ici peut avoir un autre sens dans ton quartier.
+          </p>
+        </>
+      }
+      sources={sourcesDesPeuples(donnees, culture)}
+    >
+      <div className={styles.cultures}>
+        <Rangee>
+          <Prenoms {...donnees} />
+          <Langues {...donnees} />
+        </Rangee>
+        <Rangee>
+          <Peuples {...donnees} />
+          <Religions {...donnees} />
+          <Nationalites {...donnees} />
+        </Rangee>
+      </div>
+      <Rangee>
+        <Nouchi {...culture} />
+      </Rangee>
+    </PageSujet>
+  );
+}

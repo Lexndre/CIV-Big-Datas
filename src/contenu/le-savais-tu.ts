@@ -61,7 +61,7 @@ export const QUESTIONS: readonly QuestionDuJour[] = [
     preuve: 'gros et musclé',
     source: "Congrès mondial de linguistique française, le nouchi",
     date: '2018',
-    lien: '/culture#nouchi',
+    lien: '/peuples#nouchi',
   },
   {
     question: 'En quelle année le pays a-t-il été le plus riche, par habitant\u00a0?',
@@ -72,7 +72,7 @@ export const QUESTIONS: readonly QuestionDuJour[] = [
     preuve: '1978',
     source: 'Banque mondiale, PIB',
     date: '1978',
-    lien: '/calculs#parcours',
+    lien: '/economie#parcours',
   },
   {
     question: 'Combien de lignes mobiles compte-t-on pour 100 habitants\u00a0?',
@@ -94,7 +94,7 @@ export const QUESTIONS: readonly QuestionDuJour[] = [
     preuve: '3',
     source: "Wikipedia, équipe de football de Côte d'Ivoire",
     date: '2026',
-    lien: '/culture#can',
+    lien: '/sport#can',
   },
   {
     question: "Sur 100 écoles primaires, combien ont l'électricité\u00a0?",
@@ -116,7 +116,7 @@ export const QUESTIONS: readonly QuestionDuJour[] = [
     preuve: '2\u00a0h\u00a005',
     source: 'Juriste CI, le SMIG',
     date: '2026-12-01',
-    lien: '/calculs#temps',
+    lien: '/smig#temps',
   },
   {
     question: 'Quelle part du pays est encore couverte de forêt\u00a0?',
@@ -138,7 +138,7 @@ export const QUESTIONS: readonly QuestionDuJour[] = [
     preuve: 'Kouamé',
     source: 'Rezo-Ivoire, les noms baoulé',
     date: '2026-12-25',
-    lien: '/population#prenoms',
+    lien: '/peuples#prenoms',
   },
   {
     question: 'Sur 100 adultes, combien ont épargné avec une tontine en 2024\u00a0?',
@@ -226,7 +226,7 @@ export const QUESTIONS: readonly QuestionDuJour[] = [
     preuve: '30',
     source: "Wikipédia, championnat de Côte d'Ivoire",
     date: '2026',
-    lien: '/culture?club=asec#clubs',
+    lien: '/sport?club=asec#clubs',
   },
   {
     question: 'Quelle ville était la capitale juste avant Abidjan\u00a0?',
@@ -237,7 +237,7 @@ export const QUESTIONS: readonly QuestionDuJour[] = [
     preuve: 'Après Bingerville',
     source: "Wikipédia, histoire de la Côte d'Ivoire",
     date: '1934',
-    lien: '/culture?annee=1934#annee',
+    lien: '/traditions?annee=1934#annee',
   },
   {
     question: 'En moyenne, combien de temps le courant a-t-il été coupé en 2025\u00a0?',
@@ -248,7 +248,7 @@ export const QUESTIONS: readonly QuestionDuJour[] = [
     preuve: '18,6\u00a0heures',
     source: 'CI-ENERGIES, chiffres clés 2025',
     date: '2025',
-    lien: '/logement#courant',
+    lien: '/eau-et-courant#courant',
   },
   {
     question: "Sur 100 emplois, combien n'ont aucune protection sociale\u00a0?",
@@ -303,7 +303,7 @@ export const QUESTIONS: readonly QuestionDuJour[] = [
     preuve: '32,1\u00a0%',
     source: 'Afrobaromètre, enquête de janvier 2024',
     date: '2024-01-16',
-    lien: '/population#langues',
+    lien: '/peuples#langues',
   },
   {
     question: "Sur 100 députés à l'Assemblée nationale, combien sont des femmes\u00a0?",
@@ -314,7 +314,7 @@ export const QUESTIONS: readonly QuestionDuJour[] = [
     preuve: '13,4\u00a0%',
     source: 'Banque mondiale, femmes au Parlement',
     date: '2025',
-    lien: '/vie-publique#femmes',
+    lien: '/qui-fait-quoi#femmes',
   },
   {
     question: 'Combien de volailles y a-t-il dans le pays\u00a0?',
@@ -336,7 +336,7 @@ export const QUESTIONS: readonly QuestionDuJour[] = [
     preuve: '5',
     source: "Olympedia, Côte d'Ivoire",
     date: '2024-09',
-    lien: '/culture#medailles',
+    lien: '/sport#medailles',
   },
   {
     question: 'Sur 100\u00a0foyers, combien cuisinent au bois\u00a0?',

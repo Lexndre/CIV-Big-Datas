@@ -8,6 +8,16 @@
   list-style: none;
 }
 
+.parts.colonnes {
+  display: block;
+  columns: 2 300px;
+  column-gap: 36px;
+}
+
+.colonnes li {
+  break-inside: avoid;
+}
+
 .parts li {
   display: grid;
   grid-template-columns: 1fr auto;

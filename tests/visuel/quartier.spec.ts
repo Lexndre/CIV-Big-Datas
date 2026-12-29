@@ -31,7 +31,7 @@ test('je note une coupure, même page fermée, puis je mesure internet', async (
   await page.getByText('Tu as oublié de toucher').click();
   await page.getByRole('button', { name: 'Garder cette coupure' }).click();
   await expect(page.locator('#carnet')).toContainText("Choisis le courant ou l'eau.");
-  await page.getByLabel('Quoi').selectOption('eau');
+  await page.getByLabel('Quoi ?').selectOption('eau');
   await page.getByLabel('Quel jour').fill('2027-01-01');
   await page.getByLabel('Parti à').fill('22:00');
   await page.getByLabel('Revenu à').fill('06:00');

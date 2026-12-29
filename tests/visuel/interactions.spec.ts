@@ -4,7 +4,7 @@ const DOMAINES = [
   ['Banques', '/banques', 'Où sont les guichets bancaires\u00a0?'],
   ['Pharmacies', '/pharmacies', 'Qui a une pharmacie près de chez soi\u00a0?'],
   ['Supermarchés', '/supermarches', 'Qui remplit nos paniers\u00a0?'],
-  ['Santé', '/sante', 'Où se faire soigner\u00a0?'],
+  ['Hôpitaux et cliniques', '/sante', 'Où se faire soigner\u00a0?'],
 ] as const;
 
 const etats = (page: Page, selecteur: string) =>
@@ -67,7 +67,7 @@ test('sans animation si le visiteur le demande', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-  await expect(page.getByRole('group', { name: /santé et école 4.119, argent et courses 957.*papiers et droits 4 pages.*pays et habitants/i })).toBeVisible();
+  await expect(page.getByRole('group', { name: /santé et école 4.119, argent et courses 957.*papiers et droits 5 pages.*pays et habitants/i })).toBeVisible();
   await expect(page.locator('article').last()).toHaveCSS('opacity', '1');
 });
 
@@ -108,7 +108,7 @@ for (const width of [360, 390, 768, 1024, 1280, 1920]) {
   });
 }
 
-const ARRETS: Record<string, string> = { Banques: 'Argent et courses', Pharmacies: 'Santé et école', Supermarchés: 'Argent et courses', Santé: 'Santé et école' };
+const ARRETS: Record<string, string> = { Banques: 'Argent et courses', Pharmacies: 'Santé et école', Supermarchés: 'Argent et courses', 'Hôpitaux et cliniques': 'Santé et école' };
 
 test('le menu mène aux quatre domaines, puis au catalogue', async ({ page }) => {
   page.setDefaultTimeout(5000);
@@ -161,7 +161,7 @@ test('sur téléphone, le menu montre les familles, puis les pages de celle qu�
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   await menu.getByRole('button', { name: 'Papiers et droits' }).click();
-  await expect(menu.getByRole('link', { name: 'Démarches', exact: true })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Papiers', exact: true })).toBeVisible();
   await expect(menu.getByRole('button', { name: 'Argent et courses' })).toBeHidden();
   await menu.getByRole('button', { name: 'Toutes les familles' }).click();
   // Le clavier reste sur la famille qu'on quitte.
@@ -187,8 +187,8 @@ test('« Urgences » se voit partout, sans ouvrir le menu', async ({ page }) => 
 const FAMILLES = [
   ['Santé et école', 'Pharmacies', '/pharmacies'],
   ['Argent et courses', 'Banques', '/banques'],
-  ['Papiers et droits', 'Démarches', '/demarches'],
-  ['Culture et sorties', 'Culture et sport', '/culture'],
+  ['Papiers et droits', 'Papiers', '/demarches'],
+  ['Culture et sorties', 'Musique et cinéma', '/musique'],
 ] as const;
 
 for (const ecran of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
@@ -236,9 +236,9 @@ test('les caisses marchent au clavier et sans animation', async ({ page }) => {
   await expect(caisse).toBeFocused();
   await expect(caisse.locator('[data-ajout]').first()).toHaveCSS('opacity', '1');
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('link', { name: 'Prix officiels', exact: true })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Les prix', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL('/prix-officiels');
+  await expect(page).toHaveURL('/prix');
 });
 
 test('une caisse ouverte dans un nouvel onglet montre sa famille', async ({ page }) => {

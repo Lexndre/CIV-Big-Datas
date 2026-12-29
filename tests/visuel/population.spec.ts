@@ -34,20 +34,20 @@ test('un lien ouvre directement une région ou une ville', async ({ page }) => {
 
 test('je regarde l’année de ma naissance, au clavier ou sur la courbe', async ({ page }) => {
   await page.goto('/population');
-  await page.getByRole('link', { name: 'Voir comment ça change' }).click();
+  await page.getByRole('link', { name: 'Avec les années' }).click();
   const caisse = page.locator('#annee');
-  await expect(caisse).toBeInViewport();
+  await expect(page.locator('#evolution')).toBeInViewport();
   await expect(caisse).toContainText(/En 1990, le pays comptait 12,2\smillions d'habitants/);
-  await page.getByLabel('Année').fill('1960');
+  await page.getByLabel('Année', { exact: true }).fill('1960');
   await expect(caisse).toContainText(/37,2\sans/);
-  await page.getByLabel('Année').fill('19');
+  await page.getByLabel('Année', { exact: true }).fill('19');
   await expect(caisse).toContainText('Écris une année entre 1960 et 2024.');
   // Tout à droite de la courbe : la dernière année.
   const zone = (await caisse.locator('svg').first().boundingBox())!;
   await page.mouse.click(zone.x + 2, zone.y + 40);
-  await expect(page.getByLabel('Année')).toHaveValue('1960');
+  await expect(page.getByLabel('Année', { exact: true })).toHaveValue('1960');
   await page.mouse.click(zone.x + zone.width - 2, zone.y + 40);
-  await expect(page.getByLabel('Année')).toHaveValue('2024');
+  await expect(page.getByLabel('Année', { exact: true })).toHaveValue('2024');
   await expect(caisse).toContainText(/62,1\sans/);
 });
 
@@ -72,8 +72,8 @@ test('sur un petit téléphone, rien ne déborde des caisses', async ({ page }) 
 });
 
 test('je trouve mon prénom baoulé avec ma date de naissance', async ({ page }) => {
-  await page.goto('/population');
-  await page.getByRole('link', { name: 'Langues et cultures' }).click();
+  await page.goto('/peuples');
+  await page.getByRole('link', { name: 'Les prénoms' }).click();
   const caisse = page.locator('#prenoms');
   await expect(caisse).toBeInViewport();
   await page.getByLabel('Ta date de naissance').fill('2000-02-29');

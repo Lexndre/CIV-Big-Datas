@@ -1,7 +1,8 @@
+import { surLesPages } from './trouver';
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { NIVEAUX, classerRegions, elevesParClasse, listeEcoles } from '../../src/domaines/ecoles';
-import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
+import { CHARGEMENTS } from '../../src/recherche/moteur';
 
 const somme = (nombres: number[]) => nombres.reduce((t, n) => t + n, 0);
 
@@ -43,9 +44,9 @@ it('la recherche mène à la bonne rentrée et à la bonne région', async () =>
   const liste = listeEcoles(await charger('ecoles'));
   expect(new Set(liste.map((e) => e.id)).size).toBe(liste.length);
   const matiere = await CHARGEMENTS[0]!();
-  const trouver = (q: string) => chercherPartout(matiere, q).find((g) => g.nom === 'Écoles et élèves')?.resultats ?? [];
+  const trouver = (q: string) => surLesPages(matiere, q, 'École et examens', 'Études et formation');
   expect(trouver('élèves primaire')[0]).toMatchObject({ nom: 'Élèves, primaire, 2024-2025\u00a0: 5\u00a0056\u00a0647', lien: '/education?rentree=2024#rentree' });
   expect(trouver('école poro').map((r) => r.lien)).toContain('/education?region=poro#region');
-  expect(trouver('alphabétisation')[0]!.lien).toBe('/education#lire');
+  expect(trouver('alphabétisation')[0]!.lien).toBe('/etudes#lire');
   expect(trouver('électricité école')[0]!.lien).toBe('/education#batiments');
 });

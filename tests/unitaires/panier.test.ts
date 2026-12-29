@@ -1,8 +1,9 @@
+import { surLesPages } from './trouver';
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { avecUnSmig, classerPar, listePaniers, mesures, panier, paniers, prixIci, regionDe, sans } from '../../src/domaines/panier';
 import { marmite, type BasesDuMois } from '../../src/domaines/smig';
-import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
+import { CHARGEMENTS } from '../../src/recherche/moteur';
 
 const bases = async (): Promise<BasesDuMois> => ({
   budget: await charger('budget-du-mois'),
@@ -65,7 +66,7 @@ it('la recherche mène à la marmite de ma ville', async () => {
   const liste = listePaniers(await bases());
   expect(new Set(liste.map((c) => c.id)).size).toBe(liste.length);
   const matiere = await CHARGEMENTS[0]!();
-  const trouver = (demande: string) => chercherPartout(matiere, demande).find((g) => g.nom === 'Nos calculs')?.resultats ?? [];
-  expect(trouver('nourriture du mois korhogo')[0]?.lien).toBe('/calculs?ville=korhogo#ici');
+  const trouver = (demande: string) => surLesPages(matiere, demande, 'Vivre avec le SMIG');
+  expect(trouver('nourriture du mois korhogo')[0]?.lien).toBe('/smig?ville=korhogo#ici');
   expect(trouver('smig man')).toBeDefined();
 });

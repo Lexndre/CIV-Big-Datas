@@ -17,8 +17,8 @@ import commune from '../Abidjan/Commune.module.css';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
 import { ListeSources } from '../ListeSources';
-import { Preuve } from '../Preuve';
 import communs from '../pratique.module.css';
+import { Preuve } from '../Preuve';
 import { sourcesDuPays } from '../sources';
 import styles from './Pays.module.css';
 
@@ -186,7 +186,7 @@ export default function Pays() {
                   Les quartiers de {v.nom}
                 </Link>
               ))}
-              <Link to="/grandes-villes">San-Pédro, Korhogo, Daloa et Man</Link>
+              <Link to="/villes">San-Pédro, Korhogo, Daloa et Man</Link>
             </div>
           </div>
         </div>

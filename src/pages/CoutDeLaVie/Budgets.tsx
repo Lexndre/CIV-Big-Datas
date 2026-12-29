@@ -4,7 +4,7 @@ import { INSECABLE } from '../../contenu/format';
 import { preuveDuCalcul } from '../../domaines/calculs';
 import { arrondir } from '../../domaines/economie';
 import { enPart, francs } from '../../domaines/outils';
-import { bourseDuMois, compte, preuveDeLaVie, preuveDesVies, rentree, vies, type BasesDesVies, type Vie } from '../../domaines/vies';
+import { compte, preuveDeLaVie, preuveDesVies, rentree, vies, type BasesDesVies, type Vie } from '../../domaines/vies';
 import { Bloc3D } from '../../ui/Bloc3D';
 import smig from '../Calculs/Smig.module.css';
 import { Choix, Faits } from '../Culture/Faits';
@@ -103,23 +103,6 @@ function Rentree({ bases }: { bases: BasesDesVies }) {
   );
 }
 
-function Bourse({ bases }: { bases: BasesDesVies }) {
-  const { etudes, chambre } = bases.cout;
-  return (
-    <Bloc3D id="bourse" fond="#1f57a4" encre="#ffffff" flex="1 1 340px" rang={3}>
-      <h2>La bourse, par mois</h2>
-      <Faits
-        lignes={[
-          ...etudes.bourses.map((b) => [<>{b.nom}<small>{francs(b.par_an)} par an</small></>, francs(bourseDuMois(b.par_an))] as const),
-          [<>Une chambre en cité<small>À deux ou seul, prix de 2013</small></>, `${francs(chambre.double)} ou ${francs(chambre.seule)}`],
-        ]}
-      />
-      <p>Tout le monde n'a pas la bourse. Il existe aussi un secours de {francs(etudes.secours)} par an, sur dossier.</p>
-      <NotreCalcul p={preuveDuCalcul(etudes, chambre)}>La bourse d'un an ÷ 12. Elle est payée tous les trois mois.</NotreCalcul>
-    </Bloc3D>
-  );
-}
-
 function Pension({ bases }: { bases: BasesDesVies }) {
   const { retraite, retraites } = bases.cout;
   return (
@@ -150,13 +133,10 @@ export const Budgets = ({ bases }: { bases: BasesDesVies }) => (
     <div className={prix.caisses}>
       <Journees bases={bases} />
       <Rentree bases={bases} />
-    </div>
-    <div className={prix.caisses}>
-      <Bourse bases={bases} />
       <Pension bases={bases} />
     </div>
     <p>
-      Tu travailles au SMIG{INSECABLE}? <Link to="/calculs#smig" className={styles.vers}>Compte ce qui te reste à la fin du mois</Link>
+      Tu travailles au SMIG{INSECABLE}? <Link to="/smig" className={styles.vers}>Compte ce qui te reste à la fin du mois</Link>
     </p>
   </section>
 );

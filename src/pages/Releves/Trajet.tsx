@@ -10,8 +10,8 @@ import { CHEMIN_TRAJET } from '../../domaines/registre';
 import { avancementDesTrajets, duree, enTrajet, fichierDesTrajets, minutes, momentDe, nomDuMoment, relireChrono, relireTrajets, verifierTrajet, type Chrono, type ErreursTrajet, type SaisieTrajet, type Trajet as UnTrajet } from '../../domaines/trajets';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Entete } from '../Accueil/Entete';
-import prix from '../Prix/Prix.module.css';
 import communs from '../pratique.module.css';
+import prix from '../Prix/Prix.module.css';
 import { Case } from './Case';
 import fiches from './Fiche.module.css';
 import { usePageGardee } from './horsReseau';
@@ -321,7 +321,7 @@ export default function Trajet() {
                 ))}
               </ol>
               <p>
-                <Link to="/transport#dix-trajets" className={fiches.lien}>
+                <Link to="/temps-de-trajet#dix-trajets" className={fiches.lien}>
                   Voir les trajets que nous cherchons
                 </Link>
               </p>

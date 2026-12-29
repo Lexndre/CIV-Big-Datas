@@ -43,7 +43,7 @@ it('trouve les chiffres et les listes du pays', () => {
 it('ne montre jamais une valeur inventée', () => {
   expect(JSON.stringify(chercherPartout(tout, "loyer d'un deux-pièces"))).not.toContain("Loyer d'un deux-pièces");
   // Les vrais loyers sont dans le groupe du logement, et nulle part ailleurs.
-  expect(groupe('loyer', 'Logement, eau et énergie')!.total).toBeGreaterThan(0);
+  expect(groupe('loyer', 'Logement')!.total).toBeGreaterThan(0);
   expect(groupe('loyer', 'Chiffres')).toBeUndefined();
   expect(groupe('réussite au bac', 'Chiffres')).toBeUndefined();
 });

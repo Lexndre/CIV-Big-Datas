@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('la facture suit ce que j’écris', async ({ page }) => {
-  await page.goto('/prix-officiels');
+  await page.goto('/eau-et-courant');
   const elec = page.getByRole('article', { name: 'Électricité' });
   await elec.getByLabel('Kilowattheures en 2 mois').fill('80');
   // 80 × 31,72 + 614,90 + 100 + 80 × (3 + 2,5)
@@ -21,7 +21,7 @@ test('la facture suit ce que j’écris', async ({ page }) => {
 
 test('un prix du mois passé est signalé', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-31T12:00:00Z'));
-  await page.goto('/prix-officiels');
+  await page.goto('/prix');
   await expect(page.getByText('En décembre 2026', { exact: true })).toHaveCount(2);
   await page.clock.setFixedTime(new Date('2027-01-01T12:00:00Z'));
   await page.reload();
@@ -44,8 +44,8 @@ test('sur un petit écran d’ordinateur, toutes les familles se voient dès l�
 
 test('sur un petit téléphone, les tableaux ne débordent pas de leur caisse', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto('/prix-officiels');
-  await expect(page.getByRole('table')).toHaveCount(4);
-  const trop = await page.getByRole('table').evaluateAll((tables) => tables.map((t) => t.getBoundingClientRect().right - t.parentElement!.querySelector('h2, h3')!.getBoundingClientRect().right));
+  await page.goto('/prix');
+  await expect(page.getByRole('table')).toHaveCount(6);
+  const trop = await page.getByRole('table').evaluateAll((tables) => tables.map((t) => t.getBoundingClientRect().right - t.closest('article')!.lastElementChild!.getBoundingClientRect().right));
   for (const d of trop) expect(d).toBeLessThanOrEqual(1);
 });

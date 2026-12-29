@@ -11,7 +11,7 @@ import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 
-function Universite({ universite: u }: Education) {
+export function Universite({ universite: u }: Education) {
   const [voulu, choisir] = useParametre('etude');
   const niveau = u.niveaux.find((n) => n.id === voulu) ?? u.niveaux[0]!;
   return (
@@ -37,8 +37,8 @@ function Universite({ universite: u }: Education) {
   );
 }
 
-const Technique = ({ technique: t }: Education) => (
-  <Bloc3D id="technique" fond="#1b6f80" encre="#ffffff" flex="1 0 auto" rang={1}>
+export const Technique = ({ technique: t }: Education) => (
+  <Bloc3D id="technique" fond="#1b6f80" encre="#ffffff" flex="1.3 1 380px" rang={1}>
     <h2>Apprendre un métier à l'école</h2>
     <div className={population.total}>
       <GrosChiffre taille={48}>{nombre(t.eleves)}</GrosChiffre>
@@ -54,7 +54,7 @@ const Technique = ({ technique: t }: Education) => (
   </Bloc3D>
 );
 
-const Bourse = ({ bourse_scolaire: b }: Education) => (
+export const Bourse = ({ bourse_scolaire: b }: Education) => (
   <Bloc3D id="bourse-scolaire" fond="#f5b32a" encre="#2b1a2e" flex="1 0 auto" rang={2}>
     <h2>La bourse au collège et au lycée</h2>
     <div className={population.total}>
@@ -64,17 +64,4 @@ const Bourse = ({ bourse_scolaire: b }: Education) => (
     <p>En avril 2026, l'État a dit avoir entendu la demande de l'augmenter, sans donner de date.</p>
     <Preuve p={b} />
   </Bloc3D>
-);
-
-export const Apres = (education: Education) => (
-  <section id="apres" className={population.evolution}>
-    <h2>Université, bourses et technique</h2>
-    <div className={prix.caisses}>
-      <Universite {...education} />
-      <div className={famille.pile}>
-        <Technique {...education} />
-        <Bourse {...education} />
-      </div>
-    </div>
-  </section>
 );

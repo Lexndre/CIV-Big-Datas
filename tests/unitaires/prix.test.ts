@@ -49,10 +49,10 @@ it('le calcul de l’eau suit les tranches du décret', async () => {
 it('la recherche mène au bon prix', async () => {
   const matiere = await CHARGEMENTS[0]!();
   const premier = (q: string) => chercherPartout(matiere, q)[0]!.resultats[0]!;
-  expect(premier('prix essence')).toMatchObject({ nom: 'Super sans plomb\u00a0: 905\u00a0F', lien: '/prix-officiels#carburant' });
-  expect(premier('smic').lien).toBe('/prix-officiels#smig');
+  expect(premier('prix essence')).toMatchObject({ nom: 'Super sans plomb\u00a0: 905\u00a0F', lien: '/prix#carburant' });
+  expect(premier('smic').lien).toBe('/smig#montant');
   expect(premier('gaz b6').nom).toContain('2\u00a0000\u00a0F');
-  expect(premier('prix eau').lien).toBe('/prix-officiels#eau');
+  expect(premier('prix eau').lien).toBe('/eau-et-courant#facture-eau');
   // Le numéro de la SODECI reste en tête, les prix viennent aussi.
-  expect(chercherPartout(matiere, 'facture eau').map((g) => g.nom)).toContain('Prix officiels');
+  expect(chercherPartout(matiere, 'facture eau').map((g) => g.nom)).toContain('Eau et courant');
 });
