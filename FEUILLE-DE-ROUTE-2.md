@@ -696,14 +696,14 @@ Voici, partie par partie, les chiffres que le site montrera. La page « Toutes l
 | 10.2 | Prix du mètre carré de terrain | commune, ville | **jusqu'à 30 000 F** (Abobo, estimation) |
 | 10.2 | Terrains avec un titre | région | à chercher |
 | 10.3 | Prix du sac de ciment | ville | **4 850 F** (Abidjan) |
-| 10.3 | Coût d'une maison de 3 pièces | ville | à calculer |
+| 10.3 | Coût d'une maison de 3 pièces | ville | **9 à 18 millions F** pour 60 m² (estimation) |
 | 10.4 | Logements qui manquent | pays | **plus de 800 000** |
 | 10.4 | Logements sociaux livrés | programme, par an | **environ 37 000** |
 | 10.6 | Familles qui ont le courant | pays, région | **74 foyers sur 100** (2021) |
 | 10.6 | Heures sans courant par an | pays, puis commune | **18,6 heures** |
-| 10.7 | Prix d'une installation solaire et années pour la rentabiliser | taille | à calculer |
+| 10.7 | Prix d'une installation solaire et années pour la rentabiliser | taille | **1,1 à 1,7 million F**, 12 ans au mieux (prix du Burkina Faso) |
 | 10.8 | Familles qui ont l'eau chez elles | pays, région | **57 foyers sur 100** (2021) |
-| 10.8 | Prix d'une barrique d'eau | quartier, ville | à relever |
+| 10.8 | Prix d'une barrique d'eau | quartier, ville | **200 F** le bidon de 20 litres (Anyama) ; barrique à relever |
 | 10.9 | Familles qui ont des toilettes sûres | région, ville et village | **64 foyers sur 100** (2021) |
 | 10.10 | Habitants qui cuisinent au gaz ou à l'électricité | région, charbon et bois aussi | **48 %** (2024) |
 | 10.11 | Électricité produite par an | gaz, barrages, soleil | **14 720 GWh** |
@@ -1553,6 +1553,8 @@ Puis le **chantier 38**, la grande relecture, et le **chantier 17**, la mise en 
 | 2 | **Terrain et construction** (nouvelle) | 10.2 Acheter un terrain sans se faire avoir ★ ; 10.3 Construire ★ |
 | 3 | **Eau et courant** | 10.6 Le courant ; 10.8 L'eau ; 10.9 Toilettes et égouts ; 10.10 Cuisiner ; 10.11 D'où vient l'énergie |
 | 4 | **Mon quartier** | 11.13 Marcher et rouler à vélo |
+
+**Fait le 29 décembre 2026** : « Terrain et construction » ouvre avec douze blocs : les étapes, ce que vaut chaque papier, les pièges, les frais, la règle des villages, le permis, et le coût d'une maison de trois pièces. Le prix des terrains et le ciment ont quitté « Logement » pour s'y installer ; les anciens liens suivent. « Logement » dit qui paie l'agence, où l'État construit, et ce que deviennent les déguerpis (deux sources, deux comptes différents). « Eau et courant » montre dix ans de production, le prix du bidon, de la vidange et du solaire. « Mon quartier » parle des piétons et du vélo. Il manque le prix de la brique, du fer et du sable, et la liste des trottoirs et des pistes.
 
 **Ton rôle** : relever des loyers payés pour de vrai.  
 **Fini quand** : les étapes et les pièges de l'achat d'un terrain sont écrits, et une maison de trois pièces a un coût calculé.

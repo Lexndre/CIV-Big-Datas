@@ -1,0 +1,127 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "eco": {
+      "nom": "Économie ivoirienne, l’électricité",
+      "adresse": "https://economie-ivoirienne.ci/activites-sectorielles/electricite.html",
+      "date": "2025"
+    },
+    "rfi": {
+      "nom": "RFI, la pénurie d’eau à Anyama",
+      "adresse": "https://fr.allafrica.com/stories/202604060273.html",
+      "date": "2026-04-06"
+    },
+    "bnt": {
+      "nom": "BNTIC, prix du solaire au Burkina Faso",
+      "adresse": "https://bntic.com/solaire/prix/",
+      "date": "2026"
+    },
+    "frat": {
+      "nom": "Fraternité Matin, les vidangeurs",
+      "adresse": "https://www.fratmat.info/article/2637637/societe/reportageentretien-nettoyage-des-fosses-septiques-dans-le-quotidien-des-pompiers-du-confort",
+      "date": "2025-10"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["D’où vient le courant", "les tableaux du ministère, de 2015 à 2024."],
+    ["L’eau au bidon et la vidange", "un seul reportage pour chacun. Notés D, en attendant tes prix."],
+    ["Le solaire à la maison", "les prix trouvés pour la Côte d’Ivoire vont du simple au triple sans dire ce qu’ils comprennent. Nous montrons donc ceux d’un vendeur du Burkina Faso, qui les détaille. Noté D."]
+  ],
+  "parties": [
+    {
+      "id": "energie",
+      "titre": "Le courant, année par année",
+      "blocs": [
+        {
+          "id": "sources-courant",
+          "titre": "Le gaz monte plus vite que l’eau",
+          "gros": {
+            "valeur": "13 919 GWh",
+            "phrase": "produits en 2024. En 2015, c’était 8 608."
+          },
+          "courbe": {
+            "unite": "GWh",
+            "depuis": 2015,
+            "series": [
+              [
+                "Gaz et pétrole",
+                [7255, 8543, 7894, 7028, 7125, 7828, 8793, 9281, 10119, 10457]
+              ],
+              [
+                "Barrages",
+                [1353, 1529, 2047, 2962, 3480, 3376, 2627, 2864, 3200, 3411]
+              ]
+            ]
+          },
+          "texte": "Le pays vise 45 % d’énergie qui se renouvelle en 2030 : l’eau, le soleil et les restes des champs.",
+          "debut": "2024",
+          "mots": "production électricité gaz solaire hydraulique thermique mix",
+          "sources": ["eco"]
+        }
+      ]
+    },
+    {
+      "id": "sans-robinet",
+      "titre": "Quand il n’y a pas de tuyau",
+      "blocs": [
+        {
+          "id": "bidon",
+          "titre": "L’eau au bidon coûte cher",
+          "gros": {
+            "valeur": "200 F",
+            "phrase": "le bidon de 20 litres livré en tricycle, à Anyama, en avril 2026."
+          },
+          "calcul": {
+            "phrase": "Un mètre cube, c’est 50 bidons : {r} F. Au robinet, le même mètre cube coûte quelques centaines de francs.",
+            "compte": "50 * 200"
+          },
+          "lien": ["Le prix de l’eau au robinet", "#facture-eau"],
+          "fiabilite": "D",
+          "debut": "2026-04",
+          "mots": "bidon eau tricycle pénurie barrique vendeur eau",
+          "sources": ["rfi"]
+        },
+        {
+          "id": "vidange",
+          "titre": "Vider la fosse",
+          "gros": {
+            "valeur": "20 000 à 70 000 F",
+            "phrase": "le passage du camion à Abidjan, selon l’endroit."
+          },
+          "lignes": [
+            ["Le camion paie à la station", "1 000 F par voyage"],
+            ["La station agréée", "carrefour Vidange, près du zoo"]
+          ],
+          "texte": "Demande où le camion va vider. Dans un caniveau, c’est interdit, et l’eau du quartier devient sale.",
+          "fiabilite": "D",
+          "debut": "2025-10",
+          "mots": "vidange fosse septique wc camion vidangeur assainissement égout",
+          "sources": ["frat"]
+        },
+        {
+          "id": "solaire",
+          "titre": "Le soleil sur ton toit",
+          "gros": {
+            "valeur": "1,1 à 1,7 million F",
+            "phrase": "une installation avec batterie pour 3 kWh par jour : frigo, télé, lumière. Prix du Burkina Faso."
+          },
+          "calcul": {
+            "phrase": "Au prix moyen du kWh de la CIE, elle se rembourse en {r} ans au mieux. Elle vaut surtout là où le courant coupe ou n’arrive pas.",
+            "compte": "1100000 / 3 / 365 / 80.6"
+          },
+          "lignes": [
+            ["Un panneau de 410 watts", "74 000 F"],
+            ["La batterie, par kWh", "90 000 F"]
+          ],
+          "fiabilite": "D",
+          "mots": "panneau solaire batterie installation prix énergie soleil groupe",
+          "sources": ["bnt", "eco"]
+        }
+      ]
+    }
+  ]
+}

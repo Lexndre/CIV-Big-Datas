@@ -1,0 +1,241 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "ero": {
+      "nom": "Erooamba, acheter un terrain sans litige",
+      "adresse": "https://erooamba.com/posts/acheter-terrain-cote-ivoire-litiges-acd-2026",
+      "date": "2026-09"
+    },
+    "aip": {
+      "nom": "AIP, étapes et précautions pour un terrain",
+      "adresse": "https://www.aip.ci/?p=166257",
+      "date": "2025-03-11"
+    },
+    "sur7": {
+      "nom": "Afrique sur 7, acheter un terrain",
+      "adresse": "https://www.afrique-sur7.fr/acheter-terrain-cote-divoire-marche-risque",
+      "date": "2026-04-16"
+    },
+    "acd": {
+      "nom": "Service public, demander un ACD",
+      "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/230/27",
+      "date": null
+    },
+    "pv": {
+      "nom": "Service public, changer le nom sur un terrain",
+      "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/3/353/27",
+      "date": null
+    },
+    "koaci": {
+      "nom": "KOACI, les demandes d’ACD en retard",
+      "adresse": "https://www.koaci.com/article/2026/10/12/cote-divoire/societe/cote-divoire-acd-80-de-demandes-resorbees-dans-le-grand-abidjan_201504.html",
+      "date": "2026-10-12"
+    },
+    "pc": {
+      "nom": "Service public, le permis de construire",
+      "adresse": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/3/140/29",
+      "date": null
+    },
+    "pc2": {
+      "nom": "Go Africa Online, le permis de construire",
+      "adresse": "https://www.goafricaonline.com/ci/articles/1155-permis-de-construire-cote-ivoire",
+      "date": "2026"
+    },
+    "devis": {
+      "nom": "Go Africa Online, comparer des devis",
+      "adresse": "https://www.goafricaonline.com/ci/articles/1173-comparer-devis-construction-cote-ivoire",
+      "date": "2026"
+    },
+    "keur": {
+      "nom": "Keur Immo, construire en Côte d’Ivoire",
+      "adresse": "https://keur-immo.com/en/ivory-coast/building-a-house-in-ivory-coast-in-2024-the-guide",
+      "date": "2025"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["Acheter", "ces règles viennent du Code de l’urbanisme de 2020 et de la loi sur les terres rurales, lus par un site qui cite les articles, et par l’Agence ivoirienne de presse. Fais toujours confirmer par un notaire."],
+    ["Les frais", "les taux sont ceux des barèmes officiels cités par le même site. La publicité foncière et le certificat datent de 2019."],
+    ["La maison", "un guide donne le prix du mètre carré pour 2026, un autre donne presque le double. Un devis peut changer de 30 à 50 % d’une entreprise à l’autre. Noté D."],
+    ["Ce qui manque", "le prix de la brique, du fer, du sable et du gravier, et ce que gagne un maçon à la journée. Tu construis ? Tes factures nous intéressent, sans ton nom."]
+  ],
+  "parties": [
+    {
+      "id": "acheter",
+      "titre": "Acheter sans se faire avoir",
+      "blocs": [
+        {
+          "id": "etapes",
+          "titre": "Les six étapes, dans l’ordre",
+          "etapes": ["Va voir le terrain, de jour, et parle aux voisins.", "Demande le numéro de l’arrêté qui approuve le lotissement. Sans lui, pas d’ACD possible.", "Vérifie le vendeur : sa pièce d’identité, et l’agrément si c’est une agence.", "Fais sortir l’état foncier avec l’historique, au service de la conservation foncière.", "Fais mesurer par un géomètre inscrit à l’Ordre.", "Signe chez un notaire. C’est lui qui paie les droits et change le nom."],
+          "texte": "Ne donne pas d’argent avant la quatrième étape. Une avance se paie chez le notaire, pas dans la main.",
+          "mots": "acheter terrain étapes comment acheter lot parcelle notaire géomètre",
+          "sources": ["ero", "aip", "pv"]
+        },
+        {
+          "id": "papiers",
+          "titre": "Ce que vaut chaque papier",
+          "texte": "L’ACD, ou un titre au livre foncier, te rend propriétaire. Le reste ouvre seulement un dossier.",
+          "lignes": [
+            ["ACD", "propriétaire"],
+            ["Titre foncier", "propriétaire"],
+            ["Certificat de mutation", "propriétaire"],
+            ["Attestation de droit d’usage (ADU)", "pas encore"],
+            ["Lettre d’attribution", "pas encore"],
+            ["Attestation villageoise", "supprimée en 2025"],
+            ["Reçu de vente", "non"]
+          ],
+          "mots": "acd adu attestation villageoise lettre attribution titre foncier papier terrain",
+          "sources": ["ero", "aip"]
+        },
+        {
+          "id": "pieges",
+          "titre": "Quatre pièges",
+          "gros": {
+            "valeur": "plus de 2 000",
+            "phrase": "lotissements n’étaient pas approuvés, fin 2024."
+          },
+          "lignes": [
+            ["Le même terrain vendu à plusieurs", "remonte l’historique"],
+            ["Un lotissement pas approuvé", "demande l’arrêté"],
+            ["Un vrai papier fait avec de faux papiers", "vérifie toute la chaîne"],
+            ["Une vente groupée où ton lot n’est pas encore tracé", "ne paie pas d’avance"]
+          ],
+          "texte": "Vendre un terrain qui n’est pas à soi, ou le vendre deux fois, coûte de 1 à 5 ans de prison.",
+          "mots": "arnaque terrain double vente faux papiers escroc",
+          "sources": ["ero", "sur7"]
+        },
+        {
+          "id": "frais",
+          "titre": "Les frais, en plus du prix",
+          "texte": "Pour un terrain de 10 millions F déjà couvert par un ACD.",
+          "lignes": [
+            ["Droits d’enregistrement, 4 %", "400 000 F"],
+            ["Notaire, 3 %", "300 000 F"],
+            ["Publicité foncière, 1,2 %", "120 000 F"],
+            ["Certificat et droit fixe", "18 000 F"],
+            ["Dossier d’ACD, s’il n’y en a pas", "80 000 F"]
+          ],
+          "calcul": {
+            "phrase": "Soit {r} F de frais, sans le géomètre ni le dossier d’ACD.",
+            "compte": "400000 + 300000 + 120000 + 18000"
+          },
+          "mots": "frais notaire droits enregistrement coût acd",
+          "sources": ["ero", "acd"]
+        },
+        {
+          "id": "acd",
+          "titre": "L’ACD se fait attendre",
+          "gros": {
+            "valeur": "80 %",
+            "phrase": "des quelque 50 000 demandes en retard étaient réglées en octobre 2026, dans le Grand Abidjan."
+          },
+          "calcul": {
+            "phrase": "Il en restait donc environ {r}.",
+            "compte": "50000 * 0.2"
+          },
+          "texte": "Aucun délai n’est écrit dans la loi. Méfie-toi de celui qui t’en promet un.",
+          "debut": "2026-10",
+          "mots": "délai acd attente demande",
+          "sources": ["koaci", "ero"]
+        },
+        {
+          "id": "village",
+          "titre": "Au village, une autre règle",
+          "texte": "Une terre coutumière sans certificat foncier ne peut pas être vendue. Aucun témoin, aucun papier signé au village ne change cela.",
+          "lignes": [
+            ["Qui peut être propriétaire", "un Ivoirien, l’État, une collectivité"],
+            ["Une société ou un étranger", "un long bail"],
+            ["Les voisins qui ont un certificat", "passent avant toi pendant 6 mois"],
+            ["Certificats donnés en août 2026", "68 026"]
+          ],
+          "mots": "terre rurale certificat foncier coutumier village champ",
+          "sources": ["ero"]
+        },
+        {
+          "id": "bord",
+          "titre": "Là où rien ne se construit",
+          "gros": {
+            "valeur": "100 mètres",
+            "phrase": "depuis la mer, et 25 mètres depuis la lagune, un fleuve ou un lac."
+          },
+          "texte": "Cette bande est à tout le monde. Aucun papier ne la rend à toi, même après trente ans. C’est là que passent beaucoup de déguerpissements.",
+          "mots": "bord de mer lagune constructible domaine public",
+          "sources": ["ero"]
+        },
+        {
+          "id": "conflits",
+          "titre": "Des disputes tous les jours",
+          "gros": {
+            "valeur": "4 396",
+            "phrase": "conflits de terre signalés aux préfets, de janvier à septembre 2026."
+          },
+          "calcul": {
+            "phrase": "Soit {r} par jour.",
+            "compte": "4396 / 273"
+          },
+          "lignes": [
+            ["Villages touchés", "2 319"],
+            ["Morts", "16"]
+          ],
+          "mots": "conflit foncier litige terre",
+          "sources": ["ero"]
+        }
+      ]
+    },
+    {
+      "id": "construire",
+      "titre": "Construire",
+      "blocs": [
+        {
+          "id": "maison",
+          "titre": "Une maison de trois pièces",
+          "gros": {
+            "valeur": "9 à 18 millions F",
+            "phrase": "pour 60 m² sans étage, le terrain en plus."
+          },
+          "parts": {
+            "titre": "Le mètre carré bâti, au plus",
+            "unite": "F",
+            "lignes": [
+              ["En périphérie, à l’intérieur", 200000, "dès 150 000 F"],
+              ["Yopougon, Marcory", 230000, "dès 180 000 F"],
+              ["Cocody", 300000, "dès 250 000 F"]
+            ]
+          },
+          "lignes": [
+            ["Deux pièces, 40 m²", "6 à 12 millions F"],
+            ["Quatre pièces, 80 m²", "12 à 24 millions F"]
+          ],
+          "calcul": {
+            "phrase": "Au plus bas : 60 m² à 150 000 F, soit {r} F. Les surfaces sont notre choix. Un autre guide compte de 300 000 à 500 000 F le mètre carré.",
+            "compte": "60 * 150000"
+          },
+          "fiabilite": "D",
+          "mots": "construire maison coût prix mètre carré villa devis trois pièces",
+          "sources": ["devis", "keur"]
+        },
+        {
+          "id": "permis",
+          "titre": "Le permis de construire",
+          "gros": {
+            "valeur": "50 000 F",
+            "phrase": "le dossier, au guichet unique du permis de construire."
+          },
+          "lignes": [
+            ["Délai écrit", "21 à 60 jours"],
+            ["À prévoir en vrai", "3 à 6 mois"],
+            ["Il vaut", "3 ans"],
+            ["L’architecte", "8 à 12 % des travaux"]
+          ],
+          "texte": "Il faut ton titre et des plans signés par un architecte. Sans permis, on peut te faire démolir.",
+          "mots": "permis de construire guichet unique architecte plan",
+          "sources": ["pc", "pc2"]
+        }
+      ]
+    }
+  ]
+}

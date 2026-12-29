@@ -38,7 +38,7 @@ const DEMENAGEMENTS: Readonly<Record<string, Demenagement>> = {
   },
   '/logement': {
     vers: '/logement',
-    blocs: { '/eau-et-courant': ['electricite', 'courant', 'barrages', 'appareils', 'eau', 'robinet', 'corvee', 'evolution', 'mot-kilowattheure', 'mot-watt', 'mot-delestage', 'mot-metre-cube', 'mot-branchement', 'mot-source-protegee'] },
+    blocs: { '/eau-et-courant': ['electricite', 'courant', 'barrages', 'appareils', 'eau', 'robinet', 'corvee', 'evolution', 'mot-kilowattheure', 'mot-watt', 'mot-delestage', 'mot-metre-cube', 'mot-branchement', 'mot-source-protegee'], '/terrain': ['terrains', 'ciment', 'mot-acd', 'mot-attestation-villageoise'] },
     ancres: { electricite: 'courant', eau: 'robinet', louer: 'loyers' },
   },
   '/transport': { vers: '/transport', blocs: { '/temps-de-trajet': ['temps', 'ta-route', 'yopougon', 'autour', 'quatrieme-pont', 'attente', 'attentes-vues', 'dix-trajets'] }, ancres: { temps: 'ta-route' } },

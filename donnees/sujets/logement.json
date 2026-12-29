@@ -1,0 +1,107 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "agence": {
+      "nom": "KOACI, qui paie les frais d’agence",
+      "adresse": "https://www.koaci.com/index.php/article/2025/05/09/cote-divoire/societe/cote-divoire-frais-dagence-immobiliere-le-ministere-clarifie-la-repartition-entre-bailleur-et-locataire_186720.html",
+      "date": "2025-05-09"
+    },
+    "yop": {
+      "nom": "Yop L-Frii, les frais de location",
+      "adresse": "https://yop.l-frii.com/cote-divoire-les-frais-de-location-sont-desormais-fixes-a-ce-montant-et-a-la-charge-de/",
+      "date": "2025"
+    },
+    "yam": {
+      "nom": "KOACI, 420 logements à Yamoussoukro",
+      "adresse": "https://www.koaci.com/article/2026/10/02/cote-divoire/politique/cote-divoire-yamoussoukro-beugre-mambe-donne-le-coup-denvoi-aux-420-logements-sociaux-la-course-a-la-propriete-est-ouverte_201192.html",
+      "date": "2026-10-02"
+    },
+    "cadre": {
+      "nom": "Économie ivoirienne, logement et cadre de vie",
+      "adresse": "https://economie-ivoirienne.ci/activites-sectorielles/logement-et-cadre-de-vie.html",
+      "date": null
+    },
+    "amn": {
+      "nom": "Amnesty International, expulsions à Abidjan",
+      "adresse": "https://www.amnesty.org/fr/latest/news/2024/08/cote-divoire-thousands-of-families-still-awaiting-support-measures-after-forced-evictions-in-abidjan/",
+      "date": "2024-08-14"
+    },
+    "aide": {
+      "nom": "KOACI, l’aide aux déguerpis",
+      "adresse": "https://www.koaci.com/article/2024/03/13/cote-divoire/societe/cote-divoire-assistance-aux-populations-deguerpies-par-le-district-autonome-dabidjan-le-gouvernement-prend-5-mesures-majeures_176474.html",
+      "date": "2024-03-13"
+    },
+    "recase": {
+      "nom": "KOACI, où iront les déguerpis",
+      "adresse": "https://www.koaci.com/index.php/article/2026/04/15/cote-divoire/societe/cote-divoire-annonce-du-recasement-des-deguerpis-de-boribana-et-dabattoir_195872.html",
+      "date": "2026-04-15"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["Les déguerpis", "deux comptes ne disent pas la même chose : celui de l’État et celui d’une association. Nous donnons les deux. Aucun recensement n’a été fait quartier par quartier."]
+  ],
+  "parties": [
+    {
+      "id": "regles-et-chantiers",
+      "titre": "Les agences, les chantiers, les départs forcés",
+      "blocs": [
+        {
+          "id": "agence",
+          "titre": "L’agence : combien, et qui paie",
+          "gros": {
+            "valeur": "un demi-mois",
+            "phrase": "de loyer pour toi. L’autre moitié est pour le propriétaire."
+          },
+          "texte": "Un décret de décembre 2024 fixe les frais de location à un mois de loyer en tout. L’ancienne règle, qui mettait tout sur le propriétaire, ne vaut plus.",
+          "calcul": {
+            "phrase": "Pour un loyer de 100 000 F : {r} F, hors taxes.",
+            "compte": "100000 / 2"
+          },
+          "debut": "2024-12-19",
+          "mots": "agence immobilière courtier démarcheur commission frais visite location",
+          "sources": ["agence", "yop"]
+        },
+        {
+          "id": "chantiers-sociaux",
+          "titre": "Les logements sociaux en chantier",
+          "lignes": [
+            ["Programme d’urgence", "25 000 logements"],
+            ["À Abidjan, en immeubles", "20 000"],
+            ["À l’intérieur", "5 000"],
+            ["À louer, puis à toi", "la moitié"],
+            ["À louer seulement", "l’autre moitié"]
+          ],
+          "calcul": {
+            "phrase": "À Yamoussoukro, 420 logements coûtent 13,5 milliards F. Soit {r} millions F chacun.",
+            "compte": "13500 / 420"
+          },
+          "texte": "Yamoussoukro, Bouaké, San-Pédro et Korhogo sont sur la liste. Pour demander un logement, passe par le ministère ou l’Agence nationale de l’habitat, jamais par un inconnu.",
+          "debut": "2026-10-02",
+          "mots": "logement social anah programme présidentiel location-vente yamoussoukro",
+          "sources": ["yam", "cadre"]
+        },
+        {
+          "id": "deguerpis",
+          "titre": "Déguerpis d’Abidjan",
+          "gros": {
+            "valeur": "16 500 personnes",
+            "phrase": "de Boribana et de l’Abattoir doivent être relogées, a dit l’État en avril 2026."
+          },
+          "texte": "Une association a compté 28 000 personnes touchées à Boribana seul. L’État n’a pas fait de compte complet, d’après Amnesty International.",
+          "lignes": [
+            ["L’aide promise en 2024, par famille", "250 000 F"],
+            ["Pour bâtir, par famille", "1 million F"],
+            ["Les deux sites annoncés", "Anani et Andokoi"]
+          ],
+          "debut": "2026-04-15",
+          "mots": "déguerpissement déguerpis boribana gesco abattoir expulsion relogement",
+          "sources": ["amn", "aide", "recase"]
+        }
+      ]
+    }
+  ]
+}

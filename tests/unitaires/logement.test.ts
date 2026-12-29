@@ -60,7 +60,7 @@ it('la recherche trouve les loyers, les terrains, les barrages et les mots', asy
   const matiere = await CHARGEMENTS[0]!();
   const trouver = (q: string, ...pages: string[]) => surLesPages(matiere, q, ...(pages.length ? pages : ['Logement', 'Eau et courant']));
   expect(trouver('loyer studio yopougon')[0]!.lien).toBe('/logement?taille=studio#loyers');
-  expect(trouver('terrain songon')[0]!.lien).toBe('/logement?terrain=songon#terrains');
+  expect(trouver('terrain songon', 'Terrain et construction')[0]!.lien).toBe('/terrain?terrain=songon#terrains');
   expect(trouver('barrage soubre')[0]!.lien).toBe('/eau-et-courant#barrages');
   expect(trouver('frigo savanes')[0]!.lien).toBe('/logement?lieu=savanes&question=frigo#foyers');
   expect(trouver('caution', 'Mots expliqués')[0]!.lien).toBe('/logement#mot-caution');

@@ -15,7 +15,7 @@ import type { Definition } from './types';
 export const FAMILLES = [
   { id: 'sante-ecole', nom: 'Santé et école', pages: ['sante', 'pharmacies', 'soins', 'maladies', 'avoir-un-enfant', 'rester-en-forme', 'education', 'etudes', 'concours'] },
   { id: 'argent-courses', nom: 'Argent et courses', pages: ['prix', 'cout-de-la-vie', 'smig', 'manger', 'plats', 'supermarches', 'banques'] },
-  { id: 'maison-trajets', nom: 'Maison et trajets', pages: ['logement', 'eau-et-courant', 'quartier', 'transport', 'temps-de-trajet', 'telephone'] },
+  { id: 'maison-trajets', nom: 'Maison et trajets', pages: ['logement', 'terrain', 'eau-et-courant', 'quartier', 'transport', 'temps-de-trajet', 'telephone'] },
   { id: 'travail-economie', nom: 'Travail et économie', pages: ['travail', 'fiches-metiers', 'metiers', 'entreprises', 'agriculture', 'commerce-exterieur', 'economie'] },
   { id: 'papiers-droits', nom: 'Papiers et droits', pages: ['demarches', 'droits-au-travail', 'elections', 'qui-fait-quoi', 'securite', 'numeros-utiles'] },
   { id: 'culture-sorties', nom: 'Culture et sorties', pages: ['musique', 'sport'] },
@@ -173,9 +173,17 @@ export const PRATIQUES: readonly PagePratique[] = [
     id: 'logement',
     nom: 'Logement',
     chemin: '/logement',
-    mots: 'maison appartement studio chambre loyer louer location bail caution avance propriétaire locataire terrain parcelle foncier acd construire ciment',
-    detail: 'Louer, acheter un terrain, comment on habite',
+    mots: 'maison appartement studio chambre loyer louer location bail caution avance propriétaire locataire agence logement social déguerpissement',
+    detail: 'Louer, le bail, comment on habite',
     charger: () => import('../pages/Logement/Logement'),
+  },
+  {
+    id: 'terrain',
+    nom: 'Terrain et construction',
+    chemin: '/terrain',
+    mots: 'terrain parcelle lot lotissement foncier acd adu titre foncier notaire géomètre construire maison villa ciment permis de construire architecte maçon devis',
+    detail: 'Acheter un terrain, les papiers, bâtir',
+    charger: () => import('../pages/Terrain/Terrain'),
   },
   {
     id: 'eau-et-courant',

@@ -1,0 +1,58 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "le360": {
+      "nom": "Le360 Afrique, passages et passerelles",
+      "adresse": "https://afrique.le360.ma/societe/cote-divoire-imprudence-pourquoi-les-abidjanais-ignorent-passages-pietons-et-passerelles_6PW24IZZJNFJTCTRLQOG34GRJQ/",
+      "date": "2025"
+    },
+    "velo": {
+      "nom": "KOACI, des cyclistes demandent des pistes",
+      "adresse": "https://www.koaci.com/article/2026/06/21/cote-divoire/societe/cote-divoire-des-vetetistes-paradent-plaidant-pour-lamenagement-de-pistes-cyclables-a-abidjan_197790.html",
+      "date": "2026-06-21"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["Marcher", "les chiffres sont ceux de l’Office de sécurité routière, repris par un journal."]
+  ],
+  "parties": [
+    {
+      "id": "marcher",
+      "titre": "Marcher et rouler à vélo",
+      "blocs": [
+        {
+          "id": "traverser",
+          "titre": "Traverser, le vrai danger",
+          "gros": {
+            "valeur": "40 %",
+            "phrase": "des victimes de la route sont des piétons."
+          },
+          "lignes": [
+            ["Accidents hors des passages, en 2024", "plus de 1 200"],
+            ["Morts", "plus de 100"]
+          ],
+          "texte": "Prends la passerelle, même si elle rallonge. Sur la voie rapide, une voiture à 90 km/h fait 25 mètres par seconde.",
+          "debut": "2024",
+          "mots": "piéton passerelle passage traverser route accident trottoir",
+          "sources": ["le360"]
+        },
+        {
+          "id": "velo",
+          "titre": "Le vélo attend ses pistes",
+          "gros": {
+            "valeur": "70 cyclistes",
+            "phrase": "ont roulé de Cocody au Plateau en juin 2026 pour demander des pistes."
+          },
+          "texte": "L’État a promis des trottoirs et des pistes avec ses grands projets de transport. Nous ne connaissons aucune liste des pistes qui existent, ni des trottoirs où passe un fauteuil roulant. Tu en connais ? Dis-le-nous.",
+          "debut": "2026-06-21",
+          "mots": "vélo piste cyclable fauteuil roulant handicap accès",
+          "sources": ["velo"]
+        }
+      ]
+    }
+  ]
+}

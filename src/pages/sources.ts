@@ -328,7 +328,9 @@ export const sourcesDuTelephone = (t: Telephone) =>
 
 const NOMS_LOGEMENT: Record<Exclude<keyof Logement, 'evolution'>, string> = { foyers: 'équipement des foyers', statut: 'propriétaires et locataires', manque: 'logements qui manquent', loyers: 'loyers', bail: 'règles du bail', terrains: 'prix des terrains', courant: 'électricité', barrages: 'barrages', appareils: 'puissance des appareils', robinet: 'eau du robinet', branchement: "branchement à l'eau", corvee: "corvée d'eau", ailleurs: "loyers hors d'Abidjan", ciment: 'prix du ciment', compteurs: 'compteurs prépayés' };
 
-export const sourcesDuLogement = (l: Logement) => nommees(NOMS_LOGEMENT, l, ['foyers', 'statut', 'manque', 'loyers', 'bail', 'terrains', 'ailleurs', 'ciment']);
+export const sourcesDuLogement = (l: Logement) => nommees(NOMS_LOGEMENT, l, ['foyers', 'statut', 'manque', 'loyers', 'bail', 'ailleurs']);
+
+export const sourcesDuTerrain = (l: Logement) => nommees(NOMS_LOGEMENT, l, ['terrains', 'ciment']);
 
 export const sourcesDeLEauEtDuCourant = (l: Logement, prix: PrixOfficiels) =>
   regrouperSources([

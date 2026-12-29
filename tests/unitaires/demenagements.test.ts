@@ -60,6 +60,6 @@ it("aucun lien écrit dans le site ne passe par une ancienne adresse", () => {
 it('chaque mot expliqué vit sur une seule page', () => {
   const compte = (mots: readonly { id: string }[], ancienne: string, pages: string[]) => pages.flatMap((p) => motsDeLaPage(p, ancienne, mots)).map((m) => m.id).toSorted();
   expect(compte(MOTS_CULTURE, '/culture', ['/sport', '/traditions'])).toEqual(MOTS_CULTURE.map((m) => m.id).toSorted());
-  expect(compte(MOTS_LOGEMENT, '/logement', ['/logement', '/eau-et-courant'])).toEqual(MOTS_LOGEMENT.map((m) => m.id).toSorted());
+  expect(compte(MOTS_LOGEMENT, '/logement', ['/logement', '/eau-et-courant', '/terrain'])).toEqual(MOTS_LOGEMENT.map((m) => m.id).toSorted());
   expect(compte(MOTS_TRAVAIL, '/travail', ['/travail', '/entreprises'])).toEqual(MOTS_TRAVAIL.map((m) => m.id).toSorted());
 });

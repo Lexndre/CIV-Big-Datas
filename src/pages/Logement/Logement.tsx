@@ -5,7 +5,7 @@ import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { Logement as Donnees } from '../../data/types';
 import { motsDeLaPage } from '../../domaines/demenagements';
-import { fourchette, louer, MOTS, prixDuTerrain, QUESTIONS, TAILLES, type Taille } from '../../domaines/logement';
+import { louer, MOTS, QUESTIONS, TAILLES, type Taille } from '../../domaines/logement';
 import { francs, nombre } from '../../domaines/outils';
 import { Bloc3D } from '../../ui/Bloc3D';
 import culture from '../Culture/Culture.module.css';
@@ -173,57 +173,22 @@ const Bail = ({ bail }: Donnees) => (
   </Bloc3D>
 );
 
-function Terrains({ terrains }: Donnees) {
-  const [demande, choisir] = useParametre('terrain');
-  const [saisie, setSaisie] = useState('400');
-  const metres = lireNombre(saisie, 10_000) ?? 0;
-  const lieu = terrains.lieux.find((t) => t.id === demande) ?? terrains.lieux.find((t) => t.id === 'bingerville')!;
-  const cout = prixDuTerrain(lieu, metres);
-  return (
-    <Bloc3D id="terrains" fond="#f5b32a" encre="#2b1a2e" flex="1.4 1 480px" rang={1}>
-      <h2>Le prix d'un terrain</h2>
-      <p className={marche.resume}>Le prix change beaucoup d'une rue à l'autre. Touche un lieu.</p>
-      <ul className={`${telephone.lieux} ${culture.boutons}`} aria-label="Lieux">
-        {terrains.lieux.map((t) => (
-          <li key={t.id}>
-            <button type="button" aria-pressed={t.id === lieu.id} onClick={() => choisir(t.id)}>
-              <span>{t.nom}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <div className={`${population.age} ${styles.champs}`}>
-        <Quantite nom="Mètres carrés" valeur={saisie} max={10_000} changer={setSaisie} />
-      </div>
-      <div aria-live="polite">
-        <p className={styles.bilan}>
-          {lieu.nom}{INSECABLE}: <b>{metres ? fourchette(cout.min, cout.max) : 'n.d.'}</b>
-        </p>
-        <p className={telephone.unite}>
-          Le mètre carré{INSECABLE}: {fourchette(lieu.min, lieu.max)}. {lieu.impots === null ? 'Valeur pour les impôts\u00a0: n.d.' : `Pour les impôts, il vaut ${francs(lieu.impots)}.`}
-        </p>
-      </div>
-      <Preuve p={terrains} />
-    </Bloc3D>
-  );
-}
-
 export default function Logement() {
   const logement = use(lire());
   return (
     <PageSujet
       id="logement"
       titre={`Où habiter, et à quel prix${INSECABLE}?`}
-      phrase={"Les loyers, les règles du bail, les terrains, et comment on habite dans le pays."}
+      phrase={"Les loyers, les règles du bail, et comment on habite dans le pays."}
       sommaire={[
         ['loyers', 'Louer'],
         ['bail', 'Le bail'],
-        ['terrains', 'Acheter un terrain'],
-        ['ciment', 'Le ciment'],
+        ['ailleurs', "Hors d'Abidjan"],
+        ['agence', "L'agence"],
         ['foyers', 'Comment on habite'],
         ['mots', 'Les mots compliqués'],
       ]}
-      voisines={['eau-et-courant', 'quartier', 'smig']}
+      voisines={['terrain', 'eau-et-courant', 'smig']}
       mots={motsDeLaPage('/logement', '/logement', MOTS)}
       methode={
         <>
@@ -234,16 +199,10 @@ export default function Logement() {
             <b>Hors d'Abidjan</b>{INSECABLE}: un seul guide, sans dire combien d'annonces il a lues. Pour San-Pédro et Man, il ne donne pas de prix pour un deux-pièces. Noté D.
           </p>
           <p>
-            <b>Les terrains</b>{INSECABLE}: les prix sont ceux qu'estime une agence, sans la zone industrielle de Yopougon. La valeur pour les impôts est celle de l'administration, pour 2024 à 2026. Fais toujours vérifier les papiers avant de payer.
-          </p>
-          <p>
-            <b>Le ciment</b>{INSECABLE}: la liste des prix maxima du ministère du Commerce, ville par ville. Un autre guide lit une limite plus haute à Abidjan, autour de 5{INSECABLE}300{INSECABLE}F. Nous suivons le tableau officiel. Le sable, le fer et les briques{INSECABLE}: n.d.
-          </p>
-          <p>
             <b>À la maison</b>{INSECABLE}: une enquête a posé les mêmes questions à des foyers de tout le pays, en 2021. «{INSECABLE}L'eau chez eux{INSECABLE}» veut dire un robinet, une pompe ou un puits protégé, dans la maison ou la cour. Des toilettes sûres gardent la saleté loin des gens{INSECABLE}; plusieurs foyers peuvent les partager.
           </p>
           <p>
-            <b>Ce qui manque</b>{INSECABLE}: les loyers hors d'Abidjan et le prix des matériaux, car les sources se contredisent. Tu as un document{INSECABLE}? Dis-le-nous.
+            <b>Ce qui manque</b>{INSECABLE}: les loyers vraiment payés, quartier par quartier. Tu as un document{INSECABLE}? Dis-le-nous.
           </p>
         </>
       }
@@ -254,9 +213,8 @@ export default function Logement() {
       </Rangee>
       <Rangee>
         <Bail {...logement} />
-        <Terrains {...logement} />
+        <Ailleurs {...logement} />
       </Rangee>
-      <Ailleurs {...logement} />
       <Partie id="habiter" titre="Comment on habite">
         <Rangee>
           <Foyers {...logement} />

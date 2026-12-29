@@ -24,6 +24,7 @@ test('mon budget dit où louer, et combien prévoir', async ({ page }) => {
   await expect(budget).toHaveValue('60000');
   // Rien de ce qui est écrit dans un champ ne part dans l'adresse.
   expect(page.url()).not.toMatch(/20000|60000/);
+  await page.goto('/terrain');
   const terrains = page.locator('#terrains');
   await terrains.getByRole('button', { name: 'Songon' }).click();
   await terrains.getByLabel('Mètres carrés', { exact: true }).fill('500');

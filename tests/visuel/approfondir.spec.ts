@@ -20,7 +20,7 @@ test('mon année d’université change les frais et la bourse', async ({ page }
 });
 
 test('je compte mes sacs de ciment dans ma ville', async ({ page }) => {
-  await page.goto('/logement?ville=korhogo');
+  await page.goto('/terrain?ville=korhogo');
   const bloc = page.locator('#ciment');
   await expect(bloc).toContainText(/5\s450\sF/);
   await bloc.getByLabel(/Combien de sacs/).fill('10');

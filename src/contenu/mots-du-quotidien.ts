@@ -43,7 +43,7 @@ export const MOTS_DU_QUOTIDIEN: readonly (readonly [lien: string, quoi: string, 
   ['/telephone#transferts', 'Envoyer de l’argent : les frais', 'mobile money, wave, momo, om, orange money, moov money, dépôt, envoyer argent, transfert, retrait'],
   // Maison et trajets
   ['/logement#loyers', 'Les loyers, quartier par quartier', 'loyer, maison à louer, louer, studio, deux-pièces, entrer-coucher, cour commune, caution, avance, appartement'],
-  ['/logement#terrains', 'Le prix d’un terrain', 'terrain, lot, parcelle, acheter un terrain, construire, acd, titre foncier'],
+  ['/terrain', 'Acheter un terrain, bâtir une maison', 'terrain, lot, parcelle, acheter un terrain, construire, bâtir, acd, titre foncier, permis de construire, maçon'],
   ['/eau-et-courant#facture-courant', 'Calcule ta facture de courant', 'courant, facture cie, cie, électricité, compteur, facture courant, prépayé, délestage, coupure de courant'],
   ['/eau-et-courant#facture-eau', 'Calcule ta facture d’eau', 'eau, sodeci, facture eau, robinet, coupure d’eau'],
   ['/transport#gbaka', 'Les prix du gbaka', 'gbaka, badjan'],
