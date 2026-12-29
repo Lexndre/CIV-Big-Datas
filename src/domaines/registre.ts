@@ -128,6 +128,17 @@ export const PRATIQUES: readonly PagePratique[] = [
     charger: () => import('../pages/Education/Education'),
   },
   {
+    id: 'quartier',
+    famille: 'maison-trajets',
+    nom: 'Mon quartier',
+    chemin: '/quartier',
+    mots: 'quartier rue voisinage distance à pied marcher marche école pharmacie arrêt coupure courant eau ordures poubelles bruit nuisance éclairage lampadaire inondation pluie réseau vitesse internet débit carnet',
+    detail: 'Tout à pied, coupures, bruit, ordures et réseau',
+    // À retirer avec nos premiers carnets.
+    horsAccueil: true,
+    charger: () => import('../pages/Quartier/Quartier'),
+  },
+  {
     id: 'telephone',
     famille: 'maison-trajets',
     nom: 'Téléphone et internet',
@@ -257,10 +268,11 @@ export const CHEMIN_ABIDJAN = '/abidjan';
 export const CHEMIN_COMPARER = '/comparer';
 export const cheminComparer = (sorte: 'villes' | 'regions' | 'communes', a?: string) => `${CHEMIN_COMPARER}/${sorte}${a ? `?a=${a}` : ''}`;
 export const CHEMIN_DONNEES = '/donnees';
-/** Les trois pages qui s'ouvrent sans réseau. */
+/** Les quatre pages qui s'ouvrent sans réseau. */
 export const CHEMIN_FICHE = '/releves/fiche';
 export const CHEMIN_QUESTIONS = '/releves/questions';
 export const CHEMIN_TRAJET = '/releves/trajet';
+export const CHEMIN_COUPURES = '/releves/coupures';
 export const CHEMIN_A_PROPOS = '/a-propos';
 
 /** Les grandes villes qui ont leur carte. Pour en ajouter une : une entrée ici, et outils/ville.py. */

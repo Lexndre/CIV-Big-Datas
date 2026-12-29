@@ -172,8 +172,10 @@ function reelles({ carte, communes, sourcePopulation }: Abidjan, chiffres: Chiff
   ];
 }
 
+const ecrireValeur = ({ decimales, suffixe }: IndicateurCommune, n: number): string => `${nombre(n, decimales)}${suffixe && `${INSECABLE}${suffixe}`}`;
+
 function lireIndicateur(i: IndicateurCommune, c: Commune, dessin: Statistique['dessin'], communes: readonly Commune[]): Ligne {
-  const ecrire = (n: number) => `${nombre(n, i.decimales)}${i.suffixe && `${INSECABLE}${i.suffixe}`}`;
+  const ecrire = (n: number) => ecrireValeur(i, n);
   const connues = communes.flatMap((x) => {
     const valeur = i.valeurs[x.nom] ?? null;
     return valeur === null ? [] : [{ nom: x.nom, valeur }];
@@ -192,6 +194,7 @@ function lireIndicateur(i: IndicateurCommune, c: Commune, dessin: Statistique['d
       unite: i.unite,
       forme: comparer(c, connues, ecrire),
       lecture: i.fictif ? ['Exemple. Ces valeurs sont inventées, pour montrer la place de la future statistique. Ne les cite pas.'] : [],
+      ...(i.limite && { limite: i.limite }),
       source: i.source,
       date: i.date,
     },
@@ -289,6 +292,13 @@ export async function mesuresDesCommunes(): Promise<{ donnees: Abidjan; themes: 
     };
   };
   const manque = "Attécoubé n'a aucune ligne à son nom au registre. Certaines de ses pharmacies y sont classées à Yopougon.";
+  /** Les vraies valeurs de donnees/stats-communes.json. Les exemples ne se comparent pas. */
+  const theme = (id: string) => chiffres.themes.find((t) => t.id === id)!;
+  const dessin = (id: string) => theme(id).dessin as Statistique['dessin'];
+  const vraies = (id: string): MesureDe<Commune>[] =>
+    theme(id)
+      .indicateurs.filter((i) => !i.fictif)
+      .map((i) => ({ id: i.id, nom: i.nom, unite: i.unite, valeur: (c) => i.valeurs[c.nom] ?? null, ecrire: (n) => ecrireValeur(i, n), source: i.source!, date: i.date!, ...(i.limite && { limite: i.limite }) }));
   return {
     donnees,
     themes: [
@@ -300,6 +310,7 @@ export async function mesuresDesCommunes(): Promise<{ donnees: Abidjan; themes: 
           { id: 'habitants', nom: 'Habitants', unite: 'Habitants en 2021', valeur: (c) => c.population, ecrire: nombre, ...recensement },
           { id: 'densite', nom: 'Habitants par km² de terre', unite: 'La lagune ne compte pas dans la surface', valeur: (c) => c.densite, ecrire: nombre, source: `Calcul : ${sourcePopulation} ; ${carte.source}`, date: carte.date },
           { id: 'superficie', nom: 'Superficie', unite: 'Lagune comprise', valeur: (c) => c.superficie, ecrire: (n) => `${nombre(n, 1)}${INSECABLE}km²`, limite: 'les limites ne sont pas officielles.', ...osm },
+          ...vraies('population'),
         ],
       },
       {
@@ -311,8 +322,11 @@ export async function mesuresDesCommunes(): Promise<{ donnees: Abidjan; themes: 
           { id: 'par-pharmacie', nom: 'Habitants par pharmacie', unite: 'Plus le nombre est petit, mieux la commune est servie', valeur: (c) => c.population / (inscrites(chiffres, c.nom) ?? NaN) || null, ecrire: nombre, limite: manque, source: `Calcul : ${sourcePopulation} ; ${REGISTRE.source}`, date: REGISTRE.date },
           { ...surLaCarte('lieux-de-sante'), nom: 'Lieux de santé' },
           surLaCarte('police-et-secours'),
+          ...vraies('sante'),
         ],
       },
+      { id: 'ecole', nom: 'École', dessin: dessin('education'), mesures: vraies('education') },
+      { id: 'logement', nom: 'Logement', dessin: dessin('logement'), mesures: vraies('logement') },
       { id: 'courses', nom: 'Courses et argent', dessin: 's-panier', mesures: ['marches', 'supermarches', 'banques'].map(surLaCarte) },
       {
         id: 'quartiers',

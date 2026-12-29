@@ -62,9 +62,9 @@ test('un seul graphique, au choix', async ({ page }) => {
   await page.getByRole('button', { name: /^Habitants par km²/ }).click();
   await expect(page.getByText('12,7 fois moins')).toBeVisible();
   // Une valeur inventée le dit dans sa ligne et sous son graphique.
-  const bac = page.getByRole('button', { name: /^Réussite au bac/ });
-  await expect(bac).toContainText('Exemple');
-  await bac.click();
+  const lits = page.getByRole('button', { name: /^Lits/ });
+  await expect(lits).toContainText('Exemple');
+  await lits.click();
   await expect(page.getByText(/^Exemple\. Ces valeurs sont inventées/)).toBeVisible();
   await expect(page.getByRole('img', { name: /^Graphique/ })).toHaveCount(1);
 });

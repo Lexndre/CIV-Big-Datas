@@ -1,4 +1,4 @@
-/* Ouvre sans réseau la fiche de relevé, le chronomètre des trajets et les questionnaires. Installé pour ces trois adresses seulement ; chaque page remplit sa réserve elle-même (src/pages/Releves/horsReseau.ts). */
+/* Ouvre sans réseau la fiche de relevé, le chronomètre des trajets, le carnet des coupures et les questionnaires. Installé pour ces quatre adresses seulement ; chaque page remplit sa réserve elle-même (src/pages/Releves/horsReseau.ts). */
 /* Au-delà, le réseau est trop faible : on prend la page gardée. */
 const PATIENCE = 4000;
 

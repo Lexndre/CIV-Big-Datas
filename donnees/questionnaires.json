@@ -281,6 +281,81 @@
           ]
         }
       ]
+    },
+    {
+      "id": "quartier",
+      "nom": "Ta rue",
+      "detail": "La lumière la nuit, le bruit, le réseau et internet",
+      "mots": "quartier rue lampadaire éclairage bruit nuisance réseau internet vitesse",
+      "questions": [
+        {
+          "id": "lumiere",
+          "question": "La nuit, ta rue est éclairée ?",
+          "choix": [
+            "Oui, partout",
+            "Par endroits",
+            "Il y a des lampes, mais en panne",
+            "Il n'y a pas de lampes"
+          ]
+        },
+        {
+          "id": "bruit",
+          "question": "Le bruit te gêne la nuit ?",
+          "aide": "Sur une semaine normale.",
+          "choix": [
+            "Jamais",
+            "1 ou 2 nuits",
+            "3 à 5 nuits",
+            "6 ou 7 nuits"
+          ]
+        },
+        {
+          "id": "origine",
+          "question": "Il vient surtout d'où ?",
+          "choix": [
+            "Pas de bruit",
+            "Maquis ou bar",
+            "Église ou mosquée",
+            "Route et klaxons",
+            "Atelier ou usine",
+            "Voisins ou fêtes",
+            "Ailleurs"
+          ]
+        },
+        {
+          "id": "reseau",
+          "question": "Chez toi, tu peux appeler ?",
+          "choix": [
+            "Oui, partout",
+            "Seulement près d'une fenêtre ou dehors",
+            "Souvent ça coupe",
+            "Non"
+          ]
+        },
+        {
+          "id": "internet",
+          "question": "Chez toi, une vidéo se lance ?",
+          "choix": [
+            "Tout de suite",
+            "Après une attente",
+            "Elle s'arrête tout le temps",
+            "Elle ne se lance pas",
+            "Je n'ai pas internet"
+          ]
+        },
+        {
+          "id": "operateur",
+          "question": "Tu es sur quel réseau ?",
+          "aide": "Celui où tu utilises le plus internet.",
+          "choix": [
+            "Orange",
+            "MTN",
+            "Moov",
+            "Wifi ou fibre",
+            "Je n'ai pas internet"
+          ]
+        }
+      ]
     }
   ]
 }

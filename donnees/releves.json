@@ -27,6 +27,11 @@
       "nombre": 5,
       "jours": 2
     },
+    "coupures": {
+      "carnets": 5,
+      "jours": 28,
+      "vitesses": 10
+    },
     "reponses": {
       "mots": 30,
       "pourcentage": 100,

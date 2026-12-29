@@ -1,0 +1,126 @@
+.touche {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding: 16px 18px;
+  color: #ffffff;
+  background: #2b1a2e;
+  border-radius: var(--rayon);
+}
+
+.touche p {
+  flex: 1 1 160px;
+  margin: 0;
+  padding: 0;
+  line-height: 1.25;
+}
+
+.touche strong {
+  display: block;
+  font-size: 34px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+.touche button,
+.mesurer {
+  min-height: 56px;
+  padding: 0 22px;
+  color: #2b1a2e;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #f5b32a;
+  border: 0;
+  border-radius: var(--rayon);
+}
+
+.touche .petit {
+  min-height: 44px;
+  padding: 0 4px;
+  color: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+}
+
+.touche button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.mesurer {
+  align-self: flex-start;
+  margin-top: 14px;
+}
+
+:is(.touche, .mesurer, .apres) :disabled,
+.mesurer:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.dernier.dernier {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.apres summary {
+  min-height: 48px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  align-content: center;
+}
+
+.jauge {
+  display: block;
+  height: 14px;
+  margin-top: 12px;
+  background: rgb(255 255 255 / 20%);
+  border-radius: 7px;
+}
+
+.jauge i {
+  display: block;
+  height: 100%;
+  background: #f5b32a;
+  border-radius: 7px;
+}
+
+.bilan {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  align-content: center;
+  margin: 18px 0;
+}
+
+.bilan dt {
+  font-weight: 600;
+}
+
+.bilan dd {
+  margin: 0;
+  line-height: 1.3;
+}
+
+.bilan dt + dd {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+@media (max-width: 480px) {
+  .touche button:not(.petit) {
+    flex: 1 1 100%;
+  }
+}

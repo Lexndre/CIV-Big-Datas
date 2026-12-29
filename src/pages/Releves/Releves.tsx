@@ -10,7 +10,7 @@ import { classer, semaine } from '../../domaines/marche';
 import { dOu, enCours, nosPrix, type PrixANous } from '../../domaines/nos-prix';
 import { aCommune, francs, nombre } from '../../domaines/outils';
 import { MOTS, age, chance, juger, marge, milieu, moyenne, precision } from '../../domaines/releves';
-import { CHEMIN_FICHE, CHEMIN_QUESTIONS, CHEMIN_TRAJET } from '../../domaines/registre';
+import { CHEMIN_COUPURES, CHEMIN_FICHE, CHEMIN_QUESTIONS, CHEMIN_TRAJET } from '../../domaines/registre';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Marque } from '../../ui/Marque';
 import { Contribuer } from '../Accueil/Contribuer';
@@ -328,6 +328,9 @@ export default function Releves() {
               </Link>
               <Link to={CHEMIN_TRAJET} className={styles.relever}>
                 Chronométrer un trajet
+              </Link>
+              <Link to={CHEMIN_COUPURES} className={styles.relever}>
+                Noter les coupures
               </Link>
               <Link to={CHEMIN_QUESTIONS} className={styles.relever}>
                 Répondre à nos questions

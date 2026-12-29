@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
-import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_COMPARER, CHEMIN_DONNEES, CHEMIN_FICHE, CHEMIN_PAYS, CHEMIN_QUESTIONS, CHEMIN_TRAJET, cheminVille, PRATIQUES, REGISTRE } from '../domaines/registre';
+import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_COMPARER, CHEMIN_COUPURES, CHEMIN_DONNEES, CHEMIN_FICHE, CHEMIN_PAYS, CHEMIN_QUESTIONS, CHEMIN_TRAJET, cheminVille, PRATIQUES, REGISTRE } from '../domaines/registre';
 import { pageDomaine } from './prechargement';
 import { Accueil } from '../pages/Accueil/Accueil';
 import { Cadre } from './Cadre';
@@ -18,6 +18,7 @@ const APropos = lazy(() => import('../pages/APropos/APropos'));
 const Pratiques = PRATIQUES.map((p) => ({ ...p, Page: lazy(p.charger) }));
 const Fiche = lazy(() => import('../pages/Releves/Fiche'));
 const Trajet = lazy(() => import('../pages/Releves/Trajet'));
+const Coupures = lazy(() => import('../pages/Releves/Coupures'));
 const Questions = lazy(() => import('../pages/Releves/Questions'));
 const Bientot = lazy(() => import('../pages/Bientot/Bientot'));
 
@@ -53,6 +54,7 @@ function Pages() {
           <Route path={CHEMIN_DONNEES} element={<Donnees />} />
           <Route path={CHEMIN_FICHE} element={<Fiche />} />
           <Route path={CHEMIN_TRAJET} element={<Trajet />} />
+          <Route path={CHEMIN_COUPURES} element={<Coupures />} />
           <Route path={CHEMIN_QUESTIONS} element={<Questions />} />
           <Route path={CHEMIN_A_PROPOS} element={<APropos />} />
           <Route path="*" element={<Bientot />} />

@@ -106,6 +106,8 @@ export interface IndicateurCommune {
   /** Obligatoires dès que `fictif` est faux. */
   source: string | null;
   date: string | null;
+  /** Ce qu'il faut savoir avant de comparer. */
+  limite?: string;
   /** null ou absente : « n.d. ». */
   valeurs: Record<string, number | null>;
 }
@@ -1051,6 +1053,8 @@ export interface Releves {
     prix: { vendeurs: number; endroits: number; communes: number; ecart: number };
     /** Pour un temps de trajet : combien de fois le chronométrer, et sur combien de jours différents. */
     trajets: { nombre: number; jours: number };
+    /** Pour les coupures d'une commune : combien de carnets, tenus combien de jours. `vitesses` : combien de mesures d'internet. */
+    coupures: { carnets: number; jours: number; vitesses: number };
     /** À partir de combien de réponses on écrit des mots, puis un pourcentage. `groupe` : la taille du plus petit groupe détaillé. */
     reponses: { mots: number; pourcentage: number; groupe: number };
     /** En mois : jusqu'où un chiffre est à jour, puis quand il sort des calculs. */
@@ -1247,6 +1251,43 @@ export interface CoutDeLaVie {
   retraites: PreuvePrix & { annee: number; part: number };
 }
 
+export type CibleAPied = 'ecole' | 'college' | 'pharmacie' | 'marche' | 'sante' | 'arret';
+
+/** Calculé par outils/a_pied.py, en suivant les rues de la carte. */
+export interface APied {
+  date: string;
+  metres_par_minute: number;
+  /** Combien de lieux de chaque sorte la carte connaît. */
+  lieux: Record<CibleAPied, number>;
+  /** `milieu` : en minutes, pour la moitié des rues. `loin` : la part des rues à plus d'un quart d'heure, en %. */
+  communes: { nom: string; milieu: Record<CibleAPied, number>; loin: Record<CibleAPied, number> }[];
+  /** Les minutes depuis le centre du quartier. null : aucune rue de la carte n'y mène. */
+  quartiers: { id: string; nom: string; commune: string; minutes: Record<CibleAPied, number | null> }[];
+}
+
+export interface Quartier {
+  /** Le temps moyen sans courant, en heures par an, dans tout le pays. */
+  courant: PreuvePrix & { heures: number; avant: { annee: number; heures: number }; but: { annee: number; heures: number } };
+  pluie: PreuvePrix & { communes: { nom: string; sites: number }[] };
+  bruit: PreuvePrix & { depuis: string; plaintes: number; reclamations: number; contraventions: number; zones: { nom: string; plaintes: number }[]; amende: Record<'jour' | 'nuit', [number, number]> };
+  ordures: PreuvePrix & { tonnes: [number, number] };
+  lumiere: PreuvePrix & { connectes: number; a_changer: number };
+  /** `debit` en kb/s. Le reste en % : connexions trop lentes, appels ratés, appels coupés, mauvaise voix, appels établis en moins de 6 secondes. */
+  reseau: PreuvePrix & { operateurs: { id: string; nom: string; debit: number; lents: number; echecs: number; coupes: number; mauvais: number; rapides: number }[] };
+}
+
+export type Coupee = 'courant' | 'eau';
+
+/** Ce que nos carnets ont noté. L'heure exacte n'est pas gardée. */
+export interface NosCoupures {
+  /** Les communes par où on commence. */
+  cherchees: string[];
+  reseaux: string[];
+  /** Un téléphone, du premier au dernier jour noté. Aucune coupure, c'est aussi une réponse. */
+  carnets: { id: string; commune: string; quartier: string; du: string; au: string; coupures: { quoi: Coupee; date: string; minutes: number }[] }[];
+  vitesses: { id: string; commune: string; reseau: string; date: string; mbps: number }[];
+}
+
 export interface Donnees {
   banques: { agences: Agence[]; banques: Banque[] };
   pharmacies: { pharmacies: Pharmacie[]; territoires: TerritoirePharmacies[]; villes: { nom: string; pharmacies: number }[] };
@@ -1270,6 +1311,9 @@ export interface Donnees {
   economie: Economie;
   travail: Travail;
   metiers: { metiers: Metier[]; lancer: SeLancer };
+  quartier: Quartier;
+  'a-pied': APied;
+  'nos-coupures': NosCoupures;
   agriculture: Agriculture;
   'commerce-exterieur': CommerceExterieur;
   culture: VieCulturelle;

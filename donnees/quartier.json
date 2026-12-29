@@ -1,0 +1,220 @@
+{
+  "courant": {
+    "debut": "2025",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Sika Finance, les chantiers de CI-Énergies",
+        "adresse": "https://www.sikafinance.com/marches/cote-divoire-500-chantiers-engages-pour-ameliorer-la-qualite-de-la-fourniture-delectricite_66465",
+        "date": "2026-12"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "heures": 18.6,
+    "avant": {
+      "annee": 2010,
+      "heures": 56
+    },
+    "but": {
+      "annee": 2030,
+      "heures": 12
+    }
+  },
+  "pluie": {
+    "debut": "2024-02",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "District d'Abidjan, liste des zones à risques",
+        "adresse": "https://abidjan.district.ci/fichiers/LISTES-DES-ZONES-A-RISQUES-Synthese.pdf",
+        "date": "2024"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "communes": [
+      {
+        "nom": "Koumassi",
+        "sites": 22
+      },
+      {
+        "nom": "Yopougon",
+        "sites": 21
+      },
+      {
+        "nom": "Attécoubé",
+        "sites": 14
+      },
+      {
+        "nom": "Port-Bouët",
+        "sites": 9
+      },
+      {
+        "nom": "Anyama",
+        "sites": 7
+      },
+      {
+        "nom": "Bingerville",
+        "sites": 7
+      },
+      {
+        "nom": "Marcory",
+        "sites": 7
+      },
+      {
+        "nom": "Cocody",
+        "sites": 6
+      },
+      {
+        "nom": "Abobo",
+        "sites": 3
+      },
+      {
+        "nom": "Songon",
+        "sites": 2
+      },
+      {
+        "nom": "Adjamé",
+        "sites": 1
+      }
+    ]
+  },
+  "bruit": {
+    "debut": "2022-12",
+    "fin": "2022-12",
+    "sources": [
+      {
+        "nom": "Abidjan.net, lutte contre les nuisances sonores",
+        "adresse": "https://news.abidjan.net/articles/722676/index",
+        "date": "2023"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "depuis": "2011-09",
+    "plaintes": 3018,
+    "reclamations": 5030,
+    "contraventions": 1235,
+    "zones": [
+      {
+        "nom": "Cocody",
+        "plaintes": 1228
+      },
+      {
+        "nom": "Yopougon",
+        "plaintes": 689
+      },
+      {
+        "nom": "Treichville, Marcory, Koumassi et Port-Bouët",
+        "plaintes": 398
+      },
+      {
+        "nom": "Les autres communes",
+        "plaintes": 388
+      },
+      {
+        "nom": "Abobo",
+        "plaintes": 315
+      }
+    ],
+    "amende": {
+      "jour": [
+        1000,
+        10000
+      ],
+      "nuit": [
+        10000,
+        50000
+      ]
+    }
+  },
+  "ordures": {
+    "debut": "2026-03",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Abidjan.net, le traitement des ordures ménagères",
+        "adresse": "https://news.abidjan.net/articles/747146/index",
+        "date": "2026-03"
+      },
+      {
+        "nom": "Afriksoir, la crise des ordures à Abidjan",
+        "adresse": "https://afriksoir.net/?p=246647",
+        "date": "2026-07-30"
+      }
+    ],
+    "fiabilite": "B",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "tonnes": [
+      4500,
+      5000
+    ]
+  },
+  "lumiere": {
+    "debut": "2026-02",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Fraternité Matin et AllAfrica, l'éclairage du Plateau",
+        "adresse": "https://fr.allafrica.com/stories/202602250478.html",
+        "date": "2026-02-25"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "connectes": 121,
+    "a_changer": 31000
+  },
+  "reseau": {
+    "debut": "2024-06",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "ARTCI, audit des réseaux mobiles, premier semestre 2024",
+        "adresse": "https://artci.ci/wp-content/uploads/2026/07/Visuel-resultats-audit-QoS-sem-1-2024.pdf",
+        "date": "2024-06"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "operateurs": [
+      {
+        "id": "orange",
+        "nom": "Orange",
+        "debit": 41839.7,
+        "lents": 0.91,
+        "coupes": 0.33,
+        "mauvais": 0.8,
+        "rapides": 94.58,
+        "echecs": 0.83
+      },
+      {
+        "id": "mtn",
+        "nom": "MTN",
+        "debit": 39166.5,
+        "lents": 1.09,
+        "coupes": 0.4,
+        "mauvais": 0.68,
+        "rapides": 81.84,
+        "echecs": 0.43
+      },
+      {
+        "id": "moov",
+        "nom": "Moov",
+        "debit": 31325.7,
+        "lents": 6.97,
+        "coupes": 0.6,
+        "mauvais": 20.13,
+        "rapides": 37.79,
+        "echecs": 0.89
+      }
+    ]
+  }
+}

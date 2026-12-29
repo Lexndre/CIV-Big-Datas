@@ -343,13 +343,13 @@ Un sujet à la fois, dans l'ordre de ton choix :
 
 ### Chantier 13 : mon quartier au quotidien
 
-1. Un carnet des coupures : courant et eau, par quartier, avec la durée.
-2. Les ordures, l'éclairage, le bruit, l'eau qui monte quand il pleut.
-3. Le réseau et la vitesse d'internet, quartier par quartier.
-4. La distance à pied jusqu'à l'école, la pharmacie, le marché et l'arrêt, calculée avec nos cartes.
-5. Remplacer les valeurs d'exemple des pages de communes par de vrais chiffres, une par une.
+1. Un carnet des coupures : courant et eau, par quartier, avec la durée. *`/releves/coupures` est prêt : une touche quand ça part, une touche quand ça revient, même sans réseau.*
+2. Les ordures, l'éclairage, le bruit, l'eau qui monte quand il pleut. *La page `/quartier` montre les 99 endroits à risque du District, les 3 018 plaintes pour le bruit et les tonnes d'ordures. Le questionnaire « Ta rue » demande le reste. Lampes en panne et ramassage par commune : n.d.*
+3. Le réseau et la vitesse d'internet, quartier par quartier. *Les trois réseaux ont leur mesure officielle de 2024, pour tout le pays. Par quartier, c'est le carnet qui mesure.*
+4. La distance à pied jusqu'à l'école, la pharmacie, le marché et l'arrêt, calculée avec nos cartes. *Prêt pour les 13 communes et 501 quartiers, avec le collège et les soins en plus.*
+5. Remplacer les valeurs d'exemple des pages de communes par de vrais chiffres, une par une. *Sept exemples sur vingt et un ont disparu : la taille des foyers, les soins et l'école à pied, les collèges, le BEPC, le bac et le loyer. Les endroits à risque s'ajoutent.*
 
-**Ton rôle** : choisir les quartiers de départ.
+**Ton rôle** : choisir les quartiers de départ. *En attendant : Abobo, Cocody et Yopougon.*
 **Fini quand** : trois communes ont des relevés sur un mois entier, et leurs valeurs d'exemple ont commencé à disparaître.
 
 ### Chantier 14 : famille et solidarité
