@@ -3,7 +3,7 @@ import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { MOTS as MOTS_COMMERCE } from '../../src/domaines/commerce';
 import { MOTS, PARCOURS, dansJours, joue, jourEnClair, joursFeries, listeCulture, prochain, raconter, titresDe } from '../../src/domaines/culture';
-import { CHARGEMENTS } from '../../src/recherche/moteur';
+import { CHARGEMENTS, chercherPartout } from '../../src/recherche/moteur';
 
 /** Le dimanche de Pâques, par le calcul de Meeus. */
 function paques(a: number): number {
@@ -86,7 +86,7 @@ it('la recherche trouve les fêtes, les clubs, les plats et les mots', async () 
   expect(trouver('tabaski 2027')[0]!.lien).toBe('/traditions?jours=2027#feries');
   expect(trouver('champion 1976')[0]!.nom).toContain('SC Gagnoa');
   expect(trouver('zaouli')[0]!.lien).toBe('/traditions#zaouli');
-  expect(trouver('kedjenou')[0]!.lien).toBe('/manger?base=viandes#plats-du-pays');
+  expect(chercherPartout(await CHARGEMENTS[1]!(), 'kedjenou').find((g) => g.nom === 'Fiches')!.resultats[0]!.lien).toBe('/manger/kedjenou');
   expect(trouver('can 2015')[0]!.nom).toContain('Champions');
   expect(trouver('tirs au but', 'Mots expliqués')[0]!.lien).toBe('/sport#mot-tirs-au-but');
 });

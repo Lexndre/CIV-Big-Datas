@@ -91,7 +91,7 @@ export function Entete() {
   const [choisi, setChoisi] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
   const [Recherche, setRecherche] = useState<FenetreRecherche | null>(null);
-  const ici = FAMILLES.find((f) => pagesDe(f).some((p) => p.chemin === pathname))?.id;
+  const ici = FAMILLES.find((f) => pagesDe(f).some((p) => p.chemin === pathname || pathname.startsWith(`${p.chemin}/`)))?.id;
 
   const fermer = () => {
     setArret(null);

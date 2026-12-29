@@ -288,6 +288,28 @@ export interface PreuvePrix {
   verifie_le: string | null;
 }
 
+/** `donnees/fiches/<série>.json`. Une fiche de plus : un objet de plus dans `fiches`. */
+export interface FichierDeFiches extends Omit<PreuvePrix, 'sources'> {
+  /** Chaque source une seule fois, sous un nom court. */
+  sources: Record<string, PreuvePrix['sources'][number]>;
+  fiches: {
+    id: string;
+    nom: string;
+    phrase: string;
+    groupe: string;
+    mots: string;
+    /** Les trois faits de la série, dans l'ordre. null : on ne sait pas. */
+    faits: ({ valeur: string; detail?: string; sources?: string[] } | null)[];
+    /** Deux ou trois petits blocs. */
+    blocs: { titre: string; texte?: string; lignes?: [string, string][]; etapes?: string[]; sources?: string[] }[];
+    /** Les noms courts des sources. Un fait ou un bloc peut en nommer d'autres. */
+    sources: string[];
+    /** Quand la fiche ne suit pas le reste du fichier. */
+    fiabilite?: Fiabilite;
+    debut?: string;
+  }[];
+}
+
 export interface CompteurElectrique {
   id: string;
   nom: string;
@@ -416,7 +438,6 @@ export interface VieCulturelle extends Musique {
   stades: PreuvePrix & { liste: { id: string; nom: string; ville: string; places: number; mots: string }[] };
   patrimoine: PreuvePrix & { biens: Bien[] };
   fetes: PreuvePrix & { liste: { id: string; nom: string; ou: string; quand: string; texte: string; mots: string }[] };
-  plats: PreuvePrix & { liste: { id: string; nom: string; base: 'manioc' | 'banane' | 'cereales' | 'sauces' | 'viandes'; texte: string }[] };
   /** `recettes` : en milliards de francs. Les parts : des entrées, sur 100. */
   cinema: PreuvePrix & { salles: number; places: number; entrees: number; entrees_avant: number; recettes: number; billet: number; billet_avant: number; films: number; ivoiriens: number; genres: Part[]; origines: Part[] };
   nouchi: PreuvePrix & { trace: number; mots: { nom: string; sens: string }[] };
@@ -932,6 +953,8 @@ export interface Metier {
   nom: string;
   detail: string;
   mots: string;
+  /** La famille du métier dans la liste des fiches. */
+  groupe: string;
   /** Le nom de l'activité dans `travail.entreprises.activites`. */
   activite: string | null;
   /** La plus parlante d'abord. */

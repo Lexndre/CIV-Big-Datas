@@ -3,9 +3,12 @@ import { Link } from 'react-router';
 import { Cadre } from '../app/Cadre';
 import { useAncre } from '../app/useAncre';
 import { NOM_SITE } from '../contenu/accueil';
+import { INSECABLE } from '../contenu/format';
+import type { Fiche, Serie } from '../domaines/fiches';
 import { SUJETS } from '../domaines/registre';
 import { Contribuer } from './Accueil/Contribuer';
 import { Entete } from './Accueil/Entete';
+import { ListeFiches } from './Fiches/ListeFiches';
 import { ListeSources } from './ListeSources';
 import { Mots, type Mot } from './Mots';
 import styles from './PageSujet.module.css';
@@ -45,11 +48,13 @@ interface Props {
   sources: Parameters<typeof ListeSources>[0]['sources'];
   /** Une partie à part, sur fond clair, entre les blocs et les pages voisines. */
   aPart?: ReactNode;
+  /** La série de fiches que porte la page, et ses fiches ouvertes. */
+  fiches?: readonly [Serie, readonly Fiche[]];
   children: ReactNode;
 }
 
 /** Le modèle commun : le titre, le sommaire, les blocs, les pages voisines, la méthode. Une page n'écrit que son contenu. */
-export function PageSujet({ id, titre, phrase, sommaire = [], choix, voisines, mots = [], methode, sources, aPart, children }: Props) {
+export function PageSujet({ id, titre, phrase, sommaire = [], choix, voisines, mots = [], methode, sources, aPart, fiches, children }: Props) {
   useAncre();
   return (
     <Cadre pleinEcran>
@@ -76,6 +81,7 @@ export function PageSujet({ id, titre, phrase, sommaire = [], choix, voisines, m
 
         <div className={communs.fond}>
           {aPart}
+          {fiches && <ListeFiches serie={fiches[0]} fiches={fiches[1]} />}
           <nav className={`${communs.section} ${styles.voisines}`} aria-label="À voir aussi">
             <h2>À voir aussi</h2>
             <ul>
@@ -105,6 +111,11 @@ export function PageSujet({ id, titre, phrase, sommaire = [], choix, voisines, m
             <Repli resume="Comment on a compté, et ce qui manque encore">
               <div className={communs.explications}>
                 {methode}
+                {fiches && (
+                  <p>
+                    <b>Les fiches</b>{INSECABLE}: chacune montre ses propres sources. Une fiche n'ouvre que si nous connaissons au moins deux de ses trois faits.
+                  </p>
+                )}
                 <p>Projet indépendant, sans lien avec les services ni les entreprises cités.</p>
               </div>
             </Repli>

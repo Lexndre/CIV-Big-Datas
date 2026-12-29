@@ -5,6 +5,7 @@ import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
 import type { BudgetDuMois, Metier, Parole, PrixOfficiels, SeLancer as Lancement, Travail } from '../../data/types';
 import { preuveDuCalcul } from '../../domaines/calculs';
+import { ouvrirSerie, SERIES, type Fiche } from '../../domaines/fiches';
 import { auRecensement, compter, estPaye, moisDe, montantDe, parHeure, parole, parSorte, sommeDe, SORTES, UNITES } from '../../domaines/metiers';
 import { francs, nombre } from '../../domaines/outils';
 import { CHEMIN_QUESTIONS } from '../../domaines/registre';
@@ -29,10 +30,13 @@ interface Matiere {
   lancer: Lancement;
   budget: BudgetDuMois;
   smig: PrixOfficiels['smig'];
+  fiches: Fiche[];
 }
 
+const SERIE = SERIES.find((s) => s.id === 'metiers')!;
+
 let lecture: Promise<Matiere> | null = null;
-const lire = () => (lecture ??= Promise.all([charger('metiers'), charger('travail'), charger('releves'), charger('budget-du-mois'), charger('prix-officiels')]).then(([{ metiers, lancer }, travail, { regles }, budget, { smig }]) => ({ metiers, travail, minimum: regles.reponses.mots, lancer, budget, smig })));
+const lire = () => (lecture ??= Promise.all([charger('metiers'), charger('travail'), charger('releves'), charger('budget-du-mois'), charger('prix-officiels'), ouvrirSerie(SERIE)]).then(([{ metiers, lancer }, travail, { regles }, budget, { smig }, fiches]) => ({ metiers, travail, minimum: regles.reponses.mots, lancer, budget, smig, fiches })));
 
 const PAR_DEFAUT = 'repas';
 
@@ -325,7 +329,7 @@ function CoteACote({ metiers, minimum, budget }: Matiere) {
 
 export default function Metiers() {
   const matiere = use(lire());
-  const { metiers, travail, minimum, lancer, smig } = matiere;
+  const { metiers, travail, minimum, lancer, smig, fiches } = matiere;
   return (
     <PageSujet
       id="metiers"
@@ -335,6 +339,7 @@ export default function Metiers() {
         ['face-au-smig', 'À côté du SMIG'],
         ['ton-compte', 'Fais ton compte'],
         ['cote-a-cote', 'Côte à côte'],
+        ['fiches', 'Les fiches'],
       ]}
       voisines={['travail', 'smig', 'entreprises']}
       methode={
@@ -378,6 +383,7 @@ export default function Metiers() {
         </>
       }
       sources={sourcesDesMetiers(metiers, travail, lancer, smig)}
+      fiches={[SERIE, fiches]}
     >
       <div className={prix.caisses}>
         <TonMetier {...matiere} />

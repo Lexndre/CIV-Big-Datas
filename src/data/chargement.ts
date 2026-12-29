@@ -1,4 +1,4 @@
-import type { CarteVille, Donnees, Population, Reperes, RuesCommune } from './types';
+import type { CarteVille, Donnees, FichierDeFiches, Population, Reperes, RuesCommune } from './types';
 
 /** Les nombres d'habitants dont toutes les pages ont besoin. Trois communes du district et Brofodoumé sont déjà dans la liste des villes. */
 const enReperes = ({ pays, regions, villes, communes }: Population): Reperes['population'] => ({
@@ -80,3 +80,7 @@ export const chargerRues = (nom: string): Promise<RuesCommune> => (RUES[`../../d
 const VILLES = import.meta.glob<CarteVille>('../../donnees/villes/*.json', { import: 'default' });
 /** La carte d'une grande ville. null : nous ne l'avons pas encore. */
 export const chargerVille = async (id: string): Promise<CarteVille | null> => (await VILLES[`../../donnees/villes/${id}.json`]?.()) ?? null;
+
+const FICHES = import.meta.glob<FichierDeFiches>('../../donnees/fiches/*.json', { import: 'default' });
+/** Les fiches d'une série. null : elles viennent toutes d'un autre fichier. */
+export const chargerFiches = async (serie: string): Promise<FichierDeFiches | null> => (await FICHES[`../../donnees/fiches/${serie}.json`]?.()) ?? null;

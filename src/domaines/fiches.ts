@@ -1,0 +1,163 @@
+/** Les séries de fiches : un métier, un plat, une maladie. Toutes les fiches d'une série ont la même forme. */
+import { INSECABLE } from '../contenu/format';
+import { charger, chargerFiches } from '../data/chargement';
+import type { FichierDeFiches, PreuvePrix } from '../data/types';
+import type { ChiffreDePage } from './catalogue';
+import { normaliser } from './recherche';
+
+export interface FaitDeFiche {
+  valeur: string;
+  detail?: string;
+  preuve: PreuvePrix;
+}
+
+/** Un petit bloc : une phrase, des lignes ou des étapes. */
+export interface BlocDeFiche {
+  titre: string;
+  texte?: string;
+  /** [nom, valeur] */
+  lignes?: readonly (readonly [string, string])[];
+  etapes?: readonly string[];
+  preuve: PreuvePrix;
+}
+
+export interface Fiche {
+  id: string;
+  nom: string;
+  /** Une phrase, sous le titre. */
+  phrase: string;
+  groupe: string;
+  /** Les mots de tous les jours, pour la recherche. */
+  mots: string;
+  /** Les trois faits de la série, dans l'ordre. null : n.d. */
+  faits: readonly (FaitDeFiche | null)[];
+  blocs: readonly BlocDeFiche[];
+}
+
+export interface Serie {
+  id: string;
+  /** « Les métiers » : le titre de la liste. */
+  nom: string;
+  /** « Tous les métiers » : le lien, au bas d'une fiche. */
+  tous: string;
+  /** La page du menu qui porte la liste. Ses fiches s'ouvrent dessous : « /metiers/garba ». */
+  page: string;
+  chemin: string;
+  /** La place de la liste dans sa page. */
+  ancre: string;
+  /** Les trois faits, toujours les mêmes, toujours dans cet ordre. */
+  faits: readonly [string, string, string];
+  /** Le filtre de la liste, gardé dans l'adresse. */
+  filtre: { nom: string; parametre: string; groupes: readonly { id: string; nom: string }[] };
+  /** Ce que tape quelqu'un qui cherche toute la série. */
+  mots: string;
+  /** Les fiches qui viennent d'un autre fichier. Les autres sont dans `donnees/fiches/<id>.json`. */
+  autres?: () => Promise<Fiche[]>;
+}
+
+/** Une série de plus : une entrée ici, un fichier dans `donnees/fiches/`. Une fiche de plus : ses données, et rien d'autre. */
+export const SERIES: readonly Serie[] = [
+  {
+    id: 'plats',
+    nom: 'Les plats du pays',
+    tous: 'Tous les plats',
+    page: 'manger',
+    chemin: '/manger',
+    ancre: 'plats-du-pays',
+    faits: ['De quoi c’est fait', 'Avec quoi ça se mange', 'D’où ça vient'],
+    filtre: {
+      nom: 'Une famille de plats',
+      parametre: 'base',
+      groupes: [
+        { id: 'manioc', nom: 'Manioc' },
+        { id: 'banane', nom: 'Banane' },
+        { id: 'cereales', nom: 'Riz et maïs' },
+        { id: 'sauces', nom: 'Sauces' },
+        { id: 'viandes', nom: 'Viandes' },
+      ],
+    },
+    mots: 'plat plats cuisine recette manger nourriture',
+  },
+  {
+    id: 'metiers',
+    nom: 'Les fiches des métiers',
+    tous: 'Tous les métiers',
+    page: 'metiers',
+    chemin: '/metiers',
+    ancre: 'fiches',
+    faits: ['La paie', 'Les études', 'Où l’exercer'],
+    filtre: {
+      nom: 'Une sorte de métier',
+      parametre: 'sorte',
+      groupes: [
+        { id: 'manger', nom: 'Faire à manger' },
+        { id: 'vendre', nom: 'Vendre' },
+        { id: 'route', nom: 'Sur la route' },
+        { id: 'mains', nom: 'De ses mains' },
+      ],
+    },
+    mots: 'métier métiers travail boulot gagner débrouille',
+    autres: async () => (await import('./metiers')).fichesDesMetiers((await charger('metiers')).metiers, await charger('travail')),
+  },
+];
+
+/** Une fiche n'ouvre que si on connaît au moins deux de ses trois faits. */
+export const ouverte = ({ faits }: Pick<Fiche, 'faits'>): boolean => faits.filter(Boolean).length >= 2;
+
+/** Le fichier écrit chaque source une seule fois, sous un nom court. Ici, chaque fait retrouve les siennes. */
+export function lireFiches({ sources, fiches, ...commun }: FichierDeFiches): Fiche[] {
+  return fiches.map(({ sources: siennes, fiabilite, debut, ...f }) => {
+    const preuve = (les: readonly string[] = siennes): PreuvePrix => ({ ...commun, debut: debut ?? commun.debut, fiabilite: fiabilite ?? commun.fiabilite, sources: les.map((s) => sources[s]!) });
+    return { ...f, faits: f.faits.map((x) => x && { ...x, preuve: preuve(x.sources) }), blocs: f.blocs.map((b) => ({ ...b, preuve: preuve(b.sources) })) };
+  });
+}
+
+const lues = new Map<string, Promise<Fiche[]>>();
+/** Les fiches ouvertes d'une série, par ordre alphabétique. */
+export function ouvrirSerie(serie: Serie): Promise<Fiche[]> {
+  if (!lues.has(serie.id)) {
+    const lecture = Promise.all([chargerFiches(serie.id), serie.autres?.() ?? []]).then(([fichier, autres]) => [...(fichier ? lireFiches(fichier) : []), ...autres].filter(ouverte).toSorted((a, b) => a.nom.localeCompare(b.nom, 'fr')));
+    lues.set(serie.id, lecture);
+    // Sans réseau, on pourra réessayer.
+    lecture.catch(() => lues.delete(serie.id));
+  }
+  return lues.get(serie.id)!;
+}
+
+export const cheminFiche = (serie: Pick<Serie, 'chemin'>, id: string): string => `${serie.chemin}/${id}`;
+
+/** Trois fiches proches : la même famille d'abord, puis les suivantes de la liste. */
+export function proches(fiches: readonly Fiche[], fiche: Fiche): Fiche[] {
+  const ici = fiches.indexOf(fiche);
+  const autres = [...fiches.slice(ici + 1), ...fiches.slice(0, ici)];
+  return [...autres.filter((f) => f.groupe === fiche.groupe), ...autres.filter((f) => f.groupe !== fiche.groupe)].slice(0, 3);
+}
+
+const premier = (t: string) => `${t[0]!.toLowerCase()}${t.slice(1)}`;
+
+/** Les faits connus d'une série, pour la recherche et le catalogue. Les fiches venues d'un autre fichier y sont déjà. */
+export async function listeFiches(serie: Serie): Promise<ChiffreDePage[]> {
+  const fichier = await chargerFiches(serie.id);
+  return (fichier ? lireFiches(fichier).filter(ouverte) : []).flatMap((f) =>
+    f.faits.flatMap((x, i) =>
+      x
+        ? [
+            {
+              id: `${f.id}-${i}`,
+              nom: `${f.nom}, ${premier(serie.faits[i]!)}`,
+              valeur: x.valeur,
+              detail: (x.detail ?? f.phrase).replace(/\.$/, '').replaceAll(' :', `${INSECABLE}:`),
+              mots: `${serie.mots} ${f.mots}`,
+              lien: `/${f.id}`,
+              sorte: 'Petite donnée' as const,
+              date: x.preuve.debut,
+              preuve: x.preuve,
+            },
+          ]
+        : [],
+    ),
+  );
+}
+
+/** Le texte dans lequel on cherche une fiche. */
+export const texteDeFiche = (serie: Serie, f: Fiche): string => normaliser([serie.mots, f.nom, f.mots, f.phrase, serie.filtre.groupes.find((g) => g.id === f.groupe)?.nom, ...f.faits.map((x) => x && `${x.valeur} ${x.detail ?? ''}`)].join(' '));

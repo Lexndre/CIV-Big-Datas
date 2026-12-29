@@ -15,6 +15,7 @@ import { listeEcoles } from './ecoles';
 import { listeEconomie } from './economie';
 import { listeEducation } from './education';
 import { listeFamille } from './famille';
+import { listeFiches, SERIES } from './fiches';
 import { listeGrandesVilles } from './grandes-villes';
 import { listeIndice, suivre } from './indice';
 import { listeJour } from './jour';
@@ -84,7 +85,11 @@ function marquer(d: Donnee): Donnee {
 }
 
 /** La page qui montre un lien du site. */
-export const pageDuLien = (lien: string) => SUJETS.find((x) => x.chemin === lien.split(/[?#]/)[0]);
+export const pageDuLien = (lien: string) => {
+  const chemin = lien.split(/[?#]/)[0]!;
+  // « /manger/garba » : une fiche appartient à la page de sa série.
+  return SUJETS.find((x) => x.chemin === chemin) ?? SUJETS.find((x) => SERIES.some((s) => s.page === x.id) && chemin.startsWith(`${x.chemin}/`));
+};
 
 /** Chaque donnée suit sa page : si elle déménage, l'adresse et le domaine changent avec elle. */
 function ranger(d: Donnee): Donnee {
@@ -229,6 +234,7 @@ export async function rassembler(): Promise<Donnee[]> {
   const duSECURITE = listeSecurite(securite).map(dePage('/securite'));
   const duMETROPOLES = listeGrandesVilles(metropoles).map(dePage('/grandes-villes'));
   const debrouille = listeMetiers(metiers).map(dePage('/metiers'));
+  const desFiches = (await Promise.all(SERIES.map(async (s) => (await listeFiches(s)).map(dePage(s.chemin))))).flat();
   const champs = listeAgriculture(agriculture).map(dePage('/agriculture'));
   const echanges = listeCommerce(commerce).map(dePage('/commerce-exterieur'));
   const fetesEtSport = listeCulture(culture).map(dePage('/culture'));
@@ -312,7 +318,7 @@ export async function rassembler(): Promise<Donnee[]> {
     );
     return { petites: contenu.petites.map(fait('Petite donnée')), chiffres: contenu.chiffres.map(fait('Chiffre clé')), points };
   });
-  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...durees, ...examens, ...argent, ...emplois, ...debrouille, ...duMETROPOLES, ...duSECURITE, ...duSOINS, ...duFAMILLE, ...voisinage, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...reseau, ...maison, ...votes, ...calculs, ...quotidien, ...preleves, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)].map(ranger).map(marquer);
+  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...durees, ...examens, ...argent, ...emplois, ...debrouille, ...desFiches, ...duMETROPOLES, ...duSECURITE, ...duSOINS, ...duFAMILLE, ...voisinage, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...reseau, ...maison, ...votes, ...calculs, ...quotidien, ...preleves, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)].map(ranger).map(marquer);
 }
 
 export const listeCatalogue = (donnees: readonly Donnee[]): Liste => ({

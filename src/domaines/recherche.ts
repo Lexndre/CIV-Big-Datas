@@ -11,6 +11,15 @@ export const normaliser = (s: unknown): string =>
     .replace(/\bsaint\b/g, 'st')
     .trim();
 
+const VIDES = new Set('a au aux avec combien d dans de des du en est et il l la le les ou par pour quel quelle quels quelles sont sur un une y'.split(' '));
+
+/** Les mots qui comptent, au singulier : « Combien de pharmacies à Bouaké ? » devient « pharmacie bouake ». */
+export function motsDe(demande: string): string[] {
+  const tous = normaliser(demande).split(' ').filter(Boolean);
+  const utiles = tous.filter((m) => !VIDES.has(m));
+  return (utiles.length ? utiles : tous).map((m) => (m.length > 3 ? m.replace(/s$/, '') : m));
+}
+
 /** Texte dans lequel on cherche, une entrée par ligne. */
 export const indexer = ({ lignes, recherche }: Liste): string[] => lignes.map((l) => normaliser(recherche.map((c) => l[c] ?? '').join(' ')));
 

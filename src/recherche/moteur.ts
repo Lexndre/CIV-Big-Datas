@@ -17,6 +17,7 @@ import { listeEcoles } from '../domaines/ecoles';
 import { listeEconomie, MOTS as MOTS_ECONOMIE } from '../domaines/economie';
 import { listeEducation } from '../domaines/education';
 import { listeFamille } from '../domaines/famille';
+import { cheminFiche, ouvrirSerie, SERIES, texteDeFiche, type Fiche, type Serie } from '../domaines/fiches';
 import { listeGrandesVilles } from '../domaines/grandes-villes';
 import { listeJour } from '../domaines/jour';
 import { listeLogement, MOTS as MOTS_LOGEMENT } from '../domaines/logement';
@@ -29,7 +30,7 @@ import { situer } from '../domaines/pays';
 import { listePopulation } from '../domaines/population';
 import { listePrix } from '../domaines/prix';
 import { listeQuartier, MOTS as MOTS_QUARTIER } from '../domaines/quartier';
-import { chercher, indexer, normaliser } from '../domaines/recherche';
+import { chercher, indexer, motsDe, normaliser } from '../domaines/recherche';
 import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_BESOINS, CHEMIN_COMPARER, CHEMIN_COUPURES, CHEMIN_DONNEES, CHEMIN_FICHE, CHEMIN_PAYS, CHEMIN_QUESTIONS, CHEMIN_TRAJET, cheminVille, FAMILLES, PRATIQUES, REGISTRE, SUJETS, VILLES } from '../domaines/registre';
 import { MOTS as MOTS_RELEVES } from '../domaines/releves';
 import { listeSeSoigner } from '../domaines/se-soigner';
@@ -78,6 +79,7 @@ export interface Matiere {
   economie?: Economie;
   travail?: Travail;
   metiers?: Metier[];
+  fiches?: { serie: Serie; fiche: Fiche; texte: string }[];
   metropoles?: Parameters<typeof listeGrandesVilles>[0];
   securite?: Parameters<typeof listeSecurite>[0];
   soins?: Parameters<typeof listeSeSoigner>[0];
@@ -106,6 +108,7 @@ const fouillable = (liste: Liste): Fouillable => ({ liste, index: indexer(liste)
 /** Les chargements, du plus léger au plus lourd. Chacun complète la matière. */
 export const CHARGEMENTS: readonly (() => Promise<Matiere>)[] = [
   async () => ({ numeros: await charger('numeros-utiles'), demarches: await charger('demarches'), prix: await charger('prix-officiels'), marche: await charger('prix-marche'), transport: await charger('transport'), population: await charger('population'), education: await charger('education'), ecoles: await charger('ecoles'), economie: await charger('economie'), travail: await charger('travail'), metiers: (await charger('metiers')).metiers, metropoles: await charger('grandes-villes'), securite: await charger('securite'), soins: await charger('se-soigner'), famille: { famille: await charger('famille'), ecole: (await charger('cout-de-la-vie')).ecole }, quartier: await charger('quartier'), aPied: await charger('a-pied'), agriculture: await charger('agriculture'), commerce: await charger('commerce-exterieur'), culture: await charger('culture'), nature: await charger('nature'), telephone: await charger('telephone'), logement: await charger('logement'), viePublique: await charger('vie-publique'), budget: await charger('budget-du-mois'), cout: await charger('cout-de-la-vie') }),
+  async () => ({ fiches: (await Promise.all(SERIES.map(async (serie) => (await ouvrirSerie(serie)).map((fiche) => ({ serie, fiche, texte: texteDeFiche(serie, fiche) }))))).flat() }),
   async () => {
     const domaines = await Promise.all(REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })));
     return { listes: domaines.flatMap(({ entree, contenu }) => contenu.listes.map((l) => ({ ...fouillable(l), sujet: entree.nom, chemin: entree.chemin }))) };
@@ -131,15 +134,6 @@ const PAGES: readonly (Resultat & { mots: string })[] = [
   { cle: 'a-propos', nom: 'À propos', detail: 'Méthode, sources et fiabilité', lien: CHEMIN_A_PROPOS, mots: 'fiabilité méthode source licence limite vie privée projet contact' },
   { cle: 'besoins', nom: 'Tu cherches quoi ?', detail: 'Douze besoins, et les pages qui y répondent', lien: CHEMIN_BESOINS, mots: 'besoin aide je cherche je veux malade enceinte examen travail activité champ maison louer construire papier problème voyager investir' },
 ];
-
-const VIDES = new Set('a au aux avec combien d dans de des du en est et il l la le les ou par pour quel quelle quels quelles sont sur un une y'.split(' '));
-
-/** Les mots qui comptent, au singulier : « Combien de pharmacies à Bouaké ? » devient « pharmacie bouake ». */
-export function motsDe(demande: string): string[] {
-  const tous = normaliser(demande).split(' ').filter(Boolean);
-  const utiles = tous.filter((m) => !VIDES.has(m));
-  return (utiles.length ? utiles : tous).map((m) => (m.length > 3 ? m.replace(/s$/, '') : m));
-}
 
 /** Assez pour montrer chaque famille de résultats sans noyer les autres. */
 const MAX = 5;
@@ -212,7 +206,7 @@ function parPage(trouves: readonly Trouve[]): { id: string; groupe: Groupe }[] {
   return [...pages].toSorted(([a], [b]) => RANGS.indexOf(a) - RANGS.indexOf(b)).map(([id, p]) => ({ id, groupe: grouper(p.nom, p.resultats, p.chemin) }));
 }
 
-export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, economie, travail, metiers = [], metropoles, securite, soins, famille, quartier, aPied, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, cout, pays, carte, villes = [], points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
+export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, economie, travail, metiers = [], fiches = [], metropoles, securite, soins, famille, quartier, aPied, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, cout, pays, carte, villes = [], points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
   const mots = motsDe(demande);
   if (!mots.length) return [];
   const texte = mots.join(' ');
@@ -281,6 +275,11 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
   const duSOINS = soins ? listeSeSoigner(soins).filter((e) => tousDans(`${e.nom} ${e.mots}`)) : [];
   const duSECURITE = securite ? listeSecurite(securite).filter((e) => tousDans(`${e.nom} ${e.mots}`)) : [];
   const duMETROPOLES = metropoles ? listeGrandesVilles(metropoles).filter((e) => tousDans(`${e.nom} ${e.mots}`)) : [];
+  // Le nom demandé passe avant une fiche qui ne fait qu'en parler.
+  const decrites = fiches
+    .filter((f) => mots.every((m) => ` ${f.texte}`.includes(` ${m}`)))
+    .toSorted((a, b) => Number(tousDans(b.fiche.nom)) - Number(tousDans(a.fiche.nom)))
+    .map(({ serie, fiche }): Resultat => ({ cle: `${serie.id}-${fiche.id}`, nom: fiche.nom, detail: fiche.phrase, lien: cheminFiche(serie, fiche.id) }));
   const debrouille = listeMetiers(metiers).filter((e) => tousDans(`${e.nom} ${e.mots}`));
   const emplois = travail ? listeTravail(travail).filter((e) => tousDans(`travail ${e.nom} ${e.mots}`)) : [];
   const champs = agriculture ? listeAgriculture(agriculture).filter((e) => tousDans(`agriculture ${e.nom} ${e.mots}`)) : [];
@@ -325,6 +324,7 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
     grouper('Papiers et démarches', papiers, '/demarches'),
     ...DABORD.flatMap((id) => chiffres.filter((c) => c.id === id)).map((c) => c.groupe),
     grouper('Sujets', pages),
+    grouper('Fiches', decrites),
     grouper('Carte du pays', pays ? dansLePays(pays, mots) : [], CHEMIN_PAYS),
     grouper('Communes et quartiers', reponses.filter((r) => !r.service).map(versResultat(cheminCommune))),
     grouper("Lieux d'Abidjan", reponses.filter((r) => r.service).map(versResultat(cheminCommune))),

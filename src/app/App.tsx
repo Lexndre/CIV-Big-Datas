@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
 import { adresse } from '../domaines/demenagements';
+import { SERIES } from '../domaines/fiches';
 import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_BESOINS, CHEMIN_COMPARER, CHEMIN_COUPURES, CHEMIN_DONNEES, CHEMIN_FICHE, CHEMIN_PAYS, CHEMIN_QUESTIONS, CHEMIN_TRAJET, cheminVille, PRATIQUES, REGISTRE } from '../domaines/registre';
 import { Accueil } from '../pages/Accueil/Accueil';
 import { Cadre } from './Cadre';
@@ -18,6 +19,7 @@ const Donnees = lazy(() => import('../pages/Donnees/Donnees'));
 const Besoins = lazy(() => import('../pages/Besoins/Besoins'));
 const APropos = lazy(() => import('../pages/APropos/APropos'));
 const Pratiques = PRATIQUES.map((p) => ({ ...p, Page: lazy(p.charger) }));
+const UneFiche = lazy(() => import('../pages/Fiches/UneFiche'));
 const Fiche = lazy(() => import('../pages/Releves/Fiche'));
 const Trajet = lazy(() => import('../pages/Releves/Trajet'));
 const Coupures = lazy(() => import('../pages/Releves/Coupures'));
@@ -50,6 +52,9 @@ function Pages() {
           ))}
           {Pratiques.map(({ id, chemin, Page }) => (
             <Route key={id} path={chemin} element={<Page />} />
+          ))}
+          {SERIES.map((s) => (
+            <Route key={s.id} path={`${s.chemin}/:id`} element={<UneFiche key={s.id} serie={s} />} />
           ))}
           <Route path={CHEMIN_PAYS} element={<Pays />} />
           <Route path={`${CHEMIN_PAYS}/:adresse`} element={<Region />} />

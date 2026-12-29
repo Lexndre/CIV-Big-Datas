@@ -78,14 +78,13 @@ export const sourcesDuCout = ({ cout, budget, prix, marche, telephone, transport
     { quoi: 'les prix du marché', sources: [...marche.bulletin.sources, ...marche.pain.sources, ...marche.huile_raffinee.sources] },
   ]);
 
-export const sourcesDeManger = ({ cout, budget, marche }: Pick<BasesDesVies, 'cout' | 'budget' | 'marche'>, { plats }: Pick<VieCulturelle, 'plats'>) =>
+export const sourcesDeManger = ({ cout, budget, marche }: Pick<BasesDesVies, 'cout' | 'budget' | 'marche'>) =>
   regrouperSources([
     { quoi: 'le garba', sources: cout.publies.flatMap((p) => p.sources) },
     { quoi: 'le thon', sources: cout.poisson.sources },
     { quoi: "le repas à l'université", sources: cout.universite.sources },
     { quoi: 'les quantités mangées', sources: budget.aliments.sources },
     { quoi: 'les prix du marché', sources: [...marche.bulletin.sources, ...marche.pain.sources, ...marche.huile_raffinee.sources] },
-    { quoi: 'les plats du pays', sources: plats.sources },
   ]);
 
 const NOMS_TRANSPORT: Record<keyof Transport, string> = { tickets: 'tickets de bus', lignes_bus: 'prix par numéro de bus', abonnements: 'abonnements', gbaka: 'gbaka', woro_woro: 'wôrô-wôrô', taxis_cocody: 'taxis à Cocody', communal: 'taxi communal', pointe: 'heures de pointe', taxi: 'taxi compteur', moto_taxi: 'moto-taxi', cars: 'cars', cars_bouake: 'cars de Bouaké', cars_estimes: 'cars de San-Pédro et Man', peages: 'péages' };
@@ -305,7 +304,7 @@ export const sourcesDesGrandesVilles = ({ grandes, population, marche, transport
     { quoi: 'le ciment', sources: logement.ciment.sources },
   ]);
 
-const NOMS_CULTURE: Record<keyof VieCulturelle, string> = { feries: 'jours fériés', histoire: 'dates et capitales', can: "Coupe d'Afrique", mondial: 'Coupe du monde', championnat: 'champions de Côte d\'Ivoire', coupes: "coupes d'Afrique des clubs", medailles: 'médailles', autres: 'autres sports', stades: 'stades', patrimoine: 'patrimoine', fetes: 'fêtes et festivals', plats: 'plats', musiques: 'genres de musique', artistes: 'artistes et groupes', frise: 'dates de la musique', concerts: 'concerts', festivals: 'festivals de musique', primud: 'PRIMUD', maisons: 'maisons de disques', promoteurs: 'promoteurs et billetteries', droits: "droits d'auteur", ecoutes: 'écoutes en ligne', cinema: 'cinéma', nouchi: 'nouchi', noms: 'origine des noms' };
+const NOMS_CULTURE: Record<keyof VieCulturelle, string> = { feries: 'jours fériés', histoire: 'dates et capitales', can: "Coupe d'Afrique", mondial: 'Coupe du monde', championnat: 'champions de Côte d\'Ivoire', coupes: "coupes d'Afrique des clubs", medailles: 'médailles', autres: 'autres sports', stades: 'stades', patrimoine: 'patrimoine', fetes: 'fêtes et festivals', musiques: 'genres de musique', artistes: 'artistes et groupes', frise: 'dates de la musique', concerts: 'concerts', festivals: 'festivals de musique', primud: 'PRIMUD', maisons: 'maisons de disques', promoteurs: 'promoteurs et billetteries', droits: "droits d'auteur", ecoutes: 'écoutes en ligne', cinema: 'cinéma', nouchi: 'nouchi', noms: 'origine des noms' };
 
 export const sourcesDuSport = (c: VieCulturelle) => nommees(NOMS_CULTURE, c, ['can', 'mondial', 'championnat', 'coupes', 'medailles', 'autres', 'stades']);
 export const sourcesDesTraditions = (c: VieCulturelle) => nommees(NOMS_CULTURE, c, ['feries', 'histoire', 'patrimoine', 'fetes', 'noms', 'championnat', 'can', 'mondial', 'coupes', 'medailles']);

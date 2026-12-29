@@ -34,13 +34,6 @@ export const PARCOURS: Record<Parcours, { long: string; court: string }> = {
   'non-inscrits': { long: 'Pas inscrits', court: '–' },
 };
 
-export const BASES = [
-  { id: 'manioc', nom: 'Manioc' },
-  { id: 'banane', nom: 'Banane' },
-  { id: 'cereales', nom: 'Riz et maïs' },
-  { id: 'sauces', nom: 'Sauces' },
-  { id: 'viandes', nom: 'Viandes' },
-] as const;
 
 const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -165,7 +158,7 @@ export function listeMusique(m: Musique): ChiffreDePage[] {
 }
 
 export function listeCulture(culture: VieCulturelle): ChiffreDePage[] {
-  const { feries, histoire, can, mondial, championnat, coupes, medailles, autres, stades, patrimoine, fetes, plats, cinema, nouchi, noms } = culture;
+  const { feries, histoire, can, mondial, championnat, coupes, medailles, autres, stades, patrimoine, fetes, cinema, nouchi, noms } = culture;
   const donnee = (id: string, nom: string, valeur: string, detail: string, mots: string, lien: string, date: string, preuve: PreuvePrix, sorte: ChiffreDePage['sorte'] = 'Petite donnée'): ChiffreDePage => ({ id, nom, valeur, detail: detail.replace(/\.$/, ''), mots, lien, sorte, date, preuve });
   const joues = can.editions.filter(joue);
   const titres = joues.filter((e) => e.resultat === 'champions');
@@ -179,7 +172,6 @@ export function listeCulture(culture: VieCulturelle): ChiffreDePage[] {
     ...joursFeries(culture).map((j) => donnee(`culture-ferie-${j.id}-${j.date.slice(0, 4)}`, `${j.nom} en ${j.date.slice(0, 4)}`, jourEnClair(j.date), j.lune ? 'jour férié, à trois jours près selon la lune' : 'jour férié', `jour férié chômé fête vacances congé ${feries.jours.find((x) => x.id === j.id)!.mots}`, `?jours=${j.date.slice(0, 4)}#feries`, feries.debut, feries)),
     ...patrimoine.biens.map((b) => donnee(`culture-patrimoine-${b.id}`, b.nom, `UNESCO, ${b.annee}`, b.texte, `patrimoine mondial immatériel ${b.mots} ${b.ou}`, `#${b.id}`, String(b.annee), patrimoine)),
     ...fetes.liste.map((f) => donnee(`culture-fete-${f.id}`, f.nom, f.quand, `${f.ou}. ${f.texte}`, `fête festival culture ${f.mots} ${f.ou}`, `#${f.id}`, fetes.debut, fetes)),
-    ...plats.liste.map((p) => donnee(`culture-plat-${p.id}`, p.nom, BASES.find((b) => b.id === p.base)!.nom, p.texte, 'plat cuisine recette manger nourriture', `?base=${p.base}#plats`, plats.debut, plats)),
     ...listeMusique(culture),
     donnee('culture-cinema', 'Places de cinéma vendues', nombre(cinema.entrees), `en ${cinema.debut}, dans ${cinema.salles} salles`, 'cinéma film salle entrées spectateurs', '#cinema', cinema.debut, cinema, 'Chiffre clé'),
     donnee('culture-billet', 'Prix moyen d’un billet de cinéma', francs(cinema.billet), `en ${cinema.debut}. L'année d'avant, ${francs(cinema.billet_avant)}`, 'cinéma film ticket', '#cinema', cinema.debut, cinema),

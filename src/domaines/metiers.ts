@@ -1,7 +1,9 @@
 /** Les métiers de la débrouille : ce qui en est publié, et qui l'a dit. */
 import { INSECABLE } from '../contenu/format';
 import type { Apprentissage, Depart, Depense, Horaire, Metier, Parole, Travail } from '../data/types';
+import { preuveDuCalcul } from './calculs';
 import type { ChiffreDePage } from './catalogue';
+import type { Fiche } from './fiches';
 import { francs, nombre } from './outils';
 
 export const SORTES = [
@@ -103,3 +105,42 @@ export function listeMetiers(metiers: readonly Metier[]): ChiffreDePage[] {
     ];
   }).map((l) => ({ ...l, detail: l.detail.replaceAll(` :`, `${INSECABLE}:`) }));
 }
+
+/** Ce que quelqu'un touche, le premier publié : la paie, ou ce qui reste. Ce qui rentre n'est pas une paie. */
+const paieDe = ({ paroles }: Metier): Parole | undefined => paroles.find((p) => p.sorte !== 'rentre');
+
+/** Les quinze métiers de la débrouille, sur le modèle commun des fiches. */
+export const fichesDesMetiers = (metiers: readonly Metier[], travail: Travail): Fiche[] =>
+  metiers.map((m): Fiche => {
+    const paie = paieDe(m);
+    const etudes = m.apprentissages[0];
+    const tout = [...m.paroles, ...m.depenses, ...m.horaires, ...m.departs, ...m.apprentissages];
+    const lieux = [...new Set(tout.map((p) => p.ou))].filter((l) => l !== "Côte d'Ivoire");
+    const pays = auRecensement(m, travail);
+    const journee: [string, string][] = [
+      ...m.paroles.map((p): [string, string] => [`${SORTES.find((s) => s.id === p.sorte)!.nom} (${parole(p)})`, `${montantDe(p)} ${UNITES[p.par]}`]),
+      ...m.depenses.map((d): [string, string] => [`${d.nom} (${d.ou}, ${d.debut.slice(0, 4)})`, `− ${montantDe(d)} ${UNITES[d.par]}`]),
+      ...m.horaires.map((h): [string, string] => [`Les heures (${parole(h)})`, h.texte]),
+    ];
+    const debuts: [string, string][] = [
+      ...m.departs.map((d): [string, string] => [`${d.nom} (${d.ou}, ${d.debut.slice(0, 4)})`, montantDe(d)]),
+      ...m.apprentissages.map((a): [string, string] => [`Apprendre (${parole(a)})`, a.texte]),
+    ];
+    return {
+      id: m.id,
+      nom: m.nom,
+      phrase: `${m.detail}.`,
+      groupe: m.groupe,
+      mots: m.mots,
+      faits: [
+        paie ? { valeur: `${montantDe(paie)} ${UNITES[paie.par]}`, detail: [paie.sorte === 'reste' && 'Ce qui reste', parole(paie), paie.a_savoir].filter(Boolean).join('. '), preuve: paie } : null,
+        etudes ? { valeur: etudes.texte, detail: parole(etudes), preuve: etudes } : null,
+        lieux.length ? { valeur: lieux.join(', '), detail: 'Les endroits où quelqu’un en a parlé. On le fait aussi ailleurs.', preuve: preuveDuCalcul(...tout.filter((p) => lieux.includes(p.ou))) } : null,
+      ],
+      blocs: [
+        ...(journee.length ? [{ titre: 'Une journée', lignes: journee, preuve: preuveDuCalcul(...[...m.paroles, ...m.depenses, ...m.horaires]) }] : []),
+        ...(debuts.length ? [{ titre: 'Apprendre et se lancer', lignes: debuts, preuve: preuveDuCalcul(...[...m.departs, ...m.apprentissages]) }] : []),
+        ...(pays ? [{ titre: 'Dans tout le pays', lignes: [['Petits commerces de ce genre', nombre(pays.entreprises)], ['Personnes qui y travaillent', nombre(pays.emplois)], ['Ventes par mois, pour un commerce', francs(pays.ventes_mois)]] as [string, string][], preuve: travail.entreprises }] : []),
+      ],
+    };
+  });

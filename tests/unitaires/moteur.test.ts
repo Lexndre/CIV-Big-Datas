@@ -1,5 +1,6 @@
 import { beforeAll, expect, it } from 'vitest';
-import { CHARGEMENTS, chercherPartout, motsDe, type Matiere } from '../../src/recherche/moteur';
+import { motsDe } from '../../src/domaines/recherche';
+import { CHARGEMENTS, chercherPartout, type Matiere } from '../../src/recherche/moteur';
 
 let tout: Matiere;
 beforeAll(async () => {

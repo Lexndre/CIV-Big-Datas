@@ -5,6 +5,7 @@
       "nom": "Garba",
       "detail": "Frire le thon, servir l'attiéké, tenir le garbadrome",
       "mots": "garbadrome vendeur vendeuse poisson thon manger",
+      "groupe": "manger",
       "activite": null,
       "paroles": [
         {
@@ -149,6 +150,7 @@
       "nom": "Attiéké, alloco et repas",
       "detail": "Vendre des plats devant la maison, au bord de la route ou au marché",
       "mots": "vendeuse attiéké alloco placali riz manger étal restaurant",
+      "groupe": "manger",
       "activite": "Repas vendus sur étal",
       "paroles": [
         {
@@ -225,6 +227,7 @@
       "nom": "Vente au marché",
       "detail": "Acheter des légumes ou des fruits en gros, les revendre au détail",
       "mots": "vendeuse commerçante légumes fruits étal vivrier",
+      "groupe": "vendre",
       "activite": "Fruits et légumes au marché",
       "paroles": [
         {
@@ -343,6 +346,7 @@
       "nom": "Boutique",
       "detail": "Tenir la boutique du quartier : riz, huile, savon, lait, sucre",
       "mots": "boutiquier commerçant supérette magasin",
+      "groupe": "vendre",
       "activite": "Boutique ou supérette",
       "paroles": [],
       "depenses": [],
@@ -355,6 +359,7 @@
       "nom": "Coiffure ou tresses",
       "detail": "Couper, tresser, poser des mèches, en salon ou à la maison",
       "mots": "coiffeur coiffeuse tresseuse salon nattes beauté",
+      "groupe": "mains",
       "activite": "Coiffure et beauté",
       "paroles": [],
       "depenses": [],
@@ -421,6 +426,7 @@
       "nom": "Couture",
       "detail": "Coudre sur mesure, retoucher, ou travailler à la pièce dans un atelier",
       "mots": "couturier couturière tailleur atelier habits",
+      "groupe": "mains",
       "activite": "Atelier de couture",
       "paroles": [
         {
@@ -530,6 +536,7 @@
       "nom": "Cabine ou argent mobile",
       "detail": "Vendre du crédit, faire les dépôts et les retraits d'argent",
       "mots": "gérant mobile money transfert crédit téléphone unités",
+      "groupe": "vendre",
       "activite": null,
       "paroles": [
         {
@@ -645,6 +652,7 @@
       "nom": "Apprenti gbaka",
       "detail": "Appeler les clients, encaisser, rendre la monnaie, à la portière",
       "mots": "balanceur apprentis transport ration",
+      "groupe": "route",
       "activite": null,
       "paroles": [
         {
@@ -702,6 +710,7 @@
       "nom": "Chauffeur de gbaka",
       "detail": "Conduire le gbaka d'un propriétaire, et lui rendre des comptes",
       "mots": "conducteur transport recette propriétaire",
+      "groupe": "route",
       "activite": null,
       "paroles": [
         {
@@ -779,6 +788,7 @@
       "nom": "Mototaxi",
       "detail": "Emmener les gens à moto, surtout hors du centre des grandes villes",
       "mots": "moto taxi conducteur bouaké transport",
+      "groupe": "route",
       "activite": null,
       "paroles": [
         {
@@ -937,6 +947,7 @@
       "nom": "Livraison à moto",
       "detail": "Porter les colis et les repas, seul ou avec une application",
       "mots": "livreur coursier yango glovo colis moto",
+      "groupe": "route",
       "activite": null,
       "paroles": [
         {
@@ -1070,6 +1081,7 @@
       "nom": "Mécanique",
       "detail": "Réparer les voitures et les motos, au garage ou au bord de la route",
       "mots": "mécanicien garage garagiste réparation voiture moto apprenti",
+      "groupe": "mains",
       "activite": null,
       "paroles": [
         {
@@ -1140,6 +1152,7 @@
       "nom": "Maçon ou manœuvre",
       "detail": "Porter, creuser, monter les murs, payé à la journée ou à la tâche",
       "mots": "maçon chantier bâtiment btp ouvrier journalier construction",
+      "groupe": "mains",
       "activite": null,
       "paroles": [
         {
@@ -1194,6 +1207,7 @@
       "nom": "Cirer les chaussures",
       "detail": "Cirer, coller et recoudre, assis à sa place ou en marchant",
       "mots": "cireur cordonnier chaussures plateau",
+      "groupe": "mains",
       "activite": null,
       "paroles": [
         {
@@ -1267,6 +1281,7 @@
       "nom": "Ménage ou garde d'enfants",
       "detail": "Nettoyer, cuisiner, laver, garder les enfants chez une famille",
       "mots": "servante bonne nounou fille femme de ménage domestique",
+      "groupe": "mains",
       "activite": null,
       "paroles": [
         {

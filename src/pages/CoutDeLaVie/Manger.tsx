@@ -2,17 +2,16 @@ import { use, useState } from 'react';
 import { Link } from 'react-router';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
-import type { VieCulturelle } from '../../data/types';
 import { preuveDuCalcul } from '../../domaines/calculs';
 import { enTravail, jourALaMaison, moisEnClair, montantPublie, plats, preuveDuRepas, repas, type BasesDuCout, type Plat } from '../../domaines/cout';
 import { arrondir } from '../../domaines/economie';
+import { ouvrirSerie, SERIES, type Fiche } from '../../domaines/fiches';
 import { nosPrix } from '../../domaines/nos-prix';
 import { aCommune, enPart, francs, nombre } from '../../domaines/outils';
 import { CHEMIN_FICHE } from '../../domaines/registre';
 import { Bloc3D } from '../../ui/Bloc3D';
 import smig from '../Calculs/Smig.module.css';
 import { Faits } from '../Culture/Faits';
-import { Plats } from '../Culture/Plats';
 import { NotreCalcul } from '../NotreCalcul';
 import { PageSujet, Rangee } from '../PageSujet';
 import { Preuve } from '../Preuve';
@@ -22,11 +21,13 @@ import styles from './CoutDeLaVie.module.css';
 import { Indice, type BasesDeLIndice } from './Indice';
 import { Produits } from './Produits';
 
-let lecture: Promise<{ bases: BasesDuCout; culture: VieCulturelle; dehors: Plat[]; suivi: BasesDeLIndice }> | null = null;
+const PLATS = SERIES.find((s) => s.id === 'plats')!;
+
+let lecture: Promise<{ bases: BasesDuCout; recettes: Fiche[]; dehors: Plat[]; suivi: BasesDeLIndice }> | null = null;
 const lire = () =>
-  (lecture ??= Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('nos-releves'), charger('releves'), charger('telephone'), charger('culture')]).then(([cout, budget, tarifs, marche, fiche, releves, { regles }, telephone, culture]) => {
+  (lecture ??= Promise.all([charger('cout-de-la-vie'), charger('budget-du-mois'), charger('prix-officiels'), charger('prix-marche'), charger('fiche'), charger('nos-releves'), charger('releves'), charger('telephone'), ouvrirSerie(PLATS)]).then(([cout, budget, tarifs, marche, fiche, releves, { regles }, telephone, recettes]) => {
     const anous = nosPrix(releves, fiche, regles, new Date().toISOString().slice(0, 10));
-    return { bases: { cout, budget, prix: tarifs, marche, telephone }, culture, dehors: plats(cout, fiche, anous), suivi: { nos: releves, fiche, regles } };
+    return { bases: { cout, budget, prix: tarifs, marche, telephone }, recettes, dehors: plats(cout, fiche, anous), suivi: { nos: releves, fiche, regles } };
   }));
 
 const majuscule = (t: string) => t[0]!.toUpperCase() + t.slice(1);
@@ -140,7 +141,7 @@ function Universite({ bases }: { bases: BasesDuCout }) {
 }
 
 export default function Manger() {
-  const { bases, culture, dehors, suivi } = use(lire());
+  const { bases, recettes, dehors, suivi } = use(lire());
   return (
     <PageSujet
       id="manger"
@@ -182,7 +183,8 @@ export default function Manger() {
           </p>
         </>
       }
-      sources={sourcesDeManger(bases, culture)}
+      sources={sourcesDeManger(bases)}
+      fiches={[PLATS, recettes]}
     >
       <Rangee>
         <Mois bases={bases} />
@@ -194,9 +196,6 @@ export default function Manger() {
       <Rangee>
         <Poisson bases={bases} />
         <Universite bases={bases} />
-      </Rangee>
-      <Rangee>
-        <Plats {...culture} />
       </Rangee>
       <Indice {...suivi} depart={bases.cout.publies.find((p) => p.id === 'garba-2022')!.montant[0]} />
     </PageSujet>

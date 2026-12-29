@@ -1,0 +1,722 @@
+{
+ "debut": "2026-12",
+ "fin": null,
+ "fiabilite": "C",
+ "collecte_le": "2026-12-29",
+ "verifie_le": null,
+ "sources": {
+  "cuisine": {
+   "nom": "Wikipédia, cuisine ivoirienne",
+   "adresse": "https://fr.wikipedia.org/wiki/Cuisine_ivoirienne",
+   "date": "2026-12"
+  },
+  "attieke": {
+   "nom": "Wikipédia, l'attiéké",
+   "adresse": "https://fr.wikipedia.org/wiki/Attiéké",
+   "date": "2026-12"
+  },
+  "attoukpou": {
+   "nom": "Wikipédia, l'attoukpou",
+   "adresse": "https://fr.wikipedia.org/wiki/Attoukpou",
+   "date": "2026-12"
+  },
+  "placali": {
+   "nom": "Wikipédia, le placali",
+   "adresse": "https://fr.wikipedia.org/wiki/Placali",
+   "date": "2026-12"
+  },
+  "alloco": {
+   "nom": "Wikipédia, l'alloco",
+   "adresse": "https://fr.wikipedia.org/wiki/Alloco",
+   "date": "2026-12"
+  },
+  "foufou": {
+   "nom": "Wikipédia, le foufou",
+   "adresse": "https://fr.wikipedia.org/wiki/Foufou",
+   "date": "2026-12"
+  },
+  "riz": {
+   "nom": "Wikipédia, le riz wolof",
+   "adresse": "https://fr.wikipedia.org/wiki/Riz_wolof",
+   "date": "2026-12"
+  },
+  "to": {
+   "nom": "Wikipédia, le tô",
+   "adresse": "https://fr.wikipedia.org/wiki/Tô_(mets)",
+   "date": "2026-12"
+  },
+  "kabato": {
+   "nom": "Wikipédia, le kabato",
+   "adresse": "https://fr.wikipedia.org/wiki/Kabato",
+   "date": "2026-12"
+  },
+  "graine": {
+   "nom": "Wikipédia, la sauce graine",
+   "adresse": "https://fr.wikipedia.org/wiki/Sauce_graine",
+   "date": "2026-12"
+  },
+  "mafe": {
+   "nom": "Wikipédia, le mafé",
+   "adresse": "https://fr.wikipedia.org/wiki/Mafé",
+   "date": "2026-12"
+  },
+  "kedjenou": {
+   "nom": "Wikipédia, le kédjénou",
+   "adresse": "https://fr.wikipedia.org/wiki/Kédjénou",
+   "date": "2026-12"
+  },
+  "gouagouassou": {
+   "nom": "Wikipédia, le gouagouassou",
+   "adresse": "https://fr.wikipedia.org/wiki/Gouagouassou",
+   "date": "2026-12"
+  },
+  "garba": {
+   "nom": "Wikipédia, le garba",
+   "adresse": "https://fr.wikipedia.org/wiki/Garba_(plat_ivoirien)",
+   "date": "2026-12"
+  }
+ },
+ "fiches": [
+  {
+   "id": "attieke",
+   "nom": "Attiéké",
+   "groupe": "manioc",
+   "phrase": "Une semoule de manioc fermenté, cuite à la vapeur, au goût un peu acide.",
+   "mots": "acheke semoule couscous manioc",
+   "faits": [
+    {
+     "valeur": "Du manioc",
+     "detail": "fermenté, puis séché avant la cuisson"
+    },
+    {
+     "valeur": "Poisson, poulet ou œuf"
+    },
+    {
+     "valeur": "Le sud, chez les peuples des lagunes",
+     "detail": "Ébrié, Adioukrou, Avikam, Alladian, Attié"
+    }
+   ],
+   "blocs": [
+    {
+     "titre": "Comment on le fait",
+     "etapes": [
+      "On broie le manioc et on le laisse fermenter.",
+      "On presse la pâte pour sortir l'eau.",
+      "On roule la pâte en petits grains, puis on les sèche.",
+      "On cuit les grains à la vapeur."
+     ]
+    },
+    {
+     "titre": "Un nom protégé",
+     "texte": "Depuis mai 2024, seule une semoule faite en Côte d'Ivoire a le droit de s'appeler « attiéké »."
+    },
+    {
+     "titre": "Plusieurs sortes, chez les Ébrié",
+     "lignes": [
+      [
+       "Agbodjama",
+       "gros grains"
+      ],
+      [
+       "Ahité",
+       "petits grains, pour les fêtes"
+      ],
+      [
+       "N'thonien",
+       "le plus fin, pour les cérémonies"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    "attieke",
+    "cuisine"
+   ]
+  },
+  {
+   "id": "garba",
+   "nom": "Garba",
+   "groupe": "manioc",
+   "phrase": "De l'attiéké, du thon frit, du piment et de l'oignon.",
+   "mots": "garbadrome attieke poisson thon zeguen beton",
+   "faits": [
+    {
+     "valeur": "Attiéké et thon frit",
+     "detail": "avec piment, oignon et parfois tomate"
+    },
+    {
+     "valeur": "Rien d'autre",
+     "detail": "c'est un repas complet"
+    },
+    {
+     "valeur": "Abidjan, dans les années 1970"
+    }
+   ],
+   "blocs": [
+    {
+     "titre": "D'où vient son nom",
+     "texte": "De Dicoh Garba, ministre à cette époque. Il a fait donner aux petits commerçants le thon du port qui partait à la poubelle."
+    },
+    {
+     "titre": "Le plat des étudiants",
+     "texte": "Dans les années 1990, les garbadromes s'installent près des cités universitaires, comme à Yopougon. Le zouglou naît au même endroit."
+    }
+   ],
+   "sources": [
+    "garba",
+    "cuisine"
+   ]
+  },
+  {
+   "id": "attoukpou",
+   "nom": "Attoukpou",
+   "groupe": "manioc",
+   "phrase": "Le cousin de l'attiéké, en galettes souples.",
+   "mots": "attoupkou galette manioc bonoua",
+   "faits": [
+    {
+     "valeur": "Du manioc",
+     "detail": "fermenté, cuit à la vapeur, sans séchage"
+    },
+    {
+     "valeur": "Sauce, poisson ou viande",
+     "detail": "chaud ou froid"
+    },
+    {
+     "valeur": "Le sud, chez les Abouré, les Nzima et les Adioukrou",
+     "detail": "d'abord à Bonoua et Grand-Bassam"
+    }
+   ],
+   "blocs": [
+    {
+     "titre": "Un plat de chefs",
+     "texte": "Autrefois, chez les Abouré, on le gardait pour les notables et la cour du roi."
+    },
+    {
+     "titre": "Attiéké ou attoukpou ?",
+     "lignes": [
+      [
+       "Attiéké",
+       "séché avant la cuisson, en grains"
+      ],
+      [
+       "Attoukpou",
+       "sans séchage, en galette"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    "attoukpou",
+    "cuisine"
+   ]
+  },
+  {
+   "id": "placali",
+   "nom": "Placali",
+   "groupe": "manioc",
+   "phrase": "Une pâte de manioc fermenté, lisse et un peu transparente.",
+   "mots": "plakali pate manioc",
+   "faits": [
+    {
+     "valeur": "Du manioc",
+     "detail": "fermenté, écrasé et filtré"
+    },
+    {
+     "valeur": "Sauce graine, gombo ou kplala"
+    },
+    {
+     "valeur": "Côte d'Ivoire"
+    }
+   ],
+   "blocs": [
+    {
+     "titre": "Comment on le fait",
+     "etapes": [
+      "On délaie la pâte de manioc dans un peu d'eau.",
+      "On filtre, on laisse reposer, on enlève l'eau.",
+      "On cuit doucement en remuant, jusqu'à ce que la pâte devienne transparente."
+     ]
+    },
+    {
+     "titre": "Sa fête",
+     "texte": "Chaque année, un festival du placali a lieu à Treichville."
+    }
+   ],
+   "sources": [
+    "placali",
+    "cuisine"
+   ]
+  },
+  {
+   "id": "alloco",
+   "nom": "Alloco",
+   "groupe": "banane",
+   "phrase": "De la banane plantain mûre, coupée et frite.",
+   "mots": "aloco aloko banane frite allocodrome claclo",
+   "faits": [
+    {
+     "valeur": "De la banane plantain mûre",
+     "detail": "frite dans l'huile, souvent de palme"
+    },
+    {
+     "valeur": "Poisson frit ou œuf dur",
+     "detail": "souvent au goûter"
+    },
+    {
+     "valeur": "Le centre et l'est, chez les Baoulé et les Agni",
+     "detail": "le mot veut dire « banane mûre »"
+    }
+   ],
+   "blocs": [
+    {
+     "titre": "Mûre comment ?",
+     "lignes": [
+      [
+       "À peine mûre",
+       "un alloco plutôt sec"
+      ],
+      [
+       "Peau jaune et noire",
+       "un alloco plus moelleux"
+      ],
+      [
+       "Toute noire",
+       "on en fait du claclo, en boules"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    "alloco",
+    "cuisine"
+   ]
+  },
+  {
+   "id": "foutou",
+   "nom": "Foutou",
+   "groupe": "banane",
+   "phrase": "Une boule de banane ou d'igname, bouillie puis pilée.",
+   "mots": "foutou banane igname piler mortier",
+   "faits": [
+    {
+     "valeur": "Banane plantain et manioc",
+     "detail": "ou de l'igname"
+    },
+    {
+     "valeur": "Sauce graine, claire ou arachide"
+    },
+    null
+   ],
+   "blocs": [
+    {
+     "titre": "Comment on le fait",
+     "etapes": [
+      "On fait bouillir la banane ou l'igname.",
+      "On pile longtemps au mortier, en ajoutant du manioc pour lier.",
+      "On retourne et on mouille la boule entre deux coups de pilon."
+     ]
+    },
+    {
+     "titre": "Foutou ou foufou ?",
+     "texte": "Le foutou est une boule liée avec du manioc. Le foufou est une purée : de la banane mûre, ou de l'igname avec de l'huile de palme."
+    }
+   ],
+   "sources": [
+    "cuisine",
+    "foufou"
+   ]
+  },
+  {
+   "id": "cococha",
+   "nom": "Foufou de banane",
+   "groupe": "banane",
+   "phrase": "Des bananes plantains mûres écrasées au mortier.",
+   "mots": "cococha foufou banane huile rouge",
+   "faits": [
+    {
+     "valeur": "De la banane plantain mûre",
+     "detail": "broyée dans un mortier en bois"
+    },
+    {
+     "valeur": "Une sauce"
+    },
+    {
+     "valeur": "Côte d'Ivoire et pays voisins",
+     "detail": "« cococha » est son nom ébrié"
+    }
+   ],
+   "blocs": [
+    {
+     "titre": "Un cousin du placali",
+     "texte": "Le cococha se prépare un peu comme le placali. La banane y prend la place du manioc."
+    }
+   ],
+   "sources": [
+    "cuisine",
+    "placali",
+    "foufou"
+   ]
+  },
+  {
+   "id": "riz-gras",
+   "nom": "Riz gras",
+   "groupe": "cereales",
+   "phrase": "Du riz cuit avec sa viande et ses légumes, dans une seule marmite.",
+   "mots": "riz au gras tchep tchep jollof",
+   "faits": [
+    {
+     "valeur": "Riz, tomate, oignon",
+     "detail": "avec de la viande et des légumes"
+    },
+    {
+     "valeur": "Rien d'autre",
+     "detail": "tout est dans la marmite"
+    },
+    {
+     "valeur": "Le Sénégal",
+     "detail": "chez les Wolof"
+    }
+   ],
+   "blocs": [
+    {
+     "titre": "Ses autres noms",
+     "lignes": [
+      [
+       "Au Sénégal",
+       "tcheb"
+      ],
+      [
+       "Au Ghana et au Nigeria",
+       "jollof rice"
+      ],
+      [
+       "Au Burkina, au Bénin et au Togo",
+       "riz au gras"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    "cuisine",
+    "riz"
+   ]
+  },
+  {
+   "id": "to",
+   "nom": "Tô",
+   "groupe": "cereales",
+   "phrase": "Une pâte de farine de maïs, de mil ou de sorgho.",
+   "mots": "to pate mais mil sorgho",
+   "faits": [
+    {
+     "valeur": "Farine de maïs, de mil ou de sorgho"
+    },
+    {
+     "valeur": "Une sauce de légumes ou de viande"
+    },
+    {
+     "valeur": "Le Sahel",
+     "detail": "c'est le plat national du Burkina Faso"
+    }
+   ],
+   "blocs": [
+    {
+     "titre": "Comment on le fait",
+     "etapes": [
+      "On mélange la farine avec de l'eau froide.",
+      "On la verse peu à peu dans l'eau qui bout.",
+      "On remue sans arrêt, à feu doux.",
+      "C'est prêt quand la pâte se détache du bord."
+     ]
+    }
+   ],
+   "sources": [
+    "to",
+    "cuisine"
+   ]
+  },
+  {
+   "id": "kabato",
+   "nom": "Kabato",
+   "groupe": "cereales",
+   "phrase": "Une pâte de maïs du nord du pays.",
+   "mots": "kabato mais pate dioula",
+   "faits": [
+    {
+     "valeur": "Farine de maïs",
+     "detail": "parfois de mil"
+    },
+    {
+     "valeur": "Sauce gombo ou sauce dah"
+    },
+    {
+     "valeur": "Le nord, chez les Dioula, les Koyaka et les Sénoufo",
+     "detail": "le mot est dioula"
+    }
+   ],
+   "blocs": [
+    {
+     "titre": "À Katiola",
+     "texte": "Dans une enquête, tous les habitants interrogés mangent leur maïs en kabato. Un peu plus de la moitié en font aussi de la bouillie."
+    }
+   ],
+   "sources": [
+    "kabato",
+    "cuisine"
+   ]
+  },
+  {
+   "id": "graine",
+   "nom": "Sauce graine",
+   "groupe": "sauces",
+   "phrase": "Une sauce rouge, faite avec les fruits du palmier à huile.",
+   "mots": "sauce graine palmier huile rouge",
+   "faits": [
+    {
+     "valeur": "Des graines de palme",
+     "detail": "avec du poisson ou de la viande"
+    },
+    {
+     "valeur": "Foutou, placali ou riz"
+    },
+    {
+     "valeur": "Chez les peuples akan et krou",
+     "detail": "la plus mangée chez les Bété"
+    }
+   ],
+   "blocs": [
+    {
+     "titre": "Ailleurs, elle s'appelle",
+     "lignes": [
+      [
+       "Au Ghana",
+       "abenkwan"
+      ],
+      [
+       "Au Congo",
+       "moambe"
+      ],
+      [
+       "Au Nigeria",
+       "banga"
+      ],
+      [
+       "Au Gabon",
+       "nyembwe"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    "graine",
+    "cuisine"
+   ]
+  },
+  {
+   "id": "gombo",
+   "nom": "Sauce gombo",
+   "groupe": "sauces",
+   "phrase": "Une sauce qui file, au gombo frais ou séché.",
+   "mots": "sauce gombo djoumble gluante",
+   "faits": [
+    {
+     "valeur": "Du gombo",
+     "detail": "frais, ou séché : la sauce djoumblé"
+    },
+    {
+     "valeur": "Placali ou kabato"
+    },
+    null
+   ],
+   "blocs": [
+    {
+     "titre": "Frais ou séché ?",
+     "lignes": [
+      [
+       "Gombo frais",
+       "sauce gombo"
+      ],
+      [
+       "Gombo séché, en poudre",
+       "sauce djoumblé"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    "cuisine",
+    "placali",
+    "kabato"
+   ]
+  },
+  {
+   "id": "arachide",
+   "nom": "Sauce arachide",
+   "groupe": "sauces",
+   "phrase": "Une sauce épaisse, à la pâte d'arachide.",
+   "mots": "sauce arachide mafe tiga degue na",
+   "faits": [
+    {
+     "valeur": "De la pâte d'arachide",
+     "detail": "avec viande ou poisson, tomate et oignon"
+    },
+    {
+     "valeur": "Du riz",
+     "detail": "ou du foutou"
+    },
+    {
+     "valeur": "Le Mali",
+     "detail": "là-bas, tiga dèguè na"
+    }
+   ],
+   "blocs": [
+    {
+     "titre": "Avec du dah",
+     "texte": "La « sauce arachide dah » ajoute des feuilles de dah, l'oseille de Guinée."
+    }
+   ],
+   "sources": [
+    "cuisine",
+    "mafe",
+    "foufou"
+   ]
+  },
+  {
+   "id": "claire",
+   "nom": "Sauce claire",
+   "groupe": "sauces",
+   "phrase": "Une sauce légère à l'aubergine.",
+   "mots": "sauce claire aubergine akpi",
+   "faits": [
+    {
+     "valeur": "De l'aubergine",
+     "detail": "et de l'akpi, l'amande d'un arbre de la forêt"
+    },
+    {
+     "valeur": "Foutou ou placali"
+    },
+    null
+   ],
+   "blocs": [
+    {
+     "titre": "Sa cousine ébrié",
+     "texte": "La sauce n'tro est une sauce claire des Ébrié, avec de l'huile de palme rouge."
+    }
+   ],
+   "sources": [
+    "cuisine",
+    "placali",
+    "foufou"
+   ]
+  },
+  {
+   "id": "kedjenou",
+   "nom": "Kédjénou",
+   "groupe": "viandes",
+   "phrase": "Un ragoût de volaille cuit à l'étouffée, marmite fermée.",
+   "mots": "kedjenou poulet pintade canari etouffee",
+   "faits": [
+    {
+     "valeur": "Poulet, pintade ou gibier",
+     "detail": "avec tomate, oignon et piment"
+    },
+    {
+     "valeur": "Du vin de palme",
+     "detail": "le bandji, sa boisson habituelle"
+    },
+    {
+     "valeur": "Chez les Akan",
+     "detail": "en baoulé, le mot veut dire « secoue »"
+    }
+   ],
+   "blocs": [
+    {
+     "titre": "Comment on le fait",
+     "etapes": [
+      "On met la viande, la tomate, l'oignon et le piment dans un canari.",
+      "On ferme bien, avec des feuilles de bananier chez les Baoulé.",
+      "On laisse cuire quarante minutes à l'étouffée, sur un feu de bois."
+     ]
+    },
+    {
+     "titre": "Un plat de campagne",
+     "texte": "C'était la recette des chasseurs et des travailleurs des champs."
+    }
+   ],
+   "sources": [
+    "kedjenou",
+    "cuisine"
+   ]
+  },
+  {
+   "id": "choukouya",
+   "nom": "Choukouya",
+   "groupe": "viandes",
+   "phrase": "De la viande grillée aux épices.",
+   "mots": "choukouya braise mouton boeuf kankankan grillade",
+   "faits": [
+    {
+     "valeur": "Mouton ou bœuf grillé",
+     "detail": "avec un mélange d'épices, le kankankan"
+    },
+    null,
+    {
+     "valeur": "Le Niger"
+    }
+   ],
+   "blocs": [
+    {
+     "titre": "Comment on le fait",
+     "etapes": [
+      "On frotte la viande avec les épices.",
+      "On la braise.",
+      "On remet des épices avant de servir."
+     ]
+    }
+   ],
+   "sources": [
+    "cuisine"
+   ]
+  },
+  {
+   "id": "gouagouassou",
+   "nom": "Gouagouassou",
+   "groupe": "viandes",
+   "phrase": "Deux sauces en une, avec des viandes et du poisson.",
+   "mots": "gouagouassou melange sauce gnangnan",
+   "faits": [
+    {
+     "valeur": "Viandes et poissons mélangés",
+     "detail": "avec aubergine et gombo"
+    },
+    {
+     "valeur": "Riz ou foutou"
+    },
+    {
+     "valeur": "Chez les Baoulé",
+     "detail": "le mot veut dire « mets dessus »"
+    }
+   ],
+   "blocs": [
+    {
+     "titre": "Les mélanges les plus courants",
+     "lignes": [
+      [
+       "Graine",
+       "avec gombo frais"
+      ],
+      [
+       "Djoumblé",
+       "avec gnangnan, une petite baie amère"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    "gouagouassou",
+    "cuisine"
+   ]
+  }
+ ]
+}
