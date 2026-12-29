@@ -29,11 +29,12 @@ import { listePart } from '../../domaines/part-du-trajet';
 import { listeTrajets } from '../../domaines/trajets';
 import { listeTransport } from '../../domaines/transport';
 import { listeMetiers } from '../../domaines/metiers';
+import { listeFamille } from '../../domaines/famille';
 import { listeQuartier } from '../../domaines/quartier';
 import { listeTravail } from '../../domaines/travail';
 import { CHEMIN_ABIDJAN, CHEMIN_PAYS, cheminVille, REGISTRE } from '../../domaines/registre';
 import { ouvrirVilles } from '../../domaines/villes';
-import { regrouperSources, sourcesDesNumeros, sourcesDuCout, sourcesDeLAgriculture, sourcesDeLaCulture, sourcesDeLaNature, sourcesDeLEconomie, sourcesDeLEducation, sourcesDeLaPopulation, sourcesDeLaViePublique, sourcesDesCalculs, sourcesDesReleves, sourcesDesPrix, sourcesDuCommerce, sourcesDuMarche, sourcesDuPays, sourcesDuLogement, sourcesDuTelephone, sourcesDuTransport, sourcesDuTravail, sourcesDuQuartier, sourcesDesMetiers } from '../sources';
+import { regrouperSources, sourcesDesNumeros, sourcesDuCout, sourcesDeLAgriculture, sourcesDeLaCulture, sourcesDeLaNature, sourcesDeLEconomie, sourcesDeLEducation, sourcesDeLaPopulation, sourcesDeLaViePublique, sourcesDesCalculs, sourcesDesReleves, sourcesDesPrix, sourcesDuCommerce, sourcesDuMarche, sourcesDuPays, sourcesDuLogement, sourcesDuTelephone, sourcesDuTransport, sourcesDuTravail, sourcesDuQuartier, sourcesDeLaFamille, sourcesDesMetiers } from '../sources';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
 import { Contribuer } from '../Accueil/Contribuer';
 import { Entete } from '../Accueil/Entete';
@@ -56,6 +57,7 @@ const preparer = async () => {
   const { metiers, lancer } = await charger('metiers');
   const quartier = await charger('quartier');
   const aPied = await charger('a-pied');
+  const famille = await charger('famille');
   const agriculture = await charger('agriculture');
   const commerce = await charger('commerce-exterieur');
   const culture = await charger('culture');
@@ -68,7 +70,7 @@ const preparer = async () => {
   const releves = await charger('releves');
   const pays = await charger('pays');
   const villes = await ouvrirVilles();
-  const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listeTrajets(trajets, { moyens: [], heures: [], attendre: [], cherches: [], trajets: [] }, []), ...listePart({ transport, budget, prix, travail, temps: trajets }), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles), ...listeEconomie(economie), ...listeTravail(travail), ...listeQuartier({ quartier, aPied }), ...listeMetiers(metiers), ...listeAgriculture(agriculture), ...listeCommerce(commerce), ...listeCulture(culture), ...listeNature(nature), ...listeTelephone(telephone), ...listeLogement(logement), ...listeViePublique(viePublique), ...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map((p) => p.preuve.fiabilite)].filter(Boolean);
+  const notes = [...domaines.flatMap(({ contenu }) => contenu.listes.flatMap((l) => l.lignes.map((ligne) => ligne.fiabilite))), ...numeros.map((n) => n.fiabilite), ...demarches.flatMap((d) => d.cas.map((c) => c.fiabilite)), ...[...listePrix(prix), ...listeMarche(marche), ...listeTransport(transport), ...listeTrajets(trajets, { moyens: [], heures: [], attendre: [], cherches: [], trajets: [] }, []), ...listePart({ transport, budget, prix, travail, temps: trajets }), ...listePopulation(population), ...listeEducation(education), ...listeEcoles(ecoles), ...listeEconomie(economie), ...listeTravail(travail), ...listeQuartier({ quartier, aPied }), ...listeFamille({ famille, ecole: cout.ecole }), ...listeMetiers(metiers), ...listeAgriculture(agriculture), ...listeCommerce(commerce), ...listeCulture(culture), ...listeNature(nature), ...listeTelephone(telephone), ...listeLogement(logement), ...listeViePublique(viePublique), ...listeCalculs({ economie, travail, smig: prix.smig }), ...listeSmig({ budget, prix, marche, transport, logement }), ...listeTemps({ budget, prix, marche, transport, logement, demarches }), ...listePaniers({ budget, prix, marche, transport, logement }), ...listeJour({ economie, population, logement, telephone, agriculture, commerce, nature, travail })].map((p) => p.preuve.fiabilite)].filter(Boolean);
   return {
     total: notes.length,
     niveaux: NIVEAUX.map((n) => ({ ...n, fiches: notes.filter((x) => x === n.lettre).length })),
@@ -82,6 +84,7 @@ const preparer = async () => {
       { nom: 'Travail', methode: '/travail#methode', sources: sourcesDuTravail(travail, prix.smig) },
       { nom: 'La débrouille', methode: '/metiers#methode', sources: sourcesDesMetiers(metiers, travail, lancer, prix.smig) },
       { nom: 'Mon quartier', methode: '/quartier#methode', sources: sourcesDuQuartier(quartier, aPied) },
+      { nom: 'Famille et solidarité', methode: '/famille#methode', sources: sourcesDeLaFamille(famille, cout.ecole, prix.smig) },
       { nom: 'Agriculture', methode: '/agriculture#methode', sources: sourcesDeLAgriculture(agriculture) },
       { nom: 'Commerce extérieur', methode: '/commerce-exterieur#methode', sources: sourcesDuCommerce(commerce) },
       { nom: 'Culture et sport', methode: '/culture#methode', sources: sourcesDeLaCulture(culture) },

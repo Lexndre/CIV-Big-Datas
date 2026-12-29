@@ -5,7 +5,7 @@ import { cheminLieu, NIVEAUX, ouvrirPays, type Pays } from '../carte/pays';
 import { INSECABLE } from '../contenu/format';
 import { charger } from '../data/chargement';
 import type { APied, Demarche, NumeroUtile, PrixMarche, PrixOfficiels, Ecoles, Economie, Education, Population, Transport, Travail, Metier, Agriculture, CommerceExterieur, Nature, Logement, Telephone, VieCulturelle, ViePublique, BudgetDuMois, CoutDeLaVie, Quartier } from '../data/types';
-import { AGRICULTURE, COMMERCE, CULTURE, DEMARCHES, ECONOMIE, EDUCATION, LOGEMENT, MARCHE, METIERS, NATURE, NUMEROS, POPULATION, PRIX, TELEPHONE, TRANSPORT, TRAVAIL, VIE_PUBLIQUE, CALCULS, COUT, QUARTIER, listeCatalogue, rassembler, type Donnee } from '../domaines/catalogue';
+import { AGRICULTURE, COMMERCE, CULTURE, DEMARCHES, ECONOMIE, EDUCATION, LOGEMENT, MARCHE, METIERS, NATURE, NUMEROS, POPULATION, PRIX, TELEPHONE, TRANSPORT, TRAVAIL, VIE_PUBLIQUE, CALCULS, COUT, FAMILLE, QUARTIER, listeCatalogue, rassembler, type Donnee } from '../domaines/catalogue';
 import { ouvrirDomaine } from '../domaines/contenus';
 import { MOTS as MOTS_AGRICULTURE, listeAgriculture } from '../domaines/agriculture';
 import { MOTS as MOTS_COMMERCE, listeCommerce } from '../domaines/commerce';
@@ -32,6 +32,7 @@ import { listePopulation } from '../domaines/population';
 import { listePrix } from '../domaines/prix';
 import { listeTransport } from '../domaines/transport';
 import { listeMetiers } from '../domaines/metiers';
+import { listeFamille } from '../domaines/famille';
 import { MOTS as MOTS_QUARTIER, listeQuartier } from '../domaines/quartier';
 import { MOTS as MOTS_TRAVAIL, listeTravail } from '../domaines/travail';
 import { chercher, indexer, normaliser } from '../domaines/recherche';
@@ -73,6 +74,7 @@ export interface Matiere {
   economie?: Economie;
   travail?: Travail;
   metiers?: Metier[];
+  famille?: Parameters<typeof listeFamille>[0];
   quartier?: Quartier;
   aPied?: APied;
   agriculture?: Agriculture;
@@ -96,7 +98,7 @@ const fouillable = (liste: Liste): Fouillable => ({ liste, index: indexer(liste)
 
 /** Les chargements, du plus léger au plus lourd. Chacun complète la matière. */
 export const CHARGEMENTS: readonly (() => Promise<Matiere>)[] = [
-  async () => ({ numeros: await charger('numeros-utiles'), demarches: await charger('demarches'), prix: await charger('prix-officiels'), marche: await charger('prix-marche'), transport: await charger('transport'), population: await charger('population'), education: await charger('education'), ecoles: await charger('ecoles'), economie: await charger('economie'), travail: await charger('travail'), metiers: (await charger('metiers')).metiers, quartier: await charger('quartier'), aPied: await charger('a-pied'), agriculture: await charger('agriculture'), commerce: await charger('commerce-exterieur'), culture: await charger('culture'), nature: await charger('nature'), telephone: await charger('telephone'), logement: await charger('logement'), viePublique: await charger('vie-publique'), budget: await charger('budget-du-mois'), cout: await charger('cout-de-la-vie') }),
+  async () => ({ numeros: await charger('numeros-utiles'), demarches: await charger('demarches'), prix: await charger('prix-officiels'), marche: await charger('prix-marche'), transport: await charger('transport'), population: await charger('population'), education: await charger('education'), ecoles: await charger('ecoles'), economie: await charger('economie'), travail: await charger('travail'), metiers: (await charger('metiers')).metiers, famille: { famille: await charger('famille'), ecole: (await charger('cout-de-la-vie')).ecole }, quartier: await charger('quartier'), aPied: await charger('a-pied'), agriculture: await charger('agriculture'), commerce: await charger('commerce-exterieur'), culture: await charger('culture'), nature: await charger('nature'), telephone: await charger('telephone'), logement: await charger('logement'), viePublique: await charger('vie-publique'), budget: await charger('budget-du-mois'), cout: await charger('cout-de-la-vie') }),
   async () => {
     const domaines = await Promise.all(REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })));
     return { listes: domaines.flatMap(({ entree, contenu }) => contenu.listes.map((l) => ({ ...fouillable(l), sujet: entree.nom, chemin: entree.chemin }))) };
@@ -175,9 +177,9 @@ const versResultat = (chemin: (commune: string) => string) => (r: Reponse): Resu
 };
 
 /** Ces sujets ont leur propre groupe de résultats : leurs chiffres ne sortent pas une deuxième fois. */
-const DOMAINES_A_PART = new Set<string>([NUMEROS, DEMARCHES, PRIX, MARCHE, TRANSPORT, EDUCATION, ECONOMIE, TRAVAIL, METIERS, AGRICULTURE, COMMERCE, CULTURE, NATURE, TELEPHONE, LOGEMENT, VIE_PUBLIQUE, CALCULS, COUT, QUARTIER]);
+const DOMAINES_A_PART = new Set<string>([NUMEROS, DEMARCHES, PRIX, MARCHE, TRANSPORT, EDUCATION, ECONOMIE, TRAVAIL, METIERS, AGRICULTURE, COMMERCE, CULTURE, NATURE, TELEPHONE, LOGEMENT, VIE_PUBLIQUE, CALCULS, COUT, FAMILLE, QUARTIER]);
 
-export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, economie, travail, metiers = [], quartier, aPied, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, cout, pays, carte, villes = [], points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
+export function chercherPartout({ numeros = [], demarches = [], prix, marche, transport, population, education, ecoles, economie, travail, metiers = [], famille, quartier, aPied, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, cout, pays, carte, villes = [], points = [], catalogue, listes = [] }: Matiere, demande: string): Groupe[] {
   const mots = motsDe(demande);
   if (!mots.length) return [];
   const texte = mots.join(' ');
@@ -242,6 +244,7 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
   };
   const argent = economie ? listeEconomie(economie).filter((e) => tousDans(`économie ${e.nom} ${e.mots}`)) : [];
   const voisinage = quartier && aPied ? listeQuartier({ quartier, aPied }).filter((e) => tousDans(`${e.nom} ${e.mots}`)) : [];
+  const duFAMILLE = famille ? listeFamille(famille).filter((e) => tousDans(`${e.nom} ${e.mots}`)) : [];
   const debrouille = listeMetiers(metiers).filter((e) => tousDans(`${e.nom} ${e.mots}`));
   const emplois = travail ? listeTravail(travail).filter((e) => tousDans(`travail ${e.nom} ${e.mots}`)) : [];
   const champs = agriculture ? listeAgriculture(agriculture).filter((e) => tousDans(`agriculture ${e.nom} ${e.mots}`)) : [];
@@ -283,6 +286,7 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
     grouper('Téléphone et internet', reseau.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/telephone${e.lien}` })), '/telephone'),
     grouper(METIERS, debrouille.map((e) => ({ cle: `metier-${e.id}`, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/metiers${e.lien}` })), '/metiers'),
     grouper(QUARTIER, voisinage.map((e) => ({ cle: `quartier-${e.id}`, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/quartier${e.lien}` })), '/quartier'),
+    grouper(FAMILLE, duFAMILLE.map((e) => ({ cle: `famille-${e.id}`, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/famille${e.lien}` })), '/famille'),
     grouper('Travail', emplois.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/travail${e.lien}` })), '/travail'),
     grouper('Économie', argent.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/economie${e.lien}` })), '/economie'),
     grouper('Examens', examens.map((e) => ({ cle: e.id, nom: `${e.nom}${INSECABLE}: ${e.valeur}`, detail: e.detail, lien: `/education${e.lien}` })), '/education'),

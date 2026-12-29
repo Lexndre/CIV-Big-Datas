@@ -231,6 +231,16 @@ export const PRATIQUES: readonly PagePratique[] = [
     charger: () => import('../pages/Demarches/Demarches'),
   },
   {
+    id: 'famille',
+    famille: 'habitants-etat',
+    nom: 'Famille et solidarité',
+    chemin: '/famille',
+    mots: 'famille solidarité tontine épargne cotisation aide parents village diaspora transfert mariage dot baptême funérailles obsèques morgue rentrée école fournitures',
+    detail: 'Tontine, aide, mariage, funérailles et rentrée',
+    horsAccueil: true,
+    charger: () => import('../pages/Famille/Famille'),
+  },
+  {
     id: 'vie-publique',
     famille: 'habitants-etat',
     nom: 'Vie publique',

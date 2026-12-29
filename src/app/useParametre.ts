@@ -5,7 +5,9 @@ export function useParametre(nom: string): [string | null, (valeur: string) => v
   const [params, setParams] = useSearchParams();
   const changer = (valeur: string) =>
     setParams(
-      (avant) => {
+      () => {
+        // L'adresse, pas la dernière page dessinée : deux choix très rapprochés se perdraient.
+        const avant = new URLSearchParams(window.location.search);
         avant.set(nom, valeur);
         return avant;
       },

@@ -1,0 +1,43 @@
+.champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px 24px;
+  margin-top: 16px;
+}
+
+.deux {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px 44px;
+  margin-top: 14px;
+}
+
+.deux > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.deux h3 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.pile {
+  display: flex;
+  flex: 1 1 340px;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.titre {
+  margin: 18px 0 0;
+  font-size: 20px;
+}
+
+@media (max-width: 860px) {
+  .deux {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

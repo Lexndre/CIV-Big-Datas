@@ -1,0 +1,458 @@
+{
+  "tontine": {
+    "debut": "2024",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Banque mondiale, enquête Global Findex",
+        "adresse": "https://www.worldbank.org/en/publication/globalfindex",
+        "date": "2025"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "personnes": 1000,
+    "annees": [
+      {
+        "annee": 2014,
+        "part": 22.9
+      },
+      {
+        "annee": 2017,
+        "part": 20.7
+      },
+      {
+        "annee": 2021,
+        "part": 17.3
+      },
+      {
+        "annee": 2024,
+        "part": 26.7
+      }
+    ],
+    "groupes": [
+      {
+        "nom": "Femmes",
+        "part": 31.5
+      },
+      {
+        "nom": "Hommes",
+        "part": 22.0
+      },
+      {
+        "nom": "Moins de 25 ans",
+        "part": 21.4
+      },
+      {
+        "nom": "25 ans et plus",
+        "part": 29.1
+      },
+      {
+        "nom": "En ville",
+        "part": 27.7
+      },
+      {
+        "nom": "À la campagne",
+        "part": 26.2
+      }
+    ],
+    "emprunt": 12.7,
+    "compte": 35.6,
+    "tous": 64.3
+  },
+  "pertes": {
+    "debut": "2024",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Revue de criminologie, les tontines en ligne à Abidjan",
+        "adresse": "https://revue-crimen.numerev.com/articles/revue-4/2805-analyse-criminologique-du-phenomene-des-tontines-a-abidjan",
+        "date": "2024"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "personnes": 45,
+    "mises": [
+      10000,
+      750000
+    ],
+    "perdu": [
+      98000,
+      250000,
+      500000,
+      750000
+    ]
+  },
+  "aide": {
+    "debut": "2024",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Banque mondiale, enquête Global Findex",
+        "adresse": "https://www.worldbank.org/en/publication/globalfindex",
+        "date": "2025"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "envoye": 45.9,
+    "recu": 50.8,
+    "etranger": 13.0,
+    "avant": {
+      "annee": 2021,
+      "envoye": 36.7,
+      "recu": 39.4
+    }
+  },
+  "diaspora": {
+    "debut": "2025",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Africa24, les transferts de la diaspora",
+        "adresse": "https://africa24tv.com/cote-divoire-938-milliards-fcfa-transferes-par-la-diaspora-en-2025/",
+        "date": "2026"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "annees": [
+      {
+        "annee": 2008,
+        "milliards": 99.5
+      },
+      {
+        "annee": 2019,
+        "milliards": 190
+      },
+      {
+        "annee": 2023,
+        "milliards": 640
+      },
+      {
+        "annee": 2024,
+        "milliards": 840
+      },
+      {
+        "annee": 2025,
+        "milliards": 938
+      }
+    ]
+  },
+  "urgence": {
+    "debut": "2024",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Banque mondiale, enquête Global Findex",
+        "adresse": "https://www.worldbank.org/en/publication/globalfindex",
+        "date": "2025"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "famille": 38.1,
+    "epargne": 17.1,
+    "impossible": 11.7
+  },
+  "mairies": {
+    "debut": "2023-11",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "L'ivoirien Express, le prix du mariage civil à Abidjan",
+        "adresse": "https://livoirienexpress.com/actualite/prix-du-mariage-civil-a-abidjan-des-tarifs-qui-varient-en-fonction-des-mairies.html",
+        "date": "2023-11-30"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "communes": [
+      {
+        "nom": "Treichville",
+        "prix": [
+          26000,
+          26000
+        ]
+      },
+      {
+        "nom": "Koumassi",
+        "prix": [
+          32000,
+          32000
+        ]
+      },
+      {
+        "nom": "Yopougon",
+        "prix": [
+          40000,
+          40000
+        ]
+      },
+      {
+        "nom": "Songon",
+        "prix": [
+          40000,
+          40000
+        ]
+      },
+      {
+        "nom": "Attécoubé",
+        "prix": [
+          30000,
+          50000
+        ]
+      },
+      {
+        "nom": "Plateau",
+        "prix": [
+          40000,
+          50000
+        ]
+      },
+      {
+        "nom": "Abobo",
+        "prix": [
+          50000,
+          50000
+        ]
+      },
+      {
+        "nom": "Anyama",
+        "prix": [
+          50000,
+          50000
+        ]
+      },
+      {
+        "nom": "Marcory",
+        "prix": [
+          50000,
+          60000
+        ]
+      },
+      {
+        "nom": "Cocody",
+        "prix": [
+          100000,
+          100000
+        ]
+      },
+      {
+        "nom": "Port-Bouët",
+        "prix": [
+          100000,
+          100000
+        ]
+      }
+    ]
+  },
+  "fete": {
+    "debut": "2026-09",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Kuna Events, le budget d'un mariage à Abidjan",
+        "adresse": "https://kuna-events.com/blog/budget-mariage-abidjan/",
+        "date": "2026-09-02"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "boissons": [
+      1500,
+      3000
+    ],
+    "formules": [
+      {
+        "id": "quartier",
+        "nom": "Salle de quartier",
+        "salle": [
+          200000,
+          500000
+        ],
+        "repas": [
+          3000,
+          5000
+        ]
+      },
+      {
+        "id": "reception",
+        "nom": "Salle de réception",
+        "salle": [
+          600000,
+          1500000
+        ],
+        "repas": [
+          6000,
+          9000
+        ]
+      },
+      {
+        "id": "hotel",
+        "nom": "Hôtel",
+        "salle": [
+          1500000,
+          4000000
+        ],
+        "repas": [
+          10000,
+          18000
+        ]
+      }
+    ],
+    "autres": [
+      {
+        "nom": "La dot",
+        "prix": [
+          200000,
+          2000000
+        ]
+      },
+      {
+        "nom": "La décoration",
+        "prix": [
+          300000,
+          2500000
+        ]
+      },
+      {
+        "nom": "Le pagne",
+        "prix": [
+          30000,
+          150000
+        ]
+      },
+      {
+        "nom": "La couture",
+        "prix": [
+          50000,
+          300000
+        ]
+      },
+      {
+        "nom": "Le photographe",
+        "prix": [
+          150000,
+          800000
+        ]
+      },
+      {
+        "nom": "La sono",
+        "prix": [
+          200000,
+          600000
+        ]
+      }
+    ]
+  },
+  "bapteme": {
+    "debut": "2020-06",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Koaci, la redevance de droits d'auteur sur les fêtes",
+        "adresse": "https://www.koaci.com/article/2020/06/05/cote-divoire/culture/cote-divoire-les-organisateurs-de-mariages-anniversaires-et-baptemes-devront-desormais-sacquitter-du-paiement-de-la-redevance-de-droits-dauteurs_142032.html",
+        "date": "2020-06-05"
+      }
+    ],
+    "fiabilite": "D",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "bapteme": 5000,
+    "mariage": 30000
+  },
+  "funerailles": {
+    "debut": "2026-11",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Revue Conflits et AFP, les funérailles en Côte d'Ivoire",
+        "adresse": "https://www.revueconflits.com/les-funerailles-en-cote-divoire-entre-douleur-tractations-et-depenses-exorbitantes/",
+        "date": "2026-12-06"
+      },
+      {
+        "nom": "AfrikMag, le coût des funérailles",
+        "adresse": "https://afrikmag.com/cote-ivoire-funerailles-cout-pression-familles/",
+        "date": "2026-11-05"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "morgue": 7000,
+    "familles": [
+      2500000,
+      5000000
+    ]
+  },
+  "village": {
+    "debut": "2022-09",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Connectionivoirienne, les frais funéraires chez les Gagou",
+        "adresse": "https://connectionivoirienne.net/2022/09/15/chez-les-gagou-hypothequer-les-plantations-contre-frais-funeraires-ruinent-des-familles-enquete/",
+        "date": "2022-09-15"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "lieu": "département d'Oumé",
+    "minimum": 120000,
+    "cercueil": [
+      50000,
+      70000
+    ],
+    "plus_tard": 500000
+  },
+  "ecolage": {
+    "debut": "2026-09",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Koaci, les frais d'écolage dans le privé",
+        "adresse": "https://www.koaci.com/article/2026/09/11/cote-divoire/societe/cote-divoire-rentree-scolaire-2026-2027-les-frais-decolage-flambent-dans-les-etablissements-prives-les-parents-deleves-grognent-et-demandent-des-comptes-a-letat_200426.html",
+        "date": "2026-09-11"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "prix": [
+      50000,
+      90000
+    ],
+    "souvent": 80000,
+    "avant": 70000,
+    "inscription": 3000
+  },
+  "inquietude": {
+    "debut": "2024",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Banque mondiale, enquête Global Findex",
+        "adresse": "https://www.worldbank.org/en/publication/globalfindex",
+        "date": "2025"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "ecole": 19.8,
+    "sante": 31.5,
+    "mois": 29.9,
+    "commerce": 9.5,
+    "vieillesse": 5.7
+  }
+}

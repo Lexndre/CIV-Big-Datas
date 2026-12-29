@@ -1276,6 +1276,33 @@ export interface Quartier {
   reseau: PreuvePrix & { operateurs: { id: string; nom: string; debit: number; lents: number; echecs: number; coupes: number; mauvais: number; rapides: number }[] };
 }
 
+/** Au plus bas, au plus haut. */
+export type Intervalle = [number, number];
+
+/** Les parts sont en % des adultes, sauf mention contraire. */
+export interface Famille {
+  /** `compte` : ont épargné en banque ou par mobile money. `tous` : ont épargné, peu importe comment. */
+  tontine: PreuvePrix & { personnes: number; annees: { annee: number; part: number }[]; groupes: { nom: string; part: number }[]; emprunt: number; compte: number; tous: number };
+  /** Des tontines en ligne qui ont mal fini, racontées par des victimes. */
+  pertes: PreuvePrix & { personnes: number; mises: Intervalle; perdu: number[] };
+  aide: PreuvePrix & { envoye: number; recu: number; etranger: number; avant: { annee: number; envoye: number; recu: number } };
+  diaspora: PreuvePrix & { annees: { annee: number; milliards: number }[] };
+  /** D'où viendrait l'argent d'un coup dur, en trente jours. */
+  urgence: PreuvePrix & { famille: number; epargne: number; impossible: number };
+  mairies: PreuvePrix & { communes: { nom: string; prix: Intervalle }[] };
+  /** `repas` et `boissons` : par personne. */
+  fete: PreuvePrix & { boissons: Intervalle; formules: { id: string; nom: string; salle: Intervalle; repas: Intervalle }[]; autres: { nom: string; prix: Intervalle }[] };
+  /** Les droits d'auteur sur la musique : le seul prix publié pour un baptême. */
+  bapteme: PreuvePrix & { bapteme: number; mariage: number };
+  /** `morgue` : par jour. `familles` : deux familles, « plus de ». */
+  funerailles: PreuvePrix & { morgue: number; familles: [number, number] };
+  village: PreuvePrix & { lieu: string; minimum: number; cercueil: Intervalle; plus_tard: number };
+  /** Un élève placé par l'État dans un collège privé. */
+  ecolage: PreuvePrix & { prix: Intervalle; souvent: number; avant: number; inscription: number };
+  /** Le souci d'argent numéro un. */
+  inquietude: PreuvePrix & { ecole: number; sante: number; mois: number; commerce: number; vieillesse: number };
+}
+
 export type Coupee = 'courant' | 'eau';
 
 /** Ce que nos carnets ont noté. L'heure exacte n'est pas gardée. */
@@ -1312,6 +1339,7 @@ export interface Donnees {
   travail: Travail;
   metiers: { metiers: Metier[]; lancer: SeLancer };
   quartier: Quartier;
+  famille: Famille;
   'a-pied': APied;
   'nos-coupures': NosCoupures;
   agriculture: Agriculture;

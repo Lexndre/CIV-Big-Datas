@@ -356,6 +356,107 @@
           ]
         }
       ]
+    },
+    {
+      "id": "famille",
+      "nom": "La famille",
+      "detail": "La tontine, l'aide et la rentrée. Tu peux passer chaque question",
+      "mots": "famille tontine aide village parents rentrée école solidarité funérailles cotisation",
+      "questions": [
+        {
+          "id": "tontine",
+          "question": "Tu fais une tontine ?",
+          "choix": [
+            "Oui, une",
+            "Oui, plusieurs",
+            "Avant, plus maintenant",
+            "Non"
+          ]
+        },
+        {
+          "id": "mise",
+          "question": "Tu mets combien par mois dans ta tontine ?",
+          "aide": "Toutes tes tontines ensemble.",
+          "francs": {
+            "bornes": [
+              5000,
+              10000,
+              25000,
+              50000,
+              100000
+            ],
+            "zero": "Pas de tontine"
+          }
+        },
+        {
+          "id": "pourquoi",
+          "question": "Elle sert surtout à quoi ?",
+          "choix": [
+            "Pas de tontine",
+            "Le commerce",
+            "La rentrée",
+            "Une fête ou des funérailles",
+            "La maison ou le terrain",
+            "Les soins",
+            "Autre chose"
+          ]
+        },
+        {
+          "id": "donne",
+          "question": "Tu donnes combien par mois à la famille ?",
+          "aide": "Aux parents, au village, aux petits frères.",
+          "francs": {
+            "bornes": [
+              5000,
+              15000,
+              30000,
+              60000,
+              100000
+            ],
+            "zero": "Rien"
+          }
+        },
+        {
+          "id": "recois",
+          "question": "La famille t'aide avec combien par mois ?",
+          "francs": {
+            "bornes": [
+              5000,
+              15000,
+              30000,
+              60000,
+              100000
+            ],
+            "zero": "Rien"
+          }
+        },
+        {
+          "id": "rentree",
+          "question": "La dernière rentrée a coûté combien, pour un enfant ?",
+          "aide": "Inscription, cahiers, livres, tenue et chaussures.",
+          "francs": {
+            "bornes": [
+              15000,
+              30000,
+              60000,
+              100000,
+              200000
+            ],
+            "zero": "Pas d'enfant à l'école"
+          }
+        },
+        {
+          "id": "ecole",
+          "question": "Cet enfant va où ?",
+          "choix": [
+            "Pas d'enfant à l'école",
+            "Primaire public",
+            "Primaire privé",
+            "Collège ou lycée public",
+            "Collège ou lycée privé"
+          ]
+        }
+      ]
     }
   ]
 }

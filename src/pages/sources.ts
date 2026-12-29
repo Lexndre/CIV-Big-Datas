@@ -4,7 +4,7 @@ import type { BasesDuJour } from '../domaines/jour';
 import { preuveAPied } from '../domaines/quartier';
 import type { BasesDuTemps } from '../domaines/temps';
 import type { Matiere } from '../domaines/regions';
-import type { APied, Agriculture, CommerceExterieur, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Quartier, Releves, SeLancer, Telephone, TempsDeTrajet, Transport, Travail, Metier, VieCulturelle, ViePublique } from '../data/types';
+import type { APied, Agriculture, CommerceExterieur, CoutDeLaVie, Famille, Ecoles, Economie, Education, Logement, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Quartier, Releves, SeLancer, Telephone, TempsDeTrajet, Transport, Travail, Metier, VieCulturelle, ViePublique } from '../data/types';
 
 interface Appui {
   quoi: string;
@@ -180,6 +180,19 @@ export const sourcesDuQuartier = (q: Quartier, aPied: APied) =>
     { quoi: 'les ordures', sources: q.ordures.sources },
     { quoi: 'la lumière', sources: q.lumiere.sources },
     { quoi: 'les réseaux', sources: q.reseau.sources },
+  ]);
+
+export const sourcesDeLaFamille = (f: Famille, ecole: CoutDeLaVie['ecole'], smig: PrixOfficiels['smig']) =>
+  regrouperSources([
+    { quoi: "la tontine, l'aide et les coups durs", sources: f.tontine.sources },
+    { quoi: 'les tontines perdues', sources: f.pertes.sources },
+    { quoi: "l'argent de la diaspora", sources: f.diaspora.sources },
+    { quoi: 'le mariage civil', sources: f.mairies.sources },
+    { quoi: 'la fête', sources: f.fete.sources },
+    { quoi: 'le baptême', sources: f.bapteme.sources },
+    { quoi: 'les funérailles', sources: [...f.funerailles.sources, ...f.village.sources] },
+    { quoi: 'la rentrée', sources: [...ecole.sources, ...f.ecolage.sources] },
+    { quoi: 'le SMIG', sources: smig.sources },
   ]);
 
 const DE_LA_CULTURE = { cacao: 'du cacao', cafe: 'du café', anacarde: "de l'anacarde", hevea: "de l'hévéa", coton: 'du coton' } as const;

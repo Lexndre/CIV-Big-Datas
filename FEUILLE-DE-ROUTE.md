@@ -354,12 +354,12 @@ Un sujet à la fois, dans l'ordre de ton choix :
 
 ### Chantier 14 : famille et solidarité
 
-1. La tontine : combien, à combien de personnes, pour quoi faire.
-2. L'aide envoyée ou reçue : aux parents, au village, de l'étranger.
-3. Le coût d'un mariage, d'un baptême, de funérailles.
-4. Le coût d'une rentrée : inscription, fournitures, tenue, transport.
+1. La tontine : combien, à combien de personnes, pour quoi faire. *La page `/famille` est prête. 27 adultes sur 100 ont épargné avec une tontine en 2024, et une calculatrice donne le tour de chacun. Combien et pour quoi : c'est dans le questionnaire « La famille ».*
+2. L'aide envoyée ou reçue : aux parents, au village, de l'étranger. *La moitié des adultes ont reçu de l'argent dans le pays en 2024, et la diaspora a envoyé 938 milliards en 2025. Le montant par famille : n.d.*
+3. Le coût d'un mariage, d'un baptême, de funérailles. *Prix de onze mairies, trois sortes de salles, trois histoires de funérailles. Le baptême : n.d.*
+4. Le coût d'une rentrée : inscription, fournitures, tenue, transport. *46 000 F pour une 6e dans le public, 123 000 F dans le privé pour un élève placé par l'État. Le primaire et le transport : n.d.*
 
-**Ton rôle** : relire les questions, certaines touchent à des choses intimes.
+**Ton rôle** : relire les questions, certaines touchent à des choses intimes. *Les sept questions du questionnaire « La famille » attendent ta relecture.*
 **Fini quand** : la rentrée et la tontine ont leurs chiffres ; les autres suivent si les réponses suffisent.
 
 ### Chantier 15 : se soigner et se sentir en sécurité
