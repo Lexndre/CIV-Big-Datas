@@ -20,7 +20,7 @@ test('je choisis ma ville et un produit', async ({ page }) => {
 test('un relevé de plus d’un mois est signalé', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-01-20T12:00:00Z'));
   await page.goto('/prix-du-marche');
-  await expect(page.getByText('dans 24 villes')).toBeVisible();
+  await expect(page.getByRole('main').getByText('dans 24 villes')).toBeVisible();
   await page.clock.setFixedTime(new Date('2027-01-21T12:00:00Z'));
   await page.reload();
   await expect(page.getByText('Les prix ont pu changer.')).toBeVisible();

@@ -39,7 +39,7 @@ import { listeFamille } from '../domaines/famille';
 import { MOTS as MOTS_QUARTIER, listeQuartier } from '../domaines/quartier';
 import { MOTS as MOTS_TRAVAIL, listeTravail } from '../domaines/travail';
 import { chercher, indexer, normaliser } from '../domaines/recherche';
-import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_COMPARER, CHEMIN_COUPURES, CHEMIN_DONNEES, CHEMIN_FICHE, CHEMIN_PAYS, CHEMIN_QUESTIONS, CHEMIN_TRAJET, cheminVille, FAMILLES, PRATIQUES, REGISTRE, VILLES } from '../domaines/registre';
+import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_COMPARER, CHEMIN_COUPURES, CHEMIN_DONNEES, CHEMIN_FICHE, CHEMIN_PAYS, CHEMIN_QUESTIONS, CHEMIN_TRAJET, cheminVille, CHEMIN_BESOINS, REGISTRE, SUJETS, VILLES } from '../domaines/registre';
 import type { Liste } from '../domaines/types';
 
 export interface Resultat {
@@ -117,8 +117,7 @@ export const CHARGEMENTS: readonly (() => Promise<Matiere>)[] = [
 ];
 
 const PAGES: readonly (Resultat & { mots: string })[] = [
-  ...REGISTRE.map((d) => ({ cle: d.id, nom: d.nom, detail: 'Statistiques et listes', lien: d.chemin, mots: d.mots })),
-  ...PRATIQUES.map((p) => ({ cle: p.id, nom: p.nom, detail: p.detail, lien: p.chemin, mots: p.mots })),
+  ...SUJETS.map((p) => ({ cle: p.id, nom: p.nom, detail: p.detail, lien: p.chemin, mots: p.mots })),
   { cle: 'carte-pays', nom: 'Carte du pays', detail: 'Districts, régions et départements', lien: CHEMIN_PAYS, mots: "carte plan côte d'ivoire région district département découpage" },
   { cle: 'carte', nom: "Carte d'Abidjan", detail: 'Les communes et les quartiers', lien: CHEMIN_ABIDJAN, mots: 'plan commune quartier' },
   ...VILLES.map((v) => ({ cle: `ville-${v.id}`, nom: v.nom, detail: 'La ville, ses quartiers et ses lieux', lien: cheminVille(v.id), mots: 'plan carte ville quartier' })),
@@ -129,7 +128,7 @@ const PAGES: readonly (Resultat & { mots: string })[] = [
   { cle: 'coupures', nom: 'Noter les coupures', detail: "Courant, eau et vitesse d'internet, même sans réseau", lien: CHEMIN_COUPURES, mots: 'carnet coupure courant électricité eau délestage vitesse internet débit test mesurer participer contribuer sans réseau' },
   { cle: 'questions', nom: 'Nos questionnaires', detail: 'Ton trajet, ton métier, chez toi, ta rue : sans nom ni numéro', lien: CHEMIN_QUESTIONS, mots: 'questionnaire questions enquête sondage répondre réponse anonyme débrouille coupures participer contribuer sans réseau' },
   { cle: 'a-propos', nom: 'À propos', detail: 'Méthode, sources et fiabilité', lien: CHEMIN_A_PROPOS, mots: 'fiabilité méthode source licence limite vie privée projet contact' },
-  ...FAMILLES.flatMap((f) => f.aVenir.map((nom) => ({ cle: nom, nom, detail: 'À venir', lien: null, mots: f.nom }))),
+  { cle: 'besoins', nom: 'Tu cherches quoi ?', detail: 'Douze besoins, et les pages qui y répondent', lien: CHEMIN_BESOINS, mots: 'besoin aide je cherche je veux malade enceinte examen travail activité champ maison louer construire papier problème voyager investir' },
 ];
 
 const VIDES = new Set('a au aux avec combien d dans de des du en est et il l la le les ou par pour quel quelle quels quelles sont sur un une y'.split(' '));

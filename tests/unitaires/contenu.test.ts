@@ -39,12 +39,11 @@ it('supermarchés : total', async () => {
   expect(totalMagasins(donnees)).toBe(CHIFFRES.magasins.valeur);
 });
 
-it('chaque caisse additionne les lieux de ses sujets, et une famille vide n’a pas de chiffre', () => {
+it('chaque caisse additionne les lieux de ses pages, ou les compte', () => {
   const nombre = (id: string) => CHARGEMENT.find((f) => f.id === id)!.nombre;
-  expect(CHARGEMENT).toHaveLength(6);
+  expect(CHARGEMENT).toHaveLength(7);
   expect(nombre('sante-ecole')).toBe(CHIFFRES.centresSante.valeur + CHIFFRES.pharmacies.valeur);
   expect(nombre('argent-courses')).toBe(CHIFFRES.guichets.valeur + CHIFFRES.magasins.valeur);
-  for (const f of CHARGEMENT) expect(etiquette(f) === 'bientôt', f.nom).toBe(f.sujets.length === 0);
-  expect(etiquette(CHARGEMENT.find((f) => f.id === 'habitants-etat')!)).toBe('4 sujets');
+  expect(etiquette(CHARGEMENT.find((f) => f.id === 'papiers-droits')!)).toBe('4 pages');
   for (const f of CHARGEMENT) expect(DESCRIPTION_GBAKA.toLowerCase()).toContain(f.nom.toLowerCase());
 });

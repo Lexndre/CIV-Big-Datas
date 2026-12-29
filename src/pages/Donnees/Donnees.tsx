@@ -1,5 +1,5 @@
 import { use, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { Cadre } from '../../app/Cadre';
 import { useAncre } from '../../app/useAncre';
 import { INSECABLE } from '../../contenu/format';
@@ -40,7 +40,7 @@ export default function Donnees() {
           <div className={styles.accroche}>
             <h1>Toutes les données, même les plus petites</h1>
             <p>
-              {nombre(donnees.length)} données, chacune avec sa source. Tu en connais une qui manque{INSECABLE}? Ajoute-la.
+              {nombre(donnees.length)} données, chacune avec sa source. Tu en connais une qui manque{INSECABLE}? Ajoute-la. <Link to="/releves">Nos relevés, et leurs règles</Link>
             </p>
           </div>
           {tiree && (

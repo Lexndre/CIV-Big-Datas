@@ -75,7 +75,7 @@ export const NOM_SITE = 'StatsCi';
 
 export const HEROS = {
   titre: 'Le pays, bien chargé',
-  texte: 'Six familles à bord du gbaka. Plus il y a de lieux, plus la caisse est grosse.',
+  texte: 'Sept familles à bord du gbaka. Plus il y a de lieux, plus la caisse est grosse.',
   bouton: 'Ouvre les caisses',
   rejouer: 'Rejouer',
   pause: 'Pause',

@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
 import { listeCatalogue, rassembler } from '../../src/domaines/catalogue';
 import { chercher, csv, indexer, normaliser } from '../../src/domaines/recherche';
+import { BESOINS, besoinsDe, pagesDuBesoin } from '../../src/contenu/besoins';
 import { FAMILLES, REGISTRE, SUJETS } from '../../src/domaines/registre';
 import { classes } from '../../src/domaines/tableau';
 
@@ -74,10 +75,19 @@ it('le catalogue réunit tout, une seule fois', async () => {
   expect(JSON.stringify(donnees)).not.toMatch(/NaN|undefined/);
 });
 
-it('chaque famille du menu a des sujets, et aucun sujet en ligne n’est encore annoncé', () => {
-  for (const f of FAMILLES) {
-    const enLigne = SUJETS.filter((d) => d.famille === f.id).map((d) => d.nom);
-    expect(enLigne.length + f.aVenir.length, f.nom).toBeGreaterThan(0);
-    for (const nom of enLigne) expect(f.aVenir).not.toContain(nom);
-  }
+it('le menu montre chaque page une seule fois, et seulement des pages ouvertes', () => {
+  const auMenu = FAMILLES.flatMap((f) => [...f.pages]) as string[];
+  expect(new Set(auMenu).size).toBe(auMenu.length);
+  const ouvertes = SUJETS.map((s) => s.id);
+  expect(auMenu.filter((id) => !ouvertes.includes(id))).toEqual([]);
+  // Notre méthode se trouve par « Toutes les données » et « À propos ».
+  expect(ouvertes.filter((id) => !auMenu.includes(id))).toEqual(['releves']);
+  for (const { nom, detail } of SUJETS) expect(detail.length, nom).toBeLessThanOrEqual(62);
+});
+
+it('chaque besoin mène à deux ou trois pages ouvertes', () => {
+  expect(BESOINS).toHaveLength(12);
+  for (const b of BESOINS) expect([2, 3], b.phrase).toContain(pagesDuBesoin(b).length);
+  for (const f of FAMILLES) expect(new Set(besoinsDe(f.id)).size).toBe(4);
+  expect(new Set(FAMILLES.flatMap((f) => besoinsDe(f.id))).size).toBe(12);
 });

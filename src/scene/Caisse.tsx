@@ -18,7 +18,7 @@ const Nombre = ({ y, taille, c, children }: { y: number; taille: number; c: stri
   </text>
 );
 
-/** Petites caisses : « bientôt », ou le nombre de sujets. */
+/** Petites caisses : le nombre de pages. */
 const Mention = ({ c, children }: { c: string; children: string }) => (
   <Nombre y={92} taille={19} c={c}>
     {children}
@@ -108,7 +108,7 @@ export const HABILLAGES: Record<IdFamille, Habillage> = {
     ),
     cote: <path d="M14 76V54h16v22zM42 76V36h16v40zM70 76V18h16v58z" fill="#6b3a16" />,
   },
-  'habitants-etat': {
+  'pays-habitants': {
     c: '#8e4fa8',
     angle: -14,
     devant: (mention) => (
@@ -132,15 +132,36 @@ export const HABILLAGES: Record<IdFamille, Habillage> = {
       </>
     ),
   },
-  'nature-culture': {
+  'papiers-droits': {
+    c: '#e0609f',
+    angle: -9,
+    devant: (mention) => (
+      <>
+        <path d="M28 8h32l14 14v50H28z" fill="#ffffff" />
+        <path d="M60 8v14h14z" fill="#f3c3da" />
+        <path d="M36 30h28M36 39h28M36 48h16" stroke="#7a1f4c" strokeWidth="4" strokeLinecap="round" />
+        <circle cx="62" cy="58" r="9" fill="#f5b32a" />
+        <Mention c="#3a0820">{mention}</Mention>
+      </>
+    ),
+    cote: (
+      <>
+        <path d="M47 18h6v58h-6zM30 76h40v7H30z" fill="#4a0f2c" />
+        <path d="M20 28h60" stroke="#4a0f2c" strokeWidth="6" />
+        <path d="M8 54a13 11 0 0 0 26 0zM66 54a13 11 0 0 0 26 0z" fill="#ffd25e" />
+        <path d="M21 28L9 54M21 28l12 26M79 28L67 54M79 28l12 26" stroke="#4a0f2c" strokeWidth="2.5" />
+      </>
+    ),
+  },
+  'culture-sorties': {
     c: '#6fae3c',
     angle: 18,
     devant: (mention) => (
       <>
-        <path d="M45 44h10v28H45z" fill="#5a3413" />
-        <circle cx="50" cy="28" r="21" fill="#1d6b34" />
-        <circle cx="33" cy="40" r="13" fill="#23803f" />
-        <circle cx="67" cy="40" r="13" fill="#23803f" />
+        {/* Un djembé. */}
+        <path d="M24 12q4 28 17 34l-6 26h30l-6-26q13-6 17-34z" fill="#8a4a1c" />
+        <path d="M27 24l12 18M73 24L61 42M50 20v24" stroke="#fff3dc" strokeWidth="3" />
+        <ellipse cx="50" cy="12" rx="26" ry="8" fill="#fff3dc" />
         <Mention c="#12300a">{mention}</Mention>
       </>
     ),

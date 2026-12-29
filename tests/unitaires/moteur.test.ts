@@ -14,12 +14,12 @@ it('garde les mots utiles, au singulier', () => {
   expect(motsDe('  ')).toEqual([]);
 });
 
-it('trouve un sujet, même avec un autre mot, et annonce ceux qui arrivent', () => {
+it('trouve un sujet, même avec un autre mot', () => {
   expect(groupe('dentiste', 'Sujets')!.resultats[0]!.lien).toBe('/sante');
   expect(groupe('autoroute', 'Sujets')!.resultats[0]!.lien).toBe('/transport');
   expect(groupe('Téléphone', 'Sujets')!.resultats.find((r) => r.nom === 'Téléphone et internet')!.lien).toBe('/telephone');
   expect(groupe('loyer', 'Sujets')!.resultats[0]!.lien).toBe('/logement');
-  expect(groupe('Marchés et sorties', 'Sujets')!.resultats.find((r) => r.nom === 'Marchés et sorties')).toMatchObject({ detail: 'À venir', lien: null });
+  expect(groupe('enceinte', 'Sujets')!.resultats.map((r) => r.lien)).toContain('/besoins');
 });
 
 it('une commune passe devant ses quartiers et ne les donne pas tous', () => {

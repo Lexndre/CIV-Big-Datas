@@ -20,7 +20,8 @@
   display: none;
 }
 
-.menu a {
+.menu a,
+.dehors {
   text-decoration: none;
   font-weight: 500;
 }
@@ -41,6 +42,27 @@
 
 .directs a {
   padding: 10px 1px;
+}
+
+/* Toujours visible, sur toutes les pages. */
+.entete .urgences {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 600;
+  color: var(--blanc);
+  background: #b8350f;
+  border-radius: var(--rayon);
+}
+
+.entete .urgences:hover {
+  background: #9c2c0c;
+}
+
+.entete .dehors {
+  display: none;
 }
 
 .cherche {
@@ -115,7 +137,7 @@
 .ligne {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   list-style: none;
   margin: 0;
   padding: 0;
@@ -132,12 +154,8 @@
   border-radius: 2px;
 }
 
-.ligne li {
-  position: relative;
-}
-
 /* Le rond de l'arrêt. */
-.ligne li::before {
+.arret::before {
   content: '';
   position: absolute;
   z-index: 1;
@@ -152,7 +170,8 @@
   pointer-events: none;
 }
 
-.ligne .ici::before {
+.ici > .arret::before,
+.arret[aria-expanded='true']::before {
   background: var(--orange);
 }
 
@@ -185,49 +204,118 @@
   display: none;
 }
 
-/* Le panneau de l'arrêt, posé par-dessus la page : rien ne bouge en dessous. */
-.sujets {
+/* Le panneau de l'arrêt, large comme la ligne et posé par-dessus la page : rien ne bouge en dessous. */
+.panneau {
   display: none;
   position: absolute;
-  top: calc(100% + 6px);
-  left: calc(50% - 130px);
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
   box-sizing: border-box;
-  width: 260px;
-  padding: 8px;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 18px;
+  padding: 18px;
   background: var(--blanc);
   border: 2px solid var(--encre);
   border-radius: var(--rayon);
 }
 
-.visible {
+.ouverte > .panneau {
+  display: grid;
+  animation: ouvre 0.18s ease-out;
+}
+
+@keyframes ouvre {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* Deux colonnes, remplies de haut en bas. */
+.pages {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rangees), auto);
+  grid-auto-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pages a {
   display: block;
-}
-
-.ligne li:first-child .sujets {
-  left: 0;
-}
-
-.ligne li:last-child .sujets {
-  left: auto;
-  right: 0;
-}
-
-.sujets a {
-  display: block;
-  padding: 11px 10px;
+  padding: 8px 10px 9px;
+  line-height: 1.25;
   border-radius: 6px;
 }
 
-.sujets a:hover {
+.pages a:hover {
   background: var(--fond-blocs);
 }
 
-.sujets p {
-  margin: 0;
-  padding: 8px 10px;
+.menu .pages a[aria-current='page'] {
+  text-decoration: none;
+  background: var(--fond-blocs);
+}
+
+.pages b {
+  display: block;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.pages a[aria-current='page'] b {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+.pages span {
   font-size: 16px;
-  line-height: 1.35;
+  font-weight: 400;
   color: var(--discret);
+}
+
+.besoins {
+  padding: 14px 18px 8px;
+  background: #f5b32a;
+  border-radius: 8px;
+}
+
+.besoins p {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.besoins a {
+  display: block;
+  padding: 11px 0;
+  line-height: 22px;
+  border-bottom: 1px solid rgb(43 26 46 / 35%);
+}
+
+.besoins a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.menu .besoins .tous {
+  width: fit-content;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Sept noms sur une ligne, tant qu'ils y tiennent. */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .arret {
+    padding-inline: 0;
+    font-size: 16px;
+  }
 }
 
 /* Fenêtre basse : l'en-tête se resserre pour laisser la place au gbaka. */
@@ -252,20 +340,36 @@
 }
 
 @media (max-width: 860px) {
-  .bouton {
-    display: block;
+  .bouton,
+  .entete .dehors {
+    display: flex;
+    align-items: center;
     position: absolute;
     top: 10px;
     right: var(--marge);
     min-height: 44px;
+    border-radius: 6px;
+  }
+
+  .bouton {
     padding: 0 16px;
     font: inherit;
     font-weight: 500;
     color: var(--blanc);
     background: var(--encre);
     border: 0;
-    border-radius: 6px;
     cursor: pointer;
+  }
+
+  /* À gauche du bouton Menu, qui change de nom : sa place est réservée. */
+  .entete .dehors {
+    right: calc(var(--marge) + 92px);
+  }
+
+  .bouton {
+    justify-content: center;
+    width: 84px;
+    padding: 0;
   }
 
   .menu {
@@ -288,19 +392,23 @@
     border-bottom: 1px solid var(--trait);
   }
 
+  .directs .urgences {
+    display: none;
+  }
+
   .cherche {
     flex: 1 0 100%;
   }
 
-  /* La même ligne, debout, avec tous ses sujets. */
   .route {
-    margin-top: 12px;
+    margin-top: 6px;
   }
 
   .piste {
     display: none;
   }
 
+  /* La même ligne, debout : les sept familles, puis les pages de celle qu'on touche. */
   .ligne {
     display: block;
   }
@@ -309,43 +417,50 @@
     display: none;
   }
 
+  .ligne > li {
+    position: relative;
+  }
+
+  .choisie > li:not(.ouverte),
+  .choisie > li::after,
+  .choisie .arret {
+    display: none;
+  }
+
   /* La route va d'un arrêt au suivant, et finit au dernier. */
-  .ligne li:not(:last-child)::after {
+  .ligne > li:not(:last-child)::after {
     content: '';
     position: absolute;
-    top: 12px;
-    bottom: -12px;
+    top: 25px;
+    bottom: -25px;
     left: 6px;
     width: 4px;
     background: var(--orange);
   }
 
-  .ligne li {
-    padding: 0 0 10px 32px;
-  }
-
-  .ligne li::before {
-    top: 4px;
-    left: 0;
-  }
-
-  .arret {
+  .ligne.choisie > li::after {
     display: none;
   }
 
-  .titre {
-    display: block;
-    margin: 0;
-    font-weight: 700;
-    line-height: 1.35;
+  .arret {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 4px 0 4px 32px;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .arret::before {
+    top: 17px;
+    left: 0;
   }
 
   /* Le menu s'ouvre : le gbaka arrive à l'arrêt de la page. */
   .gare {
     display: block;
-    position: absolute;
-    top: -1px;
-    right: 0;
+    margin-left: auto;
     animation: arrive 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both;
   }
 
@@ -353,26 +468,58 @@
     animation: tourne 0.3s linear 3;
   }
 
-  .ligne .sujets {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 20px;
+  .panneau {
     position: static;
-    width: auto;
-    padding: 0;
+    padding: 0 0 6px;
     background: none;
     border: 0;
   }
 
-  .sujets a {
-    padding: 10px 1px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .ouverte > .panneau {
+    display: block;
   }
 
-  .sujets p {
-    flex: 1 0 100%;
-    padding: 2px 0;
+  .titre {
+    display: block;
+  }
+
+  .titre button {
+    min-height: 44px;
+    padding: 0;
+    font: inherit;
+    font-weight: 500;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .titre p {
+    margin: 0;
+    padding: 2px 0 8px;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .pages {
+    display: block;
+  }
+
+  .pages a {
+    padding: 7px 0 8px;
+    border-top: 1px solid var(--trait);
+    border-radius: 0;
+  }
+
+  .pages b {
+    font-size: 18px;
+  }
+
+  .besoins {
+    margin-top: 10px;
   }
 }
 
@@ -386,6 +533,10 @@
 @media (prefers-reduced-motion: reduce) {
   .voie {
     transition: none;
+  }
+
+  .ouverte > .panneau {
+    animation: none;
   }
 
   .roule .roue,

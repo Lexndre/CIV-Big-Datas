@@ -1,11 +1,11 @@
-import { Suspense, lazy, useEffect, useEffectEvent, useId, useRef, useState, type ComponentType } from 'react';
+import { Suspense, lazy, useEffect, useEffectEvent, useId, useRef, useState, type CSSProperties, type ComponentType } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router';
 import { useDemandeDeFamille } from '../../app/menu';
 import { NOM_SITE } from '../../contenu/accueil';
 import { ancreFamille } from '../../contenu/chargement';
-import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_COMPARER, CHEMIN_DONNEES, CHEMIN_PAYS, FAMILLES, SUJETS, type IdFamille } from '../../domaines/registre';
-import { INSECABLE } from '../../contenu/format';
+import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_BESOINS, CHEMIN_COMPARER, CHEMIN_DONNEES, CHEMIN_PAYS, CHEMIN_URGENCES, FAMILLES, pagesDe, type IdFamille } from '../../domaines/registre';
+import { TU_CHERCHES, besoinsDe, lienDuBesoin } from '../../contenu/besoins';
 import styles from './Entete.module.css';
 
 const chargerRecherche = () => import('../../recherche/Dialogue');
@@ -76,7 +76,8 @@ function GbakaQuiRoule({ arret }: { arret: number }) {
 
 /**
  * Le menu est une ligne de gbaka : un arrêt par famille de sujets.
- * Grand écran : toucher un arrêt ouvre ses sujets. Petit écran : le bouton Menu montre toute la ligne.
+ * Grand écran : toucher un arrêt ouvre un grand panneau, avec ses pages et quatre besoins.
+ * Petit écran : le bouton Menu montre les familles, puis les pages de celle qu'on touche.
  */
 export function Entete() {
   const { pathname, hash } = useLocation();
@@ -84,12 +85,13 @@ export function Entete() {
   const entete = useRef<HTMLElement>(null);
   const cherche = useRef<HTMLButtonElement>(null);
   const bouton = useRef<HTMLButtonElement>(null);
+  /** La famille ouverte. */
   const [arret, setArret] = useState<string | null>(null);
   /** L'arrêt du sujet qu'on vient de choisir, le temps que sa page arrive. */
   const [choisi, setChoisi] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
   const [Recherche, setRecherche] = useState<FenetreRecherche | null>(null);
-  const ici = SUJETS.find((d) => d.chemin === pathname)?.famille;
+  const ici = FAMILLES.find((f) => pagesDe(f).some((p) => p.chemin === pathname))?.id;
 
   const fermer = () => {
     setArret(null);
@@ -100,17 +102,25 @@ export function Entete() {
     fermer();
   };
 
-  /** Une caisse s'ouvre : on montre sa famille, et le clavier passe sur son premier sujet. */
+  /** Une caisse s'ouvre : on montre sa famille, et le clavier passe sur sa première page. */
   const montrer = (famille: IdFamille) => {
     // Le bouton Menu ne se voit que sur petit écran.
     const petit = bouton.current?.offsetParent !== null;
-    flushSync(() => (petit ? setMenu(true) : setArret(famille)));
-    const sujets = document.getElementById(`${id}-${famille}`);
-    const haut = petit ? sujets?.closest('li') : entete.current;
-    sujets?.querySelector('a')?.focus({ preventScroll: true });
-    haut?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    flushSync(() => {
+      setMenu(petit);
+      setArret(famille);
+    });
+    document.getElementById(`${id}-${famille}`)?.querySelector('a')?.focus({ preventScroll: true });
+    entete.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   useDemandeDeFamille(montrer);
+
+  /** Petit écran : des pages d'une famille aux familles. Le clavier reste sur celle qu'on quitte. */
+  const revenir = () => {
+    const quittee = document.getElementById(`${id}-${arret}`)?.previousElementSibling as HTMLElement | null;
+    flushSync(() => setArret(null));
+    quittee?.focus({ preventScroll: true });
+  };
 
   // Une caisse ouverte dans un nouvel onglet arrive par l'adresse.
   const demandee = pathname === '/' && FAMILLES.find((f) => hash === `#${ancreFamille(f.id)}`)?.id;
@@ -136,7 +146,8 @@ export function Entete() {
       fermer();
     };
     const dehors = (e: PointerEvent) => {
-      if (!entete.current?.contains(e.target as Node)) setArret(null);
+      // Sur petit écran, le menu pousse la page : il ne se replie pas parce qu'on la fait défiler.
+      if (!menu && !entete.current?.contains(e.target as Node)) setArret(null);
     };
     document.addEventListener('keydown', clavier);
     document.addEventListener('pointerdown', dehors);
@@ -144,16 +155,30 @@ export function Entete() {
       document.removeEventListener('keydown', clavier);
       document.removeEventListener('pointerdown', dehors);
     };
-  }, [ouvert]);
+  }, [ouvert, menu]);
 
   return (
     <header ref={entete} className={styles.entete}>
       <NavLink to="/" className={styles.nom} onClick={() => quitter()}>
         {NOM_SITE}
       </NavLink>
-      <button ref={bouton} type="button" className={styles.bouton} aria-expanded={menu} aria-controls={`${id}-menu`} onClick={() => setMenu(!menu)}>
+      <button
+        ref={bouton}
+        type="button"
+        className={styles.bouton}
+        aria-expanded={menu}
+        aria-controls={`${id}-menu`}
+        onClick={() => {
+          setArret(null);
+          setMenu(!menu);
+        }}
+      >
         {menu ? 'Ferme' : 'Menu'}
       </button>
+      {/* Sur petit écran, il reste visible sans ouvrir le menu. */}
+      <NavLink to={CHEMIN_URGENCES} className={`${styles.urgences} ${styles.dehors}`} onClick={() => quitter()}>
+        Urgences
+      </NavLink>
       <nav id={`${id}-menu`} className={`${styles.menu} ${menu ? styles.deplie : ''}`} aria-label="Menu">
         <div className={styles.directs}>
           <button ref={cherche} type="button" className={styles.cherche} aria-haspopup="dialog" onPointerEnter={preparerRecherche} onFocus={preparerRecherche} onClick={() => setRecherche(() => fenetre)}>
@@ -163,6 +188,9 @@ export function Entete() {
             </svg>
             Cherche
           </button>
+          <NavLink to={CHEMIN_URGENCES} className={styles.urgences} onClick={() => quitter()}>
+            Urgences
+          </NavLink>
           {/* Abidjan fait partie de la carte : le lien reste souligné. */}
           <Link to={CHEMIN_PAYS} aria-current={[CHEMIN_PAYS, CHEMIN_ABIDJAN, '/villes'].some((c) => pathname === c || pathname.startsWith(`${c}/`)) ? 'page' : undefined} onClick={() => quitter()}>
             Carte
@@ -181,41 +209,57 @@ export function Entete() {
           <div className={styles.piste}>
             <GbakaQuiRoule arret={FAMILLES.findIndex((f) => f.id === (arret ?? choisi ?? ici))} />
           </div>
-          <ol className={styles.ligne}>
+          <ol className={`${styles.ligne} ${arret ? styles.choisie : ''}`}>
             {FAMILLES.map((f) => {
-              const sujets = SUJETS.filter((d) => d.famille === f.id);
+              const ouverte = arret === f.id;
               return (
                 <li
                   key={f.id}
-                  className={f.id === ici ? styles.ici : undefined}
+                  className={`${f.id === ici ? styles.ici : ''} ${ouverte ? styles.ouverte : ''}`}
                   onBlur={(e) => {
                     // Safari ne dit pas où va le clic : on ne ferme que si on le sait.
-                    if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setArret(null);
+                    if (!menu && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setArret(null);
                   }}
                 >
-                  {f.id === ici && <PetitGbaka className={styles.gare} />}
                   <button
                     type="button"
                     className={styles.arret}
-                    aria-expanded={arret === f.id}
+                    aria-expanded={ouverte}
                     aria-controls={`${id}-${f.id}`}
                     aria-current={f.id === ici ? 'true' : undefined}
-                    onClick={() => setArret(arret === f.id ? null : f.id)}
+                    onClick={() => setArret(ouverte ? null : f.id)}
                   >
                     {f.nom}
+                    {f.id === ici && <PetitGbaka className={styles.gare} />}
                   </button>
-                  <p className={styles.titre}>{f.nom}</p>
-                  <div id={`${id}-${f.id}`} className={`${styles.sujets} ${arret === f.id ? styles.visible : ''}`}>
-                    {sujets.map((d) => (
-                      <NavLink key={d.id} to={d.chemin} onClick={() => quitter(f.id)}>
-                        {d.nom}
-                      </NavLink>
-                    ))}
-                    {f.aVenir.length > 0 && (
-                      <p>
-                        À venir{INSECABLE}: {f.aVenir.join(' ; ')}
-                      </p>
-                    )}
+                  <div id={`${id}-${f.id}`} className={styles.panneau}>
+                    <div className={styles.titre}>
+                      <button type="button" onClick={revenir}>
+                        Toutes les familles
+                      </button>
+                      <p>{f.nom}</p>
+                    </div>
+                    <ul className={styles.pages} style={{ '--rangees': Math.ceil(f.pages.length / 2) } as CSSProperties}>
+                      {pagesDe(f).map((p) => (
+                        <li key={p.id}>
+                          <NavLink to={p.chemin} aria-labelledby={`${id}-${p.id}`} aria-describedby={`${id}-${p.id}-detail`} onClick={() => quitter(f.id)}>
+                            <b id={`${id}-${p.id}`}>{p.nom}</b>
+                            <span id={`${id}-${p.id}-detail`}>{p.detail}</span>
+                          </NavLink>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className={styles.besoins}>
+                      <p>{TU_CHERCHES.titre}</p>
+                      {besoinsDe(f.id).map((b) => (
+                        <Link key={b.id} to={lienDuBesoin(b)} onClick={() => quitter()}>
+                          {b.phrase}
+                        </Link>
+                      ))}
+                      <Link to={CHEMIN_BESOINS} className={styles.tous} onClick={() => quitter()}>
+                        {TU_CHERCHES.tous}
+                      </Link>
+                    </div>
                   </div>
                 </li>
               );

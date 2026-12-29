@@ -36,16 +36,18 @@ export function charger(toit: number): Chargement {
   };
   const sante = poser('sante-ecole', 195, 2, 0, 1.6);
   const argent = poser('argent-courses', 415, 10, 0, 2.1);
-  const nature = poser('nature-culture', 143, -2, sante.arete, 2.6);
-  const habitants = poser('habitants-etat', 247, 2, sante.arete, 2.75);
+  const culture = poser('culture-sorties', 143, -2, sante.arete, 2.6);
+  const pays = poser('pays-habitants', 247, 2, sante.arete, 2.75);
   const maison = poser('maison-trajets', 413, 10, argent.arete, 3.1);
-  const travail = poser('travail-economie', 194, 0, sante.arete + nature.arete, 3.3);
+  const papiers = poser('papiers-droits', 415, 10, argent.arete + maison.arete, 3.4);
+  const travail = poser('travail-economie', 194, 0, sante.arete + culture.arete, 3.3);
   return {
     'sante-ecole': sante,
     'argent-courses': argent,
-    'nature-culture': nature,
-    'habitants-etat': habitants,
+    'culture-sorties': culture,
+    'pays-habitants': pays,
     'maison-trajets': maison,
+    'papiers-droits': papiers,
     'travail-economie': travail,
   };
 }
@@ -67,8 +69,11 @@ export const DecoupesPile = ({ chargement: c, ids }: PileProps) => (
     <clipPath id={`${ids}-argent`}>
       <path d={dessusDe(c['argent-courses'])} />
     </clipPath>
+    <clipPath id={`${ids}-maison`}>
+      <path d={dessusDe(c['maison-trajets'])} />
+    </clipPath>
     <clipPath id={`${ids}-paire`}>
-      <path d={dessusDe(c['nature-culture']) + dessusDe(c['habitants-etat'])} />
+      <path d={dessusDe(c['culture-sorties']) + dessusDe(c['pays-habitants'])} />
     </clipPath>
   </>
 );
@@ -81,12 +86,12 @@ export function Pile({ chargement: c, ids }: PileProps) {
   const minuteur = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(minuteur.current), []);
 
-  const ouvrir = (e: MouseEvent, { id, sujets }: CaissePosee) => {
+  const ouvrir = (e: MouseEvent, { id, pages }: CaissePosee) => {
     // Nouvel onglet : le lien fait son travail habituel.
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    for (const s of sujets) precharger(s.chemin);
+    for (const page of pages) precharger(page);
     setOuverte(id);
     clearTimeout(minuteur.current);
     minuteur.current = setTimeout(() => ouvrirFamille(id), doux ? OUVERTURE : 0);
@@ -94,7 +99,7 @@ export function Pile({ chargement: c, ids }: PileProps) {
 
   /** `fixe` : la caisse suit celle qui la porte, sans balancement à elle. */
   const etage = (caisse: CaissePosee, support: string, { fixe = false, dessus }: { fixe?: boolean; dessus?: ReactNode } = {}) => {
-    const { id, nom, nombre, sujets, arete, x, sol, y, depart } = caisse;
+    const { id, nom, nombre, arete, x, sol, y, depart } = caisse;
     const transformOrigin = `${nb(x)}px ${nb(projeter(0, y, 0, 0)[1] + sol)}px`;
     const animationDelay = `${depart}s`;
     const dessin = { famille: id, etiquette: etiquette(caisse), arete, x, sol, y };
@@ -110,20 +115,14 @@ export function Pile({ chargement: c, ids }: PileProps) {
           </g>
         </g>
         <g className="chute" style={{ transformOrigin, animationDelay }}>
-          {sujets.length === 0 ? (
-            <g aria-hidden="true">
-              <Caisse {...dessin} />
-            </g>
-          ) : (
-            <a
-              href={`#${ancreFamille(id)}`}
-              className={styles.lien}
-              aria-label={`${nom}${INSECABLE}: ${etiquette(caisse)}${nombre === null ? '' : ` ${HEROS.lieux}`}. Ouvre la caisse`}
-              onClick={(e) => ouvrir(e, caisse)}
-            >
-              <Caisse {...dessin} ouvrable={styles} />
-            </a>
-          )}
+          <a
+            href={`#${ancreFamille(id)}`}
+            className={styles.lien}
+            aria-label={`${nom}${INSECABLE}: ${etiquette(caisse)}${nombre === null ? '' : ` ${HEROS.lieux}`}. Ouvre la caisse`}
+            onClick={(e) => ouvrir(e, caisse)}
+          >
+            <Caisse {...dessin} ouvrable={styles} />
+          </a>
         </g>
         {dessus && <g className={styles.dessus}>{dessus}</g>}
       </g>
@@ -135,14 +134,14 @@ export function Pile({ chargement: c, ids }: PileProps) {
       {etage(c['sante-ecole'], 'toit', {
         dessus: (
           <>
-            {etage(c['nature-culture'], 'sante', { fixe: true })}
-            {etage(c['habitants-etat'], 'sante', { fixe: true })}
+            {etage(c['culture-sorties'], 'sante', { fixe: true })}
+            {etage(c['pays-habitants'], 'sante', { fixe: true })}
             {/* Un groupe à part : Chrome ne redessine pas un groupe qui se balance et se soulève à la fois. */}
             <g className={styles.surPaire}>{etage(c['travail-economie'], 'paire')}</g>
           </>
         ),
       })}
-      {etage(c['argent-courses'], 'toit', { dessus: etage(c['maison-trajets'], 'argent') })}
+      {etage(c['argent-courses'], 'toit', { dessus: etage(c['maison-trajets'], 'argent', { dessus: etage(c['papiers-droits'], 'maison', { fixe: true }) }) })}
     </>
   );
 }

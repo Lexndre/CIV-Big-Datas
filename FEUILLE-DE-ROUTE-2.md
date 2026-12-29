@@ -1463,7 +1463,7 @@ Puis le **chantier 38**, la grande relecture, et le **chantier 17**, la mise en 
 ### Chantier 18 : le nouveau visage
 
 1. Le nom StatsCi partout, l'accueil sans ses blocs de droite, et le nouvel espace sous « Ouvre les caisses ». **Fait le 29 décembre 2026** : le nom est changé partout, sauf dans la première version du site gardée en référence. L'espace « Et toi, dans tout ça ? » a l'âge, 31 questions (une par jour), cinq situations de trois chiffres et le compteur. Chaque chiffre recopié sur l'accueil est refait par un test à partir de `donnees/`. En attendant le menu B, une caisse ouvre sa famille dans le menu actuel. « Au lycée » est devenu « Collège ou lycée », car la rentrée et la bourse concernent aussi le collège.
-2. Le menu B : sept arrêts, le grand panneau, « Urgences » en haut, et la septième caisse. Toucher une caisse ouvre le panneau de sa famille.
+2. Le menu B : sept arrêts, le grand panneau, « Urgences » en haut, et la septième caisse. Toucher une caisse ouvre le panneau de sa famille. **Fait le 29 décembre 2026** : le panneau montre les pages ouvertes et quatre besoins ; « Tous les besoins » mène à une page des douze. Un besoin prend tout seul les nouvelles pages quand elles ouvrent. « Nos relevés » a quitté le menu : on y va par « Toutes les données » et « À propos ». L'essai avec trois à cinq personnes reste à faire ; s'il montre un mauvais nom, on le change ici.
 3. Les pages d'aujourd'hui à leur nouvelle place : quatre changent de nom, trois se joignent à une autre, dix se coupent. Les anciennes adresses continuent de marcher.
 4. Une seule maison par information : les quatre doublons réunis, et le contrôle automatique.
 

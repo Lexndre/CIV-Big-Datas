@@ -34,8 +34,12 @@ test('sur un petit écran d’ordinateur, toutes les familles se voient dès l�
   await page.goto('/');
   // La police de secours est plus large : on mesure avec la vraie.
   await page.evaluate(() => document.fonts.ready);
-  const derniere = await page.locator('[data-legendes] section').last().boundingBox();
-  expect(derniere!.y + derniere!.height).toBeLessThanOrEqual(720);
+  // Les caisses se balancent : on les mesure une fois posées.
+  for (const caisse of await page.locator('main svg a').all()) {
+    const place = await caisse.boundingBox();
+    expect(place!.y).toBeGreaterThanOrEqual(0);
+    expect(place!.y + place!.height).toBeLessThanOrEqual(720);
+  }
 });
 
 test('sur un petit téléphone, les tableaux ne débordent pas de leur caisse', async ({ page }) => {

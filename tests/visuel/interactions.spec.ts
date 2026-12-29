@@ -67,7 +67,7 @@ test('sans animation si le visiteur le demande', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-  await expect(page.getByRole('group', { name: /santé et école 4.119, argent et courses 957.*nature et culture/i })).toBeVisible();
+  await expect(page.getByRole('group', { name: /santé et école 4.119, argent et courses 957.*papiers et droits 4 pages.*pays et habitants/i })).toBeVisible();
   await expect(page.locator('article').last()).toHaveCSS('opacity', '1');
 });
 
@@ -140,31 +140,55 @@ test('un arrêt se ferme avec Échap, à côté, ou quand un autre s’ouvre', a
   await page.keyboard.press('Escape');
   await expect(arret('Argent et courses')).toBeFocused();
   await expect(page.locator('header [aria-expanded=true]')).toHaveCount(0);
-  // Un arrêt dit aussi ce qui arrive.
-  await arret('Nature et culture').click();
-  await expect(page.getByText(/^À venir.*Petites données/)).toBeVisible();
-  await page.getByRole('heading', { level: 1 }).click();
+  // À côté des pages, quatre besoins mènent chacun à son bloc.
+  await arret('Travail et économie').click();
+  await page.getByRole('link', { name: 'Je cultive un champ' }).click();
+  await expect(page).toHaveURL('/besoins#champ');
+  await expect(page.locator('#champ').getByRole('link', { name: /Agriculture/ })).toBeVisible();
+  await arret('Culture et sorties').click();
+  // Le panneau couvre le titre : on touche le bord de la page.
+  await page.mouse.click(8, 600);
   await expect(page.locator('header [aria-expanded=true]')).toHaveCount(0);
 });
 
-test('sur téléphone, le menu montre toute la ligne et mène à un sujet en deux touches', async ({ page }) => {
+test('sur téléphone, le menu montre les familles, puis les pages de celle qu’on touche', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/pharmacies');
   const menu = page.getByRole('navigation', { name: 'Menu' });
   await expect(menu).toBeHidden();
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
-  await expect(menu.getByRole('listitem')).toHaveCount(6);
+  await expect(menu.getByRole('listitem')).toHaveCount(7);
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
-  await menu.getByRole('link', { name: 'Supermarchés' }).click();
+  await menu.getByRole('button', { name: 'Papiers et droits' }).click();
+  await expect(menu.getByRole('link', { name: 'Démarches', exact: true })).toBeVisible();
+  await expect(menu.getByRole('button', { name: 'Argent et courses' })).toBeHidden();
+  await menu.getByRole('button', { name: 'Toutes les familles' }).click();
+  // Le clavier reste sur la famille qu'on quitte.
+  await expect(menu.getByRole('button', { name: 'Papiers et droits' })).toBeFocused();
+  await menu.getByRole('button', { name: 'Argent et courses' }).click();
+  await menu.getByRole('link', { name: 'Supermarchés', exact: true }).click();
   await expect(page).toHaveURL('/supermarches');
   await expect(menu).toBeHidden();
+});
+
+test('« Urgences » se voit partout, sans ouvrir le menu', async ({ page }) => {
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto('/logement');
+    const urgences = page.getByRole('link', { name: 'Urgences', exact: true });
+    await expect(urgences).toHaveCount(1);
+    await expect(urgences).toBeInViewport({ ratio: 1 });
+    await urgences.click();
+    await expect(page).toHaveURL('/numeros-utiles');
+  }
 });
 
 const FAMILLES = [
   ['Santé et école', 'Pharmacies', '/pharmacies'],
   ['Argent et courses', 'Banques', '/banques'],
-  ['Habitants et État', 'Numéros utiles', '/numeros-utiles'],
+  ['Papiers et droits', 'Démarches', '/demarches'],
+  ['Culture et sorties', 'Culture et sport', '/culture'],
 ] as const;
 
 for (const ecran of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
@@ -175,7 +199,7 @@ for (const ecran of [{ width: 1280, height: 800 }, { width: 390, height: 844 }])
       await page.goto('/');
       const caisse = page.getByRole('link', { name: new RegExp(`^${nom}.*Ouvre la caisse`) });
       // La dernière caisse se pose après 4 s : on laisse de la marge aux machines chargées.
-      await expect.poll(() => etats(page, '.chute'), { timeout: 12_000 }).toEqual(Array(6).fill('finished'));
+      await expect.poll(() => etats(page, '.chute'), { timeout: 12_000 }).toEqual(Array(7).fill('finished'));
       // Clic au centre de la face avant : aucune autre caisse ne doit le voler.
       const { x, y } = await caisse.locator('text').first().evaluate((t) => {
         const r = t.getBoundingClientRect();
@@ -187,7 +211,7 @@ for (const ecran of [{ width: 1280, height: 800 }, { width: 390, height: 844 }])
       const leves = () => page.locator('.chute').evaluateAll((els) => els.map((e) => e.querySelector('[class*=couvercle]')).filter((c) => c && getComputedStyle(c).translate !== 'none').length);
       expect(await leves()).toBe(1);
       // Le menu s'ouvre sur sa famille, et le clavier est déjà sur le premier sujet.
-      const arret = page.getByRole('navigation', { name: 'Menu' }).getByRole('listitem').filter({ hasText: nom });
+      const arret = page.getByRole('navigation', { name: 'Menu' }).locator('li:has(button[aria-expanded])').filter({ has: page.getByRole('button', { name: nom, exact: true, includeHidden: true }) });
       await expect(arret.getByRole('link').first()).toBeFocused();
       const lien = arret.getByRole('link', { name: sujet, exact: true });
       await expect(lien).toBeInViewport({ ratio: 1 });
@@ -203,18 +227,18 @@ test('les caisses marchent au clavier et sans animation', async ({ page }) => {
   const caisse = page.getByRole('link', { name: /^Argent et courses.*Ouvre la caisse/ });
   await page.getByRole('link', { name: /^Santé et école.*Ouvre la caisse/ }).focus();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: /^Nature et culture.*Ouvre la caisse/ })).toBeFocused();
+  await expect(page.getByRole('link', { name: /^Culture et sorties.*Ouvre la caisse/ })).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: /^Habitants et État.*Ouvre la caisse/ })).toBeFocused();
+  await expect(page.getByRole('link', { name: /^Pays et habitants.*Ouvre la caisse/ })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: /^Travail et économie.*Ouvre la caisse/ })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(caisse).toBeFocused();
   await expect(caisse.locator('[data-ajout]').first()).toHaveCSS('opacity', '1');
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('link', { name: 'Banques', exact: true })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Prix officiels', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL('/banques');
+  await expect(page).toHaveURL('/prix-officiels');
 });
 
 test('une caisse ouverte dans un nouvel onglet montre sa famille', async ({ page }) => {

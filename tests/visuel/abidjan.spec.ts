@@ -88,8 +88,8 @@ test('une adresse de commune ouvre la bonne fiche, et le clavier suffit', async 
 
 test("l'accueil mène à la carte d'Abidjan", async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Abidjan', exact: true }).click();
-  await page.getByRole('link', { name: "Ouvre la carte d'Abidjan" }).click();
+  await page.getByRole('navigation', { name: 'Menu' }).getByRole('link', { name: 'Carte', exact: true }).click();
+  await page.locator('main a[href="/abidjan"]').first().click();
   await expect(page).toHaveURL(/\/abidjan$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chaque quartier dans sa commune');
 });
