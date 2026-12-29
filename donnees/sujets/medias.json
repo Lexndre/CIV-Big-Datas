@@ -1,0 +1,172 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "haca": {
+      "nom": "Fraternité Matin, l’audience des médias",
+      "adresse": "https://www.fratmat.info/article/2636221/culture/haca-les-premiers-resultats-de-la-mesure-daudience-des-medias-audiovisuels-disponibles",
+      "date": "2025-08-19"
+    },
+    "rsf": {
+      "nom": "Reporters sans frontières, Côte d’Ivoire",
+      "adresse": "https://rsf.org/fr/pays/c%C3%B4te-divoire",
+      "date": "2026"
+    },
+    "tnt": {
+      "nom": "AIP, la télé numérique dans le Gboklè",
+      "adresse": "https://www.aip.ci/cote-divoire-aip-la-region-du-gbokle-desormais-couverte-par-la-television-numerique-terrestre/",
+      "date": "2026-02"
+    },
+    "kits": {
+      "nom": "KOACI, les faux kits TNT",
+      "adresse": "https://www.koaci.com/index.php/article/2026/06/20/cote-divoire/technologie/cote-divoire-lidt-declare-la-guerre-aux-faux-kits-tnt-qui-envahissent-les-marches_197777.html",
+      "date": "2026-06-20"
+    },
+    "presse": {
+      "nom": "Connectionivoirienne, les ventes de journaux",
+      "adresse": "https://connectionivoirienne.net/2026/11/25/la-presse-papier-a-lagonie-en-cote-divoire-les-derniers-lecteurs-des-journaux/",
+      "date": "2026-11-25"
+    },
+    "crea": {
+      "nom": "Afrique sur 7, la HACA et les influenceurs",
+      "adresse": "https://www.afrique-sur7.fr/491227-cote-divoire-ce-quexige-desormais-la-haca-aux-influenceurs-et-blogueurs",
+      "date": "2023-02-01"
+    },
+    "digi": {
+      "nom": "Digital Mag, l’argent des plateformes",
+      "adresse": "https://digitalmag.ci/reseaux-sociaux-bientot-des-revenus-des-plateformes-pour-les-createurs-de-contenus-ivoiriens/",
+      "date": "2026-02-05"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["L’audience", "la première mesure officielle, en 2025. Elle ne compte que six grandes villes : au village, la radio compte sûrement plus. Une nouvelle mesure a commencé en juin 2026."],
+    ["Les radios", "Reporters sans frontières écrit « au moins 190 ». Un journal en comptait 305 en 2025, radios religieuses et locales comprises."],
+    ["Les réseaux", "une personne peut avoir plusieurs comptes. TikTok, WhatsApp et YouTube : n.d."],
+    ["Ce qui manque", "la part de chaque chaîne, la liste des radios par ville, et ce que gagne un créateur."]
+  ],
+  "parties": [
+    {
+      "id": "tous-les-jours",
+      "titre": "Télé, radio, internet",
+      "blocs": [
+        {
+          "id": "chaque-jour",
+          "titre": "Internet est passé devant la télé",
+          "gros": {
+            "valeur": "7 heures",
+            "phrase": "par jour devant un écran ou une radio, dans six grandes villes."
+          },
+          "parts": {
+            "titre": "Chaque jour, sur 100 personnes",
+            "unite": "%",
+            "max": 100,
+            "lignes": [
+              ["Vont sur internet", 77],
+              ["Regardent la télé", 71],
+              ["Écoutent la radio", 24.3]
+            ]
+          },
+          "texte": "Compté en juin 2025 à Abidjan, Abengourou, Bouaké, Daloa, Korhogo et San-Pédro, auprès de 4 616 personnes de 15 ans et plus.",
+          "debut": "2025-06",
+          "mots": "audience télévision radio internet temps écran",
+          "sources": ["haca"]
+        },
+        {
+          "id": "tele",
+          "titre": "La télé, surtout à 20 heures",
+          "gros": {
+            "valeur": "2,17 millions",
+            "phrase": "de personnes devant la télé à 20 heures, dans ces six villes."
+          },
+          "lignes": [
+            ["Temps par jour", "4 h 27"],
+            ["Chaînes nationales gratuites", "7"],
+            ["Pays couvert par la télé numérique", "97 %"]
+          ],
+          "texte": "La TNT est gratuite : il faut une antenne et un décodeur DVB-T2. Le vrai porte la marque « TNT Côte d’Ivoire ».",
+          "debut": "2026-02",
+          "mots": "tnt décodeur chaînes rti nci life tv télé numérique",
+          "sources": ["haca", "tnt", "kits"]
+        },
+        {
+          "id": "radio",
+          "titre": "La radio, le matin tôt",
+          "gros": {
+            "valeur": "au moins 190",
+            "phrase": "stations ont le droit d’émettre."
+          },
+          "lignes": [
+            ["L’heure la plus écoutée", "6 h à 6 h 30"],
+            ["À cette heure-là", "400 000 personnes"],
+            ["Chez les 50 ans et plus", "36 sur 100"]
+          ],
+          "debut": "2026",
+          "mots": "radio station fréquence proximité",
+          "sources": ["haca", "rsf"]
+        }
+      ]
+    },
+    {
+      "id": "lire-et-publier",
+      "titre": "Lire et publier",
+      "blocs": [
+        {
+          "id": "journaux",
+          "titre": "Les journaux vendus par jour",
+          "parts": {
+            "titre": "Exemplaires par jour",
+            "unite": "exemplaires",
+            "lignes": [
+              ["Fraternité Matin", 1916],
+              ["Le Nouveau Réveil", 882],
+              ["Soir Info", 688],
+              ["L’Inter", 483],
+              ["Le Patriote", 352],
+              ["Notre Voie", 175],
+              ["L’Intelligent d’Abidjan", 95]
+            ]
+          },
+          "texte": "Début 2026, 18 quotidiens paraissaient encore. Un seul vend plus de 1 000 journaux par jour.",
+          "debut": "2026-03",
+          "mots": "journal presse quotidien vente fraternité matin soir info",
+          "sources": ["presse"]
+        },
+        {
+          "id": "chute",
+          "titre": "Sept fois moins en dix ans",
+          "gros": {
+            "valeur": "330 399",
+            "phrase": "journaux vendus au début de 2026, en trois mois."
+          },
+          "lignes": [
+            ["Fin 2016", "2 310 262"],
+            ["Début 2025", "421 089"],
+            ["Fin 2025", "363 578"]
+          ],
+          "calcul": {
+            "phrase": "Pour 100 journaux vendus fin 2016, il en reste {r}.",
+            "compte": "330399 / 2310262 * 100"
+          },
+          "debut": "2026-03",
+          "mots": "ventes journaux baisse presse papier",
+          "sources": ["presse"]
+        },
+        {
+          "id": "createurs",
+          "titre": "Tu publies des vidéos ?",
+          "gros": {
+            "valeur": "25 000",
+            "phrase": "abonnés : à partir de là, la loi de la télé et de la radio vaut aussi pour toi."
+          },
+          "texte": "La HACA peut faire couper un contenu illégal, surtout s’il met des enfants en danger. En février 2026, l’État a promis d’aider les créateurs à être payés par les plateformes. Combien gagnent-ils aujourd’hui : nous ne le savons pas.",
+          "debut": "2026-02",
+          "mots": "influenceur créateur contenu tiktok youtube monétisation haca abonnés",
+          "sources": ["crea", "digi"]
+        }
+      ]
+    }
+  ]
+}

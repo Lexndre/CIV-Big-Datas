@@ -1,4 +1,4 @@
-import type { Agriculture, APied, CommerceExterieur, CoutDeLaVie, Demarche, Ecoles, Education, Famille, Logement, Metier, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Quartier, Recettes, Releves, Securite, SeLancer, SeSoigner, Telephone, TempsDeTrajet, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
+import type { Agriculture, APied, CommerceExterieur, CoutDeLaVie, Demarche, Ecoles, Education, Famille, Lignes, Logement, Metier, Nature, NumeroUtile, Pays, Population, PreuvePrix, PrixMarche, PrixOfficiels, Quartier, Recettes, Releves, Securite, SeLancer, SeSoigner, Telephone, TempsDeTrajet, Transport, Travail, VieCulturelle, ViePublique } from '../data/types';
 import { preuveDuPib, type Bases } from '../domaines/calculs';
 import type { Matieres } from '../domaines/grandes-villes';
 import type { BasesDuJour } from '../domaines/jour';
@@ -94,10 +94,24 @@ export const sourcesDeManger = ({ cout, budget, marche }: Pick<BasesDesVies, 'co
     { quoi: 'les prix du marché', sources: [...marche.bulletin.sources, ...marche.pain.sources, ...marche.huile_raffinee.sources] },
   ]);
 
-const NOMS_TRANSPORT: Record<keyof Transport, string> = { tickets: 'tickets de bus', lignes_bus: 'prix par numéro de bus', abonnements: 'abonnements', gbaka: 'gbaka', woro_woro: 'wôrô-wôrô', taxis_cocody: 'taxis à Cocody', communal: 'taxi communal', pointe: 'heures de pointe', taxi: 'taxi compteur', moto_taxi: 'moto-taxi', cars: 'cars', cars_bouake: 'cars de Bouaké', cars_estimes: 'cars de San-Pédro et Man', peages: 'péages' };
+type CleTransport = 'tickets' | 'abonnements' | 'gbaka' | 'woro_woro' | 'taxis_cocody' | 'communal' | 'pointe' | 'taxi' | 'moto_taxi';
+const NOMS_TRANSPORT: Record<CleTransport, string> = { tickets: 'tickets de bus', abonnements: 'abonnements', gbaka: 'gbaka', woro_woro: 'wôrô-wôrô', taxis_cocody: 'taxis à Cocody', communal: 'taxi communal', pointe: 'heures de pointe', taxi: 'taxi compteur', moto_taxi: 'moto-taxi' };
 
 export const sourcesDuTransport = (t: Transport, { part_du_budget }: TempsDeTrajet) =>
-  regrouperSources([...(Object.keys(NOMS_TRANSPORT) as (keyof Transport)[]).map((k) => ({ quoi: NOMS_TRANSPORT[k], sources: t[k].sources })), { quoi: 'la part du budget', sources: part_du_budget.sources }]);
+  regrouperSources([...(Object.keys(NOMS_TRANSPORT) as CleTransport[]).map((k) => ({ quoi: NOMS_TRANSPORT[k], sources: t[k].sources })), { quoi: 'la part du budget', sources: part_du_budget.sources }]);
+
+export const sourcesDesLignes = (lignes: Lignes, { lignes_bus, cars, cars_bouake, cars_estimes }: Transport) =>
+  regrouperSources([
+    { quoi: 'les lignes et leur dessin', sources: lignes.sources },
+    { quoi: 'prix par numéro de bus', sources: lignes_bus.sources },
+    { quoi: 'cars', sources: cars.sources },
+    { quoi: 'cars de Bouaké', sources: cars_bouake.sources },
+    { quoi: 'cars de San-Pédro et Man', sources: cars_estimes.sources },
+  ]);
+
+export const sourcesDeLaVoiture = (peages: Transport['peages']) => regrouperSources([{ quoi: 'péages', sources: peages.sources }]);
+
+export const sourcesDesMedias = (reseaux: Telephone['reseaux']) => regrouperSources([{ quoi: 'réseaux sociaux', sources: reseaux.sources }]);
 
 export const sourcesDuTempsDeTrajet = ({ menages, yopougon, autour, pont, attente_bus, attentes_vues }: TempsDeTrajet) =>
   regrouperSources([
@@ -321,7 +335,7 @@ const NOMS_NATURE: Record<keyof Nature, string> = { climat: 'climat par ville', 
 
 export const sourcesDeLaNature = (n: Nature) => regrouperSources((Object.keys(NOMS_NATURE) as (keyof Nature)[]).map((k) => ({ quoi: NOMS_NATURE[k], sources: n[k].sources })));
 
-const NOMS_TELEPHONE: Record<Exclude<keyof Telephone, 'forfaits'>, string> = { operateurs: 'abonnements par opérateur', wave: 'comptes Wave', lignes: 'lignes mobiles', en_ligne: 'personnes en ligne', maison: 'internet fixe', fixe: 'téléphone fixe', gens: 'équipement des femmes et des hommes', transferts: "frais de l'argent mobile", comptes: 'adultes avec un compte', couverture: 'couverture du réseau', cinq_g: '5G', cables: 'fibre et câbles', debit: 'vitesse', usages: 'appels, SMS et trafic', reseaux: 'réseaux sociaux', numeros: 'débuts de numéro' };
+const NOMS_TELEPHONE: Record<Exclude<keyof Telephone, 'forfaits' | 'reseaux'>, string> = { operateurs: 'abonnements par opérateur', wave: 'comptes Wave', lignes: 'lignes mobiles', en_ligne: 'personnes en ligne', maison: 'internet fixe', fixe: 'téléphone fixe', gens: 'équipement des femmes et des hommes', transferts: "frais de l'argent mobile", comptes: 'adultes avec un compte', couverture: 'couverture du réseau', cinq_g: '5G', cables: 'fibre et câbles', debit: 'vitesse', usages: 'appels, SMS et trafic', numeros: 'débuts de numéro' };
 
 export const sourcesDuTelephone = (t: Telephone) =>
   regrouperSources([...(Object.keys(NOMS_TELEPHONE) as (keyof typeof NOMS_TELEPHONE)[]).map((k) => ({ quoi: NOMS_TELEPHONE[k], sources: t[k].sources })), ...t.forfaits.map((f) => ({ quoi: `forfaits ${f.nom}`, sources: f.sources }))]);

@@ -1,0 +1,193 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "metro": {
+      "nom": "KOACI, la ligne 1 du métro",
+      "adresse": "https://www.koaci.com/article/2026/11/11/cote-divoire/societe/cote-divoire-ligne-1-du-metro-dabidjan-mise-en-service-prevue-en-janvier-2029_202516.html",
+      "date": "2026-11-11"
+    },
+    "brt": {
+      "nom": "KOACI, le BRT Yopougon – Bingerville",
+      "adresse": "https://www.koaci.com/article/2026/11/09/cote-divoire/societe/cote-divoire-le-brt-est-ouest-connectera-yopougon-a-bingerville-en-30-minutes-avec-une-mise-en-service-attendue-pour-debut-2029_202435.html",
+      "date": "2026-11-09"
+    },
+    "deux": {
+      "nom": "Connectionivoirienne, le métro et le BRT",
+      "adresse": "https://connectionivoirienne.net/2026/11/25/abidjan-le-metro-et-le-brt-attendus-en-2029-pour-transporter-pres-dun-million-de-voyageurs-par-jour/",
+      "date": "2026-11-25"
+    },
+    "sotra": {
+      "nom": "Économie ivoirienne, transport routier",
+      "adresse": "https://economie-ivoirienne.ci/activites-sectorielles/transport-routier.html",
+      "date": "2025"
+    },
+    "lagune": {
+      "nom": "Économie ivoirienne, transport sur la lagune",
+      "adresse": "https://economie-ivoirienne.ci/activites-sectorielles/transport-fluvio-lagunaire.html",
+      "date": "2025"
+    },
+    "avion": {
+      "nom": "Économie ivoirienne, transport aérien",
+      "adresse": "https://economie-ivoirienne.ci/activites-sectorielles/transport-aerien.html",
+      "date": "2025"
+    },
+    "av25": {
+      "nom": "KOACI, les passagers de 2025",
+      "adresse": "https://www.koaci.com/article/2026/04/09/cote-divoire/societe/cote-divoire-laeroport-international-felix-houphouet-boigny-dabidjan-un-trafic-de-2-551-915-passagers-enregistre-en-2025_195701.html",
+      "date": "2026-04-09"
+    },
+    "train": {
+      "nom": "Économie ivoirienne, transport ferroviaire",
+      "adresse": "https://economie-ivoirienne.ci/activites-sectorielles/transport-ferroviaire.html",
+      "date": "2025"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["Les lignes", "des volontaires les ont notées sur OpenStreetMap, une carte libre. Une ligne a pu changer ou s’arrêter depuis. Nous réunissons l’aller et le retour. La durée est celle notée par le volontaire, souvent sans gros bouchon."],
+    ["Le métro et le bus rapide", "les parts de travaux et les dates sont celles que l’État annonce. Un an plus tôt, il promettait le métro pour la fin de 2028."],
+    ["Ce qui manque", "le tracé des gbakas et des wôrô-wôrô, la liste des gares avec leurs compagnies, et le prix d’un vol dans le pays."]
+  ],
+  "parties": [
+    {
+      "id": "bientot",
+      "titre": "Ce qui se construit",
+      "blocs": [
+        {
+          "id": "metro",
+          "titre": "Le métro d’Abidjan",
+          "gros": {
+            "valeur": "66 %",
+            "phrase": "des travaux faits en novembre 2026. Ouverture promise : janvier 2029."
+          },
+          "etapes": ["Anyama", "Abobo", "Adjamé", "Plateau", "Treichville", "Marcory", "Port-Bouët"],
+          "lignes": [
+            ["Longueur", "37,4 km"],
+            ["Stations", "18"],
+            ["Trains", "25"],
+            ["Voyageurs attendus par jour", "540 000"]
+          ],
+          "debut": "2026-11-11",
+          "mots": "métro ligne 1 train urbain station date ouverture",
+          "sources": ["metro", "deux"]
+        },
+        {
+          "id": "brt",
+          "titre": "Le bus rapide, d’est en ouest",
+          "gros": {
+            "valeur": "35 %",
+            "phrase": "des travaux faits en novembre 2026. Ouverture promise : début 2029."
+          },
+          "texte": "Des bus auront leur voie à eux, de Yopougon à Bingerville. On promet 30 minutes, au lieu de deux heures quand ça bouche. Des gbakas et des wôrô-wôrô amèneront les gens aux stations.",
+          "lignes": [
+            ["Prix du chantier", "316 milliards F"],
+            ["Stations", "20"]
+          ],
+          "debut": "2026-11-09",
+          "mots": "brt bus rapide couloir yopougon bingerville",
+          "sources": ["brt", "deux"]
+        }
+      ]
+    },
+    {
+      "id": "transportes",
+      "titre": "Combien de monde voyage",
+      "blocs": [
+        {
+          "id": "sotra",
+          "titre": "Le bus a triplé",
+          "gros": {
+            "valeur": "295 millions",
+            "phrase": "de voyages en bus à Abidjan en 2024."
+          },
+          "courbe": {
+            "unite": "millions",
+            "depuis": 2015,
+            "series": [
+              [
+                "Voyages en bus",
+                [103.6, 77.3, 81.2, 123.3, 201.9, 233.9, 253, 287.2, 285.9, 295.4]
+              ]
+            ]
+          },
+          "calcul": {
+            "phrase": "Soit environ {r} voyages par bus et par jour, avec 1 398 bus.",
+            "compte": "295406938 / 1398 / 365"
+          },
+          "debut": "2024",
+          "mots": "sotra bus voyageurs autobus parc",
+          "sources": ["sotra"]
+        },
+        {
+          "id": "lagune",
+          "titre": "La pinasse passe devant",
+          "gros": {
+            "valeur": "62,5 millions",
+            "phrase": "de voyages sur la lagune en 2024."
+          },
+          "courbe": {
+            "unite": "millions",
+            "depuis": 2017,
+            "series": [
+              [
+                "Pinasses",
+                [13.6, 14.7, 15.4, 15.9, 16, 16.1, 35.2, 50.5]
+              ],
+              [
+                "Bateaux-bus",
+                [8.4, 11.4, 12.5, 10.7, 16.4, 17.3, 17.7, 12.1]
+              ]
+            ]
+          },
+          "lignes": [
+            ["Pinasses", "96 sur 21 lignes"]
+          ],
+          "debut": "2024",
+          "mots": "pinasse bateau-bus lagune citrans stl monbato",
+          "sources": ["lagune"]
+        },
+        {
+          "id": "avion",
+          "titre": "Par le ciel",
+          "gros": {
+            "valeur": "2,55 millions",
+            "phrase": "de passagers à l’aéroport d’Abidjan en 2025."
+          },
+          "courbe": {
+            "unite": "millions",
+            "depuis": 2013,
+            "series": [
+              [
+                "Passagers",
+                [1.18, 1.3, 1.57, 1.83, 2.07, 2.19, 2.27, 0.94, 1.65, 2.09, 2.33, 2.54, 2.55]
+              ]
+            ]
+          },
+          "texte": "Dans le pays, on vole aussi vers Bouaké, Yamoussoukro, Man, Korhogo, San-Pédro et Odienné : 84 790 passagers en 2024.",
+          "debut": "2025",
+          "mots": "avion aéroport vol air côte d’ivoire passagers",
+          "sources": ["avion", "av25"]
+        },
+        {
+          "id": "train",
+          "titre": "Le train ne prend plus personne",
+          "gros": {
+            "valeur": "2020",
+            "phrase": "le dernier voyageur est descendu cette année-là, avec le Covid. Le train n’a pas repris."
+          },
+          "lignes": [
+            ["Voyageurs en 2013", "292 800"],
+            ["Voyageurs en 2019", "107 800"],
+            ["Marchandises en 2024", "795 300 tonnes"]
+          ],
+          "debut": "2024",
+          "mots": "train sitarail ouagadougou gare voyageurs rail",
+          "sources": ["train"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "permis": {
+      "nom": "Erooamba, le permis de conduire",
+      "adresse": "https://erooamba.com/posts/permis-conduire-cote-ivoire-categories-couts-conversion-2026",
+      "date": "2026-12-01"
+    },
+    "points": {
+      "nom": "Erooamba, le permis à points",
+      "adresse": "https://erooamba.com/posts/permis-a-points-cote-ivoire-bareme-recuperation-2026",
+      "date": "2026"
+    },
+    "beezy": {
+      "nom": "I am Beezy, le coût du permis",
+      "adresse": "https://blog.iambeezy.app/fr/permis-conduire-cout-demarches-cote-divoire-2026/",
+      "date": "2026"
+    },
+    "visite": {
+      "nom": "Erooamba, la visite technique",
+      "adresse": "https://erooamba.com/posts/controle-technique-automobile-cote-ivoire-tarifs-centres-2026",
+      "date": "2026"
+    },
+    "acheter": {
+      "nom": "Erooamba, acheter un véhicule",
+      "adresse": "https://erooamba.com/posts/acheter-vehicule-cote-ivoire-2026",
+      "date": "2026"
+    },
+    "douane": {
+      "nom": "Erooamba, le dédouanement",
+      "adresse": "https://erooamba.com/posts/calcul-dedouanement-vehicule-cote-divoire-2026",
+      "date": "2026"
+    },
+    "assur": {
+      "nom": "Erooamba, assurance auto",
+      "adresse": "https://erooamba.com/simulateurs/assurance-vehicule",
+      "date": "2026"
+    },
+    "grise": {
+      "nom": "KOACI, le prix de la carte grise",
+      "adresse": "https://www.koaci.com/article/2026/10/28/cote-divoire/societe/cote-divoire-premiere-carte-grise-voici-les-tarifs-officiels-devoiles-par-loperateur-technique_202068.html",
+      "date": "2026-10-28"
+    },
+    "moto": {
+      "nom": "KOACI, immatriculer sa moto",
+      "adresse": "https://www.koaci.com/index.php/article/2026/11/03/cote-divoire/societe/cote-divoire-operation-didentification-des-proprietaires-de-motos-tricycles-et-quadricycles-a-moteur-le-tarif-officiel-dimmatriculation-fixe-a-49-100-fcfa_202218.html",
+      "date": "2026-11-03"
+    },
+    "delai": {
+      "nom": "I am Beezy, la date limite des motos",
+      "adresse": "https://blog.iambeezy.app/fr/immatriculation-motos-tricycles-15-avril-2027-carte-grise-cote-d-ivoire/",
+      "date": "2026-12"
+    },
+    "routes": {
+      "nom": "Économie ivoirienne, les routes",
+      "adresse": "https://economie-ivoirienne.ci/activites-sectorielles/etat-infrastructures-routieres.html",
+      "date": "2025"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["Le permis", "les prix sont ceux de la brochure du ministère, lue par un site en décembre 2026. Le prix de l’auto-école est libre : nous donnons ce que disent les guides."],
+    ["Le mois d’une voiture", "l’assurance est une moyenne donnée par un simulateur. Le nombre de litres est notre choix. Le prix du litre est celui de décembre 2026."],
+    ["Les routes", "une autre source de l’État compte 8 500 km de goudron en 2024. Nous gardons le ministère de l’Économie."],
+    ["Ce qui manque", "la vignette, le nombre exact de véhicules qui roulent, et la part de réussite au permis."]
+  ],
+  "parties": [
+    {
+      "id": "conduire",
+      "titre": "Avoir le droit de conduire",
+      "blocs": [
+        {
+          "id": "permis",
+          "titre": "Passer le permis",
+          "gros": {
+            "valeur": "23 500 F",
+            "phrase": "à l’administration pour une voiture. L’auto-école demande en plus de 120 000 à 250 000 F."
+          },
+          "etapes": ["Inscris-toi dans une auto-école agréée. On ne se présente pas seul.", "Va te faire enregistrer dans un Centre de gestion intégrée, avec ta carte d’identité. Le passeport ne passe pas.", "Réussis le code, puis la conduite. Les deux examens sont gratuits.", "Retourne au centre faire imprimer ton permis."],
+          "texte": "Pour une moto, compte 18 500 F. Une fois les examens réussis, le permis met un mois au moins à sortir.",
+          "debut": "2026-12",
+          "lien": ["Les pièces à apporter", "/demarches#permis-conduire"],
+          "mots": "permis conduire auto-école code examen prix étapes",
+          "sources": ["permis", "beezy"]
+        },
+        {
+          "id": "points",
+          "titre": "Douze points, pas un de plus",
+          "parts": {
+            "titre": "Points perdus",
+            "unite": "points",
+            "lignes": [
+              ["Trop bu", 6],
+              ["Très grand excès de vitesse", 4],
+              ["Vitesse en ville, plus de 25 km/h en trop", 3],
+              ["Refus de s’arrêter", 3],
+              ["Téléphone en main", 2]
+            ]
+          },
+          "lignes": [
+            ["Un stage rend 4 points", "100 000 F au moins"],
+            ["Deux ans sans faute", "les points reviennent"]
+          ],
+          "debut": "2023-02-27",
+          "mots": "permis à points infraction amende alcool téléphone",
+          "sources": ["points"]
+        }
+      ]
+    },
+    {
+      "id": "posseder",
+      "titre": "Avoir une voiture ou une moto",
+      "blocs": [
+        {
+          "id": "achat",
+          "titre": "Le prix d’une voiture",
+          "lignes": [
+            ["Petite voiture d’occasion, 5 à 7 ans", "2 à 5 millions F"],
+            ["Berline d’occasion", "5 à 10 millions F"],
+            ["Petite voiture neuve", "7 à 10 millions F"],
+            ["4×4 de ville neuf", "20 à 30 millions F"]
+          ],
+          "texte": "Venue d’Europe, une voiture à 10 millions F paie encore 4,5 à 5,5 millions F à la douane. Au-delà de cinq ans, une voiture de tourisme n’entre plus.",
+          "fiabilite": "D",
+          "mots": "acheter voiture occasion neuve prix douane dédouanement",
+          "sources": ["acheter", "douane"]
+        },
+        {
+          "id": "par-mois",
+          "titre": "Ce qu’elle coûte par mois",
+          "lignes": [
+            ["Essence, 100 litres", "90 500 F"],
+            ["Assurance, 202 140 F par an", "16 845 F"],
+            ["Visite technique, une fois par an", "1 092 F"]
+          ],
+          "calcul": {
+            "phrase": "Soit {r} F par mois, sans la vignette, les réparations ni le crédit. 100 litres, c’est environ 40 km par jour.",
+            "compte": "90500 + 16845 + 1092"
+          },
+          "fiabilite": "D",
+          "debut": "2026-12",
+          "lien": ["Le prix de l’essence", "/prix"],
+          "mots": "coût voiture par mois essence assurance entretien budget",
+          "sources": ["assur", "visite"]
+        },
+        {
+          "id": "visite",
+          "titre": "La visite technique",
+          "parts": {
+            "titre": "Prix de la visite",
+            "unite": "F",
+            "lignes": [
+              ["Moto, tricycle", 8500],
+              ["Petite voiture", 13100],
+              ["Plus de 7 chevaux", 15500],
+              ["Gros camion", 20450]
+            ]
+          },
+          "texte": "Une fois par an pour ta voiture à toi. Tous les six mois pour un taxi, un wôrô-wôrô ou un gbaka.",
+          "mots": "visite technique contrôle sicta prix",
+          "sources": ["visite"]
+        },
+        {
+          "id": "moto",
+          "titre": "Ta moto doit avoir sa plaque",
+          "gros": {
+            "valeur": "49 100 F",
+            "phrase": "l’immatriculation, au tarif officiel."
+          },
+          "texte": "Tu paies d’abord 10 000 F pour t’inscrire et avoir une plaque provisoire. Ils sont enlevés du total.",
+          "lignes": [
+            ["Date limite", "15 avril 2027"],
+            ["Carte grise d’une moto", "10 000 F"],
+            ["Carte grise d’une voiture", "18 250 F au plus"]
+          ],
+          "debut": "2026-11-03",
+          "mots": "moto tricycle plaque immatriculation carte grise",
+          "sources": ["moto", "delai", "grise"]
+        },
+        {
+          "id": "routes",
+          "titre": "Une route sur neuf est bitumée",
+          "gros": {
+            "valeur": "9 200 km",
+            "phrase": "de routes bitumées en 2025, sur plus de 82 000."
+          },
+          "lignes": [
+            ["En 2015", "6 500 km"],
+            ["Autoroutes", "400 km"]
+          ],
+          "calcul": {
+            "phrase": "Soit {r} % des routes.",
+            "compte": "9200 / 82000 * 100"
+          },
+          "debut": "2025-07",
+          "mots": "route bitume goudron autoroute kilomètres ageroute",
+          "sources": ["routes"]
+        }
+      ]
+    }
+  ]
+}

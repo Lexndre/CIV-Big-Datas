@@ -1150,6 +1150,14 @@ export interface TrajetEnCar {
   billets: { compagnie: string; vip: boolean; montant: number }[];
 }
 
+/** Une ligne d'Abidjan, aller et retour réunis : sorte, numéro, un bout, l'autre bout, réseau ou commune, minutes. */
+export type LigneNotee = [sorte: 'bus' | 'bateau' | 'gbaka' | 'woro' | 'banalise', numero: string | null, de: string, a: string, zone: string | null, minutes: number | null];
+
+export type Lignes = PreuvePrix & { lignes: LigneNotee[] };
+
+/** Le dessin des bus et des bateaux, dans l'ordre de `lignes` : ils y sont en tête. */
+export type Traces = PreuvePrix & { traces: Point[][][] };
+
 export interface Transport {
   tickets: PreuvePrix & { lignes: { id: string; nom: string; detail: string | null; mots: string; montant: number }[] };
   /** Le prix du ticket, numéro par numéro. `anciens` : le nom d'avant. */
@@ -1550,6 +1558,8 @@ export interface Donnees {
   culture: VieCulturelle;
   nature: Nature;
   telephone: Telephone;
+  lignes: Lignes;
+  'lignes-traces': Traces;
   logement: Logement;
   'vie-publique': ViePublique;
   'budget-du-mois': BudgetDuMois;

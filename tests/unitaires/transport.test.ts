@@ -85,15 +85,16 @@ it("l'outil lit le format « Départ -> Arrivée, Arrivée : prix » et signale 
 
 it('la recherche mène au bon prix', async () => {
   const matiere = await CHARGEMENTS[0]!();
-  const liens = (q: string) => chercherPartout(matiere, q).find((g) => g.nom === 'Prix des trajets')?.resultats.map((r) => r.lien);
+  const liens = (q: string, groupe = 'Prix des trajets') => chercherPartout(matiere, q).find((g) => g.nom === groupe)?.resultats.map((r) => r.lien);
   expect(liens('prix du ticket express')).toEqual(['/transport#bus']);
-  expect(new Set(liens('car korhogo'))).toEqual(new Set(['/transport#cars']));
-  expect(liens('ligne 719')).toEqual(['/transport#numeros-bus']);
+  expect(new Set(liens('car korhogo', 'Lignes et gares'))).toEqual(new Set(['/lignes#cars']));
+  expect(liens('ligne 719', 'Lignes et gares')).toContain('/lignes#numeros-bus');
+  expect(liens('bus 06 aéroport gare sud', 'Lignes et gares')![0]).toMatch(/^\/lignes\?sorte=bus&ligne=\d+#chercher$/);
   expect(new Set(liens('taxi 22e ena'))).toEqual(new Set(['/transport#taxis-cocody']));
   expect(liens('moto-taxi anyama')).toEqual(['/transport#moto-taxi']);
   expect(new Set(liens('wôrô-wôrô angré'))).toEqual(new Set(['/transport#woro-woro', '/transport#pointe']));
   expect(liens('taxi aéroport yopougon')).toEqual(['/transport#taxi']);
   expect(liens('taxi communal')).toContain('/transport#communal');
   expect(new Set(liens('gbaka adjamé'))).toEqual(new Set(['/transport#gbaka', '/transport#pointe']));
-  expect(liens('péage singrobo')).toEqual(['/transport#peages']);
+  expect(liens('péage singrobo', 'Voiture, moto et permis')).toEqual(['/voiture#peages']);
 });

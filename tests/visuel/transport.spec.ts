@@ -37,6 +37,7 @@ test('je vois ce qu’on paie à Cocody depuis mon arrêt', async ({ page }) => 
   const taxis = page.locator('#taxis-cocody');
   await taxis.getByLabel('Tu pars de').selectOption('La Vie');
   await expect(taxis.locator('dl > div').first()).toContainText(/200\sFSaint-JeanBlockhaus/);
+  await page.goto('/lignes#numeros-bus');
   await expect(page.locator('#numeros-bus dl > div').last()).toContainText(/500\sF715719/);
 });
 
@@ -55,6 +56,20 @@ test('je vois la part de mon salaire et de ma journée qui part dans le trajet',
   await expect(selon.getByRole('listitem').first()).toContainText(/2,4\s%/);
 });
 
+test('je cherche ma ligne et je la vois sur la carte', async ({ page }) => {
+  await page.goto('/lignes');
+  const bloc = page.locator('#chercher');
+  await bloc.getByLabel('Un quartier, une gare, un numéro').fill('aéroport sud');
+  await bloc.getByRole('button', { name: /^06/ }).click();
+  await expect(page).toHaveURL(/ligne=\d+/);
+  await expect(bloc.getByRole('img', { name: /Bus 06, de Aéroport à Gare Sud/ })).toBeVisible();
+  await bloc.getByRole('button', { name: 'Gbaka', exact: true }).click();
+  await expect(bloc).toContainText('Aucune ligne notée');
+  await bloc.getByLabel('Un quartier, une gare, un numéro').fill('bingerville');
+  await expect(bloc.getByRole('listitem').first()).toContainText('Bingerville');
+  await expect(bloc).toContainText("Le chemin exact n'est pas encore dessiné");
+});
+
 test('je choisis ma ligne de wôrô-wôrô, puis ma ville de départ en car', async ({ page }) => {
   await page.goto('/transport');
   const woro = page.locator('#woro-woro');
@@ -63,6 +78,8 @@ test('je choisis ma ligne de wôrô-wôrô, puis ma ville de départ en car', as
   await woro.getByLabel('Ligne').selectOption({ label: 'Riviera 2 – Angré' });
   await expect(woro.getByRole('row', { name: 'Fin de la ligne' })).toContainText('n.d.');
   await expect(woro).toContainText(/13\s200\sF par mois/);
+  await page.goto('/transport#cars');
+  await expect(page).toHaveURL(/\/lignes#cars$/);
   const cars = page.locator('#cars');
   await expect(cars.getByRole('listitem').filter({ hasText: 'Yamoussoukro' })).toContainText(/4\s000\sFVIP 9\s100\sF/);
   await expect(cars.getByRole('listitem').filter({ hasText: 'estimation' })).toHaveCount(2);

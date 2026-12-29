@@ -12,7 +12,7 @@ import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { lireNombre, Quantite } from '../Quantite';
 import { sourcesDuTransport } from '../sources';
-import { Cars, DansLaCommune, NumerosDeBus, PointeEtMoto, Taxi, TaxisDeCocody } from './Collectifs';
+import { DansLaCommune, PointeEtMoto, Taxi, TaxisDeCocody } from './Collectifs';
 import { Part } from './Part';
 import styles from './Transport.module.css';
 
@@ -98,22 +98,20 @@ function Bus({ tickets, abonnements }: Pick<Donnees, 'tickets' | 'abonnements'>)
 export default function Transport() {
   const bases = use(lire());
   const { transport } = bases;
-  const { tickets, abonnements, peages } = transport;
-  const nord = peages.routes[0]!;
+  const { tickets, abonnements } = transport;
   return (
     <PageSujet
       id="transport"
       titre={`Combien le trajet${INSECABLE}?`}
-      phrase={"Le bus, le wôrô-wôrô, le gbaka, le taxi, le car, et la part du salaire que ça prend."}
+      phrase={"Le bus, le wôrô-wôrô, le gbaka, le taxi, et la part du salaire que ça prend."}
       sommaire={[
         ['bus', 'Bus et bateau'],
         ['taxis-cocody', 'Taxis de Cocody'],
         ['woro-woro', 'Wôrô-wôrô et gbaka'],
-        ['cars', 'Les cars'],
-        ['taxi', 'Taxi et péages'],
+        ['taxi', 'Le taxi compteur'],
         ['part', 'La part du salaire'],
       ]}
-      voisines={['temps-de-trajet', 'quartier', 'villes']}
+      voisines={['lignes', 'temps-de-trajet', 'voiture']}
       methode={
         <>
           <p>
@@ -126,7 +124,7 @@ export default function Transport() {
             <b>Wôrô-wôrô</b>{INSECABLE}: la mairie de Cocody a fixé les lignes et les prix par un arrêté. Nous les recopions de la presse. À la ligne Cocody – Angré, un arrêt plus loin coûte moins cher que celui d'avant{INSECABLE}: c'est publié comme ça. En décembre 2025, KOACI écrivait que des conducteurs ne respectaient pas l'arrêté.
           </p>
           <p>
-            <b>Prix payés à Cocody et numéros de bus</b>{INSECABLE}: une personne qui prend ces transports nous les a donnés en décembre 2026. C'est une seule source. Pour les bus, ils collent avec les tickets à 200, 300 et 500{INSECABLE}F de la SOTRA. Pour les taxis, le prix peut changer selon l'heure et le chauffeur. Entre Petro Ivoire et le 22e, nous avons deux prix différents selon le sens{INSECABLE}: à confirmer.
+            <b>Prix payés à Cocody</b>{INSECABLE}: une personne qui prend ces taxis nous les a donnés en décembre 2026. C'est une seule source. Le prix peut changer selon l'heure et le chauffeur. Entre Petro Ivoire et le 22e, nous avons deux prix différents selon le sens{INSECABLE}: à confirmer.
           </p>
           <p>
             <b>Taxi communal</b>{INSECABLE}: les transporteurs l'ont confirmé en 2022 pour Abidjan. En novembre 2026, le maire de Bondoukou parlait encore de 250{INSECABLE}F comme du tarif national.
@@ -139,12 +137,6 @@ export default function Transport() {
           </p>
           <p>
             <b>Taxi compteur et moto-taxi</b>{INSECABLE}: nous n'avons trouvé aucun texte officiel. Les prix depuis l'aéroport viennent d'un seul site, qui les dit affichés à l'arrivée. Ceux des motos viennent de deux reportages.
-          </p>
-          <p>
-            <b>Cars</b>{INSECABLE}: nous lisons les billets en vente sur Yango Bus et les tarifs de la gare SBTA de Bouaké. D'autres compagnies existent. Pour San-Pédro et Man, nous donnons le plus bas et le plus haut trouvés sur deux sites de voyage. La durée est celle annoncée, souvent plus longue en vrai.
-          </p>
-          <p>
-            <b>Péages</b>{INSECABLE}: les prix viennent des annonces du ministère, reprises par la presse. Celui du 3e pont date de son ouverture. Les camions et les cars paient plus cher.
           </p>
           <p>
             <b>Part du salaire</b>{INSECABLE}: notre calcul prend un aller-retour pendant 22 jours. Le SMIG est compté avant les retenues, sans la prime de transport. Pour un agent de l'État, c'est le salaire du milieu. Les 17 et 30{INSECABLE}% de la Banque mondiale comptent toute la famille et toutes ses dépenses{INSECABLE}: ils ne se comparent pas exactement à nos barres.
@@ -163,7 +155,6 @@ export default function Transport() {
         <Bus tickets={tickets} abonnements={abonnements} />
       </Rangee>
       <Rangee className={marche.caisses}>
-        <NumerosDeBus numeros={transport.lignes_bus} />
         <TaxisDeCocody taxis={transport.taxis_cocody} />
       </Rangee>
       <Rangee className={marche.caisses}>
@@ -173,28 +164,7 @@ export default function Transport() {
         <PointeEtMoto pointe={transport.pointe} moto_taxi={transport.moto_taxi} />
       </Rangee>
       <Rangee className={marche.caisses}>
-        <Cars cars={transport.cars} cars_bouake={transport.cars_bouake} cars_estimes={transport.cars_estimes} />
-      </Rangee>
-      <Rangee className={marche.caisses}>
         <Taxi taxi={transport.taxi} />
-        <Bloc3D id="peages" fond="#8a4f00" encre="#ffffff" flex="1.2 1 380px" rang={9}>
-          <h2>Péages</h2>
-          <p className={prix.periode}>
-            Pour une voiture, à chaque poste. Sur l'autoroute du Nord, tu passes {nord.postes.length} postes jusqu'à Bouaké{INSECABLE}: {francs(nord.postes.length * nord.montant)} l'aller.
-          </p>
-          <ul className={styles.routes}>
-            {peages.routes.map((r) => (
-              <li key={r.id}>
-                <span>
-                  <b>{r.nom}</b>
-                  <small>{r.postes.join(', ')}</small>
-                </span>
-                <strong>{francs(r.montant)}</strong>
-              </li>
-            ))}
-          </ul>
-          <Preuve p={peages} />
-        </Bloc3D>
       </Rangee>
       <Part bases={bases} />
     </PageSujet>

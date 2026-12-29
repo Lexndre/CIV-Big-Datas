@@ -7,7 +7,7 @@ import { charger } from '../../data/chargement';
 import type { Telephone as Donnees } from '../../data/types';
 import { derniereAnnee } from '../../domaines/nature';
 import { enPart, francs, nombre } from '../../domaines/outils';
-import { comptesEcrits, duree as heures, DUREES, forfaitsDe, frais, gros, jours, meilleur, MESURES, MOTS, parMois, QUESTIONS, resumerService, signe, volume, type Duree, type Mesure } from '../../domaines/telephone';
+import { duree as heures, DUREES, forfaitsDe, frais, gros, jours, meilleur, MESURES, MOTS, parMois, QUESTIONS, resumerService, signe, volume, type Duree, type Mesure } from '../../domaines/telephone';
 import { Bloc3D } from '../../ui/Bloc3D';
 import { Courbe } from '../../ui/Courbe';
 import { useAnnee } from '../annees';
@@ -233,7 +233,7 @@ function Transferts({ transferts }: Donnees) {
               envoi === null || retrait === null ? (
                 <>
                   n.d.
-                  <small>Les sources ne sont pas d'accord.</small>
+                  <small>{envoi === null ? '' : `${nombre(envoi)}${INSECABLE}F à l'envoi. `}Au retrait, les sources ne sont pas d'accord.</small>
                 </>
               ) : (
                 <>
@@ -385,17 +385,6 @@ function Usages(t: Donnees) {
   );
 }
 
-const Reseaux = ({ reseaux }: Donnees) => (
-  <Bloc3D id="reseaux" fond="#6d3a83" encre="#ffffff" flex="1 1 360px" rang={1}>
-    <h2>Facebook loin devant</h2>
-    <p className={marche.resume}>Comptes que chaque réseau dit pouvoir toucher, fin 2026</p>
-    <Parts titre="Comptes par réseau social" lignes={reseaux.liste.map((r) => ({ nom: r.nom, part: r.comptes }))} max={reseaux.liste[0]!.comptes} ecrire={comptesEcrits} />
-    <p>Une personne peut avoir plusieurs comptes. TikTok, WhatsApp et YouTube{INSECABLE}: n.d.</p>
-    <Preuve p={reseaux} />
-  </Bloc3D>
-);
-
-
 export default function Telephone() {
   const telephone = use(lire());
   return (
@@ -432,10 +421,10 @@ export default function Telephone() {
             <b>Les forfaits</b>{INSECABLE}: recopiés sur les sites des opérateurs. Nous laissons de côté les offres de nuit, de vidéo et de réseaux sociaux. La page de MTN semble ancienne, d'où la note D. Vérifie toujours avant de payer.
           </p>
           <p>
-            <b>L'argent mobile</b>{INSECABLE}: pour MTN, on lit tantôt 0{INSECABLE}%, tantôt 1{INSECABLE}%. Nous écrivons n.d. en attendant. Orange et Moov prennent aussi un timbre de 100{INSECABLE}F sur les dépôts à partir de 5{INSECABLE}000{INSECABLE}F environ.
+            <b>L'argent mobile</b>{INSECABLE}: MTN prend 1{INSECABLE}% à l'envoi, 4{INSECABLE}500{INSECABLE}F au plus. Au retrait, on lit tantôt 0{INSECABLE}%, tantôt 1{INSECABLE}%. Nous écrivons n.d. en attendant. Orange et Moov prennent aussi un timbre de 100{INSECABLE}F sur les dépôts à partir de 5{INSECABLE}000{INSECABLE}F environ.
           </p>
           <p>
-            <b>Ce qui manque</b>{INSECABLE}: le réseau commune par commune, les pannes, le prix de la fibre, TikTok et WhatsApp. Tu as un document{INSECABLE}? Dis-le-nous.
+            <b>Ce qui manque</b>{INSECABLE}: le réseau commune par commune, les pannes et le prix de la fibre. Tu as un document{INSECABLE}? Dis-le-nous.
           </p>
         </>
       }
@@ -475,7 +464,6 @@ export default function Telephone() {
         <h2>Les habitudes</h2>
         <div className={prix.caisses}>
           <Usages {...telephone} />
-          <Reseaux {...telephone} />
         </div>
       </section>
     </PageSujet>

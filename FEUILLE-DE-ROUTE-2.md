@@ -712,22 +712,22 @@ Voici, partie par partie, les chiffres que le site montrera. La page « Toutes l
 
 | Lié à | Statistique | Détail voulu | Aujourd'hui |
 |---|---|---|---|
-| 11.1 | Lignes de bus, de gbaka et de wôrô-wôrô | commune, ville | à chercher |
+| 11.1 | Lignes de bus, de gbaka et de wôrô-wôrô | commune, ville | **644 lignes** (Abidjan) |
 | 11.2 | Prix d'un ticket de bus | ligne | **200 F** (Monbus) |
 | 11.2 | Prix d'un gbaka, heure calme et heure de pointe | trajet | **200 F** (Abobo – Adjamé Liberté) |
 | 11.2 | Prix d'un taxi communal | commune, trajet | **250 F** |
 | 11.3 | Durée moyenne d'un trajet à Abidjan | commune, heure | **33 min** |
 | 11.3 | Part du transport dans les dépenses | riches et modestes | **17 %** (Abidjan) |
 | 11.3 | Heures perdues dans les embouteillages par an | axe | à calculer |
-| 11.4 | Avancement du métro d'Abidjan | par trimestre | à chercher |
+| 11.4 | Avancement du métro d'Abidjan | par trimestre | **66 %** (novembre 2026) |
 | 11.5 | Prix et durée en car entre les villes | trajet, compagnie | **4 000 F** (Abidjan – Yamoussoukro) |
-| 11.6 | Passagers à l'aéroport d'Abidjan | par an, destination | à chercher |
-| 11.7 | Passagers du train et des bateaux-bus | par an | à chercher |
-| 11.8 | Coût d'une voiture par mois, tout compris | sorte de voiture | à calculer |
+| 11.6 | Passagers à l'aéroport d'Abidjan | par an, destination | **2,55 millions** (2025) |
+| 11.7 | Passagers du train et des bateaux-bus | par an | **62,5 millions** (lagune, 2024) ; train arrêté depuis 2020 |
+| 11.8 | Coût d'une voiture par mois, tout compris | sorte de voiture | **108 437 F** (petite voiture, sans vignette ni réparations) |
 | 11.8 | Véhicules en circulation | sorte, par an | à chercher |
 | 11.9 | Prix du permis de conduire | catégorie | **23 500 F** (voiture) |
 | 11.9 | Réussite à l'examen du permis | ville, auto-école | à chercher |
-| 11.11 | Kilomètres de routes bitumées | région, état | à chercher |
+| 11.11 | Kilomètres de routes bitumées | région, état | **9 200 km** (2025) |
 | 11.11 | Prix des péages | route | **1 000 F** (Attinguié, une voiture) |
 
 **12. Téléphone, internet et médias**
@@ -745,9 +745,9 @@ Voici, partie par partie, les chiffres que le site montrera. La page « Toutes l
 | 12.4 | Heures par jour sur le téléphone | âge | à chercher |
 | 12.5 | Gains d'un créateur de contenu | réseau, abonnés | à relever |
 | 12.6 | Plaintes pour cybercriminalité | sorte, par an | à chercher |
-| 12.7 | Radios et télévisions autorisées | ville, sorte | à chercher |
-| 12.7 | Part d'audience de chaque chaîne | chaîne, par an | à chercher |
-| 12.8 | Journaux vendus | titre, par an | à chercher |
+| 12.7 | Radios et télévisions autorisées | ville, sorte | **au moins 190 radios**, 7 chaînes nationales gratuites |
+| 12.7 | Part d'audience de chaque chaîne | chaîne, par an | à chercher (**71 %** regardent la télé chaque jour) |
+| 12.8 | Journaux vendus | titre, par an | **330 399** (début 2026, trois mois) |
 | 12.8 | Rang mondial pour la liberté de la presse | par an | **54e sur 180** (2026) |
 | 12.10 | Prix d'un téléphone neuf et d'occasion | modèle, ville | à relever |
 
@@ -1571,6 +1571,8 @@ Puis le **chantier 38**, la grande relecture, et le **chantier 17**, la mise en 
 
 **Ton rôle** : compléter les lignes et les prix que tu connais.  
 **Fini quand** : les lignes de bus publiées sont sur la carte, et les frais de l'argent mobile se comparent.
+
+**Fait le 29 décembre 2026** : « Lignes et gares » ouvre avec 644 lignes d'Abidjan, notées par des volontaires sur OpenStreetMap ; on cherche par quartier ou par numéro, et les 141 lignes de bus et de bateau se dessinent sur la carte. Elle dit aussi où en sont le métro et le bus rapide, et combien de monde prend le bus, la pinasse, l'avion. « Voiture, moto et permis » et « Médias et réseaux » ouvrent aussi. « Prix des trajets » passe de 14 blocs à 11 : les cars, les numéros de bus et les péages ont changé de page, et les anciens liens suivent. « Téléphone » dit quoi faire quand l'argent part au mauvais numéro. Il manque le dessin des gbakas et des wôrô-wôrô, la liste des gares avec leurs compagnies, la vignette, la réussite au permis, et ce que gagne un créateur.
 
 ### Chantier 27 : les papiers et tes droits
 

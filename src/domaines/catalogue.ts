@@ -39,6 +39,7 @@ import { listeSecurite } from './securite';
 import { listeSmig } from './smig';
 import { listeSujet, SUJETS_ECRITS } from './sujets';
 import { tableau } from './tableau';
+import { listeLignes } from './lignes';
 import { listeTelephone } from './telephone';
 import { listeTemps } from './temps';
 import { listeTrajets, nosAttentes, nosTemps } from './trajets';
@@ -101,7 +102,7 @@ function ranger(d: Donnee): Donnee {
 
 /** Réunit toutes les données du site, de la plus grande à la plus insignifiante. */
 export async function rassembler(): Promise<Donnee[]> {
-  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, cout, anous, fiche, { regles }, pays, abidjan, communes, regions, villes, temps, nosTrajets, { metiers }, metropoles, securite, soins, famille, quartier, aPied, ...domaines] = await Promise.all([
+  const [isolees, numeros, demarches, prix, marche, transport, population, education, ecoles, economie, travail, agriculture, commerce, culture, nature, telephone, logement, viePublique, budget, cout, anous, fiche, { regles }, pays, abidjan, communes, regions, villes, temps, nosTrajets, { metiers }, metropoles, securite, soins, famille, quartier, aPied, lignes, ...domaines] = await Promise.all([
     charger('petites-donnees'),
     charger('numeros-utiles'),
     charger('demarches'),
@@ -139,6 +140,7 @@ export async function rassembler(): Promise<Donnee[]> {
     charger('famille'),
     charger('quartier'),
     charger('a-pied'),
+    charger('lignes'),
     ...REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })),
   ]);
   const seules: Donnee[] = isolees.map((d) => ({
@@ -241,6 +243,7 @@ export async function rassembler(): Promise<Donnee[]> {
   const echanges = listeCommerce(commerce).map(dePage('/commerce-exterieur'));
   const fetesEtSport = listeCulture(culture).map(dePage('/culture'));
   const milieu = listeNature(nature).map(dePage('/nature'));
+  const desLignes = listeLignes(lignes).map(dePage('/lignes'));
   const reseau = listeTelephone(telephone).map(dePage('/telephone'));
   const maison = listeLogement(logement).map(dePage('/logement'));
   const votes = listeViePublique(viePublique).map(dePage('/vie-publique'));
@@ -320,7 +323,7 @@ export async function rassembler(): Promise<Donnee[]> {
     );
     return { petites: contenu.petites.map(fait('Petite donnée')), chiffres: contenu.chiffres.map(fait('Chiffre clé')), points };
   });
-  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...durees, ...examens, ...argent, ...emplois, ...debrouille, ...desFiches, ...desSujets, ...duMETROPOLES, ...duSECURITE, ...duSOINS, ...duFAMILLE, ...voisinage, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...reseau, ...maison, ...votes, ...calculs, ...quotidien, ...preleves, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)].map(ranger).map(marquer);
+  return [...rangees.flatMap((r) => r.petites), ...deLaCarte, ...seules, ...aAppeler, ...tarifs, ...fixes, ...auMarche, ...trajets, ...durees, ...examens, ...argent, ...emplois, ...debrouille, ...desFiches, ...desSujets, ...duMETROPOLES, ...duSECURITE, ...duSOINS, ...duFAMILLE, ...voisinage, ...champs, ...echanges, ...fetesEtSport, ...milieu, ...desLignes, ...reseau, ...maison, ...votes, ...calculs, ...quotidien, ...preleves, ...recensement, ...parDepartement, ...rangees.flatMap((r) => r.chiffres), ...parCommune, ...parVille, ...parRegion, ...rangees.flatMap((r) => r.points)].map(ranger).map(marquer);
 }
 
 export const listeCatalogue = (donnees: readonly Donnee[]): Liste => ({

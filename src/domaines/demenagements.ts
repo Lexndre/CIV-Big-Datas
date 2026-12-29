@@ -41,7 +41,8 @@ const DEMENAGEMENTS: Readonly<Record<string, Demenagement>> = {
     blocs: { '/eau-et-courant': ['electricite', 'courant', 'barrages', 'appareils', 'eau', 'robinet', 'corvee', 'evolution', 'mot-kilowattheure', 'mot-watt', 'mot-delestage', 'mot-metre-cube', 'mot-branchement', 'mot-source-protegee'], '/terrain': ['terrains', 'ciment', 'mot-acd', 'mot-attestation-villageoise'] },
     ancres: { electricite: 'courant', eau: 'robinet', louer: 'loyers' },
   },
-  '/transport': { vers: '/transport', blocs: { '/temps-de-trajet': ['temps', 'ta-route', 'yopougon', 'autour', 'quatrieme-pont', 'attente', 'attentes-vues', 'dix-trajets'] }, ancres: { temps: 'ta-route' } },
+  '/transport': { vers: '/transport', blocs: { '/temps-de-trajet': ['temps', 'ta-route', 'yopougon', 'autour', 'quatrieme-pont', 'attente', 'attentes-vues', 'dix-trajets'], '/lignes': ['numeros-bus', 'cars'], '/voiture': ['peages'] }, ancres: { temps: 'ta-route' } },
+  '/telephone': { vers: '/telephone', blocs: { '/medias': ['reseaux'] } },
   '/travail': {
     vers: '/travail',
     blocs: { '/entreprises': ['les-entreprises', 'entreprises', 'creations', 'secteurs', 'activites', 'region', 'densite', 'densite-titre', 'secteurs-titre', 'obstacles', 'mot-entreprise-formelle', 'mot-chiffre-affaires'] },

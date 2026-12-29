@@ -54,6 +54,8 @@ const FICHIERS: { [D in keyof Donnees]: () => Promise<{ default: unknown }> } = 
   culture: () => import('../../donnees/culture.json'),
   nature: () => import('../../donnees/nature.json'),
   telephone: () => import('../../donnees/telephone.json'),
+  lignes: () => import('../../donnees/lignes.json'),
+  'lignes-traces': () => import('../../donnees/lignes-traces.json'),
   logement: () => import('../../donnees/logement.json'),
   'vie-publique': () => import('../../donnees/vie-publique.json'),
   'budget-du-mois': () => import('../../donnees/budget-du-mois.json'),

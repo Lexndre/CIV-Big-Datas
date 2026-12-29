@@ -23,7 +23,7 @@ export const BESOINS: readonly Besoin[] = [
   { id: 'construire', phrase: 'Je veux construire', pages: ['terrain', 'credit', 'logement', 'demarches'] },
   { id: 'papier', phrase: "J'ai besoin d'un papier", pages: ['demarches', 'qui-fait-quoi', 'elections'] },
   { id: 'probleme', phrase: "J'ai un problème avec quelqu'un", pages: ['droits', 'justice', 'droits-au-travail', 'numeros-utiles', 'securite'] },
-  { id: 'voyager', phrase: 'Je veux voyager dans le pays', pages: ['quoi-voir', 'week-ends', 'transport', 'villes'] },
+  { id: 'voyager', phrase: 'Je veux voyager dans le pays', pages: ['quoi-voir', 'week-ends', 'lignes', 'villes'] },
   { id: 'investir', phrase: 'Je veux investir ici', pages: ['entreprises', 'creer', 'economie', 'commerce-exterieur'] },
 ];
 

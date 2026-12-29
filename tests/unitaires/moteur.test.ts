@@ -18,7 +18,7 @@ it('garde les mots utiles, au singulier', () => {
 
 it('trouve un sujet, même avec un autre mot', () => {
   expect(groupe('dentiste', 'Sujets')!.resultats[0]!.lien).toBe('/sante');
-  expect(groupe('autoroute', 'Sujets')!.resultats[0]!.lien).toBe('/transport');
+  expect(groupe('autoroute', 'Sujets')!.resultats[0]!.lien).toBe('/voiture');
   expect(groupe('Téléphone', 'Sujets')!.resultats.find((r) => r.nom === 'Téléphone et internet')!.lien).toBe('/telephone');
   expect(groupe('loyer', 'Sujets')!.resultats[0]!.lien).toBe('/logement#loyers');
   expect(groupe('enceinte', 'Sujets')!.resultats.map((r) => r.lien)).toContain('/besoins');

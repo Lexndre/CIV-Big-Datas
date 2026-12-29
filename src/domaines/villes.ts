@@ -93,7 +93,7 @@ function mesurer({ population, pharmacies, 'prix-marche': marche, transport }: C
       id: 'sante-route',
       nom: 'Pharmacies et cars',
       dessin: 'p-croix',
-      suite: { texte: 'Tous les trajets', lien: '/transport#cars' },
+      suite: { texte: 'Tous les trajets', lien: '/lignes#cars' },
       mesures: [
         { id: 'pharmacies', nom: 'Pharmacies au registre', titre: 'Où sont les pharmacies', unite: 'Pharmacies inscrites au registre', valeur: (v) => officines.get(v) ?? null, ecrire: nombre, ...REGISTRE },
         {

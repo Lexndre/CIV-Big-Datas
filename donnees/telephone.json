@@ -1125,7 +1125,12 @@
     "nom": "MomoCalc, frais en Côte d'Ivoire",
     "adresse": "https://momocalc.com/cote-divoire",
     "date": "2026-06-26"
-   }
+   },
+      {
+        "nom": "KOACI, MTN tente le 0 % de frais",
+        "adresse": "https://www.koaci.com/index.php/article/2025/09/02/cote-divoire/economie/cote-divoire-mobile-money-pour-contrer-wave-et-se-relancer-mtn-tente-le-pari-du-0-de-frais_189861.html",
+        "date": "2025-09-02"
+      }
   ],
   "fiabilite": "C",
   "collecte_le": "2026-12-28",
@@ -1153,7 +1158,7 @@
    {
     "id": "mtn",
     "nom": "MTN MoMo",
-    "envoi": null,
+    "envoi": 1,
     "retrait": null
    }
   ]

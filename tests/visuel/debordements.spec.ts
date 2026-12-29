@@ -52,9 +52,6 @@ for (const largeur of [360, 768])
       }
     });
 
-/** Les pages encore trop pleines, et le chantier qui les coupera. */
-const TROP_PLEINES: Record<string, number> = { '/transport': 14 };
-
 for (const { chemin } of PRATIQUES)
   test(`${chemin} : douze blocs et dix écrans au plus`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -62,7 +59,7 @@ for (const { chemin } of PRATIQUES)
     await page.goto(chemin);
     await page.getByRole('heading', { level: 1 }).waitFor();
     await page.evaluate(() => document.fonts.ready);
-    expect(await page.locator('main article').count()).toBeLessThanOrEqual(TROP_PLEINES[chemin] ?? 12);
+    expect(await page.locator('main article').count()).toBeLessThanOrEqual(12);
     // Les écrans se comptent jusqu'au dernier bloc : la liste des sources vient après.
     const bas = await page.locator('main article').evaluateAll((blocs) => Math.max(...blocs.map((b) => b.getBoundingClientRect().bottom + scrollY)));
     expect(bas / 800).toBeLessThanOrEqual(10);

@@ -1,0 +1,160 @@
+.deux {
+  display: grid;
+  gap: 18px 40px;
+  margin-top: 16px;
+}
+
+.deux > div {
+  min-width: 0;
+}
+
+.demande span {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.demande input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  color: var(--encre);
+  font: inherit;
+  background: var(--blanc);
+  border: 0;
+  border-radius: var(--rayon);
+}
+
+.demande input:focus-visible,
+.lignes button:focus-visible {
+  outline: 3px solid #f5b32a;
+  outline-offset: 2px;
+}
+
+.lignes {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lignes button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 10px;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.2;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / 30%);
+  cursor: pointer;
+}
+
+.lignes button:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.lignes button[aria-pressed='true'] {
+  color: #2b1a2e;
+  background: #f5b32a;
+  border-radius: 6px;
+}
+
+.lignes b {
+  flex: none;
+  min-width: 2.6em;
+}
+
+.lignes span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lignes small {
+  display: block;
+  font-size: 15px;
+}
+
+.lignes em {
+  flex: none;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.ouverte {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.ouverte b {
+  display: block;
+  font-size: clamp(30px, 3.4vw, 42px);
+  line-height: 1.1;
+}
+
+.ouverte small {
+  display: block;
+  font-size: 17px;
+}
+
+.carte {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  background: #1b6f80;
+  border-radius: 8px;
+}
+
+.commune {
+  fill: #5a4468;
+  stroke: #2b1a2e;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.trace {
+  fill: none;
+  stroke: #f5b32a;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bout {
+  fill: #ffffff;
+  stroke: #2b1a2e;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.nom {
+  fill: #ffffff;
+  stroke: #2b1a2e;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.sans {
+  max-width: 34em;
+  margin: 14px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgb(255 255 255 / 30%);
+}
+
+@media (min-width: 900px) {
+  .deux {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

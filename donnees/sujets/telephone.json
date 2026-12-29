@@ -1,0 +1,50 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "om": {
+      "nom": "I am Beezy, Orange Money et Wave",
+      "adresse": "https://blog.iambeezy.app/fr/forfaits-orange-money-wave-cote-ivoire-2026-comparatif-frais/",
+      "date": "2026-12-28"
+    },
+    "e1": {
+      "nom": "KOACI, l’argent envoyé par erreur",
+      "adresse": "https://www.koaci.com/index.php/article/2024/03/25/cote-divoire/societe/cote-divoire-erreur-de-transfert-dargent-par-imprudence-il-retire-les-fonds-et-est-conduit-au-parquet_176747.html",
+      "date": "2024-03-25"
+    },
+    "e2": {
+      "nom": "KOACI, un transfert de trop",
+      "adresse": "https://www.koaci.com/article/2025/08/08/cote-divoire/societe/cote-divoire-un-transfert-de-trop-quand-lappat-du-gain-finit-au-tribunal_189260.html",
+      "date": "2025-08-08"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["L’erreur d’envoi", "aucun service ne publie une règle claire pour rendre l’argent. Les étapes viennent de deux affaires racontées par la presse."]
+  ],
+  "parties": [
+    {
+      "id": "argent-mobile",
+      "titre": "Quand l’argent part de travers",
+      "blocs": [
+        {
+          "id": "mauvais-numero",
+          "titre": "Envoyé au mauvais numéro ?",
+          "etapes": ["Appelle tout de suite le service client : 1315 pour Wave, l’agence pour les autres.", "Demande de bloquer la somme avant que l’autre la retire.", "Appelle la personne, calmement, et garde la preuve de l’envoi.", "Elle refuse ? Porte plainte à la plateforme de lutte contre la cybercriminalité, la PLCC."],
+          "texte": "Garder l’argent reçu par erreur est puni par la loi. Des gens ont été conduits au tribunal pour 160 000 et 600 000 F.",
+          "lignes": [
+            ["Plafond Orange par mois, petit compte", "200 000 F"],
+            ["Plafond Orange par mois, compte complet", "9,6 millions F"],
+            ["Entre services différents, gratuit", "jusqu’à 8 000 F"]
+          ],
+          "debut": "2026-11",
+          "mots": "erreur transfert mauvais numéro annuler récupérer argent plcc plafond orange money wave",
+          "large": true,
+          "sources": ["e1", "e2", "om"]
+        }
+      ]
+    }
+  ]
+}
