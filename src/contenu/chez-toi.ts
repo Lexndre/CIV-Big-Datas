@@ -96,7 +96,7 @@ export const SITUATIONS: readonly Situation[] = [
         calcul: true,
         source: "Koaci, les frais d'écolage dans le privé",
         date: '2026-09',
-        lien: { vers: '/famille#rentree', nom: 'Compte ta rentrée' },
+        lien: { vers: '/education#prix-annee', nom: 'Compte ta rentrée' },
       },
       {
         titre: "La bourse de l'État",

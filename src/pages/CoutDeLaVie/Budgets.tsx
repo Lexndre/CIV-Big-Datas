@@ -117,7 +117,7 @@ export const Budgets = ({ bases }: { bases: BasesDesVies }) => (
       Tu travailles au SMIG{INSECABLE}? <Link to="/smig" className={styles.vers}>Compte ce qui te reste à la fin du mois</Link>
     </p>
     <p>
-      Une rentrée en 6e, dans le public{INSECABLE}: {francs(rentree(bases))}. <Link to="/famille#rentree" className={styles.vers}>Compte la tienne</Link>
+      Une rentrée en 6e, dans le public{INSECABLE}: {francs(rentree(bases))}. <Link to="/education#prix-annee" className={styles.vers}>Compte la tienne</Link>
     </p>
   </section>
 );

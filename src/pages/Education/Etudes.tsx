@@ -1,5 +1,6 @@
 import { use } from 'react';
 import { INSECABLE } from '../../contenu/format';
+import { ouvrirSerie, SERIES } from '../../domaines/fiches';
 import { charger } from '../../data/chargement';
 import famille from '../Famille/Famille.module.css';
 import { PageSujet, Rangee } from '../PageSujet';
@@ -11,22 +12,26 @@ import { Lire } from './Ecoles';
 const preparer = async () => ({ education: await charger('education'), ecoles: await charger('ecoles'), cout: await charger('cout-de-la-vie') });
 let lecture: ReturnType<typeof preparer> | null = null;
 const lire = () => (lecture ??= preparer());
+const FILIERES = SERIES.find((s) => s.id === 'filieres')!;
 
 export default function Etudes() {
   const { education: donnees, ecoles, cout } = use(lire());
+  const filieres = use(ouvrirSerie(FILIERES));
   return (
     <PageSujet
       id="etudes"
       titre={`Étudier ou apprendre un métier, à quel prix${INSECABLE}?`}
       phrase={"Les frais de l'université, les bourses, l'enseignement technique, et savoir lire à tout âge."}
       sommaire={[
+        ['filieres', 'Les filières'],
         ['universite', "L'université"],
         ['bourse', 'La bourse'],
         ['technique', 'Le technique'],
-        ['bourse-scolaire', 'La bourse scolaire'],
+        ['orientation', 'Entrer dans le supérieur'],
         ['lire', 'Lire et écrire'],
       ]}
-      voisines={['education', 'travail', 'cout-de-la-vie']}
+      voisines={['concours', 'education', 'travail']}
+      fiches={[FILIERES, filieres]}
       methode={
         <>
           <p>

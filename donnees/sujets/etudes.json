@@ -1,0 +1,132 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "orient": {
+      "nom": "Alwihda, l’orientation des bacheliers",
+      "adresse": "https://www.alwihdainfo.com/orientation-des-bacheliers-2026-en-cote-divoire-88-848-nouveaux-etudiants-affectes-dans-le-superieur/",
+      "date": "2026-09"
+    },
+    "bts26": {
+      "nom": "ErooambaHub, le BTS de 2026",
+      "adresse": "https://erooamba.com/posts/orientation-bts-cote-ivoire-2026-2027-filieres-ecoles",
+      "date": "2026"
+    },
+    "bts25": {
+      "nom": "Koaci, le BTS de 2025",
+      "adresse": "https://www.koaci.com/article/2025/08/14/cote-divoire/societe/cote-divoire-bts-2025-les-resultats-officiels-devoiles-20936-candidats-declares-admissibles-un-taux-dadmissibilite-en-hausse-de-209_189400.html",
+      "date": "2025-08-14"
+    },
+    "reforme": {
+      "nom": "ErooambaHub, la réforme du BTS",
+      "adresse": "https://erooamba.com/posts/reforme-bts-cote-ivoire-filieres-supprimees-nouvelles-filieres-informatique",
+      "date": "2026-12"
+    },
+    "reforme2": {
+      "nom": "Koaci, la réforme du BTS",
+      "adresse": "https://www.koaci.com/index.php/article/2026/12/03/cote-divoire/societe/cote-divoire-reforme-du-bts-decouvrez-les-14-filieres-susceptibles-detre-supprimees-16-creees-et-19-renovees_203330.html",
+      "date": "2026-12-03"
+    },
+    "lits": {
+      "nom": "Koaci, les lits universitaires",
+      "adresse": "https://www.koaci.com/article/2026/05/15/cote-divoire/societe/cote-divoire-universite-nangui-abrogoua-un-nouveau-siege-moderne-pour-le-crou-abidjan-ii-afin-de-renforcer-les-services-aux-etudiants_196704.html",
+      "date": "2026-05-15"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["Le BTS", "le taux compte les admissibles, ceux qui passent les écrits. Il manque ceux qui réussissent ensuite la soutenance."],
+    ["Les filières", "les séries, l’âge limite et les notes viennent de la grille de l’université de Cocody pour 2024-2025. Une autre université peut demander moins, et la grille change. Vérifie avant de faire tes vœux."],
+    ["Ce qui manque", "combien de diplômés trouvent un travail, filière par filière. Personne ne le publie."]
+  ],
+  "parties": [
+    {
+      "id": "orientation",
+      "titre": "Entrer dans le supérieur",
+      "blocs": [
+        {
+          "id": "places-du-superieur",
+          "titre": "Une place après le bac",
+          "gros": {
+            "valeur": "88 848",
+            "phrase": "bacheliers de 2026 ont reçu une place, sur 90 548 qui l’ont demandée."
+          },
+          "calcul": {
+            "phrase": "Près de {r} sur 100 sont envoyés dans une université publique. Les autres vont dans une école ou une université privée.",
+            "compte": "26771 / 88848 * 100"
+          },
+          "lignes": [
+            ["Médecine, pharmacie et dentaire", "875 places"],
+            ["Université publique", "26 771 places"]
+          ],
+          "mots": "orientation bac place université affecté",
+          "debut": "2026-09",
+          "sources": ["orient"]
+        },
+        {
+          "id": "reussir-bts",
+          "titre": "Réussir son BTS",
+          "parts": {
+            "titre": "Ceux qui passent les écrits, sur 100 présents",
+            "unite": "%",
+            "max": 100,
+            "lignes": [
+              ["2024", 38.39],
+              ["2025", 40.48],
+              ["2026", 42.48]
+            ]
+          },
+          "lignes": [
+            ["Bureau et commerce, en 2026", "42,97 %"],
+            ["Industrie, en 2026", "41,70 %"],
+            ["Présents en 2026", "53 942"]
+          ],
+          "texte": "Plus d’un candidat sur deux échoue. Demande à l’école son taux à elle avant de payer.",
+          "mots": "bts résultats taux réussite",
+          "debut": "2026",
+          "sources": ["bts26", "bts25"]
+        },
+        {
+          "id": "reforme-bts",
+          "titre": "Le BTS change à la rentrée 2027",
+          "gros": {
+            "valeur": "14 filières",
+            "phrase": "doivent disparaître, 16 naissent et 19 sont refaites."
+          },
+          "lignes": [
+            ["Déjà inscrit ?", "deux ans pour finir"],
+            ["Déjà diplômé ?", "ton BTS garde sa valeur"],
+            ["Le stage", "de trois à six mois"],
+            ["L’année préparatoire", "supprimée : il faut le bac ou le BT"]
+          ],
+          "texte": "La liste définitive des filières attend encore les textes officiels.",
+          "mots": "réforme bts filières supprimées nouvelles filières 2027",
+          "debut": "2026-12",
+          "sources": ["reforme", "reforme2"]
+        },
+        {
+          "id": "lits",
+          "titre": "Une chambre pour quinze étudiants",
+          "gros": {
+            "valeur": "24 574 lits",
+            "phrase": "dans les cités, pour plus de 363 000 étudiants."
+          },
+          "calcul": {
+            "phrase": "Soit un lit pour {r} étudiants.",
+            "compte": "363000 / 24574"
+          },
+          "lignes": [
+            ["En chantier à Abobo-Adjamé", "2 000 lits"],
+            ["En chantier à Bouaké", "2 000 lits"],
+            ["En chantier à Cocody", "500 lits"]
+          ],
+          "mots": "cité universitaire chambre crou lit logement étudiant",
+          "debut": "2026-05",
+          "sources": ["lits"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,755 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "uf": {
+      "nom": "ErooambaHub, guide de l’université de Cocody",
+      "adresse": "https://erooamba.com/posts/universite-felix-houphouet-boigny-ufhb-cocody-2026",
+      "date": "2026-12"
+    },
+    "grille": {
+      "nom": "Kamerpower, qui peut entrer à l’université de Cocody",
+      "adresse": "https://kamerpower.com/fr/universite-felix-houphouet-boigny-ci-criteres-dacces-les-filieres/",
+      "date": "2024"
+    },
+    "bts": {
+      "nom": "ErooambaHub, le BTS de 2026",
+      "adresse": "https://erooamba.com/posts/orientation-bts-cote-ivoire-2026-2027-filieres-ecoles",
+      "date": "2026"
+    },
+    "btsl": {
+      "nom": "ErooambaHub, BTS ou licence",
+      "adresse": "https://erooamba.com/posts/bts-ou-licence-cote-ivoire-2026-lequel-choisir",
+      "date": "2026"
+    },
+    "ref": {
+      "nom": "ErooambaHub, la réforme du BTS",
+      "adresse": "https://erooamba.com/posts/reforme-bts-cote-ivoire-filieres-supprimees-nouvelles-filieres-informatique",
+      "date": "2026-12"
+    },
+    "orient": {
+      "nom": "Alwihda, l’orientation des bacheliers",
+      "adresse": "https://www.alwihdainfo.com/orientation-des-bacheliers-2026-en-cote-divoire-88-848-nouveaux-etudiants-affectes-dans-le-superieur/",
+      "date": "2026-09"
+    },
+    "infj": {
+      "nom": "AIP, les concours de l’INFJ",
+      "adresse": "https://www.aip.ci/cote-divoire-aip-les-inscriptions-aux-concours-dacces-2027-de-linfj-ouvertes-jusquau-31-mars/",
+      "date": "2026-03-05"
+    },
+    "infpa": {
+      "nom": "AllAfrica, le concours de l’INFPA",
+      "adresse": "https://fr.allafrica.com/stories/202609210882.html",
+      "date": "2026-09-21"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "fiches": [
+    {
+      "id": "comptabilite",
+      "nom": "BTS finance et comptabilité",
+      "phrase": "La filière la plus demandée du pays : tenir les comptes d’une entreprise.",
+      "groupe": "court",
+      "mots": "fcge finance comptabilité gestion des entreprises comptable bts",
+      "faits": [
+        {
+          "valeur": "Deux ans",
+          "detail": "le stage compris"
+        },
+        {
+          "valeur": "G1, G2, B ou A",
+          "detail": "C, D et E passent aussi"
+        },
+        {
+          "valeur": "Comptable",
+          "detail": "ou une licence professionnelle ensuite"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "À savoir",
+          "texte": "Beaucoup de diplômés chaque année, donc beaucoup de monde pour chaque poste.",
+          "sources": ["bts"]
+        }
+      ],
+      "sources": ["bts", "btsl"]
+    },
+    {
+      "id": "gestion-commerciale",
+      "nom": "BTS gestion commerciale",
+      "phrase": "Vendre, négocier et suivre les clients d’une entreprise.",
+      "groupe": "court",
+      "mots": "commerce vente commercial marketing bts",
+      "faits": [
+        {
+          "valeur": "Deux ans",
+          "detail": "le stage compris"
+        },
+        {
+          "valeur": "G1, G2, B ou A",
+          "detail": "C, D et E passent aussi"
+        },
+        {
+          "valeur": "Commercial, vendeur",
+          "detail": "la filière qui ouvre le plus de portes, selon un guide"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Avant de choisir",
+          "texte": "Regarde les annonces de la semaine et compte celles qui demandent ce métier.",
+          "sources": ["bts"]
+        }
+      ],
+      "sources": ["bts"]
+    },
+    {
+      "id": "logistique",
+      "nom": "BTS logistique",
+      "phrase": "Faire venir, garder et livrer la marchandise.",
+      "groupe": "court",
+      "mots": "logistique transport transit port entrepôt bts",
+      "faits": [
+        {
+          "valeur": "Deux ans",
+          "detail": "le stage compris"
+        },
+        {
+          "valeur": "G1, G2, B ou A",
+          "detail": "C, D et E passent aussi"
+        },
+        {
+          "valeur": "Logisticien",
+          "detail": "dans un port, un entrepôt ou un magasin"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Avant de choisir",
+          "texte": "Vérifie que l’école a l’agrément de l’État pour cette filière, pas seulement pour les autres.",
+          "sources": ["btsl"]
+        }
+      ],
+      "sources": ["bts", "btsl"]
+    },
+    {
+      "id": "developpeur",
+      "nom": "BTS informatique, développeur",
+      "phrase": "Écrire les applications et les sites que les autres utilisent.",
+      "groupe": "court",
+      "mots": "informatique développeur application programmeur code slam ida bts numérique",
+      "faits": [
+        {
+          "valeur": "Deux ans",
+          "detail": "le stage compris"
+        },
+        {
+          "valeur": "C, D, E ou F",
+          "detail": "et les bacs techniques"
+        },
+        {
+          "valeur": "Développeur d’applications",
+          "detail": "ou une école d’ingénieurs ensuite"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce qui change en 2027",
+          "texte": "La filière prend un nouveau nom : services informatiques aux organisations, option logiciels.",
+          "sources": ["ref"]
+        }
+      ],
+      "sources": ["bts", "btsl", "ref"]
+    },
+    {
+      "id": "reseaux",
+      "nom": "BTS réseaux et télécoms",
+      "phrase": "Installer et surveiller les réseaux et les serveurs.",
+      "groupe": "court",
+      "mots": "réseaux informatiques télécommunications sisr cybersécurité bts fibre",
+      "faits": [
+        {
+          "valeur": "Deux ans",
+          "detail": "le stage compris"
+        },
+        {
+          "valeur": "C, D, E ou F",
+          "detail": "et les bacs techniques"
+        },
+        {
+          "valeur": "Administrateur réseaux",
+          "detail": "ou technicien en cybersécurité"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce qui change en 2027",
+          "texte": "La filière se coupe en deux : les réseaux d’un côté, la sécurité informatique de l’autre.",
+          "sources": ["ref"]
+        }
+      ],
+      "sources": ["bts", "ref"]
+    },
+    {
+      "id": "genie-civil",
+      "nom": "BTS génie civil",
+      "phrase": "Construire des bâtiments, des routes et des ponts.",
+      "groupe": "court",
+      "mots": "bâtiment travaux publics btp chantier construction bts",
+      "faits": [
+        {
+          "valeur": "Deux ans",
+          "detail": "le stage compris"
+        },
+        {
+          "valeur": "C, D, E ou F",
+          "detail": "et les bacs techniques"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Deux options",
+          "texte": "Le bâtiment, ou les travaux publics.",
+          "sources": ["bts"]
+        },
+        {
+          "titre": "À savoir",
+          "texte": "Moins de diplômés que dans les bureaux : on trouve plus vite, selon un guide.",
+          "sources": ["bts"]
+        }
+      ],
+      "sources": ["bts"]
+    },
+    {
+      "id": "electricite",
+      "nom": "BTS électrotechnique",
+      "phrase": "Installer et réparer les machines et les réseaux électriques.",
+      "groupe": "court",
+      "mots": "électricité électricien maintenance courant bts électrotechnique",
+      "faits": [
+        {
+          "valeur": "Deux ans",
+          "detail": "le stage compris"
+        },
+        {
+          "valeur": "C, D, E ou F",
+          "detail": "et les bacs techniques"
+        },
+        {
+          "valeur": "Technicien de maintenance",
+          "detail": "dans une usine ou un immeuble"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce qui change en 2027",
+          "texte": "La filière doit disparaître. Ce qu’elle apprend passe dans deux nouvelles : énergie du bâtiment et économies d’énergie.",
+          "sources": ["ref"]
+        }
+      ],
+      "sources": ["bts", "btsl", "ref"]
+    },
+    {
+      "id": "agriculture",
+      "nom": "BTS agricole",
+      "phrase": "Produire, élever, pêcher et transformer, à l’école de l’État.",
+      "groupe": "court",
+      "mots": "btsa agriculture élevage pêche agronomie infpa agricole",
+      "faits": [
+        {
+          "valeur": "Deux ans",
+          "detail": "le BTS"
+        },
+        {
+          "valeur": "Tous les bacs",
+          "detail": "de 17 à 35 ans, par concours"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Les choix",
+          "texte": "Agriculture, élevage et viande, pêche, machines, transformation des récoltes, foncier rural."
+        }
+      ],
+      "sources": ["infpa"]
+    },
+    {
+      "id": "droit",
+      "nom": "Droit",
+      "phrase": "Les lois, les contrats, l’État et la politique.",
+      "groupe": "droit",
+      "mots": "droit juriste avocat loi sciences politiques juridique licence",
+      "faits": [
+        {
+          "valeur": "Trois ans, la licence",
+          "detail": "deux ans de plus pour le master"
+        },
+        {
+          "valeur": "A, B, C, D ou G1",
+          "detail": "à Cocody"
+        },
+        {
+          "valeur": "Magistrat, avec un master",
+          "detail": "juriste, greffier avec une licence"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les notes demandées au bac, à Cocody",
+          "lignes": [
+            ["Philosophie", "12"],
+            ["Français", "12"],
+            ["Histoire-géo", "12"],
+            ["Âge limite", "23 ans"]
+          ],
+          "sources": ["grille"]
+        }
+      ],
+      "sources": ["uf", "grille", "infj"]
+    },
+    {
+      "id": "economie",
+      "nom": "Économie et gestion",
+      "phrase": "Comprendre l’argent, les entreprises et les marchés.",
+      "groupe": "droit",
+      "mots": "économie gestion finance marketing banque licence",
+      "faits": [
+        {
+          "valeur": "Trois ans, la licence",
+          "detail": "deux ans de plus pour le master"
+        },
+        {
+          "valeur": "A1, B, C, D ou G2",
+          "detail": "à Cocody"
+        },
+        {
+          "valeur": "Finance, gestion, marketing",
+          "detail": "un master aide à trouver un poste de cadre"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les notes demandées au bac, à Cocody",
+          "lignes": [
+            ["Maths, bac A1 ou B", "14"],
+            ["Maths, bac C ou D", "12"],
+            ["Maths, bac G2", "15"],
+            ["Français", "11"],
+            ["Anglais", "11"],
+            ["Âge limite", "23 ans"]
+          ],
+          "sources": ["grille"]
+        }
+      ],
+      "sources": ["uf", "grille"]
+    },
+    {
+      "id": "langues",
+      "nom": "Langues",
+      "phrase": "Anglais, espagnol, allemand, portugais, arabe ou chinois.",
+      "groupe": "lettres",
+      "mots": "anglais espagnol allemand portugais langue traduction interprète licence",
+      "faits": [
+        {
+          "valeur": "Trois ans, la licence",
+          "detail": "deux ans de plus pour le master"
+        },
+        {
+          "valeur": "Tous les bacs",
+          "detail": "à Cocody"
+        },
+        {
+          "valeur": "Métiers avec l’étranger",
+          "detail": "commerce, organisations internationales"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les notes demandées au bac, à Cocody",
+          "lignes": [
+            ["La langue choisie", "12"],
+            ["Français", "10"],
+            ["L’autre langue", "9"],
+            ["Âge limite", "23 ans"]
+          ],
+          "sources": ["grille"]
+        }
+      ],
+      "sources": ["uf", "grille"]
+    },
+    {
+      "id": "lettres",
+      "nom": "Lettres modernes",
+      "phrase": "Lire, écrire et analyser les textes.",
+      "groupe": "lettres",
+      "mots": "lettres français littérature écrivain licence professeur",
+      "faits": [
+        {
+          "valeur": "Trois ans, la licence",
+          "detail": "deux ans de plus pour le master"
+        },
+        {
+          "valeur": "Tous les bacs",
+          "detail": "à Cocody"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Les notes demandées au bac, à Cocody",
+          "lignes": [
+            ["Français", "12"],
+            ["Philosophie", "9"],
+            ["Deuxième langue", "9"],
+            ["Âge limite", "23 ans"]
+          ],
+          "sources": ["grille"]
+        }
+      ],
+      "sources": ["uf", "grille"]
+    },
+    {
+      "id": "communication",
+      "nom": "Information, communication et arts",
+      "phrase": "Journalisme, publicité, cinéma, musique et arts de la scène.",
+      "groupe": "lettres",
+      "mots": "journalisme journaliste communication arts cinéma musique publicité licence",
+      "faits": [
+        {
+          "valeur": "Trois ans, la licence",
+          "detail": "deux ans de plus pour le master"
+        },
+        {
+          "valeur": "Tous les bacs",
+          "detail": "à Cocody"
+        },
+        {
+          "valeur": "Journaliste, chargé de communication",
+          "detail": "rédactions, agences, associations"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les notes demandées au bac, à Cocody",
+          "lignes": [
+            ["Arts du spectacle, français", "12"],
+            ["Musique, français", "12"],
+            ["Arts plastiques, français", "12"],
+            ["Âge limite", "23 ans"]
+          ],
+          "sources": ["grille"]
+        }
+      ],
+      "sources": ["uf", "grille"]
+    },
+    {
+      "id": "histoire-geographie",
+      "nom": "Histoire et géographie",
+      "phrase": "Le passé du pays et la façon dont on habite le territoire.",
+      "groupe": "lettres",
+      "mots": "histoire géographie licence professeur archives",
+      "faits": [
+        {
+          "valeur": "Trois ans, la licence",
+          "detail": "deux ans de plus pour le master"
+        },
+        {
+          "valeur": "Tous les bacs",
+          "detail": "à Cocody"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Les notes demandées au bac, à Cocody",
+          "lignes": [
+            ["Histoire-géo", "12"],
+            ["Philosophie", "10"],
+            ["Maths, bac D, pour la géographie", "10"],
+            ["Âge limite", "23 ans"]
+          ],
+          "sources": ["grille"]
+        }
+      ],
+      "sources": ["uf", "grille"]
+    },
+    {
+      "id": "sociologie",
+      "nom": "Sociologie et psychologie",
+      "phrase": "Comprendre les gens, seuls et en groupe.",
+      "groupe": "lettres",
+      "mots": "sociologie psychologie anthropologie licence sciences humaines",
+      "faits": [
+        {
+          "valeur": "Trois ans, la licence",
+          "detail": "deux ans de plus pour le master"
+        },
+        {
+          "valeur": "Tous les bacs",
+          "detail": "à Cocody"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Les notes demandées au bac, à Cocody",
+          "lignes": [
+            ["Français", "10"],
+            ["Philosophie", "10"],
+            ["Histoire-géo, pour la sociologie", "10"],
+            ["SVT, bac D, pour la psychologie", "10"],
+            ["Âge limite", "23 ans"]
+          ],
+          "sources": ["grille"]
+        }
+      ],
+      "sources": ["uf", "grille"]
+    },
+    {
+      "id": "criminologie",
+      "nom": "Criminologie",
+      "phrase": "Étudier les crimes, la sécurité et le retour à une vie normale.",
+      "groupe": "droit",
+      "mots": "criminologie crime sécurité police licence",
+      "faits": [
+        {
+          "valeur": "Trois ans, la licence",
+          "detail": "deux ans de plus pour le master"
+        },
+        {
+          "valeur": "A, B, C, D ou G1",
+          "detail": "à Cocody"
+        },
+        {
+          "valeur": "Sécurité et réinsertion",
+          "detail": "les domaines que la faculté cite"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les notes demandées au bac, à Cocody",
+          "lignes": [
+            ["Philosophie", "12"],
+            ["Français", "10"],
+            ["Histoire-géo", "10"],
+            ["Âge limite", "23 ans"]
+          ],
+          "sources": ["grille"]
+        }
+      ],
+      "sources": ["uf", "grille"]
+    },
+    {
+      "id": "maths-informatique",
+      "nom": "Maths et informatique",
+      "phrase": "Les nombres, le code et les données.",
+      "groupe": "sciences",
+      "mots": "mathématiques informatique data données programmation licence",
+      "faits": [
+        {
+          "valeur": "Trois ans, la licence",
+          "detail": "deux ans de plus pour le master"
+        },
+        {
+          "valeur": "C, D ou E",
+          "detail": "à Cocody"
+        },
+        {
+          "valeur": "Développeur, analyste de données",
+          "detail": "ingénieur systèmes, conseiller"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les notes demandées au bac, à Cocody",
+          "lignes": [
+            ["Maths, bac C", "12"],
+            ["Maths, bac D", "14"],
+            ["Physique, bac C", "10"],
+            ["Physique, bac D", "14"],
+            ["Âge limite", "23 ans"]
+          ],
+          "sources": ["grille"]
+        }
+      ],
+      "sources": ["uf", "grille"]
+    },
+    {
+      "id": "physique-chimie",
+      "nom": "Physique et chimie",
+      "phrase": "La matière, l’énergie et les matériaux.",
+      "groupe": "sciences",
+      "mots": "physique chimie matériaux laboratoire licence",
+      "faits": [
+        {
+          "valeur": "Trois ans, la licence",
+          "detail": "deux ans de plus pour le master"
+        },
+        {
+          "valeur": "C, D ou E",
+          "detail": "à Cocody"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Les notes demandées au bac, à Cocody",
+          "lignes": [
+            ["Maths et physique, bac C", "11"],
+            ["Maths et physique, bac D", "12"],
+            ["Âge limite", "23 ans"]
+          ],
+          "sources": ["grille"]
+        }
+      ],
+      "sources": ["uf", "grille"]
+    },
+    {
+      "id": "biologie",
+      "nom": "Biologie",
+      "phrase": "Le vivant : les cellules, les plantes et les microbes.",
+      "groupe": "sciences",
+      "mots": "biosciences biologie chimie géologie svt laboratoire licence",
+      "faits": [
+        {
+          "valeur": "Trois ans, la licence",
+          "detail": "deux ans de plus pour le master"
+        },
+        {
+          "valeur": "C, D ou E",
+          "detail": "à Cocody"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Les notes demandées au bac, à Cocody",
+          "lignes": [
+            ["Maths, bac C", "11"],
+            ["Maths, bac D", "12"],
+            ["SVT", "12"],
+            ["Âge limite", "23 ans"]
+          ],
+          "sources": ["grille"]
+        }
+      ],
+      "sources": ["uf", "grille"]
+    },
+    {
+      "id": "sciences-de-la-terre",
+      "nom": "Géologie et mines",
+      "phrase": "La terre, l’eau du sous-sol et les ressources minières.",
+      "groupe": "sciences",
+      "mots": "géologie mines or eau hydrogéologie strm licence",
+      "faits": [
+        {
+          "valeur": "Trois ans, la licence",
+          "detail": "deux ans de plus pour le master"
+        },
+        {
+          "valeur": "C, D ou E",
+          "detail": "à Cocody"
+        },
+        {
+          "valeur": "Eau et mines",
+          "detail": "les domaines que la faculté cite"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les notes demandées au bac, à Cocody",
+          "lignes": [
+            ["Maths, bac C", "11"],
+            ["Maths, bac D", "12"],
+            ["SVT", "12"],
+            ["Âge limite", "23 ans"]
+          ],
+          "sources": ["grille"]
+        }
+      ],
+      "sources": ["uf", "grille"]
+    },
+    {
+      "id": "medecine",
+      "nom": "Médecine",
+      "phrase": "Les études les plus longues, pour devenir médecin.",
+      "groupe": "sante",
+      "mots": "médecin docteur médecine générale hôpital chirurgien doctorat",
+      "faits": [
+        {
+          "valeur": "Sept ans",
+          "detail": "et plus pour une spécialité"
+        },
+        null,
+        {
+          "valeur": "Médecin",
+          "detail": "puis cardiologue, pédiatre, chirurgien…"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les places",
+          "texte": "En 2026, 875 bacheliers seulement sont entrés en santé dans le public : médecine, pharmacie et dentaire réunis.",
+          "sources": ["orient"]
+        }
+      ],
+      "sources": ["uf", "orient"]
+    },
+    {
+      "id": "pharmacie",
+      "nom": "Pharmacie",
+      "phrase": "Connaître les médicaments, les fabriquer et les vendre.",
+      "groupe": "sante",
+      "mots": "pharmacien officine médicament laboratoire doctorat",
+      "faits": [
+        {
+          "valeur": "Six ans",
+          "detail": "à Cocody"
+        },
+        null,
+        {
+          "valeur": "Pharmacien",
+          "detail": "ou analyses biomédicales"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les places",
+          "texte": "Elles se partagent avec la médecine et le dentaire : 875 en 2026.",
+          "sources": ["orient"]
+        }
+      ],
+      "sources": ["uf", "orient"]
+    },
+    {
+      "id": "dentaire",
+      "nom": "Dentaire",
+      "phrase": "Soigner et remplacer les dents.",
+      "groupe": "sante",
+      "mots": "dentiste chirurgien-dentiste odonto stomatologie dents doctorat",
+      "faits": [
+        {
+          "valeur": "Six ans",
+          "detail": "à Cocody"
+        },
+        null,
+        {
+          "valeur": "Chirurgien-dentiste",
+          "detail": "en cabinet ou à l’hôpital"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les places",
+          "texte": "Elles se partagent avec la médecine et la pharmacie : 875 en 2026.",
+          "sources": ["orient"]
+        }
+      ],
+      "sources": ["uf", "orient"]
+    }
+  ]
+}

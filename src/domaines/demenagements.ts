@@ -29,7 +29,7 @@ const DEMENAGEMENTS: Readonly<Record<string, Demenagement>> = {
   '/education': { vers: '/education', blocs: { '/etudes': ['apres', 'universite', 'technique', 'bourse-scolaire', 'lire'] }, ancres: { apres: 'universite' } },
   '/prix-officiels': { vers: '/prix', blocs: { '/eau-et-courant': ['electricite', 'eau'], '/smig': ['smig'] }, ancres: { electricite: 'facture-courant', eau: 'facture-eau', smig: 'montant' } },
   '/prix-du-marche': { vers: '/prix' },
-  '/cout-de-la-vie': { vers: '/cout-de-la-vie', blocs: { '/manger': ['dehors', 'mois', 'garba', 'plats', 'poisson', 'universite', 'indice', 'suivi', 'lire'], '/etudes': ['bourse'], '/famille': ['rentree'], '/telephone': ['credit'] }, ancres: { dehors: 'mois', credit: 'usages' } },
+  '/cout-de-la-vie': { vers: '/cout-de-la-vie', blocs: { '/manger': ['dehors', 'mois', 'garba', 'plats', 'poisson', 'universite', 'indice', 'suivi', 'lire'], '/etudes': ['bourse'], '/education': ['rentree'], '/telephone': ['credit'] }, ancres: { dehors: 'mois', credit: 'usages', rentree: 'prix-annee' } },
   '/calculs': {
     vers: '/smig',
     blocs: { '/economie': ['journee', 'chrono', 'parcours', 'partage', 'une-journee', 'jour', 'rythmes', 'par-personne', 'jadis', 'argent-etat', 'etat', 'budget', 'mots', 'mot-*'] },
@@ -56,6 +56,7 @@ const DEMENAGEMENTS: Readonly<Record<string, Demenagement>> = {
   '/manger': { vers: '/manger', blocs: { '/plats': ['plats-du-pays'] } },
   '/quartier': { vers: '/quartier', blocs: { '/eau-et-courant': ['courant'] } },
   '/grandes-villes': { vers: '/villes' },
+  '/famille': { vers: '/famille', blocs: { '/education': ['rentree'] }, ancres: { rentree: 'prix-annee' } },
 };
 
 /** Des fiches parties avec leur série : « /manger/garba » devient « /plats/garba ». */

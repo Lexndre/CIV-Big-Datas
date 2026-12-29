@@ -1,0 +1,79 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "cantine": {
+      "nom": "AIP, les cantines scolaires",
+      "adresse": "https://www.aip.ci/cote-divoire-aip-cantines-scolaires-le-gouvernement-ambitionne-de-servir-des-repas-a-60-des-eleves-du-primaire-public-dici-2030/",
+      "date": "2026-10-10"
+    },
+    "prive": {
+      "nom": "Koaci, les écoles privées et l’État",
+      "adresse": "https://www.koaci.com/article/2026/12/16/cote-divoire/societe/cote-divoire-ecoles-privees-laiques-129-milliards-fcfa-impayes-la-feneplaci-met-la-pression-sur-letat_203744.html",
+      "date": "2026-12-16"
+    },
+    "rentree": {
+      "nom": "Koaci, la rentrée 2026-2027",
+      "adresse": "https://www.koaci.com/article/2026/09/14/cote-divoire/societe/cote-divoire-rentree-scolaire-2026-2027-ce-lundi-sur-le-territoire-national-des-dispositions-prises-pour-une-ecole-sans-perturbation_200489.html",
+      "date": "2026-09-14"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "methode": [
+    ["La cantine et le privé", "les chiffres de la cantine viennent du ministre, en octobre 2026. Ceux du privé viennent de la fédération des écoles privées, qui réclame de l’argent à l’État : elle a intérêt à montrer son poids."]
+  ],
+  "parties": [
+    {
+      "id": "a-lecole",
+      "titre": "La vie à l’école",
+      "blocs": [
+        {
+          "id": "cantines",
+          "titre": "Manger à la cantine",
+          "gros": {
+            "valeur": "Plus d’un million",
+            "phrase": "d’élèves mangent à la cantine, dans 5 600 cantines, en 2025-2026."
+          },
+          "parts": {
+            "titre": "L’argent des cantines, en milliards de francs",
+            "unite": "",
+            "lignes": [
+              ["2024", 3.35],
+              ["2026", 12.39]
+            ]
+          },
+          "lignes": [
+            ["Jours avec un repas", "56 par an, contre 33 avant"],
+            ["Le but pour 2030", "au moins 80 jours"]
+          ],
+          "mots": "cantine scolaire repas midi école",
+          "debut": "2026-10",
+          "sources": ["cantine"]
+        },
+        {
+          "id": "frais-interdits",
+          "titre": "Dans le public, 6 000 F et rien d’autre",
+          "texte": ["Le ministre l’a redit à la rentrée 2026 : après les 6 000 F d’inscription en ligne, un collège ou un lycée public ne doit rien te demander de plus.", "On te demande une cotisation ? Exige un reçu, et parle à la direction régionale."],
+          "lien": ["Compte ton année", "#prix-annee"],
+          "mots": "cotisation coges frais interdits collège public",
+          "debut": "2026-09",
+          "sources": ["rentree"]
+        },
+        {
+          "id": "part-du-prive",
+          "titre": "Le privé, plus grand que le public",
+          "gros": {
+            "valeur": "64 sur 100",
+            "phrase": "élèves du secondaire général sont dans une école privée."
+          },
+          "texte": "Le chiffre vient de la fédération des écoles privées. Elle dit aussi que l’État lui doit 129 milliards de francs, et ce sont parfois les parents qui avancent.",
+          "mots": "école privée part élèves dette état écoles",
+          "debut": "2026-12",
+          "sources": ["prive"]
+        }
+      ]
+    }
+  ]
+}

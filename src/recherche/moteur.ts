@@ -111,7 +111,7 @@ const fouillable = (liste: Liste): Fouillable => ({ liste, index: indexer(liste)
 
 /** Les chargements, du plus léger au plus lourd. Chacun complète la matière. */
 export const CHARGEMENTS: readonly (() => Promise<Matiere>)[] = [
-  async () => ({ numeros: await charger('numeros-utiles'), demarches: await charger('demarches'), prix: await charger('prix-officiels'), marche: await charger('prix-marche'), transport: await charger('transport'), population: await charger('population'), education: await charger('education'), ecoles: await charger('ecoles'), economie: await charger('economie'), travail: await charger('travail'), metiers: (await charger('metiers')).metiers, metropoles: await charger('grandes-villes'), securite: await charger('securite'), soins: await charger('se-soigner'), famille: { famille: await charger('famille'), ecole: (await charger('cout-de-la-vie')).ecole }, quartier: await charger('quartier'), aPied: await charger('a-pied'), agriculture: await charger('agriculture'), commerce: await charger('commerce-exterieur'), culture: await charger('culture'), nature: await charger('nature'), telephone: await charger('telephone'), logement: await charger('logement'), viePublique: await charger('vie-publique'), budget: await charger('budget-du-mois'), cout: await charger('cout-de-la-vie') }),
+  async () => ({ numeros: await charger('numeros-utiles'), demarches: await charger('demarches'), prix: await charger('prix-officiels'), marche: await charger('prix-marche'), transport: await charger('transport'), population: await charger('population'), education: await charger('education'), ecoles: await charger('ecoles'), economie: await charger('economie'), travail: await charger('travail'), metiers: (await charger('metiers')).metiers, metropoles: await charger('grandes-villes'), securite: await charger('securite'), soins: await charger('se-soigner'), famille: await charger('famille'), quartier: await charger('quartier'), aPied: await charger('a-pied'), agriculture: await charger('agriculture'), commerce: await charger('commerce-exterieur'), culture: await charger('culture'), nature: await charger('nature'), telephone: await charger('telephone'), logement: await charger('logement'), viePublique: await charger('vie-publique'), budget: await charger('budget-du-mois'), cout: await charger('cout-de-la-vie') }),
   async () => ({ fiches: (await Promise.all(SERIES.map(async (serie) => (await ouvrirSerie(serie)).map((fiche) => ({ serie, fiche, texte: texteDeFiche(serie, fiche) }))))).flat(), sujets: await Promise.all(SUJETS_ECRITS.map(async (id) => ({ chemin: SUJETS.find((s) => s.id === id)!.chemin, chiffres: await listeSujet(id), mots: (await ouvrirSujet(id)!).mots }))) }),
   async () => {
     const domaines = await Promise.all(REGISTRE.map(async (entree) => ({ entree, ...(await ouvrirDomaine(entree)) })));
@@ -282,7 +282,7 @@ export function chercherPartout({ numeros = [], demarches = [], prix, marche, tr
       })
     : [];
   const examens = education
-    ? listeEducation(education).filter((e) => {
+    ? listeEducation(education, cout?.ecole).filter((e) => {
         const t = ` ${normaliser(`examen résultats réussite ${e.nom} ${e.mots}`)}`;
         return mots.every((m) => t.includes(` ${m}`));
       })

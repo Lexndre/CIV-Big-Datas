@@ -115,7 +115,7 @@ describe('tu fais quoi en ce moment ?', () => {
   it('les phrases disent vrai', () => {
     expect(bac.annee).toBe(2026);
     expect(bac.bac!.filles!).toBeGreaterThan(bac.bac!.garcons!);
-    expect(net(donnee('famille-rentree-prive').valeur)).toBe('123 000 F');
+    expect(net(donnee('education-rentree-prive').valeur)).toBe('123 000 F');
     expect(patente.haut! / cout.publies.find((p) => p.id === 'garba-2022')!.montant[0]).toBe(16);
     expect(metiers.metiers).toHaveLength(15);
   });

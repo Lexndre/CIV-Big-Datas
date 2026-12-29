@@ -1,7 +1,7 @@
 import { surLesPages } from './trouver';
 import { expect, it } from 'vitest';
 import { charger } from '../../src/data/chargement';
-import { EXAMENS, classer, listeEducation, toutesLesSessions } from '../../src/domaines/education';
+import { ECOLES, EXAMENS, classer, listeEducation, rentree, toutesLesSessions, uneAnnee } from '../../src/domaines/education';
 import { CHARGEMENTS } from '../../src/recherche/moteur';
 
 it('une ligne par année, et chaque taux se recalcule', async () => {
@@ -49,8 +49,17 @@ it('une année sans examen ou sans chiffre reste vide, et dit pourquoi', async (
   expect(de(1991).note).toBeTruthy();
 });
 
+it("une année d'école : la rentrée, puis ce qui revient chaque jour et chaque mois", async () => {
+  const [education, { ecole }] = await Promise.all([charger('education'), charger('cout-de-la-vie')]);
+  const totaux = Object.fromEntries(ECOLES.map((e) => [e.id, rentree(ecole, education, e.id, false).total]));
+  expect(totaux).toEqual({ 'primaire-public': 50_000, 'primaire-prive': 237_000, public: 46_000, prive: 123_000, 'prive-parents': 500_000 });
+  expect(rentree(ecole, education, 'public', true).total - totaux.public!).toBe(ecole.achat - ecole.pret);
+  // 200 F à midi, 5 jours sur 7 pendant 36 semaines, et 5 000 F de transport pendant 9 mois.
+  expect(uneAnnee(46_000, { midi: 200, transport: 5000, cours: 0 }).total).toBe(46_000 + 36_000 + 45_000);
+});
+
 it('la recherche mène à la bonne année et à la bonne direction', async () => {
-  const liste = listeEducation(await charger('education'));
+  const liste = listeEducation(await charger('education'), (await charger('cout-de-la-vie')).ecole);
   expect(new Set(liste.map((e) => e.id)).size).toBe(liste.length);
   const matiere = await CHARGEMENTS[0]!();
   const trouver = (q: string) => surLesPages(matiere, q, 'École et examens');

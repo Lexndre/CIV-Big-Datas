@@ -4,9 +4,9 @@ import { chezToiDans, useChezToi } from '../../app/useChezToi';
 import { useParametre } from '../../app/useParametre';
 import { INSECABLE } from '../../contenu/format';
 import { charger } from '../../data/chargement';
-import type { CoutDeLaVie, Famille as Donnees, PrixOfficiels } from '../../data/types';
+import type { Famille as Donnees, PrixOfficiels } from '../../data/types';
 import { preuveDuCalcul } from '../../domaines/calculs';
-import { ECOLES, entre, fete, milliards, parHabitant, plusieurs, rentree, RYTHMES, tontine } from '../../domaines/famille';
+import { entre, fete, milliards, parHabitant, plusieurs, RYTHMES, tontine } from '../../domaines/famille';
 import { enPart, francs, nombre } from '../../domaines/outils';
 import { CHEMIN_QUESTIONS } from '../../domaines/registre';
 import { Bloc3D, GrosChiffre } from '../../ui/Bloc3D';
@@ -25,13 +25,12 @@ import styles from './Famille.module.css';
 
 interface Matiere {
   famille: Donnees;
-  ecole: CoutDeLaVie['ecole'];
   smig: PrixOfficiels['smig'];
   habitants: number;
 }
 
 let lecture: Promise<Matiere> | null = null;
-const lire = () => (lecture ??= Promise.all([charger('famille'), charger('cout-de-la-vie'), charger('prix-officiels'), charger('reperes')]).then(([famille, { ecole }, { smig }, { population: p }]) => ({ famille, ecole, smig, habitants: p.pays })));
+const lire = () => (lecture ??= Promise.all([charger('famille'), charger('prix-officiels'), charger('reperes')]).then(([famille, { smig }, { population: p }]) => ({ famille, smig, habitants: p.pays })));
 
 const sur100 = (n: number) => `${nombre(n)} sur 100`;
 
@@ -185,49 +184,11 @@ function Mariage({ famille }: Matiere) {
   );
 }
 
-function Rentree({ famille, ecole, smig }: Matiere) {
-  const [voulue, choisir] = useParametre('ecole');
-  const [livres, setLivres] = useState('louer');
-  const [enfants, setEnfants] = useState('1');
-  const ou = ECOLES.find((e) => e.id === voulue) ?? ECOLES[0];
-  const { lignes, total } = rentree(ecole, famille, ou.id, livres === 'acheter');
-  const combien = lireNombre(enfants, 20) ?? 0;
-  const { ecolage } = famille;
-  return (
-    <Bloc3D id="rentree" fond="#1b6f80" encre="#ffffff" flex="1.4 1 460px" rang={0}>
-      <h2>Une rentrée en 6e</h2>
-      <Choix nom="Quelle école" options={ECOLES} choisi={ou.id} choisir={choisir} />
-      <Choix
-        nom="Les livres"
-        options={[
-          { id: 'louer', nom: 'Livres loués' },
-          { id: 'acheter', nom: 'Livres achetés' },
-        ]}
-        choisi={livres}
-        choisir={setLivres}
-      />
-      <div className={styles.champs}>
-        <Champ nom="Enfants" unite="au collège" valeur={enfants} changer={setEnfants} />
-      </div>
-      <div className={population.total} aria-live="polite">
-        <GrosChiffre taille={56}>{combien ? francs(total * combien) : `0${INSECABLE}F`}</GrosChiffre>
-        <p className={prix.periode}>
-          pour {combien || 0} enfant{combien > 1 && 's'}, soit {enPart((total * combien * 100) / smig.montant)} d'un SMIG.
-        </p>
-      </div>
-      <Faits lignes={[...lignes.map((l) => [l.nom, francs(l.prix)] as const), ['Sac, chaussures, cotisations, cantine, transport', 'n.d.'] as const]} />
-      <NotreCalcul p={preuveDuCalcul(ecole, ecolage, smig)}>
-        {ou.id === 'prive' ? `L'enfant est placé là par l'État. L'école demande ${entre(ecolage.prix)}, souvent ${francs(ecolage.souvent)}.` : 'Un seul prix par ligne, vu en ligne ou dans la presse.'} Le primaire{INSECABLE}: n.d.
-      </NotreCalcul>
-    </Bloc3D>
-  );
-}
-
 function Funerailles({ famille: { funerailles: f, village: v } }: Matiere) {
   const [texte, setTexte] = useState('21');
   const jours = lireNombre(texte, 365) ?? 0;
   return (
-    <Bloc3D id="funerailles" fond="#4a3b56" encre="#ffffff" flex="1 0 auto" rang={1}>
+    <Bloc3D id="funerailles" fond="#4a3b56" encre="#ffffff" flex="1.3 1 380px" rang={1}>
       <h2>Des funérailles</h2>
       <div className={styles.champs}>
         <Champ nom="Jours à la morgue" unite={`à ${francs(f.morgue)}`} valeur={texte} changer={setTexte} />
@@ -251,7 +212,7 @@ function Funerailles({ famille: { funerailles: f, village: v } }: Matiere) {
 }
 
 const Bapteme = ({ famille: { bapteme: b } }: Matiere) => (
-  <Bloc3D id="bapteme" fond="#f0905c" encre="#2b1a2e" flex="1 0 auto" rang={2}>
+  <Bloc3D id="bapteme" fond="#f0905c" encre="#2b1a2e" flex="1 1 300px" rang={2}>
     <h2>Un baptême</h2>
     <div className={population.total}>
       <GrosChiffre taille={48}>n.d.</GrosChiffre>
@@ -294,7 +255,7 @@ const Parle = () => (
 
 export default function Famille() {
   const matiere = use(lire());
-  const { famille, ecole, smig } = matiere;
+  const { famille, smig } = matiere;
   return (
     <PageSujet
       id="famille"
@@ -304,7 +265,7 @@ export default function Famille() {
         ['tontine', 'La tontine'],
         ['aide', "L'aide"],
         ['mariage', 'Le mariage'],
-        ['rentree', 'La rentrée'],
+        ['coup-dur', 'Un coup dur'],
         ['funerailles', 'Les funérailles'],
       ]}
       voisines={['education', 'cout-de-la-vie', 'traditions']}
@@ -323,9 +284,6 @@ export default function Famille() {
             <b>Le mariage</b>{INSECABLE}: les mairies ont été appelées par un journal fin 2023. Les prix de la fête viennent d'une agence qui vend ce service{INSECABLE}: ils peuvent pousser vers le haut. Beaucoup de familles font autrement, dans une cour et avec les tantes à la cuisine.
           </p>
           <p>
-            <b>La rentrée</b>{INSECABLE}: une seule valeur par ligne. Les livres sont les huit manuels de 6e et de 5e. Dans le privé, il s'agit d'un enfant placé par l'État. Un enfant inscrit par ses parents paie toute la scolarité, bien plus chère.
-          </p>
-          <p>
             <b>Les funérailles</b>{INSECABLE}: trois histoires racontées à des journalistes, pas une moyenne. Le prix de la morgue est celui d'une seule famille.
           </p>
           <p>
@@ -336,7 +294,7 @@ export default function Famille() {
           </p>
         </>
       }
-      sources={sourcesDeLaFamille(famille, ecole, smig)}
+      sources={sourcesDeLaFamille(famille, smig)}
     >
       <div className={prix.caisses}>
         <LaTontine {...matiere} />
@@ -351,11 +309,8 @@ export default function Famille() {
         <Mariage {...matiere} />
       </div>
       <div className={prix.caisses}>
-        <Rentree {...matiere} />
-        <div className={styles.pile}>
-          <Funerailles {...matiere} />
-          <Bapteme {...matiere} />
-        </div>
+        <Funerailles {...matiere} />
+        <Bapteme {...matiere} />
       </div>
       <div className={prix.caisses}>
         <Pertes {...matiere} />

@@ -13,7 +13,7 @@ import type { Definition } from './types';
  * Une page absente de cette liste existe et se trouve par la recherche, mais n'est pas dans le menu.
  */
 export const FAMILLES = [
-  { id: 'sante-ecole', nom: 'Santé et école', pages: ['sante', 'pharmacies', 'soins', 'maladies', 'avoir-un-enfant', 'rester-en-forme', 'education', 'etudes'] },
+  { id: 'sante-ecole', nom: 'Santé et école', pages: ['sante', 'pharmacies', 'soins', 'maladies', 'avoir-un-enfant', 'rester-en-forme', 'education', 'etudes', 'concours'] },
   { id: 'argent-courses', nom: 'Argent et courses', pages: ['prix', 'cout-de-la-vie', 'smig', 'manger', 'plats', 'supermarches', 'banques'] },
   { id: 'maison-trajets', nom: 'Maison et trajets', pages: ['logement', 'eau-et-courant', 'quartier', 'transport', 'temps-de-trajet', 'telephone'] },
   { id: 'travail-economie', nom: 'Travail et économie', pages: ['travail', 'metiers', 'entreprises', 'agriculture', 'commerce-exterieur', 'economie'] },
@@ -133,8 +133,8 @@ export const PRATIQUES: readonly PagePratique[] = [
     id: 'education',
     nom: 'École et examens',
     chemin: '/education',
-    mots: 'éducation école examens résultats réussite cepe bepc bac baccalauréat brevet certificat élèves admis drena collège lycée primaire maternelle enseignants',
-    detail: 'CEPE, BEPC, bac, écoles et élèves',
+    mots: 'éducation école examens résultats réussite cepe bepc bac baccalauréat brevet certificat élèves admis drena collège lycée primaire maternelle enseignants rentrée fournitures écolage scolarité prix coût cantine',
+    detail: 'Prix d’une année, examens, écoles et élèves',
     charger: () => import('../pages/Education/Education'),
   },
   {
@@ -144,6 +144,14 @@ export const PRATIQUES: readonly PagePratique[] = [
     mots: 'études université fac inscription bourse étudiant chambre cité technique formation professionnelle apprendre métier bts lire écrire alphabétisation',
     detail: 'Université, bourses, technique, savoir lire',
     charger: () => import('../pages/Education/Etudes'),
+  },
+  {
+    id: 'concours',
+    nom: 'Concours',
+    chemin: '/concours',
+    mots: 'concours fonction publique fonctionnaire ena infas cafop police gendarmerie armée douane eaux et forêts inphb candidat épreuve corps habillé recrutement',
+    detail: 'Qui peut se présenter, le prix, les places',
+    charger: enDonnees('concours'),
   },
   {
     id: 'quartier',
@@ -245,8 +253,8 @@ export const PRATIQUES: readonly PagePratique[] = [
     id: 'famille',
     nom: 'Famille et solidarité',
     chemin: '/famille',
-    mots: 'famille solidarité tontine épargne cotisation aide parents village diaspora transfert mariage dot baptême funérailles obsèques morgue rentrée école fournitures',
-    detail: 'Tontine, aide, mariage, funérailles et rentrée',
+    mots: 'famille solidarité tontine épargne cotisation aide parents village diaspora transfert mariage dot baptême funérailles obsèques morgue',
+    detail: 'Tontine, aide, mariage et funérailles',
     charger: () => import('../pages/Famille/Famille'),
   },
   {

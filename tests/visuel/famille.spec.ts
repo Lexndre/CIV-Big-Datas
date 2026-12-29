@@ -16,10 +16,18 @@ test('la tontine, le mariage et la rentrée se calculent', async ({ page }) => {
   await mariage.getByLabel('Invités').fill('0');
   await expect(mariage).toContainText(/1\s600\s000 à 4\s100\s000\sF/);
   await expect(page).toHaveURL(/salle=hotel/);
+});
 
-  const rentree = page.locator('#rentree');
-  await rentree.getByRole('button', { name: 'Collège privé' }).click();
-  await expect(rentree).toContainText(/123\s000\sF/);
-  await rentree.getByLabel('Enfants').fill('2');
-  await expect(rentree).toContainText('pour 2 enfants');
+test("Une année d'école : le total suit l'école choisie et ce qu'on paie en plus", async ({ page }) => {
+  // Un ancien lien mène au bloc qui a déménagé.
+  await page.goto('/famille?ecole=prive#rentree');
+  await expect(page).toHaveURL(/\/education\?ecole=prive#prix-annee$/);
+  const annee = page.locator('#prix-annee');
+  await expect(annee).toContainText(/123\s000\sF/);
+  await annee.getByLabel('Transport').fill('10000');
+  await expect(annee).toContainText(/213\s000\sF/);
+  await annee.getByLabel('Enfants').fill('2');
+  await expect(annee).toContainText('pour 2 enfants');
+  await annee.getByRole('button', { name: 'Primaire public' }).click();
+  await expect(annee.getByRole('button', { name: 'Livres loués' })).toHaveCount(0);
 });

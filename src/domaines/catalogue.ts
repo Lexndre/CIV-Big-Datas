@@ -226,11 +226,11 @@ export async function rassembler(): Promise<Donnee[]> {
   const aujourdhui = new Date().toISOString().slice(0, 10);
   const durees = [...listeTrajets(temps, nosTrajets, nosTemps(nosTrajets, regles, aujourdhui), nosAttentes(nosTrajets, regles, aujourdhui)), ...listePart({ transport, budget, prix, travail, temps })].map(dePage('/transport'));
   const parDepartement = listePays(pays).map(dePage(CHEMIN_PAYS, HABITANTS));
-  const examens = [...listeEducation(education), ...listeEcoles(ecoles)].map(dePage('/education'));
+  const examens = [...listeEducation(education, cout.ecole), ...listeEcoles(ecoles)].map(dePage('/education'));
   const argent = listeEconomie(economie).map(dePage('/economie'));
   const emplois = listeTravail(travail).map(dePage('/travail'));
   const voisinage = listeQuartier({ quartier, aPied }).map(dePage('/quartier'));
-  const duFAMILLE = listeFamille({ famille, ecole: cout.ecole }).map(dePage('/famille'));
+  const duFAMILLE = listeFamille(famille).map(dePage('/famille'));
   const duSOINS = listeSeSoigner(soins).map(dePage('/se-soigner'));
   const duSECURITE = listeSecurite(securite).map(dePage('/securite'));
   const duMETROPOLES = listeGrandesVilles(metropoles).map(dePage('/grandes-villes'));

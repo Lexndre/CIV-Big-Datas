@@ -16,9 +16,10 @@ import { Preuve } from '../Preuve';
 import { lireNombre, Quantite } from '../Quantite';
 import { sourcesDeLEducation } from '../sources';
 import { Ecoles } from './Ecoles';
+import { PrixAnnee } from './PrixAnnee';
 import styles from './Education.module.css';
 
-const preparer = async () => ({ education: await charger('education'), ecoles: await charger('ecoles') });
+const preparer = async () => ({ education: await charger('education'), ecoles: await charger('ecoles'), cout: await charger('cout-de-la-vie') });
 
 let lecture: ReturnType<typeof preparer> | null = null;
 
@@ -167,15 +168,16 @@ function Directions(education: Donnees) {
 }
 
 export default function Education() {
-  const { education: donnees, ecoles } = use(lire());
+  const { education: donnees, ecoles, cout } = use(lire());
   const [params] = useSearchParams();
   const annee = params.get('annee');
   return (
     <PageSujet
       id="education"
       titre={`Combien réussissent à l'école${INSECABLE}?`}
-      phrase={"Du CP1 au bac\u00a0: les examens depuis 1960, les écoles et les élèves."}
+      phrase={"Du CP1 au bac\u00a0: le prix d'une année, les examens depuis 1960, les écoles et les élèves."}
       sommaire={[
+        ['prix-annee', "Le prix d'une année"],
         ['annee', 'Les examens'],
         ['direction', 'Ta direction'],
         ['ecoles', 'Écoles et élèves'],
@@ -184,6 +186,9 @@ export default function Education() {
       voisines={['etudes', 'cout-de-la-vie', 'famille']}
       methode={
         <>
+          <p>
+            <b>Le prix d'une année</b>{INSECABLE}: au collège, une seule valeur par ligne, vue en ligne ou dans la presse, avec les huit manuels de 6e et de 5e. Pour les autres écoles, ce sont les totaux donnés par quelques parents d'Abidjan à l'AIP en septembre 2026{INSECABLE}: un ordre de grandeur, pas une moyenne.
+          </p>
           <p>
             <b>Taux de réussite</b>{INSECABLE}: le nombre d'admis divisé par le nombre d'élèves présents à l'examen. Ceux qui se sont inscrits sans venir ne comptent pas.
           </p>
@@ -219,8 +224,11 @@ export default function Education() {
           </p>
         </>
       }
-      sources={sourcesDeLEducation(donnees, ecoles)}
+      sources={sourcesDeLEducation(donnees, ecoles, cout)}
     >
+      <Rangee>
+        <PrixAnnee education={donnees} ecole={cout.ecole} />
+      </Rangee>
       <Rangee>
         <Annee key={annee} {...donnees} depart={annee} />
       </Rangee>

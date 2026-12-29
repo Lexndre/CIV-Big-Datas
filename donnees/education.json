@@ -869,5 +869,45 @@
     "etablissements": 691,
     "eleves": 153099,
     "filles": 72018
+  },
+  "ecolage": {
+    "debut": "2026-09",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "Koaci, les frais d'écolage dans le privé",
+        "adresse": "https://www.koaci.com/article/2026/09/11/cote-divoire/societe/cote-divoire-rentree-scolaire-2026-2027-les-frais-decolage-flambent-dans-les-etablissements-prives-les-parents-deleves-grognent-et-demandent-des-comptes-a-letat_200426.html",
+        "date": "2026-09-11"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "prix": [
+      50000,
+      90000
+    ],
+    "souvent": 80000,
+    "avant": 70000,
+    "inscription": 3000
+  },
+  "annee_ecole": {
+    "debut": "2026-09",
+    "fin": null,
+    "sources": [
+      {
+        "nom": "AIP, le budget des parents à la rentrée",
+        "adresse": "https://www.aip.ci/cote-divoire-aip-rentree-scolaire-2026-2027-entre-calculs-et-sacrifices-le-quotidien-des-parents-reportage/",
+        "date": "2026-09"
+      }
+    ],
+    "fiabilite": "C",
+    "collecte_le": "2026-12-29",
+    "verifie_le": null,
+    "primaire_public": 50000,
+    "primaire_prive": 200000,
+    "fournitures_primaire": 25000,
+    "college_prive": 500000,
+    "transport": 30000
   }
 }

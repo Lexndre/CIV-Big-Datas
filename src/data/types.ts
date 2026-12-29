@@ -853,6 +853,10 @@ export interface Education {
   universite: PreuvePrix & { secours: number; niveaux: { id: string; nom: string; inscription: number; bourse: number }[]; faculte: { nom: string; prix: Intervalle }[]; prive: Intervalle; boursiers: number };
   bourse_scolaire: PreuvePrix & { montant: number };
   technique: PreuvePrix & { etablissements: number; eleves: number; filles: number };
+  /** Un élève placé par l'État dans un collège privé. */
+  ecolage: PreuvePrix & { prix: Intervalle; souvent: number; avant: number; inscription: number };
+  /** Ce que des parents disent payer pour l'année. `primaire_prive` : inscription et scolarité. `college_prive` : tout, au moins. `transport` : le car, par mois. */
+  annee_ecole: PreuvePrix & { primaire_public: number; primaire_prive: number; fournitures_primaire: number; college_prive: number; transport: number };
 }
 
 export interface EcolesNiveau {
@@ -1433,8 +1437,6 @@ export interface Famille {
   /** `morgue` : par jour. `familles` : deux familles, « plus de ». */
   funerailles: PreuvePrix & { morgue: number; familles: [number, number] };
   village: PreuvePrix & { lieu: string; minimum: number; cercueil: Intervalle; plus_tard: number };
-  /** Un élève placé par l'État dans un collège privé. */
-  ecolage: PreuvePrix & { prix: Intervalle; souvent: number; avant: number; inscription: number };
   /** Le souci d'argent numéro un. */
   inquietude: PreuvePrix & { ecole: number; sante: number; mois: number; commerce: number; vieillesse: number };
 }

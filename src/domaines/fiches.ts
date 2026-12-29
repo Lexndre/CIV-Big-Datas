@@ -146,6 +146,48 @@ export const SERIES: readonly Serie[] = [
     },
     mots: 'maladie maladies symptômes signes soigner',
   },
+  {
+    id: 'concours',
+    nom: 'Les concours, un par un',
+    tous: 'Tous les concours',
+    page: 'concours',
+    chemin: '/concours',
+    ancre: 'fiches',
+    faits: ['Qui peut le passer', 'Ce que ça coûte', 'Places et candidats'],
+    filtre: {
+      nom: 'Une sorte de concours',
+      parametre: 'sorte',
+      groupes: [
+        { id: 'etat', nom: 'Les bureaux de l’État' },
+        { id: 'uniforme', nom: 'Les corps habillés' },
+        { id: 'soigner', nom: 'Soigner' },
+        { id: 'enseigner', nom: 'Enseigner' },
+        { id: 'ecole', nom: 'Les grandes écoles' },
+      ],
+    },
+    mots: 'concours examen entrée inscription',
+  },
+  {
+    id: 'filieres',
+    nom: 'Après le bac, filière par filière',
+    tous: 'Toutes les filières',
+    page: 'etudes',
+    chemin: '/etudes',
+    ancre: 'filieres',
+    faits: ['Combien d’années', 'Quel bac', 'Où ça mène'],
+    filtre: {
+      nom: 'Une sorte d’études',
+      parametre: 'sorte',
+      groupes: [
+        { id: 'court', nom: 'Deux ans, le BTS' },
+        { id: 'droit', nom: 'Droit et économie' },
+        { id: 'lettres', nom: 'Lettres et société' },
+        { id: 'sciences', nom: 'Sciences' },
+        { id: 'sante', nom: 'Santé' },
+      ],
+    },
+    mots: 'filière filières études après le bac orientation université licence',
+  },
 ];
 
 /** Une fiche n'ouvre que si on connaît au moins deux de ses trois faits. */

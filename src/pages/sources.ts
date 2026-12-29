@@ -108,12 +108,13 @@ export const sourcesDuTempsDeTrajet = ({ menages, yopougon, autour, pont, attent
     { quoi: "l'attente", sources: [...attente_bus.sources, ...attentes_vues.sources] },
   ]);
 
-export const sourcesDeLEducation = ({ anciennes, sessions, directions }: Education, { annees }: Ecoles) =>
+export const sourcesDeLEducation = ({ anciennes, sessions, directions, ecolage, annee_ecole }: Education, { annees }: Ecoles, { ecole }: CoutDeLaVie) =>
   regrouperSources([
     { quoi: 'les examens depuis 2013', sources: sessions.sources },
     { quoi: 'les directions régionales', sources: directions.sources },
     { quoi: 'les écoles et les élèves', sources: annees.sources },
     { quoi: 'les examens de 1960 à 2012', sources: anciennes.sources },
+    { quoi: "le prix d'une année d'école", sources: [...annee_ecole.sources, ...ecolage.sources, ...ecole.sources] },
   ]);
 
 export const sourcesDesEtudes = ({ universite, bourse_scolaire, technique }: Education, { lire }: Ecoles, { chambre }: CoutDeLaVie) =>
@@ -213,7 +214,7 @@ export const sourcesDuQuartier = (q: Quartier, aPied: APied, courant: Logement['
     { quoi: 'les réseaux', sources: q.reseau.sources },
   ]);
 
-export const sourcesDeLaFamille = (f: Famille, ecole: CoutDeLaVie['ecole'], smig: PrixOfficiels['smig']) =>
+export const sourcesDeLaFamille = (f: Famille, smig: PrixOfficiels['smig']) =>
   regrouperSources([
     { quoi: "la tontine, l'aide et les coups durs", sources: f.tontine.sources },
     { quoi: 'les tontines perdues', sources: f.pertes.sources },
@@ -222,7 +223,6 @@ export const sourcesDeLaFamille = (f: Famille, ecole: CoutDeLaVie['ecole'], smig
     { quoi: 'la fête', sources: f.fete.sources },
     { quoi: 'le baptême', sources: f.bapteme.sources },
     { quoi: 'les funérailles', sources: [...f.funerailles.sources, ...f.village.sources] },
-    { quoi: 'la rentrée', sources: [...ecole.sources, ...f.ecolage.sources] },
     { quoi: 'le SMIG', sources: smig.sources },
   ]);
 

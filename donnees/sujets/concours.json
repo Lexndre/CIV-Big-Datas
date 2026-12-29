@@ -1,0 +1,178 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "bilan": {
+      "nom": "Koaci, bilan des concours de 2025",
+      "adresse": "https://www.koaci.com/article/2026/03/06/cote-divoire/societe/cote-divoire-concours-administratifs-le-dg-de-la-fonction-publique-revele-707-admis-epingles-pour-des-faux-diplomes-et-rassure-sur-la-credibilite-du-processus_194881.html",
+      "date": "2026-03-06"
+    },
+    "ecrits": {
+      "nom": "AllAfrica, les écrits de juin 2026",
+      "adresse": "https://fr.allafrica.com/stories/202606270169.html",
+      "date": "2026-06-27"
+    },
+    "ouvert": {
+      "nom": "Koaci, les concours ouverts en 2026",
+      "adresse": "https://www.koaci.com/article/2026/03/11/cote-divoire/societe/cote-divoire-plus-de-400-concours-ouverts-en-2026-anne-ouloto-les-concours-administratifs-ne-sachetent-pas-ils-se-meritent_195021.html",
+      "date": "2026-03-11"
+    },
+    "frais": {
+      "nom": "AllAfrica, les frais des concours administratifs",
+      "adresse": "https://fr.allafrica.com/stories/202603240586.html",
+      "date": "2026-03-24"
+    },
+    "cafop": {
+      "nom": "Koaci, le concours du CAFOP",
+      "adresse": "https://www.koaci.com/article/2026/04/13/cote-divoire/societe/cote-divoire-concours-direct-dentree-dans-les-cafop-session-2026-67803-candidats-en-lice_195774.html",
+      "date": "2026-04-13"
+    },
+    "faux": {
+      "nom": "AllAfrica, les faux recrutements des Eaux et Forêts",
+      "adresse": "https://fr.allafrica.com/stories/202601310053.html",
+      "date": "2026-01-31"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "page": {
+    "titre": "Quels concours passer, et à quelles conditions ?",
+    "phrase": "Qui peut se présenter, ce que ça coûte, et combien de places il y a.",
+    "voisines": ["etudes", "travail", "demarches"]
+  },
+  "methode": [
+    ["Les candidats et les admis", "les chiffres viennent du ministère de la Fonction publique, repris par la presse. Les admis de 2025 sont donnés sous réserve de contrôle."],
+    ["Les fiches", "les conditions sont celles de la dernière session connue, presque toujours 2026. Elles peuvent changer : seul le communiqué de l’année fait foi."],
+    ["Ce qui manque", "le nombre d’admis concours par concours, et le prix de la visite médicale pour plusieurs écoles."]
+  ],
+  "parties": [
+    {
+      "id": "en-chiffres",
+      "titre": "Les concours en chiffres",
+      "blocs": [
+        {
+          "id": "candidatures",
+          "titre": "Combien passent les concours de l’État",
+          "gros": {
+            "valeur": "168 580",
+            "phrase": "candidatures pour la session de 2026, dans 459 concours."
+          },
+          "texte": "Une même personne peut compter plusieurs fois : on peut passer plus d’un concours.",
+          "lignes": [
+            ["Concours ouverts en 2025", "590"],
+            ["Centres d’écrit en 2026", "419"],
+            ["Début des écrits", "fin juin 2026"]
+          ],
+          "mots": "combien de candidats concours fonction publique",
+          "fiabilite": "C",
+          "debut": "2026-06",
+          "sources": ["ecrits", "ouvert"]
+        },
+        {
+          "id": "admis",
+          "titre": "Combien réussissent",
+          "gros": {
+            "valeur": "48 353",
+            "phrase": "admis à la session de 2025, sur 142 863 candidats."
+          },
+          "calcul": {
+            "phrase": "Soit {r} admis pour 100 candidats, avec ceux qui travaillent déjà pour l’État et veulent monter en grade.",
+            "compte": "48353 / 142863 * 100"
+          },
+          "lignes": [
+            ["Concours pour entrer", "213"],
+            ["Concours pour monter en grade", "377"]
+          ],
+          "mots": "taux de réussite concours chances",
+          "debut": "2025",
+          "sources": ["bilan"]
+        },
+        {
+          "id": "par-place",
+          "titre": "Devenir instituteur : combien pour une place",
+          "gros": {
+            "valeur": "67 803",
+            "phrase": "candidats au CAFOP en 2026, pour 7 000 places."
+          },
+          "calcul": {
+            "phrase": "Soit {r1} candidats pour une place.",
+            "compte": "67803 / 7000"
+          },
+          "parts": {
+            "titre": "Les candidats de 2026",
+            "unite": "%",
+            "max": 100,
+            "lignes": [
+              ["Filles", 56.05],
+              ["Garçons", 43.95]
+            ]
+          },
+          "lignes": [
+            ["Candidats en 2025", "62 955"]
+          ],
+          "mots": "cafop instituteur places candidats",
+          "debut": "2026-04",
+          "sources": ["cafop"]
+        }
+      ]
+    },
+    {
+      "id": "se-preparer",
+      "titre": "S’inscrire sans se tromper",
+      "blocs": [
+        {
+          "id": "regles",
+          "titre": "Ce qui a changé en 2026",
+          "lignes": [
+            ["Âge limite, catégories D à A3", "42 ans, au lieu de 40"],
+            ["Âge limite, catégorie A4 et plus", "47 ans, au lieu de 45"],
+            ["Inscriptions", "du 16 mars au 30 avril"],
+            ["Où écrire", "dix villes"]
+          ],
+          "texte": "Abidjan, Abengourou, Bondoukou, Bouaké, Daloa, Gagnoa, Korhogo, Man, San-Pédro et Yamoussoukro. Les dates changent chaque année : attends le communiqué.",
+          "mots": "âge limite concours fonction publique date inscription",
+          "debut": "2026-03",
+          "sources": ["ouvert"]
+        },
+        {
+          "id": "dossier",
+          "titre": "Prépare ton dossier en avance",
+          "etapes": ["Demande un extrait de naissance récent.", "Garde ta carte d’identité valide.", "Fais légaliser ton diplôme.", "Demande ton casier judiciaire au dernier moment : il ne vaut que quelques mois.", "Inscris-toi sur le site officiel et garde le reçu.", "Note la date de la visite médicale et celle des écrits."],
+          "lien": ["Combien coûte chaque papier", "/demarches"],
+          "mots": "pièces dossier concours casier judiciaire",
+          "sources": ["frais", "cafop"]
+        },
+        {
+          "id": "faux-diplomes",
+          "titre": "Un faux diplôme se voit",
+          "gros": {
+            "valeur": "707",
+            "phrase": "faux diplômes trouvés chez des admis, de 2022 à 2024."
+          },
+          "parts": {
+            "titre": "Par année",
+            "unite": "",
+            "lignes": [
+              ["2022", 208],
+              ["2023", 380],
+              ["2024", 119]
+            ]
+          },
+          "mots": "faux diplôme fraude concours",
+          "debut": "2024",
+          "texte": "Le contrôle se fait après le concours. Un admis peut tout perdre.",
+          "sources": ["bilan"]
+        },
+        {
+          "id": "arnaques",
+          "titre": "Personne ne peut te vendre une place",
+          "texte": ["Un « couloir », une liste cachée, un recrutement annoncé sur WhatsApp : ce sont les pièges les plus courants.", "En janvier 2026, les Eaux et Forêts ont dû démentir un faux recrutement. Un vrai concours est annoncé par un communiqué signé, et se paie seulement en ligne, au Trésor."],
+          "mots": "arnaque concours couloir faux recrutement",
+          "debut": "2026-01",
+          "sources": ["ouvert", "faux"]
+        }
+      ]
+    }
+  ]
+}

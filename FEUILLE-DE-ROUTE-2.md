@@ -546,7 +546,7 @@ Voici, partie par partie, les chiffres que le site montrera. La page « Toutes l
 | 3.1 | Réussite au bac par lycée | établissement | à chercher |
 | 3.2 | Nombre d'écoles, de collèges et de lycées | région, commune, public et privé | **20 475** (écoles primaires, 2024-2025) |
 | 3.3 | Élèves en maternelle | pays, région | **302 232** (2024-2025) |
-| 3.4 | Coût d'une année d'école, tout compris | primaire, collège, lycée, public et privé | à calculer |
+| 3.4 | Coût d'une année d'école, tout compris | primaire, collège, public et privé | **50 000 F** dans le primaire public, **plus de 500 000 F** au collège privé |
 | 3.4 | Prix d'une rentrée en 6e publique | pays | **46 000 F** |
 | 3.5 | Diplômés qui ont un emploi un an après | filière, école | à chercher |
 | 3.6 | Étudiants | université, filière, sexe | à chercher |
@@ -1514,6 +1514,8 @@ Puis le **chantier 38**, la grande relecture, et le **chantier 17**, la mise en 
 | 4 | **Coût de la vie** ; **Vivre avec le SMIG** | 4.4 Le budget d'un foyer |
 | 5 | **Supermarchés** | 21.8 Les marchés |
 
+**Fait le 29 décembre 2026**, étapes 1, 2 et 3 : la page « Plats et recettes » ouvre avec seize recettes, et le prix de la marmite pour six se refait avec les prix du marché de chaque ville. « Les prix » suit sept produits à Abidjan, de 2012 à 2024, et l'essence depuis 2022. « Manger et boire » dit ce que le pays achète dehors en riz et en poisson. **Étape 4** : le budget d'un foyer était déjà fait, dans « Vivre avec le SMIG » et « Coût de la vie ». Il manque encore la recette de l'attoukpou et du cococha, une deuxième source pour les plats, et l'**étape 5**, les marchés : personne ne publie leur liste, il faut les relever.
+
 **Ton rôle** : relever des prix, et corriger les recettes.  
 **Fini quand** : seize plats ont une recette et un prix pour six personnes, et cinq produits ont leur prix sur dix ans.
 
@@ -1524,6 +1526,8 @@ Puis le **chantier 38**, la grande relecture, et le **chantier 17**, la mise en 
 | 1 | **École et examens** | 3.2 Les établissements ★ ; 3.4 Le vrai prix de l'école ★ |
 | 2 | **Études et formation** | 3.5 S'orienter ★ ; 3.7 Apprendre un métier ★ |
 | 3 | **Concours** (nouvelle) | 3.8 Les concours |
+
+**Fait le 29 décembre 2026** : « Concours » ouvre avec 14 fiches et sept blocs. « École et examens » calcule une année entière, du primaire public au collège privé, avec le repas, le transport et les cours de maison de chacun ; la rentrée a quitté « Famille » pour s'y installer. « Études et formation » gagne 23 filières et ce qui change pour le BTS en 2027. Il manque la liste des écoles avec leur adresse (3.2), l'emploi des diplômés, et trois concours dont on ne connaît que l'âge : l'ENSOA, l'EMPT et l'INFJ.
 
 **Ton rôle** : dire quels frais manquent dans le vrai prix de l'école.  
 **Fini quand** : une famille peut calculer le prix d'une année d'école, et dix filières ont leur fiche.

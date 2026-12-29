@@ -1,0 +1,607 @@
+{
+  "debut": "2026",
+  "fin": null,
+  "sources": {
+    "fp": {
+      "nom": "AllAfrica, les frais des concours administratifs",
+      "adresse": "https://fr.allafrica.com/stories/202603240586.html",
+      "date": "2026-03-24"
+    },
+    "ouvert": {
+      "nom": "Koaci, les concours ouverts en 2026",
+      "adresse": "https://www.koaci.com/article/2026/03/11/cote-divoire/societe/cote-divoire-plus-de-400-concours-ouverts-en-2026-anne-ouloto-les-concours-administratifs-ne-sachetent-pas-ils-se-meritent_195021.html",
+      "date": "2026-03-11"
+    },
+    "ecrits": {
+      "nom": "AllAfrica, les écrits de juin 2026",
+      "adresse": "https://fr.allafrica.com/stories/202606270169.html",
+      "date": "2026-06-27"
+    },
+    "cafop": {
+      "nom": "Koaci, le concours du CAFOP",
+      "adresse": "https://www.koaci.com/article/2026/04/13/cote-divoire/societe/cote-divoire-concours-direct-dentree-dans-les-cafop-session-2026-67803-candidats-en-lice_195774.html",
+      "date": "2026-04-13"
+    },
+    "ena": {
+      "nom": "AllAfrica, le concours de l’ENA",
+      "adresse": "https://fr.allafrica.com/stories/202603310399.html",
+      "date": "2026-03-31"
+    },
+    "enag": {
+      "nom": "ErooambaHub, guide du concours de l’ENA",
+      "adresse": "https://erooamba.com/posts/concours-ena-cote-ivoire-2026",
+      "date": "2026"
+    },
+    "ecoles": {
+      "nom": "ErooambaHub, frais 2026-2027",
+      "adresse": "https://erooamba.com/posts/frais-scolarite-universites-ecoles-cote-ivoire-2026-2027",
+      "date": "2026-12"
+    },
+    "police": {
+      "nom": "Guide du fonctionnaire, le concours de police",
+      "adresse": "https://guidedufonctionnaire.com/concours-police-cote-divoire/",
+      "date": "2026-12"
+    },
+    "gend": {
+      "nom": "AllAfrica, le concours de la gendarmerie",
+      "adresse": "https://fr.allafrica.com/stories/202603290088.html",
+      "date": "2026-03-29"
+    },
+    "gendg": {
+      "nom": "Guide du fonctionnaire, le concours de la gendarmerie",
+      "adresse": "https://guidedufonctionnaire.com/concours-gendarmerie-2026-en-cote-divoire/",
+      "date": "2026-04"
+    },
+    "eaux": {
+      "nom": "Koaci, le concours des Eaux et Forêts",
+      "adresse": "https://www.koaci.com/index.php/article/2026/03/17/cote-divoire/societe/cote-divoire-lancement-du-concours-direct-de-recrutement-des-eleves-sous-officiers-des-eaux-et-forets-tous-les-details_195126.html",
+      "date": "2026-03-17"
+    },
+    "douane": {
+      "nom": "Kamerpower, le concours des douanes",
+      "adresse": "https://kamerpower.com/fr/concours-direct-agent-dencadrement-des-douanes-mpf-ci/",
+      "date": "2026"
+    },
+    "infas": {
+      "nom": "Koaci, le concours de l’INFAS",
+      "adresse": "https://www.koaci.com/article/2026/08/18/cote-divoire/sante/cote-divoire-161917-candidats-a-lassaut-des-epreuves-ecrites-du-concours-de-linfas-session-2026_199665.html",
+      "date": "2026-08-18"
+    },
+    "infas2": {
+      "nom": "YOP L-FRII, inscriptions à l’INFAS",
+      "adresse": "https://yop.l-frii.com/formations/cote-divoire-concours-directs-dentree-a-linfas-session-2026-ouverture-des-inscriptions/",
+      "date": "2026-05"
+    },
+    "cafop2": {
+      "nom": "YOP L-FRII, inscriptions au CAFOP",
+      "adresse": "https://yop.l-frii.com/formations/cote-divoire-ouverture-des-inscriptions-pour-les-concours-dentree-dans-les-cafop-ia-session-2026/",
+      "date": "2025-12"
+    },
+    "inphb": {
+      "nom": "YOP L-FRII, le concours de l’INP-HB",
+      "adresse": "https://yop.l-frii.com/formations/cote-divoire-concours-ingenieur-inp-hb-session-2026/",
+      "date": "2026-02"
+    },
+    "insfs": {
+      "nom": "AllAfrica, le concours de l’INSFS",
+      "adresse": "https://fr.allafrica.com/stories/202605110643.html",
+      "date": "2026-05-11"
+    },
+    "insfs2": {
+      "nom": "AllAfrica, les filières de l’INSFS",
+      "adresse": "https://fr.allafrica.com/stories/202605020154.html",
+      "date": "2026-05-02"
+    },
+    "infpa": {
+      "nom": "AllAfrica, le concours de l’INFPA",
+      "adresse": "https://fr.allafrica.com/stories/202609210882.html",
+      "date": "2026-09-21"
+    },
+    "insaac": {
+      "nom": "YOP L-FRII, le concours de l’INSAAC",
+      "adresse": "https://yop.l-frii.com/formations/cote-divoire-ouverture-des-concours-dentree-a-linstitut-national-superieur-des-arts-et-de-laction-culturelle-insaac-au-titre-de-lannee-academique-2025-2026-inscription-en-ligne/",
+      "date": "2025-06"
+    }
+  },
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "fiches": [
+    {
+      "id": "fonction-publique",
+      "nom": "Fonction publique",
+      "phrase": "Les concours des ministères : du secrétaire à l’administrateur.",
+      "groupe": "etat",
+      "mots": "administration ministère fonctionnaire état concours administratifs",
+      "faits": [
+        {
+          "valeur": "Selon le diplôme du poste",
+          "detail": "jusqu’à 42 ans, ou 47 ans pour les grades les plus hauts"
+        },
+        {
+          "valeur": "31 000 F",
+          "detail": "23 500 F d’inscription et 7 500 F de kit numérique"
+        },
+        {
+          "valeur": "168 580 candidatures",
+          "detail": "pour 459 concours, en 2026"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les dates de la dernière fois",
+          "lignes": [
+            ["Inscriptions", "du 16 mars au 30 avril 2026"],
+            ["Écrits", "à partir du 27 juin 2026"]
+          ]
+        },
+        {
+          "titre": "Où s’inscrire",
+          "texte": "Seulement en ligne, sur fonctionpublique.gouv.ci. La photo se fait dans une direction régionale de la Fonction publique."
+        }
+      ],
+      "sources": ["fp", "ouvert", "ecrits"]
+    },
+    {
+      "id": "ena",
+      "nom": "ENA, l’école d’administration",
+      "phrase": "Pour devenir cadre de l’État : préfecture, impôts, trésor, diplomatie.",
+      "groupe": "etat",
+      "mots": "administrateur préfet trésor impôts inspecteur école nationale administration",
+      "faits": [
+        {
+          "valeur": "Un bac + 4 ou + 5",
+          "detail": "de 18 à 43 ans, pour le cycle supérieur"
+        },
+        {
+          "valeur": "37 500 F",
+          "detail": "27 500 F d’inscription et 10 000 F de cours obligatoires"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Les dates de la dernière fois",
+          "lignes": [
+            ["Inscriptions", "du 16 mars au 30 avril 2026"],
+            ["Entrée", "en 2027"]
+          ]
+        },
+        {
+          "titre": "Les autres cycles",
+          "lignes": [
+            ["Cycle moyen supérieur", "licence, BTS ou DUT, et le bac"],
+            ["Cycle moyen", "le bac, selon un guide"]
+          ],
+          "sources": ["enag"]
+        },
+        {
+          "titre": "La formation",
+          "texte": "Vingt-deux mois, entre cours et stages. Un guide dit la scolarité gratuite.",
+          "sources": ["ecoles"]
+        }
+      ],
+      "sources": ["ena"]
+    },
+    {
+      "id": "police",
+      "nom": "Police nationale",
+      "phrase": "Le concours le plus ouvert est celui des sous-officiers, avec le BEPC.",
+      "groupe": "uniforme",
+      "mots": "policier commissaire officier sous-officier corps habillé",
+      "faits": [
+        {
+          "valeur": "Le BEPC",
+          "detail": "de 18 à 26 ans pour être sous-officier"
+        },
+        null,
+        {
+          "valeur": "4 404 élèves",
+          "detail": "ont prêté serment en juillet 2026"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Le corps",
+          "lignes": [
+            ["Taille, hommes", "1,65 m au moins"],
+            ["Taille, femmes", "1,60 m au moins"],
+            ["Vue", "8 sur 10 à chaque œil, sans lunettes"]
+          ]
+        },
+        {
+          "titre": "Avec un autre diplôme",
+          "texte": "Le bac ou le BTS ouvre le concours des officiers."
+        },
+        {
+          "titre": "Le prochain",
+          "texte": "En décembre 2026, aucun concours pour entrer n’était encore annoncé."
+        }
+      ],
+      "sources": ["police"]
+    },
+    {
+      "id": "gendarmerie",
+      "nom": "Gendarmerie nationale",
+      "phrase": "Des militaires qui protègent les villages, les routes et les villes.",
+      "groupe": "uniforme",
+      "mots": "gendarme corps habillé militaire",
+      "faits": [
+        {
+          "valeur": "Le BEPC",
+          "detail": "de 18 à 25 ans"
+        },
+        {
+          "valeur": "10 000 F",
+          "detail": "puis 70 000 F de visite médicale, seulement si tu réussis l’écrit"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Les dates de la dernière fois",
+          "lignes": [
+            ["Inscriptions", "du 30 mars au 19 avril 2026"],
+            ["Où", "defense.ciconcours.net"]
+          ]
+        },
+        {
+          "titre": "La formation",
+          "texte": "Deux ans à l’école, à Abidjan ou à Toroguhé, logé, nourri et payé.",
+          "sources": ["gendg"]
+        }
+      ],
+      "sources": ["gend", "gendg"]
+    },
+    {
+      "id": "eaux-et-forets",
+      "nom": "Eaux et Forêts",
+      "phrase": "Des sous-officiers qui protègent la forêt, l’eau et les animaux.",
+      "groupe": "uniforme",
+      "mots": "garde forestier forêt environnement corps habillé",
+      "faits": [
+        {
+          "valeur": "Le BEPC",
+          "detail": "de 18 à 30 ans"
+        },
+        {
+          "valeur": "15 000 F",
+          "detail": "10 000 F d’inscription, 2 500 F de pochette et 2 500 F de photos"
+        },
+        {
+          "valeur": "750 places",
+          "detail": "en 2026"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Le dossier",
+          "texte": "Il se remplit en ligne, puis se dépose à Sebroko, à Attécoubé."
+        },
+        {
+          "titre": "Attention",
+          "texte": "Une taille minimale est demandée. Regarde le communiqué avant de payer."
+        }
+      ],
+      "sources": ["eaux"]
+    },
+    {
+      "id": "douanes",
+      "nom": "Agent d’encadrement des douanes",
+      "phrase": "Contrôler ce qui entre dans le pays et ce qui en sort.",
+      "groupe": "uniforme",
+      "mots": "douanier douane corps habillé frontière port",
+      "faits": [
+        {
+          "valeur": "Le BEPC",
+          "detail": "de 18 à 40 ans"
+        },
+        {
+          "valeur": "30 500 F",
+          "detail": "23 500 F d’inscription, 3 000 F de pochette, 2 000 F de photos et 2 000 F de déclaration"
+        },
+        {
+          "valeur": "50 places",
+          "detail": "en 2026"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Comment s’inscrire",
+          "texte": "Sur le site de la Fonction publique, comme les autres concours administratifs."
+        },
+        {
+          "titre": "À vérifier",
+          "texte": "Ces montants viennent d’un site privé qui recopie le communiqué. Regarde le texte officiel avant de payer."
+        }
+      ],
+      "sources": ["douane"]
+    },
+    {
+      "id": "infas",
+      "nom": "INFAS, infirmiers et sages-femmes",
+      "phrase": "L’école publique qui forme infirmiers, sages-femmes et techniciens de santé.",
+      "groupe": "soigner",
+      "mots": "infirmier infirmière sage-femme maïeuticien aide-soignant auxiliaire santé laboratoire",
+      "faits": [
+        {
+          "valeur": "Le bac, ou le BEPC",
+          "detail": "le bac pour infirmier et sage-femme, le BEPC pour auxiliaire de santé"
+        },
+        {
+          "valeur": "40 000 F",
+          "detail": "12 000 F de concours et 28 000 F de visite médicale et de kit"
+        },
+        {
+          "valeur": "161 917 candidats",
+          "detail": "en 2026"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Les plus demandés",
+          "lignes": [
+            ["Soins infirmiers", "70 709 candidats"],
+            ["Auxiliaires de santé", "37 442"],
+            ["Sages-femmes et maïeuticiens", "34 511"],
+            ["Biologie médicale", "9 291"]
+          ],
+          "sources": ["infas"]
+        },
+        {
+          "titre": "Une fois admis",
+          "lignes": [
+            ["Durée", "trois ans"],
+            ["Première année", "133 000 F"],
+            ["Bourse", "49 500 F par mois"]
+          ],
+          "sources": ["ecoles"]
+        },
+        {
+          "titre": "Les dates de la dernière fois",
+          "lignes": [
+            ["Inscriptions", "du 2 juin au 15 juillet 2026"],
+            ["Écrits", "à partir du 18 août 2026"]
+          ]
+        }
+      ],
+      "sources": ["infas", "infas2", "ecoles"]
+    },
+    {
+      "id": "cafop",
+      "nom": "CAFOP, devenir instituteur",
+      "phrase": "Le concours pour enseigner à l’école primaire.",
+      "groupe": "enseigner",
+      "mots": "instituteur institutrice maître école primaire enseignant instituteur adjoint",
+      "faits": [
+        {
+          "valeur": "Le BEPC",
+          "detail": "de 18 à 38 ans"
+        },
+        {
+          "valeur": "10 000 F",
+          "detail": "sans la visite médicale"
+        },
+        {
+          "valeur": "67 803 candidats",
+          "detail": "pour 7 000 places, en 2026"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Avant de t’inscrire",
+          "etapes": ["Fais vérifier ton BEPC par la poste.", "Paie et passe la visite médicale.", "Paie les 10 000 F au Trésor public.", "Remplis ton dossier sur le site de la DECO et choisis trois régions.", "Dépose le tout à la direction régionale de l’éducation."],
+          "sources": ["cafop2"]
+        },
+        {
+          "titre": "Tu t’engages",
+          "texte": "Une fois admis, tu signes pour dix ans au service de l’État.",
+          "sources": ["cafop2"]
+        },
+        {
+          "titre": "Les dates de la dernière fois",
+          "lignes": [
+            ["Préinscription", "du 8 décembre 2025 au 13 février 2026"],
+            ["Écrits", "le 11 avril 2026"]
+          ]
+        }
+      ],
+      "sources": ["cafop", "cafop2"]
+    },
+    {
+      "id": "insfs",
+      "nom": "INSFS, le social et la petite enfance",
+      "phrase": "Pour devenir éducateur spécialisé ou éducateur de maternelle.",
+      "groupe": "enseigner",
+      "mots": "éducateur spécialisé préscolaire maternelle assistant social travail social",
+      "faits": [
+        {
+          "valeur": "Selon le métier choisi",
+          "detail": "quatre formations, de l’adjoint à l’éducateur"
+        },
+        {
+          "valeur": "33 000 F",
+          "detail": "la visite médicale, une seule fois pour tous les concours"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Les métiers",
+          "lignes": [
+            ["Petite enfance", "éducateur préscolaire, ou adjoint"],
+            ["Handicap et difficultés", "éducateur spécialisé, ou maître d’éducation spécialisée"]
+          ],
+          "sources": ["insfs2"]
+        },
+        {
+          "titre": "Les dates de la dernière fois",
+          "lignes": [
+            ["Préinscriptions", "du 11 mai au 4 septembre 2026"],
+            ["Où", "infs-ci.org"]
+          ]
+        }
+      ],
+      "sources": ["insfs", "insfs2"]
+    },
+    {
+      "id": "inp-hb",
+      "nom": "INP-HB, les ingénieurs",
+      "phrase": "La grande école d’ingénieurs de Yamoussoukro.",
+      "groupe": "ecole",
+      "mots": "ingénieur yamoussoukro inphb polytechnique mines agronomie travaux publics",
+      "faits": [
+        {
+          "valeur": "Une prépa, un DTS ou une licence",
+          "detail": "25 ans au plus"
+        },
+        {
+          "valeur": "24 000 F",
+          "detail": "20 000 F par concours, 3 000 F de dossier et 1 000 F de photo"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Juste après le bac",
+          "texte": "Un autre concours ouvre les classes préparatoires et les techniciens supérieurs, à 15 000 F par concours.",
+          "sources": ["ecoles"]
+        },
+        {
+          "titre": "Les dates de la dernière fois",
+          "lignes": [
+            ["Préinscriptions", "du 23 février au 23 mars 2026"],
+            ["Où", "inphb.ci"]
+          ]
+        }
+      ],
+      "sources": ["inphb", "ecoles"]
+    },
+    {
+      "id": "esatic",
+      "nom": "ESATIC, l’informatique et les réseaux",
+      "phrase": "L’école publique du numérique, à Treichville.",
+      "groupe": "ecole",
+      "mots": "informatique numérique réseaux télécoms programmeur développeur école publique",
+      "faits": [
+        {
+          "valeur": "Le bac",
+          "detail": "ou un bac + 2 à + 4 pour entrer plus haut"
+        },
+        {
+          "valeur": "20 000 F",
+          "detail": "et 5 000 F de dossier si tu entres après un bac + 2"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Une fois admis",
+          "lignes": [
+            ["Inscription, par an", "10 000 F"],
+            ["Scolarité", "payée par l’État, avec une bourse"],
+            ["Internat", "3 500 F par mois"]
+          ]
+        }
+      ],
+      "sources": ["ecoles"]
+    },
+    {
+      "id": "ensea",
+      "nom": "ENSEA, les statistiques",
+      "phrase": "Pour apprendre à compter le pays : statistique et économie.",
+      "groupe": "ecole",
+      "mots": "statisticien économiste maths données ise analyste",
+      "faits": [
+        {
+          "valeur": "Un bac C, D ou E",
+          "detail": "l’école forme aussi des ingénieurs"
+        },
+        {
+          "valeur": "15 000 F",
+          "detail": "par concours"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Les formations",
+          "lignes": [
+            ["Analyste statisticien", "trois ans"],
+            ["Ingénieur statisticien économiste", "quatre ans"],
+            ["Scolarité", "gratuite, avec une bourse de l’État"]
+          ]
+        }
+      ],
+      "sources": ["ecoles"]
+    },
+    {
+      "id": "infpa",
+      "nom": "INFPA, les métiers de la terre",
+      "phrase": "Pour devenir technicien en agriculture, en élevage ou en pêche.",
+      "groupe": "ecole",
+      "mots": "agriculture élevage pêche agronomie agricole technicien bta btsa",
+      "faits": [
+        {
+          "valeur": "Le BEPC ou le bac",
+          "detail": "de 17 à 35 ans"
+        },
+        {
+          "valeur": "20 000 F",
+          "detail": "15 000 F de concours et 5 000 F de pochette"
+        },
+        {
+          "valeur": "650 places",
+          "detail": "300 après le BEPC et 350 après le bac, en 2026"
+        }
+      ],
+      "blocs": [
+        {
+          "titre": "Ce qu’on y apprend",
+          "texte": "Agriculture, élevage et viande, pêche et poisson, machines agricoles, transformation des récoltes, foncier rural."
+        },
+        {
+          "titre": "Les dates de la dernière fois",
+          "lignes": [
+            ["Inscriptions", "du 27 juillet au 28 septembre 2026"],
+            ["Écrits", "le 10 octobre 2026"],
+            ["Résultats", "le 20 octobre 2026"]
+          ]
+        }
+      ],
+      "sources": ["infpa"]
+    },
+    {
+      "id": "insaac",
+      "nom": "INSAAC, les arts et la culture",
+      "phrase": "Musique, théâtre, danse, dessin et métiers de la culture.",
+      "groupe": "ecole",
+      "mots": "art artiste musique théâtre danse beaux-arts dessin culture",
+      "faits": [
+        {
+          "valeur": "Le bac",
+          "detail": "toutes les séries ; une licence ou son égal pour le master"
+        },
+        {
+          "valeur": "25 000 F",
+          "detail": "par concours en licence, 35 000 F en master"
+        },
+        null
+      ],
+      "blocs": [
+        {
+          "titre": "Le bac H",
+          "texte": "Les élèves du lycée artistique d’Abidjan entrent sur dossier, sans repasser les épreuves."
+        },
+        {
+          "titre": "Les dates de la dernière fois",
+          "lignes": [
+            ["Préinscriptions", "du 20 juin au 2 septembre 2025"]
+          ]
+        }
+      ],
+      "sources": ["insaac"],
+      "debut": "2025"
+    }
+  ]
+}
