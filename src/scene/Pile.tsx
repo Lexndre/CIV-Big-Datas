@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { ouvrirFamille } from '../app/menu';
 import { precharger } from '../app/prechargement';
 import { HEROS } from '../contenu/accueil';
 import { CHARGEMENT, ancreFamille, etiquette, type FamilleABord } from '../contenu/chargement';
@@ -72,15 +73,8 @@ export const DecoupesPile = ({ chargement: c, ids }: PileProps) => (
   </>
 );
 
-/** Le temps de voir la caisse s'ouvrir, avant de montrer sa carte. */
+/** Le temps de voir la caisse s'ouvrir, avant d'ouvrir sa famille dans le menu. */
 const OUVERTURE = 480;
-
-/** Amène la carte de la famille à l'écran et lui donne le clavier. */
-function montrerCarte(id: IdFamille, doux: boolean) {
-  const carte = document.getElementById(ancreFamille(id));
-  carte?.scrollIntoView({ block: 'nearest', behavior: doux ? 'smooth' : 'auto' });
-  carte?.focus({ preventScroll: true });
-}
 
 export function Pile({ chargement: c, ids }: PileProps) {
   const [ouverte, setOuverte] = useState<IdFamille | null>(null);
@@ -95,7 +89,7 @@ export function Pile({ chargement: c, ids }: PileProps) {
     for (const s of sujets) precharger(s.chemin);
     setOuverte(id);
     clearTimeout(minuteur.current);
-    minuteur.current = setTimeout(() => montrerCarte(id, doux), doux ? OUVERTURE : 0);
+    minuteur.current = setTimeout(() => ouvrirFamille(id), doux ? OUVERTURE : 0);
   };
 
   /** `fixe` : la caisse suit celle qui la porte, sans balancement à elle. */

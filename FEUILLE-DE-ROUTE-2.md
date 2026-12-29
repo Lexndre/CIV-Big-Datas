@@ -1360,7 +1360,7 @@ On les trouve dans le menu, dans la recherche avant de taper, et sur l'accueil s
 
 ### Décidé après l'étape 3
 
-Ces changements se feront **à la reprise du site**, pas avant.
+Ces changements se font **à la reprise du site**, dans le chantier 18.
 
 **1. Le site s'appelle StatsCi.** Le nom remplace « Ivory Coast Big Data » partout : en haut des pages, dans les onglets du navigateur, dans « À propos », dans la phrase qui dit comment citer les données, dans les exports et dans le README. L'adresse du dépôt ne change pas.
 
@@ -1384,11 +1384,11 @@ Ces changements se feront **à la reprise du site**, pas avant.
 
 | Choix | Les trois chiffres |
 |---|---|
-| Au lycée | La réussite au bac ; le prix d'une rentrée ; la bourse de collège et de lycée |
+| Collège ou lycée | La réussite au bac ; le prix d'une rentrée ; la bourse de collège et de lycée |
 | À la fac | Ce qui manque dans le mois d'un étudiant ; l'inscription et la bourse ; la paie dans la fonction publique |
 | Je cherche un travail | Le chômage à ton âge ; la part de salariés ; la paie en débutant, par secteur |
 | Je travaille | Le SMIG et ce qu'il en reste ; la retenue sur la paie ; la part des trajets dans le salaire |
-| Je me lance | L'argent pour se lancer dans un métier ; ce qui reste par jour ; ce que coûte la patente |
+| Je me lance | L'argent pour se lancer dans un métier ; ce qui reste par jour ; la patente d'un garbadrome |
 
 4. **Le compteur** : ce que le pays a produit depuis qu'on a ouvert la page. C'est notre calcul. Il s'arrête avec le bouton Pause et pour ceux qui ne veulent pas d'animation.
 
@@ -1462,7 +1462,7 @@ Puis le **chantier 38**, la grande relecture, et le **chantier 17**, la mise en 
 
 ### Chantier 18 : le nouveau visage
 
-1. Le nom StatsCi partout, l'accueil sans ses blocs de droite, et le nouvel espace sous « Ouvre les caisses ».
+1. Le nom StatsCi partout, l'accueil sans ses blocs de droite, et le nouvel espace sous « Ouvre les caisses ». **Fait le 29 décembre 2026** : le nom est changé partout, sauf dans la première version du site gardée en référence. L'espace « Et toi, dans tout ça ? » a l'âge, 31 questions (une par jour), cinq situations de trois chiffres et le compteur. Chaque chiffre recopié sur l'accueil est refait par un test à partir de `donnees/`. En attendant le menu B, une caisse ouvre sa famille dans le menu actuel. « Au lycée » est devenu « Collège ou lycée », car la rentrée et la bourse concernent aussi le collège.
 2. Le menu B : sept arrêts, le grand panneau, « Urgences » en haut, et la septième caisse. Toucher une caisse ouvre le panneau de sa famille.
 3. Les pages d'aujourd'hui à leur nouvelle place : quatre changent de nom, trois se joignent à une autre, dix se coupent. Les anciennes adresses continuent de marcher.
 4. Une seule maison par information : les quatre doublons réunis, et le contrôle automatique.

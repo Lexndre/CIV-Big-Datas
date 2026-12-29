@@ -12,15 +12,15 @@ const ECRANS = {
 
 type Ecran = keyof typeof ECRANS;
 
-/** Le menu, les caisses, la phrase d'accueil et les cartes ont changé depuis la maquette, à la demande du porteur du projet.
+/** Le menu, les caisses et la phrase d'accueil ont changé depuis la maquette, les cartes de droite et l'espace du dessous sont partis, à la demande du porteur du projet.
     On leur rend la place qu'ils y prenaient, on efface ces zones, et on compare tout le reste au pixel près. */
 const ENTETE: Record<Ecran, number> = { ordinateur: 82.09375, telephone: 164.078125 };
 const CARTES: Record<Ecran, number> = { ordinateur: 583, telephone: 455.95 };
 const mettreCommeLaMaquette = (ecran: Ecran) => `
   header { box-sizing: border-box; height: ${ENTETE[ecran]}px; overflow: hidden; }
   h1 + p { height: 87px; }
-  [data-legendes] { box-sizing: border-box; height: ${CARTES[ecran]}px; flex: 1 1 250px !important; overflow: hidden; }
-  ${ecran === 'ordinateur' ? '[class*=colonnes] { --scene: 560px !important; }' : ''}`;
+  [class*=colonnes]::after { content: ''; height: ${CARTES[ecran]}px; flex: 1 1 250px; }
+  ${ecran === 'ordinateur' ? '[class*=colonnes] { --scene: 560px !important; --droite: 0px !important; --decale: 0px !important; }' : ''}`;
 
 /** x, y, largeur, hauteur dans la maquette. */
 const ZONES: Record<Ecran, [number, number, number, number][]> = {
@@ -44,14 +44,14 @@ async function figer(page: Page, instant: number) {
 }
 
 for (const [ecran, viewport] of Object.entries(ECRANS)) {
-  for (const vue of ['700ms', '1950ms', '2950ms', '9000ms', 'page-entiere-9000ms']) {
+  for (const vue of ['700ms', '1950ms', '2950ms', '9000ms']) {
     const nom = `${ecran}-${vue}`;
     test(nom, async ({ page }, info) => {
       await page.setViewportSize(viewport);
       await page.goto(process.env.PAGE ?? '/');
       await page.addStyleTag({ content: mettreCommeLaMaquette(ecran as Ecran) });
-      await figer(page, parseInt(vue.replace('page-entiere-', '')));
-      const obtenue = PNG.sync.read(await page.screenshot({ fullPage: vue.startsWith('page') }));
+      await figer(page, parseInt(vue));
+      const obtenue = PNG.sync.read(await page.screenshot());
       const reference = PNG.sync.read(readFileSync(`reference/captures/${nom}.png`));
 
       for (const image of [obtenue, reference]) effacer(image, ZONES[ecran as Ecran]);

@@ -36,27 +36,18 @@ test('Rejouer repart du début, et Pause marche encore ensuite', async ({ page }
   await expect.poll(async () => new Set(await etats(page, '.arrivee, .roue, .defile, .ja'))).toEqual(new Set(['paused']));
 });
 
-test('le choix de la ville change le chiffre', async ({ page }) => {
-  await page.goto('/');
-  const resultat = page.locator('[aria-live=polite]');
-  await expect(resultat).toContainText('44');
-  for (const [ville, nombre] of [['Man', '11'], ['Abidjan', '678']] as const) {
-    const bouton = page.getByRole('button', { name: ville, exact: true });
-    await bouton.click();
-    await expect(bouton).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[aria-pressed=true]')).toHaveCount(1);
-    await expect(resultat).toContainText(nombre);
-    await expect(resultat).toContainText(`à ${ville}`);
-  }
-});
-
 for (const ecran of [{ width: 1280, height: 930 }, { width: 390, height: 844 }, { width: 667, height: 375 }]) {
   test(`les blocs tombent une fois visibles (${ecran.width} × ${ecran.height})`, async ({ page }) => {
     await page.setViewportSize(ecran);
     await page.goto('/');
     await page.waitForTimeout(300);
     expect(new Set(await etats(page, 'article'))).toEqual(new Set(['paused']));
-    await page.locator('.attente').evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY));
+    // Deux rangées : chacune attend qu'on arrive sur elle.
+    while (await page.locator('.attente').count()) {
+      const reste = await page.locator('.attente').count();
+      await page.locator('.attente').first().evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY));
+      await expect.poll(() => page.locator('.attente').count()).toBeLessThan(reste);
+    }
     await expect.poll(async () => new Set(await etats(page, 'article'))).toEqual(new Set(['finished']));
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(300);
@@ -178,7 +169,7 @@ const FAMILLES = [
 
 for (const ecran of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
   for (const [nom, sujet, chemin] of FAMILLES) {
-    test(`la caisse ${nom} s'ouvre et montre ses sujets (${ecran.width} px)`, async ({ page }) => {
+    test(`la caisse ${nom} s'ouvre et montre ses sujets dans le menu (${ecran.width} px)`, async ({ page }) => {
       page.setDefaultTimeout(5000);
       await page.setViewportSize(ecran);
       await page.goto('/');
@@ -195,9 +186,10 @@ for (const ecran of [{ width: 1280, height: 800 }, { width: 390, height: 844 }])
       // Seul le couvercle de la caisse choisie se lève.
       const leves = () => page.locator('.chute').evaluateAll((els) => els.map((e) => e.querySelector('[class*=couvercle]')).filter((c) => c && getComputedStyle(c).translate !== 'none').length);
       expect(await leves()).toBe(1);
-      const carte = page.locator('[data-legendes] section', { has: page.getByRole('heading', { name: nom }) });
-      await expect(carte).toBeFocused();
-      const lien = carte.getByRole('link', { name: sujet });
+      // Le menu s'ouvre sur sa famille, et le clavier est déjà sur le premier sujet.
+      const arret = page.getByRole('navigation', { name: 'Menu' }).getByRole('listitem').filter({ hasText: nom });
+      await expect(arret.getByRole('link').first()).toBeFocused();
+      const lien = arret.getByRole('link', { name: sujet, exact: true });
       await expect(lien).toBeInViewport({ ratio: 1 });
       await lien.click();
       await expect(page).toHaveURL(chemin);
@@ -220,20 +212,19 @@ test('les caisses marchent au clavier et sans animation', async ({ page }) => {
   await expect(caisse).toBeFocused();
   await expect(caisse.locator('[data-ajout]').first()).toHaveCSS('opacity', '1');
   await page.keyboard.press('Enter');
-  // La carte prend le clavier : le premier sujet est à une touche.
-  await page.locator('#famille-argent-courses:focus').waitFor({ timeout: 5000 });
-  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Banques', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL('/banques');
 });
 
-test('les cartes et la bande finale mènent quelque part', async ({ page }) => {
+test('une caisse ouverte dans un nouvel onglet montre sa famille', async ({ page }) => {
+  await page.goto('/#famille-maison-trajets');
+  await expect(page.getByRole('button', { name: 'Maison et trajets', exact: true })).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('la bande finale mène quelque part', async ({ page }) => {
   page.setDefaultTimeout(5000);
   await page.goto('/');
-  await expect(page.locator('[data-legendes] a')).toHaveCount(21);
-  await page.locator('[data-legendes] a', { hasText: 'Pharmacies' }).click();
-  await expect(page).toHaveURL('/pharmacies');
-  await page.goBack();
   await expect(page.getByRole('link', { name: 'Regarde le code source' })).toHaveAttribute('href', /^https:\/\/github\.com\//);
   await page.getByRole('link', { name: 'Ajoute ta donnée' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bientôt');
@@ -268,6 +259,7 @@ for (const ecran of [{ width: 1280, height: 800 }, { width: 390, height: 844 }])
     await page.getByRole('link', { name: 'Ouvre les caisses', exact: true }).click();
     const haut = () => page.locator('#chez-toi').evaluate((e) => Math.abs(Math.round(e.getBoundingClientRect().top)));
     await expect.poll(haut).toBeLessThanOrEqual(1);
-    await expect.poll(async () => new Set(await etats(page, 'article'))).toEqual(new Set(['finished']));
+    // La première rangée : la seconde attend qu'on descende encore.
+    await expect.poll(async () => new Set(await etats(page, '#chez-toi h2 + div article'))).toEqual(new Set(['finished']));
   });
 }

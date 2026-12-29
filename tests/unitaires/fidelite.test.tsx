@@ -1,5 +1,5 @@
 // Compare notre page à reference/gbaka.html, forme par forme et texte par texte.
-// À la demande du porteur du projet, le menu, les caisses et leurs cartes ont changé depuis : on ne les compare plus.
+// À la demande du porteur du projet, le menu, les caisses, leurs cartes et l'espace du dessous ont changé depuis : on ne les compare plus.
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -60,8 +60,10 @@ const page = lire(
 
 /** Les caisses et leurs ombres (`.balance`), et les zones qui découpent ces ombres. */
 const CAISSES = '.balance *, clipPath *';
-/** Sans le menu, ni les pointes des anciennes légendes. */
-const svgs = (d: Document) => [...d.querySelectorAll('svg')].filter((e) => !e.closest('header, .legende'));
+/** Dans la référence, la rue est la première section, l'espace du dessous la deuxième. */
+const DESSOUS = 'section:nth-of-type(2)';
+/** Sans le menu, l'espace du dessous, ni les pointes des anciennes légendes. */
+const svgs = (d: Document) => [...d.querySelectorAll('svg')].filter((e) => !e.closest(`header, .legende, ${DESSOUS}`));
 /** Le gbaka est le seul dessin qui porte des caisses. */
 const gbaka = (svg: Element) => svg.querySelector('.balance') !== null;
 
@@ -79,9 +81,8 @@ describe('fidélité à la référence', () => {
   });
 
   it('a les mêmes textes', () => {
-    // Le script de la référence remplit les boutons de ville : on les ignore ici, Playwright les teste.
     const textes = (d: Document) => {
-      d.querySelectorAll('script, style, title, svg, header, .legende, h1 + p, button[aria-pressed]').forEach((e) => e.remove());
+      d.querySelectorAll(`script, style, title, svg, header, .legende, h1 + p, ${DESSOUS}`).forEach((e) => e.remove());
       return d.body.textContent!.replace(/\s+/g, '');
     };
     expect(textes(page)).toBe(textes(reference));

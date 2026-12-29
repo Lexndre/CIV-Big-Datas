@@ -1,4 +1,4 @@
-# Ivory Coast Big Data
+# StatsCi
 
 Une plateforme nationale et open source de données publiques sur la Côte d'Ivoire : santé, pharmacies, banques et supermarchés.
 
@@ -10,10 +10,10 @@ La suite du travail est décrite dans [FEUILLE-DE-ROUTE.md](FEUILLE-DE-ROUTE.md)
 
 ## Licences
 
-Copyright © 2026 Ivory Coast Big Data. Le site est gratuit et le restera.
+Copyright © 2026 StatsCi. Le site est gratuit et le restera.
 
 - **Le code, les textes et les dessins sont sous licence GPL, version 3 ou suivante** ([LICENSE](LICENSE)). On peut les copier, les modifier et les vendre. Qui diffuse une version modifiée doit en partager le code sous la même licence. Ils sont fournis sans garantie.
-- **Les données rassemblées dans `donnees/` sont sous licence ODbL 1.0** ([donnees/LICENSE](donnees/LICENSE)). On cite « Ivory Coast Big Data », et une base qui en est tirée garde la même licence quand elle est diffusée.
+- **Les données rassemblées dans `donnees/` sont sous licence ODbL 1.0** ([donnees/LICENSE](donnees/LICENSE)). On cite « StatsCi », et une base qui en est tirée garde la même licence quand elle est diffusée.
 - **Ces licences couvrent notre travail, pas les droits des sources.** Chaque source garde ses propres conditions.
 - **Certaines sources de données demandent une autorisation de réutilisation.** Vérifie les conditions de chaque source avant de publier ou de reprendre ses données.
 - **Les données des cartes d'Abidjan et des villes viennent d'OpenStreetMap, sous licence ODbL.** Elle impose de citer « © les contributeurs d'OpenStreetMap » et de garder la même licence pour toute base qui en est tirée. Pour bien les distinguer, `donnees/abidjan.json`, `donnees/abidjan-lieux.json`, `donnees/abidjan-points.json` `donnees/abidjan-rues/` et `donnees/villes/` restent des fichiers séparés.
@@ -59,7 +59,9 @@ npx playwright install chromium
 | `src/scene/composition.ts` | Position et variante de tout ce qui apparaît dans la rue |
 | `src/ui/` | Bloc en relief, graphiques, liste avec recherche, bouton, légende, lien |
 | `src/contenu/apropos.ts` | Textes de la page « À propos » : règles, méthode, limites, réutilisation |
-| `src/contenu/accueil.ts` | Tous les textes et chiffres de l'accueil, avec leur source et leur date |
+| `src/contenu/accueil.ts` | Les textes et chiffres du haut et du bas de l'accueil, avec leur source et leur date |
+| `src/contenu/chez-toi.ts` | L'espace « Et toi, dans tout ça ? » : les âges, les cinq situations et le compteur |
+| `src/contenu/le-savais-tu.ts` | Les questions du jour : une question, quatre réponses, la bonne, sa source et sa page |
 | `src/data/` | Types, chargement et sélecteurs des données |
 | `src/config.ts` | Adresses de contribution et du code source |
 | `donnees/` | Les données, un fichier par domaine |
@@ -169,7 +171,7 @@ Relance ensuite `npm test` : il vérifie que les communes ne se chevauchent pas 
 
 ## Contribuer
 
-- **Un chiffre :** modifie `donnees/`, puis `src/contenu/accueil.ts` avec la source et la date. `npm test` vérifie que les deux concordent. Une donnée absente s'écrit « n.d. » : on n'invente aucun chiffre.
+- **Un chiffre :** modifie `donnees/`, puis `src/contenu/accueil.ts` avec la source et la date. Les chiffres de l'espace « Et toi, dans tout ça ? » sont dans `src/contenu/chez-toi.ts`. `npm test` vérifie que tout concorde. Une donnée absente s'écrit « n.d. » : on n'invente aucun chiffre.
 - **Un dessin :** pars des composants de `src/scene/`. Les tests comparent la page à `reference/` : ne remplace pas la référence sans accord.
 - **Une fiche :** indique toujours la source, la date de collecte, la date de vérification et le niveau de fiabilité (A terrain, B deux sources, C une source, D ancien ou douteux).
 - **Vie privée :** aucun nom de personne (sauf les artistes et groupes de la partie musique, sous leur nom de scène), aucune donnée personnelle, aucun traceur, aucun outil de mesure d'audience.

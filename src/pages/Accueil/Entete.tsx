@@ -1,7 +1,10 @@
-import { Suspense, lazy, useEffect, useId, useRef, useState, type ComponentType } from 'react';
+import { Suspense, lazy, useEffect, useEffectEvent, useId, useRef, useState, type ComponentType } from 'react';
+import { flushSync } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router';
+import { useDemandeDeFamille } from '../../app/menu';
 import { NOM_SITE } from '../../contenu/accueil';
-import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_COMPARER, CHEMIN_DONNEES, CHEMIN_PAYS, FAMILLES, SUJETS } from '../../domaines/registre';
+import { ancreFamille } from '../../contenu/chargement';
+import { CHEMIN_A_PROPOS, CHEMIN_ABIDJAN, CHEMIN_COMPARER, CHEMIN_DONNEES, CHEMIN_PAYS, FAMILLES, SUJETS, type IdFamille } from '../../domaines/registre';
 import { INSECABLE } from '../../contenu/format';
 import styles from './Entete.module.css';
 
@@ -76,10 +79,11 @@ function GbakaQuiRoule({ arret }: { arret: number }) {
  * Grand écran : toucher un arrêt ouvre ses sujets. Petit écran : le bouton Menu montre toute la ligne.
  */
 export function Entete() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const id = useId();
   const entete = useRef<HTMLElement>(null);
   const cherche = useRef<HTMLButtonElement>(null);
+  const bouton = useRef<HTMLButtonElement>(null);
   const [arret, setArret] = useState<string | null>(null);
   /** L'arrêt du sujet qu'on vient de choisir, le temps que sa page arrive. */
   const [choisi, setChoisi] = useState<string | null>(null);
@@ -95,6 +99,25 @@ export function Entete() {
     setChoisi(vers);
     fermer();
   };
+
+  /** Une caisse s'ouvre : on montre sa famille, et le clavier passe sur son premier sujet. */
+  const montrer = (famille: IdFamille) => {
+    // Le bouton Menu ne se voit que sur petit écran.
+    const petit = bouton.current?.offsetParent !== null;
+    flushSync(() => (petit ? setMenu(true) : setArret(famille)));
+    const sujets = document.getElementById(`${id}-${famille}`);
+    const haut = petit ? sujets?.closest('li') : entete.current;
+    sujets?.querySelector('a')?.focus({ preventScroll: true });
+    haut?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  useDemandeDeFamille(montrer);
+
+  // Une caisse ouverte dans un nouvel onglet arrive par l'adresse.
+  const demandee = pathname === '/' && FAMILLES.find((f) => hash === `#${ancreFamille(f.id)}`)?.id;
+  const surDemande = useEffectEvent(montrer);
+  useEffect(() => {
+    if (demandee) surDemande(demandee);
+  }, [demandee]);
 
   // Au doigt, rien n'annonce le clic : la fenêtre se prépare une fois la page affichée, pour ne perdre aucune lettre tapée.
   useEffect(() => {
@@ -128,7 +151,7 @@ export function Entete() {
       <NavLink to="/" className={styles.nom} onClick={() => quitter()}>
         {NOM_SITE}
       </NavLink>
-      <button type="button" className={styles.bouton} aria-expanded={menu} aria-controls={`${id}-menu`} onClick={() => setMenu(!menu)}>
+      <button ref={bouton} type="button" className={styles.bouton} aria-expanded={menu} aria-controls={`${id}-menu`} onClick={() => setMenu(!menu)}>
         {menu ? 'Ferme' : 'Menu'}
       </button>
       <nav id={`${id}-menu`} className={`${styles.menu} ${menu ? styles.deplie : ''}`} aria-label="Menu">

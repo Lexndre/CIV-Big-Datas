@@ -22,7 +22,7 @@ export const BIENTOT_A_BORD = CHARGEMENT.filter((f) => f.sujets.length === 0);
 export const etiquette = ({ nombre, sujets }: FamilleABord) =>
   nombre !== null ? formater(nombre) : sujets.length ? `${sujets.length} sujet${sujets.length > 1 ? 's' : ''}` : 'bientôt';
 
-/** L'ancre de la carte qui donne les sujets d'une famille. */
+/** L'ancre d'une famille : l'accueil ouvre le menu dessus. */
 export const ancreFamille = (id: IdFamille) => `famille-${id}`;
 
 export const DESCRIPTION_GBAKA =

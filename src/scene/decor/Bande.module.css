@@ -2,7 +2,8 @@
   position: absolute;
   display: block;
   max-width: none;
-  left: calc(50% - 50vw - 170px);
+  /* `--decale` : de combien la scène est à droite du milieu de l'écran (Heros.module.css). */
+  left: calc(50% - 50vw - 170px - var(--decale, 0px));
 }
 
 /* Troisième motif, hors du cadre : sans lui, le décor s'arrête avant le bord d'une fenêtre large et basse. */

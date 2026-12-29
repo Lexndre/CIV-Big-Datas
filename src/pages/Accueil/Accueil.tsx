@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Cadre } from '../../app/Cadre';
 import { NOM_SITE } from '../../contenu/accueil';
-import { BlocsVilles } from './BlocsVilles';
 import { Contribuer } from './Contribuer';
 import { Entete } from './Entete';
+import { EtToi } from './EtToi';
 import { Heros } from './Heros';
 
 export function Accueil() {
@@ -22,7 +22,7 @@ export function Accueil() {
       <Entete />
       <main>
         <Heros enPause={enPause} onPause={() => setEnPause(!enPause)} onRejouer={rejouer} />
-        <BlocsVilles />
+        <EtToi enPause={enPause} />
         <Contribuer />
       </main>
     </Cadre>

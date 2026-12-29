@@ -3,7 +3,7 @@ import { INSECABLE } from './format';
 
 export const A_PROPOS = {
   titre: "D'où viennent ces chiffres\u00a0?",
-  accroche: "Ivory Coast Big Data rassemble des données publiques sur la Côte d'Ivoire, pour que tout le monde puisse les lire, les vérifier et les corriger.",
+  accroche: "StatsCi rassemble des données publiques sur la Côte d'Ivoire, pour que tout le monde puisse les lire, les vérifier et les corriger.",
   independance: "C'est un projet indépendant, sans lien avec l'État, les entreprises ou les établissements cités.",
 } as const;
 
@@ -44,7 +44,7 @@ export const LIMITES = [
 
 export const REUTILISER = [
   'Le site est gratuit et le restera. Sers-toi de ces informations pour tes études, ton travail, ton projet ou ton entreprise.',
-  `Les données que nous avons rassemblées sont sous licence ODbL${INSECABLE}: cite «${INSECABLE}Ivory Coast Big Data${INSECABLE}» et partage ta base sous la même licence si tu la diffuses.`,
+  `Les données que nous avons rassemblées sont sous licence ODbL${INSECABLE}: cite «${INSECABLE}StatsCi${INSECABLE}» et partage ta base sous la même licence si tu la diffuses.`,
   `Pour la carte, cite aussi «${INSECABLE}© les contributeurs d'OpenStreetMap${INSECABLE}».`,
   'Chaque source garde ses propres règles, et certaines demandent une autorisation. Vérifie leurs conditions avant de reprendre toute leur liste.',
   "Le code, les textes et les dessins du site sont sous licence GPL, version 3. Tu peux les copier, les modifier et même les vendre, si tu partages ta version sous la même licence.",

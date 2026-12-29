@@ -5,9 +5,9 @@
 }
 
 .depuisLaDroite {
-  left: calc(50% + 50vw + 190px);
+  left: calc(50% + 50vw + 190px - var(--decale, 0px));
 }
 
 .depuisLaGauche {
-  right: calc(50% + 50vw + 190px);
+  right: calc(50% + 50vw + 190px + var(--decale, 0px));
 }
