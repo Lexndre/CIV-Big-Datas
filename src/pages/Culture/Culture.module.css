@@ -264,3 +264,14 @@
     gap: 8px;
   }
 }
+
+/* Un genre de musique, présenté au-dessus de ses artistes. */
+.genre.genre {
+  max-width: 70ch;
+  margin: 16px 0 0;
+}
+
+.genre > b {
+  display: block;
+  font-size: 24px;
+}

@@ -382,7 +382,7 @@ Une page à la fois, dans l'ordre de ton choix :
 3. Travail : salaires du privé, cotisations. *Fait sur `/travail` : huit secteurs (estimations de presse, notées D) et un calcul de ce qu'on retire de la paie. Les salaires officiels du privé : n.d.*
 4. Logement : loyers hors d'Abidjan, prix des matériaux, compteurs prépayés. *Fait sur `/logement` : le loyer d'un deux-pièces dans quatre villes, le sac de ciment dans 21 villes. Le sable, le fer, les loyers de San-Pédro et de Man : n.d.*
 5. Agriculture : récoltes par région, ce qui reste au planteur, élevage et pêche. *Fait sur `/agriculture`, sauf les récoltes par région : n.d.*
-6. Culture : musique, cinéma, nouchi, origine des noms de quartiers. *Fait sur `/culture`. La musique y était déjà. Koumassi et Marcory : n.d.*
+6. Culture : musique, cinéma, nouchi, origine des noms de quartiers. *Fait sur `/culture`. Koumassi et Marcory : n.d. La musique a sa partie depuis le 29 décembre 2026 : 7 genres, 41 artistes et groupes, 12 dates, les grands concerts, 5 festivals, les PRIMUD, 12 labels et maisons de production, les promoteurs, les droits d'auteur et les écoutes. C'est la seule partie du site qui donne des noms de personnes. Restent à trouver : un comptage officiel des concerts, les cachets, les studios, les salles, et les artistes de chaque région.*
 7. Vie publique : résultats par région, nouveau code électoral. *Fait sur `/vie-publique` : 16 départements sur 111, avec les premiers résultats annoncés. Les autres : n.d.*
 8. Grandes villes : San-Pédro, Korhogo, Daloa, Man. *La page `/grandes-villes` est prête. Leur plan quartier par quartier reste à faire : il faut télécharger l'extrait d'OpenStreetMap de chaque ville.*
 

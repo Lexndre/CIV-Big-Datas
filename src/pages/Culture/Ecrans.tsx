@@ -8,8 +8,7 @@ import population from '../Population/Population.module.css';
 import { Preuve } from '../Preuve';
 import prix from '../Prix/Prix.module.css';
 import { Faits } from './Faits';
-
-const propre = (texte: string) => texte.replaceAll('« ', `«${INSECABLE}`).replaceAll(' »', `${INSECABLE}»`).replaceAll(' ?', `${INSECABLE}?`);
+import { propre } from './propre';
 
 const Cinema = ({ cinema: c }: VieCulturelle) => (
   <Bloc3D id="cinema" fond="#2b1a2e" encre="#ffffff" flex="1.2 1 420px" rang={0}>

@@ -1706,15 +1706,65 @@
     "nom": "Wikipédia, coupé-décalé",
     "adresse": "https://fr.wikipedia.org/wiki/Coup%C3%A9-d%C3%A9cal%C3%A9",
     "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, ziglibithy",
+    "adresse": "https://fr.wikipedia.org/wiki/Ziglibithy",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, zoblazo",
+    "adresse": "https://fr.wikipedia.org/wiki/Zoblazo",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, hip-hop en Côte d'Ivoire",
+    "adresse": "https://fr.wikipedia.org/wiki/Hip-hop_en_C%C3%B4te_d'Ivoire",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, musique ivoirienne",
+    "adresse": "https://fr.wikipedia.org/wiki/Musique_ivoirienne",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Ernesto Djédjé",
+    "adresse": "https://fr.wikipedia.org/wiki/Ernesto_Dj%C3%A9dj%C3%A9",
+    "date": "2026-12"
    }
   ],
   "fiabilite": "C",
-  "collecte_le": "2026-12-26",
+  "collecte_le": "2026-12-29",
   "verifie_le": null,
   "liste": [
    {
+    "id": "ziglibithy",
+    "nom": "Le ziglibithy",
+    "famille": "pionniers",
+    "quand": "Fin des années 1970",
+    "ou": "L'ouest, chez les Bété et les Dida",
+    "texte": "Des rythmes de l'ouest joués à la guitare. « Zigli » veut dire « danse », et « bithy », une chanson douce."
+   },
+   {
+    "id": "zoblazo",
+    "nom": "Le zoblazo",
+    "famille": "pionniers",
+    "quand": "Vers 1990",
+    "ou": "Les danses du sud du pays",
+    "texte": "La « danse des mouchoirs blancs » : des pas du sud du pays, avec des machines et un rythme rapide."
+   },
+   {
+    "id": "reggae",
+    "nom": "Le reggae ivoirien",
+    "famille": "reggae",
+    "quand": "Début des années 1980",
+    "ou": "Abidjan",
+    "texte": "Il vient de Jamaïque. Ici, on le chante aussi en dioula et en baoulé."
+   },
+   {
     "id": "zouglou",
     "nom": "Le zouglou",
+    "famille": "zouglou",
     "quand": "Début des années 1990",
     "ou": "Les cités universitaires d'Abidjan",
     "texte": "Des chansons drôles et graves sur la vie des étudiants et des quartiers. Dans le monde entier, on le découvre en 1999."
@@ -1722,9 +1772,26 @@
    {
     "id": "coupe-decale",
     "nom": "Le coupé-décalé",
+    "famille": "coupe-decale",
     "quand": "Début des années 2000",
     "ou": "Paris, chez les Ivoiriens",
     "texte": "Une musique pour danser, arrivée à Abidjan vers 2002. Pendant le couvre-feu, on dansait en plein jour."
+   },
+   {
+    "id": "rap",
+    "nom": "Le rap ivoire",
+    "famille": "rap",
+    "quand": "Dès 1985",
+    "ou": "Abidjan",
+    "texte": "Il commence avec une émission de la télé nationale. Aujourd'hui il se rappe en nouchi, et remplit les stades."
+   },
+   {
+    "id": "varietes",
+    "nom": "Variétés et gospel",
+    "famille": "varietes",
+    "quand": "n.d.",
+    "ou": "Tout le pays",
+    "texte": "Le zouk d'ici, la chanson, les chants d'église et les voix du nord. Beaucoup d'artistes passent d'un genre à l'autre."
    }
   ]
  },
@@ -1923,6 +1990,1396 @@
     "id": "angre",
     "nom": "Angré, à Cocody",
     "texte": "Le nom d'un planteur. Le quartier a poussé sur sa plantation."
+   }
+  ]
+ },
+ "artistes": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, Allah Thérèse",
+    "adresse": "https://fr.wikipedia.org/wiki/Allah_Th%C3%A9r%C3%A8se",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Amédée Pierre",
+    "adresse": "https://fr.wikipedia.org/wiki/Am%C3%A9d%C3%A9e_Pierre",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Ernesto Djédjé",
+    "adresse": "https://fr.wikipedia.org/wiki/Ernesto_Dj%C3%A9dj%C3%A9",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, François Lougah",
+    "adresse": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Lougah",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Bailly Spinto",
+    "adresse": "https://fr.wikipedia.org/wiki/Bailly_Spinto",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Meiway",
+    "adresse": "https://fr.wikipedia.org/wiki/Meiway",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Alpha Blondy",
+    "adresse": "https://fr.wikipedia.org/wiki/Alpha_Blondy",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Tiken Jah Fakoly",
+    "adresse": "https://fr.wikipedia.org/wiki/Tiken_Jah_Fakoly",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Ismaël Isaac",
+    "adresse": "https://fr.wikipedia.org/wiki/Isma%C3%ABl_Isaac",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Nayanka Bell",
+    "adresse": "https://fr.wikipedia.org/wiki/Nayanka_Bell",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Music in Africa, le zouglou",
+    "adresse": "https://musicinafrica.net/magazine/zouglou-cote-divoire/",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, Les Garagistes",
+    "adresse": "https://fr.wikipedia.org/wiki/Les_Garagistes",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Soum Bill",
+    "adresse": "https://fr.wikipedia.org/wiki/Soum_Bill",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Espoir 2000",
+    "adresse": "https://fr.wikipedia.org/wiki/Espoir_2000",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Magic System",
+    "adresse": "https://fr.wikipedia.org/wiki/Magic_System",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, FEMUA",
+    "adresse": "https://fr.wikipedia.org/wiki/Festival_des_musiques_urbaines_d'Anoumabo",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Yodé & Siro",
+    "adresse": "https://fr.wikipedia.org/wiki/Yod%C3%A9_&_Siro",
+    "date": "2026-12"
+   },
+   {
+    "nom": "KOACI, Les Patrons au Zénith de Paris",
+    "adresse": "https://www.koaci.com/article/2022/09/11/cote-divoire/culture/cote-divoire-de-laudace-a-la-magie-les-patrons-font-le-plein-du-zenith-de-paris-pour-leur-premier-concert-en-france_163051.html",
+    "date": "2022-09-11"
+   },
+   {
+    "nom": "Wikipédia, Roseline Layo",
+    "adresse": "https://fr.wikipedia.org/wiki/Roseline_Layo",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Douk Saga",
+    "adresse": "https://fr.wikipedia.org/wiki/Douk_Saga",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Molare",
+    "adresse": "https://fr.wikipedia.org/wiki/Molare_(chanteur)",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, DJ Arafat",
+    "adresse": "https://fr.wikipedia.org/wiki/DJ_Arafat",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Debordo Leekunfa",
+    "adresse": "https://fr.wikipedia.org/wiki/Debordo_Leekunfa",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Serge Beynaud",
+    "adresse": "https://fr.wikipedia.org/wiki/Serge_Beynaud",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, DJ Kedjevara",
+    "adresse": "https://fr.wikipedia.org/wiki/DJ_Kedjevara",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Primud",
+    "adresse": "https://fr.wikipedia.org/wiki/Primud",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, hip-hop en Côte d'Ivoire",
+    "adresse": "https://fr.wikipedia.org/wiki/Hip-hop_en_C%C3%B4te_d'Ivoire",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Kiff No Beat",
+    "adresse": "https://fr.wikipedia.org/wiki/Kiff_No_Beat",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Didi B",
+    "adresse": "https://fr.wikipedia.org/wiki/Didi_B",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Pulse Côte d'Ivoire, les concerts de fin 2026",
+    "adresse": "https://www.pulse.ci/article/concerts-a-abidjan-en-novembre-et-decembre-2026-toutes-les-dates-a-retenir-2026102816500656026",
+    "date": "2026-10-28"
+   },
+   {
+    "nom": "Wikipédia, Suspect 95",
+    "adresse": "https://fr.wikipedia.org/wiki/Suspect_95",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Himra",
+    "adresse": "https://fr.wikipedia.org/wiki/Himra",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Fior 2 Bior",
+    "adresse": "https://fr.wikipedia.org/wiki/Fior_2_Bior",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Pulse Côte d'Ivoire, palmarès du PRIMUD 2026",
+    "adresse": "https://www.pulse.ci/article/primud-2026-himra-decroche-un-deuxieme-primud-dor-consecutif-voici-tous-les-artistes-recompenses-2026120113563148045",
+    "date": "2026-11-30"
+   },
+   {
+    "nom": "Wikipédia, Aïcha Koné",
+    "adresse": "https://fr.wikipedia.org/wiki/A%C3%AFcha_Kon%C3%A9",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Monique Séka",
+    "adresse": "https://fr.wikipedia.org/wiki/Monique_S%C3%A9ka",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Dobet Gnahoré",
+    "adresse": "https://fr.wikipedia.org/wiki/Dobet_Gnahor%C3%A9",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Josey",
+    "adresse": "https://fr.wikipedia.org/wiki/Josey",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, KS Bloom",
+    "adresse": "https://fr.wikipedia.org/wiki/KS_Bloom",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "allah-therese",
+    "nom": "Allah Thérèse",
+    "famille": "pionniers",
+    "sorte": "artiste",
+    "depuis": 1956,
+    "texte": "Chante en baoulé, en duo avec l'accordéon de N'Goran la Loi.",
+    "source": "https://fr.wikipedia.org/wiki/Allah_Th%C3%A9r%C3%A8se"
+   },
+   {
+    "id": "amedee-pierre",
+    "nom": "Amédée Pierre",
+    "famille": "pionniers",
+    "sorte": "artiste",
+    "depuis": null,
+    "texte": "Le « dopé national » : le rossignol, en bété. Il a aidé à créer le bureau des droits d'auteur.",
+    "source": "https://fr.wikipedia.org/wiki/Am%C3%A9d%C3%A9e_Pierre"
+   },
+   {
+    "id": "ernesto-djedje",
+    "nom": "Ernesto Djédjé",
+    "famille": "pionniers",
+    "sorte": "artiste",
+    "depuis": 1963,
+    "texte": "Le premier à porter le ziglibithy.",
+    "source": "https://fr.wikipedia.org/wiki/Ernesto_Dj%C3%A9dj%C3%A9"
+   },
+   {
+    "id": "francois-lougah",
+    "nom": "François Lougah",
+    "famille": "pionniers",
+    "sorte": "artiste",
+    "depuis": null,
+    "texte": "Chanteur et acteur, surnommé « Papa national ».",
+    "source": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Lougah"
+   },
+   {
+    "id": "bailly-spinto",
+    "nom": "Bailly Spinto",
+    "famille": "pionniers",
+    "sorte": "artiste",
+    "depuis": 1978,
+    "texte": "La voix des slows.",
+    "source": "https://fr.wikipedia.org/wiki/Bailly_Spinto"
+   },
+   {
+    "id": "meiway",
+    "nom": "Meiway",
+    "famille": "pionniers",
+    "sorte": "artiste",
+    "depuis": 1989,
+    "texte": "Le créateur du zoblazo. Son premier disque, « Ayibebou », sort en 1989.",
+    "source": "https://fr.wikipedia.org/wiki/Meiway"
+   },
+   {
+    "id": "alpha-blondy",
+    "nom": "Alpha Blondy",
+    "famille": "reggae",
+    "sorte": "artiste",
+    "depuis": 1981,
+    "texte": "« Brigadier Sabari » le lance. Il chante en dioula, en baoulé, en français et en anglais.",
+    "source": "https://fr.wikipedia.org/wiki/Alpha_Blondy"
+   },
+   {
+    "id": "tiken-jah-fakoly",
+    "nom": "Tiken Jah Fakoly",
+    "famille": "reggae",
+    "sorte": "artiste",
+    "depuis": 1987,
+    "texte": "Un reggae qui parle de politique. Victoire de la musique en France en 2003, pour « Françafrique ».",
+    "source": "https://fr.wikipedia.org/wiki/Tiken_Jah_Fakoly"
+   },
+   {
+    "id": "ismael-isaac",
+    "nom": "Ismaël Isaac",
+    "famille": "reggae",
+    "sorte": "artiste",
+    "depuis": 1986,
+    "texte": "« Rahman », en 1990, le fait connaître.",
+    "source": "https://fr.wikipedia.org/wiki/Isma%C3%ABl_Isaac"
+   },
+   {
+    "id": "nayanka-bell",
+    "nom": "Nayanka Bell",
+    "famille": "reggae",
+    "sorte": "artiste",
+    "depuis": 1981,
+    "texte": "Son premier album, « Amio », sort en 1983.",
+    "source": "https://fr.wikipedia.org/wiki/Nayanka_Bell"
+   },
+   {
+    "id": "parents-du-campus",
+    "nom": "Bilé Didier et Les Parents du Campus",
+    "famille": "zouglou",
+    "sorte": "groupe",
+    "depuis": 1991,
+    "texte": "« Gboglo Koffi », en 1991, est le premier album de zouglou.",
+    "source": "https://musicinafrica.net/magazine/zouglou-cote-divoire/"
+   },
+   {
+    "id": "les-garagistes",
+    "nom": "Les Garagistes",
+    "famille": "zouglou",
+    "sorte": "groupe",
+    "depuis": 1990,
+    "texte": "« Tapis rouge » et « Titrologues » sont à eux.",
+    "source": "https://fr.wikipedia.org/wiki/Les_Garagistes"
+   },
+   {
+    "id": "soum-bill",
+    "nom": "Soum Bill",
+    "famille": "zouglou",
+    "sorte": "artiste",
+    "depuis": 1992,
+    "texte": "D'abord avec Les Salopards, puis seul. « Terre des hommes » est devenu un classique.",
+    "source": "https://fr.wikipedia.org/wiki/Soum_Bill"
+   },
+   {
+    "id": "espoir-2000",
+    "nom": "Espoir 2000",
+    "famille": "zouglou",
+    "sorte": "groupe",
+    "depuis": 1995,
+    "texte": "Un duo de Koumassi. L'album « Série C » s'est vendu à plus de 213 000 exemplaires.",
+    "source": "https://fr.wikipedia.org/wiki/Espoir_2000"
+   },
+   {
+    "id": "magic-system",
+    "nom": "Magic System",
+    "famille": "zouglou",
+    "sorte": "groupe",
+    "depuis": 1996,
+    "texte": "« Premier Gaou » a fait le tour du monde. Le groupe a créé le FEMUA.",
+    "source": "https://fr.wikipedia.org/wiki/Magic_System"
+   },
+   {
+    "id": "petit-denis",
+    "nom": "Petit Denis",
+    "famille": "zouglou",
+    "sorte": "artiste",
+    "depuis": null,
+    "texte": "Il est à l'affiche du premier FEMUA, en 2008.",
+    "source": "https://fr.wikipedia.org/wiki/Festival_des_musiques_urbaines_d'Anoumabo"
+   },
+   {
+    "id": "yode-siro",
+    "nom": "Yodé & Siro",
+    "famille": "zouglou",
+    "sorte": "groupe",
+    "depuis": 1996,
+    "texte": "Le duo sort des Poussins Chocs. Des textes sur la vie du pays.",
+    "source": "https://fr.wikipedia.org/wiki/Yod%C3%A9_&_Siro"
+   },
+   {
+    "id": "les-patrons",
+    "nom": "Les Patrons",
+    "famille": "zouglou",
+    "sorte": "groupe",
+    "depuis": 2002,
+    "texte": "Un Zénith de Paris en 2022, pour leurs 20 ans.",
+    "source": "https://www.koaci.com/article/2022/09/11/cote-divoire/culture/cote-divoire-de-laudace-a-la-magie-les-patrons-font-le-plein-du-zenith-de-paris-pour-leur-premier-concert-en-france_163051.html"
+   },
+   {
+    "id": "roseline-layo",
+    "nom": "Roseline Layo",
+    "famille": "zouglou",
+    "sorte": "artiste",
+    "depuis": 2021,
+    "texte": "Révélation de l'année aux Trace Awards 2023, PRIMUD d'or 2024.",
+    "source": "https://fr.wikipedia.org/wiki/Roseline_Layo"
+   },
+   {
+    "id": "douk-saga",
+    "nom": "Douk Saga",
+    "famille": "coupe-decale",
+    "sorte": "artiste",
+    "depuis": null,
+    "texte": "« Sagacité », en 2003, est l'un des premiers tubes du genre.",
+    "source": "https://fr.wikipedia.org/wiki/Douk_Saga"
+   },
+   {
+    "id": "molare",
+    "nom": "Molare",
+    "famille": "coupe-decale",
+    "sorte": "artiste",
+    "depuis": null,
+    "texte": "De la Jet Set du début. Il organise aujourd'hui les PRIMUD.",
+    "source": "https://fr.wikipedia.org/wiki/Molare_(chanteur)"
+   },
+   {
+    "id": "dj-arafat",
+    "nom": "DJ Arafat",
+    "famille": "coupe-decale",
+    "sorte": "artiste",
+    "depuis": 2003,
+    "texte": "Le « Daïshikan ». Sacré deux fois de suite, en 2016 et en 2017.",
+    "source": "https://fr.wikipedia.org/wiki/DJ_Arafat"
+   },
+   {
+    "id": "debordo",
+    "nom": "Debordo Leekunfa",
+    "famille": "coupe-decale",
+    "sorte": "artiste",
+    "depuis": 2004,
+    "texte": "Surnommé « le Mimi ».",
+    "source": "https://fr.wikipedia.org/wiki/Debordo_Leekunfa"
+   },
+   {
+    "id": "serge-beynaud",
+    "nom": "Serge Beynaud",
+    "famille": "coupe-decale",
+    "sorte": "artiste",
+    "depuis": 2007,
+    "texte": "Arrangeur, puis chanteur : « Kababléké », « Okeninkpin ».",
+    "source": "https://fr.wikipedia.org/wiki/Serge_Beynaud"
+   },
+   {
+    "id": "dj-kedjevara",
+    "nom": "DJ Kedjevara",
+    "famille": "coupe-decale",
+    "sorte": "artiste",
+    "depuis": 2008,
+    "texte": "Il a son propre label, 18 Avril Production.",
+    "source": "https://fr.wikipedia.org/wiki/DJ_Kedjevara"
+   },
+   {
+    "id": "safarel-obiang",
+    "nom": "Safarel Obiang",
+    "famille": "coupe-decale",
+    "sorte": "artiste",
+    "depuis": null,
+    "texte": "PRIMUD d'or 2019.",
+    "source": "https://fr.wikipedia.org/wiki/Primud"
+   },
+   {
+    "id": "kerozen",
+    "nom": "Kerozen DJ",
+    "famille": "coupe-decale",
+    "sorte": "artiste",
+    "depuis": null,
+    "texte": "PRIMUD d'or 2021. « L'Élu » est meilleur clip la même année.",
+    "source": "https://fr.wikipedia.org/wiki/Primud"
+   },
+   {
+    "id": "garba-50",
+    "nom": "Garba 50",
+    "famille": "rap",
+    "sorte": "groupe",
+    "depuis": 2006,
+    "texte": "Un rap en nouchi, sur la vie de tous les jours.",
+    "source": "https://fr.wikipedia.org/wiki/Hip-hop_en_C%C3%B4te_d'Ivoire"
+   },
+   {
+    "id": "kiff-no-beat",
+    "nom": "Kiff No Beat",
+    "famille": "rap",
+    "sorte": "groupe",
+    "depuis": 2009,
+    "texte": "Les premiers signés par Universal Music Africa, en 2017.",
+    "source": "https://fr.wikipedia.org/wiki/Kiff_No_Beat"
+   },
+   {
+    "id": "didi-b",
+    "nom": "Didi B",
+    "famille": "rap",
+    "sorte": "artiste",
+    "depuis": 2009,
+    "texte": "De Kiff No Beat à la carrière en solo. PRIMUD d'or 2023.",
+    "source": "https://fr.wikipedia.org/wiki/Didi_B"
+   },
+   {
+    "id": "nash",
+    "nom": "Nash",
+    "famille": "rap",
+    "sorte": "artiste",
+    "depuis": 2001,
+    "texte": "Pionnière du rap féminin. 25 ans de carrière en novembre 2026.",
+    "source": "https://www.pulse.ci/article/concerts-a-abidjan-en-novembre-et-decembre-2026-toutes-les-dates-a-retenir-2026102816500656026"
+   },
+   {
+    "id": "suspect-95",
+    "nom": "Suspect 95",
+    "famille": "rap",
+    "sorte": "artiste",
+    "depuis": 2015,
+    "texte": "Premier album en 2023, « Société Suspecte ».",
+    "source": "https://fr.wikipedia.org/wiki/Suspect_95"
+   },
+   {
+    "id": "himra",
+    "nom": "Himra",
+    "famille": "rap",
+    "sorte": "artiste",
+    "depuis": 2015,
+    "texte": "La voix de la drill d'ici. PRIMUD d'or 2025 et 2026.",
+    "source": "https://fr.wikipedia.org/wiki/Himra"
+   },
+   {
+    "id": "fior-2-bior",
+    "nom": "Fior 2 Bior",
+    "famille": "rap",
+    "sorte": "artiste",
+    "depuis": 2018,
+    "texte": "« Gnonmi avec lait », en 2021, passe les frontières.",
+    "source": "https://fr.wikipedia.org/wiki/Fior_2_Bior"
+   },
+   {
+    "id": "trk",
+    "nom": "TRK",
+    "famille": "rap",
+    "sorte": "artiste",
+    "depuis": null,
+    "texte": "Meilleur artiste de rap ivoire au PRIMUD 2026.",
+    "source": "https://www.pulse.ci/article/primud-2026-himra-decroche-un-deuxieme-primud-dor-consecutif-voici-tous-les-artistes-recompenses-2026120113563148045"
+   },
+   {
+    "id": "aicha-kone",
+    "nom": "Aïcha Koné",
+    "famille": "varietes",
+    "sorte": "artiste",
+    "depuis": null,
+    "texte": "Chante en sénoufo et en dioula. Débuts avec l'orchestre de la radio-télévision.",
+    "source": "https://fr.wikipedia.org/wiki/A%C3%AFcha_Kon%C3%A9"
+   },
+   {
+    "id": "monique-seka",
+    "nom": "Monique Séka",
+    "famille": "varietes",
+    "sorte": "artiste",
+    "depuis": 1985,
+    "texte": "La « reine de l'afro-zouk ». « Missounwa » sort en 1989.",
+    "source": "https://fr.wikipedia.org/wiki/Monique_S%C3%A9ka"
+   },
+   {
+    "id": "dobet-gnahore",
+    "nom": "Dobet Gnahoré",
+    "famille": "varietes",
+    "sorte": "artiste",
+    "depuis": 1999,
+    "texte": "Un Grammy en 2010, pour « Pearls », avec India Arie.",
+    "source": "https://fr.wikipedia.org/wiki/Dobet_Gnahor%C3%A9"
+   },
+   {
+    "id": "josey",
+    "nom": "Josey",
+    "famille": "varietes",
+    "sorte": "artiste",
+    "depuis": 2012,
+    "texte": "« On fait rien avec ça », en 2014, la fait adopter du grand public.",
+    "source": "https://fr.wikipedia.org/wiki/Josey"
+   },
+   {
+    "id": "ks-bloom",
+    "nom": "KS Bloom",
+    "famille": "varietes",
+    "sorte": "artiste",
+    "depuis": 2015,
+    "texte": "Du rap gospel. Meilleur artiste gospel aux Trace Awards 2023, PRIMUD d'or 2022.",
+    "source": "https://fr.wikipedia.org/wiki/KS_Bloom"
+   },
+   {
+    "id": "ameka-zrai",
+    "nom": "Ameka Zrai",
+    "famille": "varietes",
+    "sorte": "artiste",
+    "depuis": null,
+    "texte": "« Adriano » est le hit de l'année au PRIMUD 2026.",
+    "source": "https://www.pulse.ci/article/primud-2026-himra-decroche-un-deuxieme-primud-dor-consecutif-voici-tous-les-artistes-recompenses-2026120113563148045"
+   }
+  ]
+ },
+ "frise": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, Allah Thérèse",
+    "adresse": "https://fr.wikipedia.org/wiki/Allah_Th%C3%A9r%C3%A8se",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Alpha Blondy",
+    "adresse": "https://fr.wikipedia.org/wiki/Alpha_Blondy",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Meiway",
+    "adresse": "https://fr.wikipedia.org/wiki/Meiway",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Music in Africa, le zouglou",
+    "adresse": "https://musicinafrica.net/magazine/zouglou-cote-divoire/",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, MASA",
+    "adresse": "https://fr.wikipedia.org/wiki/March%C3%A9_des_arts_du_spectacle_africain_d'Abidjan",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Magic System",
+    "adresse": "https://fr.wikipedia.org/wiki/Magic_System",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Douk Saga",
+    "adresse": "https://fr.wikipedia.org/wiki/Douk_Saga",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, FEMUA",
+    "adresse": "https://fr.wikipedia.org/wiki/Festival_des_musiques_urbaines_d'Anoumabo",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Dobet Gnahoré",
+    "adresse": "https://fr.wikipedia.org/wiki/Dobet_Gnahor%C3%A9",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Universal Music Africa",
+    "adresse": "https://fr.wikipedia.org/wiki/Universal_Music_Africa",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Himra",
+    "adresse": "https://fr.wikipedia.org/wiki/Himra",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, hip-hop en Côte d'Ivoire",
+    "adresse": "https://fr.wikipedia.org/wiki/Hip-hop_en_C%C3%B4te_d'Ivoire",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "dates": [
+   {
+    "annee": 1956,
+    "nom": "Une voix et un accordéon",
+    "texte": "Allah Thérèse et N'Goran la Loi sortent leur première œuvre."
+   },
+   {
+    "annee": 1982,
+    "nom": "Le reggae parle dioula",
+    "texte": "« Jah Glory », le premier album d'Alpha Blondy."
+   },
+   {
+    "annee": 1985,
+    "nom": "Le rap arrive",
+    "texte": "Une émission de la télé nationale, « Zim Zim Flash », et un premier disque."
+   },
+   {
+    "annee": 1989,
+    "nom": "Les mouchoirs blancs",
+    "texte": "Meiway sort « Ayibebou » et lance le zoblazo."
+   },
+   {
+    "annee": 1991,
+    "nom": "Le campus chante",
+    "texte": "« Gboglo Koffi », le premier album de zouglou."
+   },
+   {
+    "annee": 1993,
+    "nom": "Le MASA ouvre",
+    "texte": "Abidjan devient un marché des arts de la scène."
+   },
+   {
+    "annee": 2000,
+    "nom": "« Premier Gaou »",
+    "texte": "L'album de Magic System, qui fera le tour du monde."
+   },
+   {
+    "annee": 2003,
+    "nom": "« Sagacité »",
+    "texte": "Douk Saga et le coupé-décalé, en plein couvre-feu."
+   },
+   {
+    "annee": 2008,
+    "nom": "Le premier FEMUA",
+    "texte": "Trois jours à Anoumabo, payés par le groupe Magic System."
+   },
+   {
+    "annee": 2010,
+    "nom": "Deux Grammy",
+    "texte": "Dobet Gnahoré et Paco Séry, les premiers du pays."
+   },
+   {
+    "annee": 2018,
+    "nom": "Universal s'installe",
+    "texte": "La maison de disques ouvre à Abidjan son bureau pour 25 pays."
+   },
+   {
+    "annee": 2026,
+    "nom": "Un stade plein",
+    "texte": "Himra remplit Ébimpé, le 26 décembre."
+   }
+  ]
+ },
+ "concerts": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "APR News, Himra à Ébimpé",
+    "adresse": "https://apr-news.fr/himra-a-ebimpe-le-stade-plein-une-premiere-pour-un-artiste-ivoirien/",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Œil d'Afrique, Himra à Ébimpé",
+    "adresse": "https://oeildafrique.com/2026/12/28/cote-divoire-himra-stade-ebimpe-concert/",
+    "date": "2026-12-28"
+   },
+   {
+    "nom": "Info d'Abidjan, Didi B au Félicia",
+    "adresse": "https://infodabidjan.com/didi-b-felicia-2025/",
+    "date": "2025-05"
+   },
+   {
+    "nom": "Gelée Radio, Fally Ipupa à Abidjan",
+    "adresse": "https://www.geleeradio.com/fally-ipupa-remplit-le-stade-dabidjan-deux-soirs-de-suite/",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, FEMUA",
+    "adresse": "https://fr.wikipedia.org/wiki/Festival_des_musiques_urbaines_d'Anoumabo",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Pulse Côte d'Ivoire, les concerts de fin 2026",
+    "adresse": "https://www.pulse.ci/article/concerts-a-abidjan-en-novembre-et-decembre-2026-toutes-les-dates-a-retenir-2026102816500656026",
+    "date": "2026-10-28"
+   }
+  ],
+  "fiabilite": "D",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "jauge": 60000,
+  "liste": [
+   {
+    "id": "fally-2026",
+    "nom": "Fally Ipupa (RD Congo)",
+    "ou": "stade Félix-Houphouët-Boigny",
+    "quand": "24 et 25 décembre 2026",
+    "personnes": 80000,
+    "note": "en deux soirs, plus de 80 000 selon la presse"
+   },
+   {
+    "id": "himra-2026",
+    "nom": "Himra",
+    "ou": "stade d'Ébimpé",
+    "quand": "26 décembre 2026",
+    "personnes": 76000,
+    "note": "estimé sur des vues aériennes, entre 69 000 et 83 000"
+   },
+   {
+    "id": "femua-2017",
+    "nom": "FEMUA 10",
+    "ou": "Anoumabo",
+    "quand": "avril 2017",
+    "personnes": 40000,
+    "note": "sur toute la semaine"
+   },
+   {
+    "id": "himra-2024",
+    "nom": "Himra",
+    "ou": "Parc des expositions",
+    "quand": "2024",
+    "personnes": 40000,
+    "note": "selon la presse"
+   },
+   {
+    "id": "didi-b-2025",
+    "nom": "Didi B",
+    "ou": "stade Félix-Houphouët-Boigny",
+    "quand": "3 mai 2025",
+    "personnes": 30000,
+    "note": "selon la presse"
+   },
+   {
+    "id": "alpha-blondy-1985",
+    "nom": "Alpha Blondy",
+    "ou": "stade Félix-Houphouët-Boigny",
+    "quand": "1985",
+    "personnes": 20000,
+    "note": "chiffre donné par l'artiste"
+   }
+  ],
+  "agenda": [
+   {
+    "nom": "Ismaël Isaac, 40 ans de carrière",
+    "quand": "7 novembre",
+    "ou": "Parc des expositions"
+   },
+   {
+    "nom": "Nash, 25 ans de carrière",
+    "quand": "20 novembre",
+    "ou": "Palais de la culture"
+   },
+   {
+    "nom": "Kiff No Beat",
+    "quand": "28 novembre",
+    "ou": "Parc des expositions"
+   },
+   {
+    "nom": "Serge Beynaud",
+    "quand": "5 décembre",
+    "ou": "Parc des expositions"
+   },
+   {
+    "nom": "Ariel Sheney",
+    "quand": "12 décembre",
+    "ou": "Parc des expositions"
+   },
+   {
+    "nom": "Meiway",
+    "quand": "12 et 19 décembre",
+    "ou": "Sofitel, puis Palais de la culture"
+   },
+   {
+    "nom": "Fally Ipupa",
+    "quand": "24 et 25 décembre",
+    "ou": "stade Félix-Houphouët-Boigny"
+   },
+   {
+    "nom": "Himra",
+    "quand": "26 décembre",
+    "ou": "stade d'Ébimpé"
+   }
+  ]
+ },
+ "festivals": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, FEMUA",
+    "adresse": "https://fr.wikipedia.org/wiki/Festival_des_musiques_urbaines_d'Anoumabo",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Life Radio, l'affiche du FEMUA 18",
+    "adresse": "https://liferadio.ci/18e-edition-femua-didi-b-meiway-kedjevara-roselyne-layoyoussou-ndourdena-mwana-black-m-a-laffiche/",
+    "date": "2026-03-25"
+   },
+   {
+    "nom": "Wikipédia, MASA",
+    "adresse": "https://fr.wikipedia.org/wiki/March%C3%A9_des_arts_du_spectacle_africain_d'Abidjan",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Kian Jean Marie, Mother Africa 2026",
+    "adresse": "https://kianjeanmarie.com/mother-africa-festival-2026-abidjan/",
+    "date": "2026-12-28"
+   },
+   {
+    "nom": "Afrique-sur7, Mother Africa 2026",
+    "adresse": "https://www.afrique-sur7.fr/mother-africa-festival-2026-davido-quavo-niska-marcory",
+    "date": "2026-12-27"
+   },
+   {
+    "nom": "AIP, Abidjan Capitale du Jazz",
+    "adresse": "https://www.aip.ci/cote-divoire-aip-le-festival-abidjan-capitale-du-jazz-celebre-le-patrimoine-culturel-africain-a-travers-sa-4%E1%B5%89-edition/",
+    "date": "2026-06-18"
+   },
+   {
+    "nom": "KOACI, Gbêkê Reggae Festival",
+    "adresse": "https://www.koaci.com/article/2026/11/15/cote-divoire/societe/cote-divoire-bouake-la-5e-edition-du-gbeke-reggae-festival-lancee_202640.html",
+    "date": "2026-11-15"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "femua-musique",
+    "nom": "FEMUA",
+    "ou": "Anoumabo, à Marcory",
+    "quand": "Avril et mai",
+    "qui": "Gaou Productions",
+    "texte": "Gratuit, créé en 2008. La 18e édition est passée par Dimbokro en 2026, avec le Gabon invité.",
+    "mots": "musiques urbaines anoumabo"
+   },
+   {
+    "id": "masa-musique",
+    "nom": "MASA",
+    "ou": "Abidjan",
+    "quand": "Tous les deux ans, au printemps",
+    "qui": "n.d.",
+    "texte": "Musique, théâtre et danse devant des programmateurs du monde entier. La 14e édition a eu lieu en avril 2026.",
+    "mots": "marché arts spectacle"
+   },
+   {
+    "id": "mother-africa",
+    "nom": "Mother Africa Festival",
+    "ou": "Marcory Zone 4",
+    "quand": "Fin décembre",
+    "qui": "KT7 Production",
+    "texte": "La 5e édition a eu lieu les 27 et 28 décembre 2026. En 2025, ses organisateurs comptaient de 30 000 à 40 000 personnes en deux jours.",
+    "mots": "afrobeats"
+   },
+   {
+    "id": "jazz",
+    "nom": "Abidjan Capitale du Jazz",
+    "ou": "Abidjan, Grand-Bassam et Yamoussoukro",
+    "quand": "Juin",
+    "qui": "Groupe N'Zassa",
+    "texte": "La 4e édition a eu lieu en 2026, avec l'appui de l'UNESCO.",
+    "mots": "jazz"
+   },
+   {
+    "id": "gbeke-reggae",
+    "nom": "Gbêkê Reggae Festival",
+    "ou": "Bouaké",
+    "quand": "Décembre",
+    "qui": "n.d.",
+    "texte": "5e édition annoncée du 16 au 20 décembre 2026, avec des dons aux centres de santé.",
+    "mots": "reggae bouaké"
+   }
+  ]
+ },
+ "primud": {
+  "debut": "2026-11",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, Primud",
+    "adresse": "https://fr.wikipedia.org/wiki/Primud",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Pulse Côte d'Ivoire, palmarès du PRIMUD 2026",
+    "adresse": "https://www.pulse.ci/article/primud-2026-himra-decroche-un-deuxieme-primud-dor-consecutif-voici-tous-les-artistes-recompenses-2026120113563148045",
+    "date": "2026-11-30"
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "ancien": 2017,
+  "ors": [
+   {
+    "annee": 2016,
+    "nom": "DJ Arafat"
+   },
+   {
+    "annee": 2017,
+    "nom": "DJ Arafat"
+   },
+   {
+    "annee": 2018,
+    "nom": "Serge Beynaud"
+   },
+   {
+    "annee": 2019,
+    "nom": "Safarel Obiang"
+   },
+   {
+    "annee": 2020,
+    "nom": "Mix Premier"
+   },
+   {
+    "annee": 2021,
+    "nom": "Kerozen DJ"
+   },
+   {
+    "annee": 2022,
+    "nom": "KS Bloom"
+   },
+   {
+    "annee": 2023,
+    "nom": "Didi B"
+   },
+   {
+    "annee": 2024,
+    "nom": "Roseline Layo"
+   },
+   {
+    "annee": 2025,
+    "nom": "Himra"
+   },
+   {
+    "annee": 2026,
+    "nom": "Himra"
+   }
+  ],
+  "palmares": [
+   {
+    "prix": "Hit de l'année",
+    "nom": "Ameka Zrai, « Adriano »"
+   },
+   {
+    "prix": "Rap ivoire",
+    "nom": "TRK"
+   },
+   {
+    "prix": "Coupé-décalé",
+    "nom": "Team 2 Poy"
+   },
+   {
+    "prix": "Zouglou",
+    "nom": "Mako Le King"
+   },
+   {
+    "prix": "Variété urbaine",
+    "nom": "El Roro"
+   },
+   {
+    "prix": "Tradi-urbain",
+    "nom": "Willys DJ"
+   },
+   {
+    "prix": "Chantre",
+    "nom": "Milo"
+   },
+   {
+    "prix": "Beatmaker",
+    "nom": "Champi On The Beat"
+   },
+   {
+    "prix": "Prix légende",
+    "nom": "Gadoukou La Star"
+   }
+  ]
+ },
+ "maisons": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, Universal Music Africa",
+    "adresse": "https://fr.wikipedia.org/wiki/Universal_Music_Africa",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia en anglais, Def Jam Africa",
+    "adresse": "https://en.wikipedia.org/wiki/Def_Jam_Africa",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Music in Africa, Himra chez Def Jam",
+    "adresse": "https://musicinafrica.net/fr/magazine/cote-divoire-himra-signe-chez-def-jam-recordings/",
+    "date": "2020-12-02"
+   },
+   {
+    "nom": "Music in Africa, Sony Music Côte d'Ivoire",
+    "adresse": "https://www.musicinafrica.net/node/26370",
+    "date": null
+   },
+   {
+    "nom": "Le360, Sony Music à Abidjan",
+    "adresse": "https://afrique.le360.ma/cote-divoire/culture/2017/01/17/9032-cote-divoire-sony-music-ouvre-une-franchise-abidjan-9032",
+    "date": "2017-01-17"
+   },
+   {
+    "nom": "Wikipédia, Magic System",
+    "adresse": "https://fr.wikipedia.org/wiki/Magic_System",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, DJ Kedjevara",
+    "adresse": "https://fr.wikipedia.org/wiki/DJ_Kedjevara",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Serge Beynaud",
+    "adresse": "https://fr.wikipedia.org/wiki/Serge_Beynaud",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Didi B",
+    "adresse": "https://fr.wikipedia.org/wiki/Didi_B",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Wikipédia, Himra",
+    "adresse": "https://fr.wikipedia.org/wiki/Himra",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Afrisson, Musiki",
+    "adresse": "https://www.afrisson.com/musiki-11203/",
+    "date": "2020-05-24"
+   },
+   {
+    "nom": "Music in Africa, le zouglou",
+    "adresse": "https://musicinafrica.net/magazine/zouglou-cote-divoire/",
+    "date": null
+   },
+   {
+    "nom": "Wikipédia, DJ Arafat",
+    "adresse": "https://fr.wikipedia.org/wiki/DJ_Arafat",
+    "date": "2026-12"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "universal",
+    "nom": "Universal Music Africa",
+    "sorte": "monde",
+    "depuis": 2018,
+    "texte": "Siège à Abidjan, pour 25 pays. Kiff No Beat et DJ Arafat parmi les premiers signés."
+   },
+   {
+    "id": "sony",
+    "nom": "Sony Music Côte d'Ivoire",
+    "sorte": "monde",
+    "depuis": 2016,
+    "texte": "La branche locale de Sony, à Abidjan. Certains la datent de janvier 2017."
+   },
+   {
+    "id": "def-jam",
+    "nom": "Def Jam Africa",
+    "sorte": "monde",
+    "depuis": 2020,
+    "texte": "Le label de rap d'Universal. Suspect 95, puis Himra, y ont signé."
+   },
+   {
+    "id": "gaou",
+    "nom": "Gaou Productions",
+    "sorte": "pays",
+    "depuis": null,
+    "texte": "La maison de Magic System. Elle produit le groupe et organise le FEMUA."
+   },
+   {
+    "id": "star-factory",
+    "nom": "Star Factory Music",
+    "sorte": "pays",
+    "depuis": null,
+    "texte": "Le label de Serge Beynaud."
+   },
+   {
+    "id": "yorogang",
+    "nom": "Yorogang",
+    "sorte": "pays",
+    "depuis": null,
+    "texte": "Le label de DJ Arafat."
+   },
+   {
+    "id": "18-avril",
+    "nom": "18 Avril Production",
+    "sorte": "pays",
+    "depuis": null,
+    "texte": "Le label de DJ Kedjevara."
+   },
+   {
+    "id": "coast-to-coast",
+    "nom": "Coast to Coast",
+    "sorte": "pays",
+    "depuis": null,
+    "texte": "A coproduit le premier album solo de Didi B, en 2022."
+   },
+   {
+    "id": "tieme",
+    "nom": "Tiémé Music",
+    "sorte": "pays",
+    "depuis": null,
+    "texte": "La maison de Himra depuis 2024."
+   },
+   {
+    "id": "musiki",
+    "nom": "Musiki",
+    "sorte": "pays",
+    "depuis": 2008,
+    "texte": "À Cocody. Produit et distribue du zouglou, du coupé-décalé et des chants chrétiens."
+   },
+   {
+    "id": "showbiz",
+    "nom": "Showbiz",
+    "sorte": "avant",
+    "depuis": null,
+    "texte": "Jusqu'à 80 % des disques du pays. Le piratage la coule : elle ferme fin 2008."
+   },
+   {
+    "id": "jat",
+    "nom": "Jat Music",
+    "sorte": "avant",
+    "depuis": null,
+    "texte": "Des disques de zouglou des années 1990, dont « Asec-Kotoko » en 1996."
+   }
+  ]
+ },
+ "promoteurs": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Wikipédia, FEMUA",
+    "adresse": "https://fr.wikipedia.org/wiki/Festival_des_musiques_urbaines_d'Anoumabo",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Pulse Côte d'Ivoire, palmarès du PRIMUD 2026",
+    "adresse": "https://www.pulse.ci/article/primud-2026-himra-decroche-un-deuxieme-primud-dor-consecutif-voici-tous-les-artistes-recompenses-2026120113563148045",
+    "date": "2026-11-30"
+   },
+   {
+    "nom": "Wikipédia, Molare",
+    "adresse": "https://fr.wikipedia.org/wiki/Molare_(chanteur)",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Afrique-sur7, Mother Africa 2026",
+    "adresse": "https://www.afrique-sur7.fr/mother-africa-festival-2026-davido-quavo-niska-marcory",
+    "date": "2026-12-27"
+   },
+   {
+    "nom": "AIP, Abidjan Capitale du Jazz",
+    "adresse": "https://www.aip.ci/cote-divoire-aip-le-festival-abidjan-capitale-du-jazz-celebre-le-patrimoine-culturel-africain-a-travers-sa-4%E1%B5%89-edition/",
+    "date": "2026-06-18"
+   },
+   {
+    "nom": "Erooamba, les billetteries en ligne",
+    "adresse": "https://erooamba.com/posts/plateformes-billetterie-concerts-cote-ivoire-2026",
+    "date": "2026-07-13"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "liste": [
+   {
+    "id": "gaou-production",
+    "nom": "Gaou Productions",
+    "role": "organise",
+    "texte": "Le FEMUA"
+   },
+   {
+    "id": "m-group",
+    "nom": "M Group",
+    "role": "organise",
+    "texte": "Les PRIMUD, avec Molare"
+   },
+   {
+    "id": "kt7",
+    "nom": "KT7 Production",
+    "role": "organise",
+    "texte": "Mother Africa Festival"
+   },
+   {
+    "id": "nzassa",
+    "nom": "Groupe N'Zassa",
+    "role": "organise",
+    "texte": "Abidjan Capitale du Jazz"
+   },
+   {
+    "id": "tikerama",
+    "nom": "Tikerama",
+    "role": "vend",
+    "texte": "Plusieurs pays d'Afrique de l'Ouest"
+   },
+   {
+    "id": "eventis",
+    "nom": "Eventis",
+    "role": "vend",
+    "texte": "Concerts et festivals à Abidjan"
+   },
+   {
+    "id": "ticket-ci",
+    "nom": "Ticket.ci",
+    "role": "vend",
+    "texte": "Concerts et spectacles"
+   },
+   {
+    "id": "billets-one",
+    "nom": "Billets One",
+    "role": "vend",
+    "texte": "Concerts, festivals, conférences"
+   },
+   {
+    "id": "tickefa",
+    "nom": "TickeFa",
+    "role": "vend",
+    "texte": "Huit pays d'Afrique de l'Ouest"
+   }
+  ]
+ },
+ "droits": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "AIP, la répartition de décembre 2026",
+    "adresse": "https://www.aip.ci/cote-divoire-aip-le-burida-met-en-repartition-plus-de-28-milliards-fcfa-de-droits-dauteur-et-de-droits-voisins/",
+    "date": "2026-12-15"
+   },
+   {
+    "nom": "Daily News Egypt, les droits en Côte d'Ivoire",
+    "adresse": "https://africa.dailynewsegypt.com/ivory-coast-royalties/",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Ivoire Inter, les répartitions du BURIDA",
+    "adresse": "https://actu.ivoireinter.com/burida-25-milliards-fcfa-redistribues-aux-createurs-et-mise-en-garde-sur-lusage-des-oeuvres-en-periode-electorale/",
+    "date": "2025-12"
+   }
+  ],
+  "fiabilite": "B",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "debut_serie": 2020,
+  "valeurs": [
+   2.008,
+   1.869,
+   2.152,
+   3.044,
+   3.352,
+   3.7153,
+   4.4941
+  ],
+  "decembre": {
+   "montant": 2824448713,
+   "createurs": 11191,
+   "avant": 9648,
+   "femmes": 2643
+  }
+ },
+ "ecoutes": {
+  "debut": "2026-12",
+  "fin": null,
+  "sources": [
+   {
+    "nom": "Soundcharts, auditeurs sur Spotify",
+    "adresse": "https://soundcharts.com/fr/artists/spotify-monthly-listeners/country/c-te-d-ivoire",
+    "date": "2026-12"
+   },
+   {
+    "nom": "Muzisecur, vivre de sa musique",
+    "adresse": "https://www.muzisecur.fr/blog/vivre-de-sa-musique-cote-ivoire-revenus-artiste/",
+    "date": "2026-10-09"
+   }
+  ],
+  "fiabilite": "C",
+  "collecte_le": "2026-12-29",
+  "verifie_le": null,
+  "smig": 33000,
+  "liste": [
+   {
+    "nom": "Magic System",
+    "auditeurs": 4100000
+   },
+   {
+    "nom": "Himra",
+    "auditeurs": 2000000
+   },
+   {
+    "nom": "Alpha Blondy",
+    "auditeurs": 1700000
+   },
+   {
+    "nom": "Didi B",
+    "auditeurs": 1600000
+   },
+   {
+    "nom": "Kikimoteleba",
+    "auditeurs": 538000
+   },
+   {
+    "nom": "Tiken Jah Fakoly",
+    "auditeurs": 479000
+   },
+   {
+    "nom": "TRK",
+    "auditeurs": 400000
+   },
+   {
+    "nom": "LA B7",
+    "auditeurs": 358000
+   },
+   {
+    "nom": "Kiff No Beat",
+    "auditeurs": 310000
+   },
+   {
+    "nom": "Ameka Zrai",
+    "auditeurs": 301000
    }
   ]
  }

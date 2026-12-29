@@ -1,6 +1,6 @@
 /** Fêtes, sport, patrimoine et histoire : une liste à plat pour la recherche et le catalogue, et les mots expliqués. */
 import { INSECABLE } from '../contenu/format';
-import type { EditionCan, Parcours, PreuvePrix, VieCulturelle } from '../data/types';
+import type { Artiste, EditionCan, FamilleDeMusique, Musique, Parcours, PreuvePrix, VieCulturelle } from '../data/types';
 import type { ChiffreDePage } from './catalogue';
 import { francs, nombre } from './outils';
 
@@ -124,8 +124,48 @@ export function raconter(culture: VieCulturelle, annee: number) {
 const METAUX = { or: "Médaille d'or", argent: "Médaille d'argent", bronze: 'Médaille de bronze' } as const;
 export const nomDuMetal = (m: keyof typeof METAUX): string => METAUX[m];
 
+export const FAMILLES_DE_MUSIQUE: readonly { id: FamilleDeMusique; nom: string }[] = [
+  { id: 'pionniers', nom: 'Les pionniers' },
+  { id: 'reggae', nom: 'Reggae' },
+  { id: 'zouglou', nom: 'Zouglou' },
+  { id: 'coupe-decale', nom: 'Coupé-décalé' },
+  { id: 'rap', nom: 'Rap ivoire' },
+  { id: 'varietes', nom: 'Variétés et gospel' },
+];
+
+export const SORTES_DE_MAISON = { monde: 'Maison mondiale', pays: "Maison d'ici", avant: "Fait partie de l'histoire" } as const;
+
+/** « Groupe, depuis 1996 ». */
+export const direArtiste = (a: Artiste): string => `${a.sorte === 'groupe' ? 'Groupe' : 'Artiste'}${a.depuis ? `, depuis ${a.depuis}` : ''}`;
+
+/** Ce que touche un créateur, en moyenne, à la répartition de décembre. */
+export const droitsParCreateur = ({ decembre: d }: Musique['droits']): number => Math.round(d.montant / d.createurs);
+
+export function listeMusique(m: Musique): ChiffreDePage[] {
+  const ligne = (id: string, nom: string, valeur: string, detail: string, mots: string, lien: string, date: string, preuve: PreuvePrix, sorte: ChiffreDePage['sorte'] = 'Petite donnée'): ChiffreDePage => ({ id: `culture-${id}`, nom, valeur, detail: detail.replace(/\.$/, ''), mots: `musique ${mots}`, lien, sorte, date, preuve });
+  const famille = (id: FamilleDeMusique) => FAMILLES_DE_MUSIQUE.find((f) => f.id === id)!.nom;
+  const { droits, ecoutes, primud } = m;
+  const derniere = droits.debut_serie + droits.valeurs.length - 1;
+  return [
+    ...m.musiques.liste.map((g) => ligne(`musique-${g.id}`, g.nom, g.quand, `${g.ou}. ${g.texte}`, 'danse chanson genre', `?musique=${g.famille}#musiques`, m.musiques.debut, m.musiques)),
+    ...m.artistes.liste.map((a) => ligne(`artiste-${a.id}`, a.nom, famille(a.famille), `${direArtiste(a)}. ${a.texte}`, 'artiste chanteur chanteuse groupe', `?musique=${a.famille}#musiques`, m.artistes.debut, { ...m.artistes, sources: m.artistes.sources.filter((s) => s.adresse === a.source) })),
+    ...m.frise.dates.map((d) => ligne(`musique-date-${d.annee}`, d.nom, String(d.annee), d.texte, 'histoire date', '#frise', String(d.annee), m.frise)),
+    ...m.concerts.liste.map((c) => ligne(`concert-${c.id}`, `Public de ${c.nom}, ${c.ou}`, `environ ${nombre(c.personnes)}`, `${c.quand}, ${c.note}`, 'concert spectateurs affluence stade', '#concerts', c.quand.slice(-4), m.concerts, 'Estimation')),
+    ...m.festivals.liste.map((f) => ligne(`festival-${f.id}`, f.nom, f.quand, `${f.ou}. ${f.texte}`, `festival concert ${f.mots}`, `#${f.id}`, m.festivals.debut, m.festivals)),
+    ...primud.ors.map((o) => ligne(`primud-${o.annee}`, `PRIMUD d'or ${o.annee}`, o.nom, o.annee <= primud.ancien ? 'du temps des Awards du coupé-décalé' : 'le grand prix des musiques urbaines', 'prix trophée récompense award', '#primud', String(o.annee), primud)),
+    ...primud.palmares.map((p, i) => ligne(`primud-palmares-${i}`, `PRIMUD 2026, ${p.prix.toLowerCase()}`, p.nom, 'prix remis fin novembre 2026', 'prix trophée récompense award', '#primud', primud.debut, primud)),
+    ...m.maisons.liste.map((x) => ligne(`maison-${x.id}`, x.nom, x.depuis ? `depuis ${x.depuis}` : SORTES_DE_MAISON[x.sorte], x.texte, 'label maison de disques production producteur', '#maisons', m.maisons.debut, m.maisons)),
+    ...m.promoteurs.liste.map((x) => ligne(`promoteur-${x.id}`, x.nom, x.role === 'organise' ? 'organise' : 'vend des billets', x.texte, 'promoteur organisateur concert billet ticket billetterie', '#promoteurs', m.promoteurs.debut, m.promoteurs)),
+    ...droits.valeurs.map((v, i) => ligne(`droits-${droits.debut_serie + i}`, `Droits d'auteur versés en ${droits.debut_serie + i}`, `${nombre(v, 2)} milliards F`, 'par le BURIDA, pour tous les arts', 'burida artiste revenu', '#droits', String(droits.debut_serie + i), droits, droits.debut_serie + i === derniere ? 'Chiffre clé' : 'Point de graphique')),
+    ligne('droits-createurs', "Créateurs payés par le BURIDA d'un coup", nombre(droits.decembre.createurs), `en décembre ${derniere}, dont ${nombre(droits.decembre.femmes)} femmes`, 'burida artiste droits auteur', '#droits', droits.debut, droits),
+    ligne('droits-moyenne', "Droits d'auteur par créateur", francs(droitsParCreateur(droits)), `en moyenne, en décembre ${derniere}`, 'burida artiste revenu', '#droits', droits.debut, droits, 'Notre calcul'),
+    ...ecoutes.liste.map((e, i) => ligne(`ecoutes-${i}`, `${e.nom} sur Spotify`, `${nombre(e.auditeurs)} auditeurs`, 'par mois', 'écoute streaming spotify', '#ecoutes', ecoutes.debut, ecoutes)),
+    ligne('ecoutes-smig', 'Écoutes Spotify pour gagner un SMIG', `environ ${nombre(ecoutes.smig)}`, 'par mois', 'streaming spotify revenu artiste', '#ecoutes', ecoutes.debut, ecoutes, 'Estimation'),
+  ];
+}
+
 export function listeCulture(culture: VieCulturelle): ChiffreDePage[] {
-  const { feries, histoire, can, mondial, championnat, coupes, medailles, autres, stades, patrimoine, fetes, plats, musiques, cinema, nouchi, noms } = culture;
+  const { feries, histoire, can, mondial, championnat, coupes, medailles, autres, stades, patrimoine, fetes, plats, cinema, nouchi, noms } = culture;
   const donnee = (id: string, nom: string, valeur: string, detail: string, mots: string, lien: string, date: string, preuve: PreuvePrix, sorte: ChiffreDePage['sorte'] = 'Petite donnée'): ChiffreDePage => ({ id, nom, valeur, detail: detail.replace(/\.$/, ''), mots, lien, sorte, date, preuve });
   const joues = can.editions.filter(joue);
   const titres = joues.filter((e) => e.resultat === 'champions');
@@ -140,7 +180,7 @@ export function listeCulture(culture: VieCulturelle): ChiffreDePage[] {
     ...patrimoine.biens.map((b) => donnee(`culture-patrimoine-${b.id}`, b.nom, `UNESCO, ${b.annee}`, b.texte, `patrimoine mondial immatériel ${b.mots} ${b.ou}`, `#${b.id}`, String(b.annee), patrimoine)),
     ...fetes.liste.map((f) => donnee(`culture-fete-${f.id}`, f.nom, f.quand, `${f.ou}. ${f.texte}`, `fête festival culture ${f.mots} ${f.ou}`, `#${f.id}`, fetes.debut, fetes)),
     ...plats.liste.map((p) => donnee(`culture-plat-${p.id}`, p.nom, BASES.find((b) => b.id === p.base)!.nom, p.texte, 'plat cuisine recette manger nourriture', `?base=${p.base}#plats`, plats.debut, plats)),
-    ...musiques.liste.map((m) => donnee(`culture-musique-${m.id}`, m.nom, m.quand, `${m.ou}. ${m.texte}`, 'musique danse chanson genre', '#musiques', musiques.debut, musiques)),
+    ...listeMusique(culture),
     donnee('culture-cinema', 'Places de cinéma vendues', nombre(cinema.entrees), `en ${cinema.debut}, dans ${cinema.salles} salles`, 'cinéma film salle entrées spectateurs', '#cinema', cinema.debut, cinema, 'Chiffre clé'),
     donnee('culture-billet', 'Prix moyen d’un billet de cinéma', francs(cinema.billet), `en ${cinema.debut}. L'année d'avant, ${francs(cinema.billet_avant)}`, 'cinéma film ticket', '#cinema', cinema.debut, cinema),
     ...nouchi.mots.map((m, i) => donnee(`culture-nouchi-${i}`, `En nouchi, « ${m.nom} »`.replace('« ', `«${INSECABLE}`).replace(' »', `${INSECABLE}»`), m.sens, 'le parler des jeunes du pays', 'nouchi argot mot expression langue', '#nouchi', nouchi.debut, nouchi)),

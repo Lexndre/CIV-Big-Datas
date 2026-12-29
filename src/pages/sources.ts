@@ -277,7 +277,7 @@ export const sourcesDesGrandesVilles = ({ grandes, population, marche, transport
     { quoi: 'le ciment', sources: logement.ciment.sources },
   ]);
 
-const NOMS_CULTURE: Record<keyof VieCulturelle, string> = { feries: 'jours fériés', histoire: 'dates et capitales', can: "Coupe d'Afrique", mondial: 'Coupe du monde', championnat: 'champions de Côte d\'Ivoire', coupes: "coupes d'Afrique des clubs", medailles: 'médailles', autres: 'autres sports', stades: 'stades', patrimoine: 'patrimoine', fetes: 'fêtes et festivals', plats: 'plats', musiques: 'musiques', cinema: 'cinéma', nouchi: 'nouchi', noms: 'origine des noms' };
+const NOMS_CULTURE: Record<keyof VieCulturelle, string> = { feries: 'jours fériés', histoire: 'dates et capitales', can: "Coupe d'Afrique", mondial: 'Coupe du monde', championnat: 'champions de Côte d\'Ivoire', coupes: "coupes d'Afrique des clubs", medailles: 'médailles', autres: 'autres sports', stades: 'stades', patrimoine: 'patrimoine', fetes: 'fêtes et festivals', plats: 'plats', musiques: 'genres de musique', artistes: 'artistes et groupes', frise: 'dates de la musique', concerts: 'concerts', festivals: 'festivals de musique', primud: 'PRIMUD', maisons: 'maisons de disques', promoteurs: 'promoteurs et billetteries', droits: "droits d'auteur", ecoutes: 'écoutes en ligne', cinema: 'cinéma', nouchi: 'nouchi', noms: 'origine des noms' };
 
 export const sourcesDeLaCulture = (c: VieCulturelle) => regrouperSources((Object.keys(NOMS_CULTURE) as (keyof VieCulturelle)[]).map((k) => ({ quoi: NOMS_CULTURE[k], sources: c[k].sources })));
 

@@ -25,15 +25,14 @@ import { sourcesDeLaCulture } from '../sources';
 import styles from './Culture.module.css';
 import { Ecrans } from './Ecrans';
 import { Choix, Faits } from './Faits';
+import { SectionMusique } from './Musique';
+import { propre } from './propre';
 
 let lecture: Promise<Donnees> | null = null;
 const lire = () => (lecture ??= charger('culture'));
 
 /** Des années qui racontent quelque chose, pour ceux qui n'ont pas d'idée. */
 const A_ESSAYER = [1960, 1983, 1992, 2015, 2024];
-
-/** Les espaces avant « : » et les guillemets ne se coupent pas. */
-const propre = (texte: string) => texte.replaceAll(/ ([:%»])/g, `${INSECABLE}$1`).replaceAll('« ', `«${INSECABLE}`);
 
 function Annee({ culture, depart }: { culture: Donnees; depart: string | null }) {
   const debut = culture.histoire.capitales[0]!.depuis;
@@ -353,10 +352,10 @@ function Plats({ plats }: Donnees) {
   const [demande, choisir] = useParametre('base');
   const base = BASES.find((b) => b.id === demande) ?? BASES[0];
   return (
-    <Bloc3D id="plats" fond="#b8350f" encre="#ffffff" flex="1.3 1 420px" rang={0}>
+    <Bloc3D id="plats" fond="#b8350f" encre="#ffffff" flex="1 1 100%" rang={0}>
       <h2>À table</h2>
       <Choix nom="Choisis une famille de plats" options={BASES} choisi={base.id} choisir={choisir} />
-      <dl className={economie.mots} style={{ columns: 'auto', flex: 1 }} aria-live="polite">
+      <dl className={economie.mots} aria-live="polite">
         {plats.liste
           .filter((p) => p.base === base.id)
           .map((p) => (
@@ -370,26 +369,6 @@ function Plats({ plats }: Donnees) {
     </Bloc3D>
   );
 }
-
-const Musiques = ({ musiques }: Donnees) => (
-  <Bloc3D id="musiques" fond="#1f57a4" encre="#ffffff" flex="1 1 360px" rang={1}>
-    <h2>Deux musiques d'ici</h2>
-    <dl className={economie.mots} style={{ columns: 'auto', flex: 1 }}>
-      {musiques.liste.map((m) => (
-        <div key={m.id}>
-          <dt>{m.nom}</dt>
-          <dd>
-            <span className={styles.ou}>
-              {m.quand}. {m.ou}.
-            </span>
-            {m.texte}
-          </dd>
-        </div>
-      ))}
-    </dl>
-    <Preuve p={musiques} />
-  </Bloc3D>
-);
 
 const Dates = ({ histoire }: Donnees) => (
   <Bloc3D id="dates" fond="#0f7a4c" encre="#ffffff" flex="1 1 100%" rang={0}>
@@ -441,6 +420,7 @@ export default function Culture() {
             <p className={population.sauts}>
               <a href="#sport">Le sport</a>
               <a href="#traditions">Fêtes, plats et patrimoine</a>
+              <a href="#musique">La musique</a>
               <a href="#parler">Cinéma, nouchi et noms</a>
               <a href="#histoire">L'histoire</a>
               <a href="#mots">Les mots compliqués</a>
@@ -477,9 +457,9 @@ export default function Culture() {
             </div>
             <div className={prix.caisses}>
               <Plats {...culture} />
-              <Musiques {...culture} />
             </div>
           </section>
+          <SectionMusique {...culture} />
           <Ecrans {...culture} />
           <section id="histoire" className={population.evolution}>
             <h2>L'histoire</h2>
@@ -497,7 +477,10 @@ export default function Culture() {
             <h2>Méthode et sources</h2>
             <div className={communs.explications}>
               <p>
-                <b>Aucun nom de joueur, d'artiste ou de dirigeant</b>{INSECABLE}: c'est la règle du site. Les seuls noms de personnes sont ceux que portent des stades, des ponts et des communes.
+                <b>Les noms de personnes</b>{INSECABLE}: le site n'en donne pas, ni joueurs ni dirigeants. Deux exceptions{INSECABLE}: les noms que portent des stades, des ponts et des communes, et les artistes de la partie musique. Pour eux, un nom de scène et des œuvres, rien de leur vie privée.
+              </p>
+              <p>
+                <b>La musique</b>{INSECABLE}: la liste n'est pas un classement, et il manque du monde. Personne ne compte officiellement le public des concerts{INSECABLE}: ces chiffres viennent de la presse, d'une estimation ou des artistes eux-mêmes. Notés D. Les auditeurs de Spotify ne disent rien de la radio, des maquis ni des clés USB.
               </p>
               <p>
                 <b>Le cinéma</b>{INSECABLE}: le bilan de l'office national du cinéma pour {culture.cinema.debut}, repris par un site spécialisé. Les genres ne font pas cent, car il ne donne que les quatre premiers.

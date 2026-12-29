@@ -371,8 +371,39 @@ export interface Medaille {
   epreuve: string;
 }
 
-/** Fêtes, patrimoine, sport et histoire. Aucun nom de personne, sauf celui que porte un lieu. */
-export interface VieCulturelle {
+export type FamilleDeMusique = 'pionniers' | 'reggae' | 'zouglou' | 'coupe-decale' | 'rap' | 'varietes';
+
+/** `source` : l'adresse de la page qui parle de l'artiste, présente dans `artistes.sources`. `depuis` : null si on ne sait pas. */
+export interface Artiste {
+  id: string;
+  nom: string;
+  famille: FamilleDeMusique;
+  sorte: 'artiste' | 'groupe';
+  depuis: number | null;
+  texte: string;
+  source: string;
+}
+
+/** La musique. Les seuls noms de personnes du site : des noms de scène, et rien de leur vie privée. */
+export interface Musique {
+  musiques: PreuvePrix & { liste: { id: string; nom: string; famille: FamilleDeMusique; quand: string; ou: string; texte: string }[] };
+  artistes: PreuvePrix & { liste: Artiste[] };
+  frise: PreuvePrix & { dates: { annee: number; nom: string; texte: string }[] };
+  /** `jauge` : les places du stade d'Ébimpé. `personnes` : ce qui est dit, jamais un comptage officiel. */
+  concerts: PreuvePrix & { jauge: number; liste: { id: string; nom: string; ou: string; quand: string; personnes: number; note: string }[]; agenda: { nom: string; quand: string; ou: string }[] };
+  festivals: PreuvePrix & { liste: { id: string; nom: string; ou: string; quand: string; qui: string; texte: string; mots: string }[] };
+  /** `ancien` : la dernière année sous l'ancien nom, les Awards du coupé-décalé. */
+  primud: PreuvePrix & { ancien: number; ors: { annee: number; nom: string }[]; palmares: { prix: string; nom: string }[] };
+  maisons: PreuvePrix & { liste: { id: string; nom: string; sorte: 'monde' | 'pays' | 'avant'; depuis: number | null; texte: string }[] };
+  promoteurs: PreuvePrix & { liste: { id: string; nom: string; role: 'organise' | 'vend'; texte: string }[] };
+  /** En milliards de francs par an. `avant` : les créateurs payés un an plus tôt. */
+  droits: SerieAnnuelle & { decembre: { montant: number; createurs: number; avant: number; femmes: number } };
+  /** Des auditeurs par mois. `smig` : les écoutes par mois qu'il faut pour toucher un SMIG. */
+  ecoutes: PreuvePrix & { smig: number; liste: { nom: string; auditeurs: number }[] };
+}
+
+/** Fêtes, patrimoine, sport, histoire et musique. Aucun nom de personne, sauf celui que porte un lieu et ceux de la musique. */
+export interface VieCulturelle extends Musique {
   feries: PreuvePrix & { jours: JourFerie[] };
   histoire: PreuvePrix & { capitales: { nom: string; depuis: number }[]; dates: { id: string; annee: number; quand: string; nom: string; texte: string }[] };
   can: PreuvePrix & { editions: EditionCan[] };
@@ -386,7 +417,6 @@ export interface VieCulturelle {
   patrimoine: PreuvePrix & { biens: Bien[] };
   fetes: PreuvePrix & { liste: { id: string; nom: string; ou: string; quand: string; texte: string; mots: string }[] };
   plats: PreuvePrix & { liste: { id: string; nom: string; base: 'manioc' | 'banane' | 'cereales' | 'sauces' | 'viandes'; texte: string }[] };
-  musiques: PreuvePrix & { liste: { id: string; nom: string; quand: string; ou: string; texte: string }[] };
   /** `recettes` : en milliards de francs. Les parts : des entrées, sur 100. */
   cinema: PreuvePrix & { salles: number; places: number; entrees: number; entrees_avant: number; recettes: number; billet: number; billet_avant: number; films: number; ivoiriens: number; genres: Part[]; origines: Part[] };
   nouchi: PreuvePrix & { trace: number; mots: { nom: string; sens: string }[] };
